@@ -13,6 +13,7 @@ import { applyMediaToElement } from './surveyMediaInjection';
 import { sliderScale } from './sliderScale';
 import { normalizeMediaEntry } from './mediaUtils';
 import { isTrialsAnswer, mediaSetToShownIds, mediaSetToShownImages } from './trialNavigation';
+import { SP_SITE_SCREEN_TOP_SOURCE } from './spSiteScreenTop';
 import {
   ANSWER_SHAPES,
   SP_SITE_SCRIPT_HOSTS as CDN_HOSTS,
@@ -1103,7 +1104,8 @@ export function prepareSiteDocument(html, { boot = null, allowedHosts = [], rand
   const inject = `<meta http-equiv="Content-Security-Policy" content="${buildSiteCsp(hosts)}">`
     + (randomSeed != null ? seededRandomScript(randomSeed) : '')
     + (bootData ? `<script>window.__SP_SITE_BOOT__=${JSON.stringify(bootData).replace(/</g, '\\u003c')};</script>` : '')
-    + `<script>${escapeScript(SP_SITE_SDK_SOURCE)}</script>`;
+    + `<script>${escapeScript(SP_SITE_SDK_SOURCE)}</script>`
+    + `<script>${escapeScript(SP_SITE_SCREEN_TOP_SOURCE)}</script>`;
   const head = source.match(/<head\b[^>]*>/i);
   if (head) return source.slice(0, head.index + head[0].length) + inject + source.slice(head.index + head[0].length);
   const htmlTag = source.match(/<html\b[^>]*>/i);
