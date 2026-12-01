@@ -1,0 +1,402 @@
+{
+ "id": "2015-sallis-mapsmini",
+ "name": "MAPS-Mini: brief streetscape audit, 15 items (Sallis et al. 2015)",
+ "description": "Faithful copy of the MAPS-Mini (Microscale Audit of Pedestrian Streetscapes, 15-item version) of Sallis, Cain, Conway, Gavand, Millstein, Geremia, Frank, Saelens, Glanz & King (2015), Preventing Chronic Disease 12, E141. It is an observation form, not an image survey: an observer stands on the street, walks one segment (one side of the street between two cross-streets) and one crossing, and answers 12 segment items (land use, parks, transit stops, benches, street lights, building maintenance, graffiti, bike path, sidewalk, trip hazards, buffer, overhead coverage) and 3 crossing items (walk signal, curb ramps, marked crosswalk). Wording, answer options and codes follow the MAPS-Mini Survey (segment method) and its data dictionary on the authors' website. The page computes the score of the data dictionary: total points out of 21 and percent of possible points; if there is no sidewalk, items 10 and 11 are skipped and stored as 0, as on the form. In the original study, trained observers audited a 0.25-mile route from each participant's home toward the nearest non-residential destination (3,677 participants in four age groups in the Seattle, San Diego and Baltimore-Washington DC regions), and item scores were averaged over the segments and crossings of a route. Differences from the original: (1) one response is one segment plus one crossing; to score a route, audit each block and average the responses yourself; (2) the form header (date, auditor ID, route number, start and end time) is replaced by two text boxes for the segment and the crossing, and the platform records the time; (3) a consent line is added. Observers should read the authors' protocol and picture guide (drjimsallis.com) first. If the authors object, this template will be taken down.",
+ "author": "Sallis et al.",
+ "year": "2015",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "source:paper",
+  "concept:walkability",
+  "concept:bikeability",
+  "scene:street",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:specific",
+  "sample:gt1000",
+  "country:USA",
+  "city:Seattle",
+  "city:San Diego",
+  "city:Baltimore",
+  "city:Washington DC"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.5888/pcd12.150098",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-11-29T07:43:16.477+00:00",
+ "updatedAt": "2026-11-29T07:43:24.351+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "intro",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part. My observations are recorded anonymously for research.",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "where",
+    "elements": [
+     {
+      "name": "street",
+      "type": "text",
+      "title": "Street, side (N/S/E/W), starting and ending cross-street",
+      "isRequired": true
+     },
+     {
+      "name": "crossing_at",
+      "type": "text",
+      "title": "Crossing: intersection of which two streets, and direction crossed",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "segment",
+    "elements": [
+     {
+      "name": "s1",
+      "type": "radiogroup",
+      "title": "Type",
+      "choices": [
+       {
+        "text": "Residential",
+        "value": 0
+       },
+       {
+        "text": "Commercial",
+        "value": 1
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "s2",
+      "type": "radiogroup",
+      "title": "How many public parks are present?",
+      "choices": [
+       {
+        "text": "0",
+        "value": 0
+       },
+       {
+        "text": "1",
+        "value": 1
+       },
+       {
+        "text": "2 or more",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "s3",
+      "type": "radiogroup",
+      "title": "How many public transit stops are present?",
+      "choices": [
+       {
+        "text": "0",
+        "value": 0
+       },
+       {
+        "text": "1",
+        "value": 1
+       },
+       {
+        "text": "2 or more",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "s4",
+      "type": "radiogroup",
+      "title": "Are there any benches or places to sit (include bus stop benches)?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 0
+       },
+       {
+        "text": "Yes",
+        "value": 1
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "s5",
+      "type": "radiogroup",
+      "title": "Are street lights installed?",
+      "choices": [
+       {
+        "text": "None",
+        "value": 0
+       },
+       {
+        "text": "Some",
+        "value": 1
+       },
+       {
+        "text": "Ample",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "s6",
+      "type": "radiogroup",
+      "title": "Are the buildings well maintained?",
+      "choices": [
+       {
+        "text": "0-99%",
+        "value": 0
+       },
+       {
+        "text": "100%",
+        "value": 1
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "s7",
+      "type": "radiogroup",
+      "title": "Is graffiti/tagging present (do not include murals)?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 1
+       },
+       {
+        "text": "Yes",
+        "value": 0
+       }
+      ],
+      "isRequired": true,
+      "description": "Reverse coded: No = 1, Yes = 0."
+     },
+     {
+      "name": "s8",
+      "type": "radiogroup",
+      "title": "Is there a designated bike path?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 0
+       },
+       {
+        "text": "Painted line",
+        "value": 1
+       },
+       {
+        "text": "Physical barrier",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "s9",
+      "type": "radiogroup",
+      "title": "Is a sidewalk present?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 0
+       },
+       {
+        "text": "Yes",
+        "value": 1
+       }
+      ],
+      "isRequired": true,
+      "description": "If No, items 10 and 11 are skipped and stored as 0."
+     },
+     {
+      "name": "s10",
+      "type": "radiogroup",
+      "title": "Are there poorly maintained sections of the sidewalk that constitute major trip hazards? (e.g. heaves, misalignment, cracks, overgrowth, incomplete sidewalk)",
+      "choices": [
+       {
+        "text": "None",
+        "value": 1
+       },
+       {
+        "text": "Any",
+        "value": 0
+       }
+      ],
+      "isRequired": true,
+      "description": "None = 1; Any or no sidewalk present = 0."
+     },
+     {
+      "name": "s11",
+      "type": "radiogroup",
+      "title": "Is a buffer present?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 0
+       },
+       {
+        "text": "Yes",
+        "value": 1
+       }
+      ],
+      "isRequired": true,
+      "description": "No or no sidewalk present = 0; Yes = 1."
+     },
+     {
+      "name": "s12",
+      "type": "radiogroup",
+      "title": "What percentage of the length of the sidewalk/walkway is covered by trees, awnings or other overhead coverage?",
+      "choices": [
+       {
+        "text": "0-25% / no sidewalk",
+        "value": 0
+       },
+       {
+        "text": "26-75%",
+        "value": 1
+       },
+       {
+        "text": "76-100%",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "crossing",
+    "elements": [
+     {
+      "name": "c1",
+      "type": "radiogroup",
+      "title": "Is a pedestrian walk signal present?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 0
+       },
+       {
+        "text": "Yes",
+        "value": 1
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "c2",
+      "type": "radiogroup",
+      "title": "Is there a ramp at the curb(s)?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 0
+       },
+       {
+        "text": "Yes, at one curb only",
+        "value": 1
+       },
+       {
+        "text": "Yes, at both pre-crossing and post-crossing curbs",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "c3",
+      "type": "radiogroup",
+      "title": "Is there a marked crosswalk?",
+      "choices": [
+       {
+        "text": "No",
+        "value": 0
+       },
+       {
+        "text": "Yes",
+        "value": 1
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "score",
+    "elements": [
+     {
+      "name": "maps_mini_score",
+      "type": "custom",
+      "title": "MAPS-Mini score (computed by the page)",
+      "isRequired": true,
+      "description": "Value: {total_points, max_points: 21, percent}. Scoring of the MAPS-Mini data dictionary (segment method): Grand_Score = S1..S12 + C1_1 + C1_2 + C1_3; Grand_Score_Percent = Grand_Score / 21."
+     }
+    ]
+   }
+  ],
+  "title": "MAPS-Mini: brief streetscape audit (15 items)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-5f1678477e664da7",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>MAPS-Mini: brief streetscape audit (15 items)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\"format\": \"sp-scheme-package\", \"spScheme\": \"2.0\", \"survey\": {\"title\": \"MAPS-Mini: brief streetscape audit (15 items)\", \"description\": \"The 15-item Microscale Audit of Pedestrian Streetscapes (MAPS-Mini): an observer walks one street segment and one crossing and records features that support walking and bicycling.\", \"locale\": \"en\", \"pages\": [{\"name\": \"intro\", \"elements\": [{\"type\": \"boolean\", \"name\": \"consent\", \"title\": \"I agree to take part. My observations are recorded anonymously for research.\", \"isRequired\": true}]}, {\"name\": \"where\", \"elements\": [{\"type\": \"text\", \"name\": \"street\", \"title\": \"Street, side (N/S/E/W), starting and ending cross-street\", \"isRequired\": true}, {\"type\": \"text\", \"name\": \"crossing_at\", \"title\": \"Crossing: intersection of which two streets, and direction crossed\", \"isRequired\": true}]}, {\"name\": \"segment\", \"elements\": [{\"type\": \"radiogroup\", \"name\": \"s1\", \"title\": \"Type\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"Residential\"}, {\"value\": 1, \"text\": \"Commercial\"}]}, {\"type\": \"radiogroup\", \"name\": \"s2\", \"title\": \"How many public parks are present?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"0\"}, {\"value\": 1, \"text\": \"1\"}, {\"value\": 2, \"text\": \"2 or more\"}]}, {\"type\": \"radiogroup\", \"name\": \"s3\", \"title\": \"How many public transit stops are present?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"0\"}, {\"value\": 1, \"text\": \"1\"}, {\"value\": 2, \"text\": \"2 or more\"}]}, {\"type\": \"radiogroup\", \"name\": \"s4\", \"title\": \"Are there any benches or places to sit (include bus stop benches)?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"No\"}, {\"value\": 1, \"text\": \"Yes\"}]}, {\"type\": \"radiogroup\", \"name\": \"s5\", \"title\": \"Are street lights installed?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"None\"}, {\"value\": 1, \"text\": \"Some\"}, {\"value\": 2, \"text\": \"Ample\"}]}, {\"type\": \"radiogroup\", \"name\": \"s6\", \"title\": \"Are the buildings well maintained?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"0-99%\"}, {\"value\": 1, \"text\": \"100%\"}]}, {\"type\": \"radiogroup\", \"name\": \"s7\", \"title\": \"Is graffiti/tagging present (do not include murals)?\", \"isRequired\": true, \"choices\": [{\"value\": 1, \"text\": \"No\"}, {\"value\": 0, \"text\": \"Yes\"}], \"description\": \"Reverse coded: No = 1, Yes = 0.\"}, {\"type\": \"radiogroup\", \"name\": \"s8\", \"title\": \"Is there a designated bike path?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"No\"}, {\"value\": 1, \"text\": \"Painted line\"}, {\"value\": 2, \"text\": \"Physical barrier\"}]}, {\"type\": \"radiogroup\", \"name\": \"s9\", \"title\": \"Is a sidewalk present?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"No\"}, {\"value\": 1, \"text\": \"Yes\"}], \"description\": \"If No, items 10 and 11 are skipped and stored as 0.\"}, {\"type\": \"radiogroup\", \"name\": \"s10\", \"title\": \"Are there poorly maintained sections of the sidewalk that constitute major trip hazards? (e.g. heaves, misalignment, cracks, overgrowth, incomplete sidewalk)\", \"isRequired\": true, \"choices\": [{\"value\": 1, \"text\": \"None\"}, {\"value\": 0, \"text\": \"Any\"}], \"description\": \"None = 1; Any or no sidewalk present = 0.\"}, {\"type\": \"radiogroup\", \"name\": \"s11\", \"title\": \"Is a buffer present?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"No\"}, {\"value\": 1, \"text\": \"Yes\"}], \"description\": \"No or no sidewalk present = 0; Yes = 1.\"}, {\"type\": \"radiogroup\", \"name\": \"s12\", \"title\": \"What percentage of the length of the sidewalk/walkway is covered by trees, awnings or other overhead coverage?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"0-25% / no sidewalk\"}, {\"value\": 1, \"text\": \"26-75%\"}, {\"value\": 2, \"text\": \"76-100%\"}]}]}, {\"name\": \"crossing\", \"elements\": [{\"type\": \"radiogroup\", \"name\": \"c1\", \"title\": \"Is a pedestrian walk signal present?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"No\"}, {\"value\": 1, \"text\": \"Yes\"}]}, {\"type\": \"radiogroup\", \"name\": \"c2\", \"title\": \"Is there a ramp at the curb(s)?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"No\"}, {\"value\": 1, \"text\": \"Yes, at one curb only\"}, {\"value\": 2, \"text\": \"Yes, at both pre-crossing and post-crossing curbs\"}]}, {\"type\": \"radiogroup\", \"name\": \"c3\", \"title\": \"Is there a marked crosswalk?\", \"isRequired\": true, \"choices\": [{\"value\": 0, \"text\": \"No\"}, {\"value\": 1, \"text\": \"Yes\"}]}]}, {\"name\": \"score\", \"elements\": [{\"type\": \"custom\", \"name\": \"maps_mini_score\", \"title\": \"MAPS-Mini score (computed by the page)\", \"isRequired\": true, \"description\": \"Value: {total_points, max_points: 21, percent}. Scoring of the MAPS-Mini data dictionary (segment method): Grand_Score = S1..S12 + C1_1 + C1_2 + C1_3; Grand_Score_Percent = Grand_Score / 21.\"}]}]}}\n</script>\n<style>\n:root{--bg:#f2f1ed;--card:#fff;--ink:#1d1e21;--muted:#5d6066;--accent:#8a5a1c;--accent-ink:#fff;--line:#d9d6cf;--warn:#b3261e}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:920px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.3rem;margin:0 0 8px}p{margin:0 0 10px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}\n.btn{appearance:none;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}.btn:disabled{opacity:.4;cursor:not-allowed}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.btn.sm{padding:7px 12px;font-size:.9rem}.btn.sel{background:var(--ink);color:#fff;border-color:var(--ink)}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}\n.q{margin-top:16px}.q>b{display:block;margin-bottom:6px;font-weight:600}\ntextarea,input[type=text],input[type=number]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}\ntextarea{min-height:110px;resize:vertical}input[type=number]{width:140px}\nlabel.o{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}\n.step{display:inline-block;padding:2px 10px;border-radius:999px;background:#dfeee8;color:#174a39;font-size:.85rem;font-weight:600;margin-bottom:8px}\n.sheet{position:relative;border:1px solid #bdb9b0;background:#fffdf8;border-radius:6px;overflow:hidden;touch-action:none}\n.sheet canvas{display:block;width:100%;height:auto;cursor:crosshair;user-select:none;-webkit-user-select:none}\n.sheet input{position:absolute;width:150px;padding:3px 6px;font-size:.85rem;border:1px solid var(--accent);border-radius:6px;z-index:2}\n.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}\n.clock{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}\n.compass{display:grid;grid-template-columns:repeat(3,56px);gap:6px;margin-top:8px}\n.compass button{height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:1.2rem;cursor:pointer}.compass button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}\n.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}\n.err{color:var(--warn);margin-top:8px;min-height:1.2em}\n.credit{max-width:920px;margin:0 auto;padding:0 16px 24px;font-size:.78rem;color:var(--muted)}\n.it{padding:12px 0;border-bottom:1px solid var(--line)}.it .t{font-weight:600;margin-bottom:8px}.it.miss .t{color:var(--warn)}\n.opts{display:flex;flex-wrap:wrap;gap:6px}.opts button{flex:1 1 0;min-width:88px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 6px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}\n.opts button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}\n.bar{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr 64px;gap:10px;align-items:center;margin-top:8px;font-size:.92rem}.bar .tr{height:12px;background:#eceae4;border-radius:6px;overflow:hidden}.bar .tr i{display:block;height:100%}.bar .n{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}\n@media(max-width:700px){.opts button{min-width:30%}}\n.q input[type=text]{width:100%;box-sizing:border-box}\n@media(max-width:700px){.opts{flex-wrap:wrap}.opts button{font-size:.9rem}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Audit tool: MAPS-Mini Survey, segment method. Sallis, J. F., Cain, K. L., Conway, T. L., Gavand, K. A., Millstein, R. A., Geremia, C. M., Frank, L. D., Saelens, B. E., Glanz, K., &amp; King, A. C. (2015). Is your neighborhood designed to support physical activity? A brief streetscape audit tool. <i>Preventing Chronic Disease</i>, 12, E141. https://doi.org/10.5888/pcd12.150098. Wording and scoring from the survey form and data dictionary on the authors' website (drjimsallis.com), where a protocol and picture guide for observers is also available.</footer>\n<script>\n(function(){\n  var app=document.getElementById('app'),A={};\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function err(m){var e=app.querySelector('.err');if(e)e.textContent=m||'';}\n  function ok(r){return !(r&&r.ok===false);}\n  function has(n){var v=A[n];return v!=null&&v!=='';}\n  function Q(n){return SPSite.getQuestion(n);}\n  function seq(p,a,b){var r=[];for(var i=a;i<=b;i++)r.push(p+i);return r;}\n  var SEG=seq('s',1,12),CRO=seq('c',1,3);\n  var PAGES=[\n    {step:'Segment',head:'Walk the block and count one (your) side of the street.',names:SEG},\n    {step:'Crossing',head:'Rate one street crossing at the end of the segment.',names:CRO}];\n  function saveAll(items,b,then){b.disabled=true;\n    (function step(i){if(i>=items.length)return then();\n      SPSite.answer(items[i][0],items[i][1]).then(function(r){if(!ok(r)){b.disabled=false;return err(r.error);}A[items[i][0]]=items[i][1];step(i+1);});})(0);}\n  function next(){window.scrollTo(0,0);\n    if(A.consent!==true)return intro();\n    if(!has('street'))return where();\n    for(var i=0;i<PAGES.length;i++){var ns=PAGES[i].names;for(var j=0;j<ns.length;j++)if(!has(ns[j]))return items(PAGES[i]);}\n    if(!has('maps_mini_score'))return score();\n    finish();}\n  function intro(){\n    app.innerHTML='<h1>MAPS-Mini street audit</h1><p>Use this form on the street. You observe one block (one side of the street between two cross-streets) and one crossing, and answer 15 short questions about what is there. It takes about 5 minutes per block.</p><div class=\"card\"><p>'+esc(Q('consent').title)+'</p><div class=\"row\"><button class=\"btn\" id=\"yes\">I agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick=function(){saveAll([['consent',true]],this,next);};}\n  function where(){\n    app.innerHTML='<div class=\"card\"><span class=\"step\">Where are you?</span><div class=\"q\"><b>'+esc(Q('street').title)+'</b><input id=\"f_street\" type=\"text\" maxlength=\"200\"></div><div class=\"q\"><b>'+esc(Q('crossing_at').title)+'</b><input id=\"f_cross\" type=\"text\" maxlength=\"200\"></div><div class=\"row\"><button class=\"btn\" id=\"go\">Continue</button></div><div class=\"err\"></div></div>';\n    document.getElementById('go').onclick=function(){var a=document.getElementById('f_street').value.trim(),c=document.getElementById('f_cross').value.trim();\n      if(!a)return err('Please write the street and the two cross-streets.');if(!c)return err('Please write which crossing you rate.');\n      saveAll([['street',a],['crossing_at',c]],this,next);};}\n  function items(P){\n    var V={},h='<div class=\"card\"><span class=\"step\">'+esc(P.step)+'</span><p style=\"color:#1d1e21\">'+esc(P.head)+'</p>';\n    P.names.forEach(function(n){var q=Q(n);\n      h+='<div class=\"it\" data-n=\"'+n+'\"><div class=\"t\">'+n.slice(1)+'. '+esc(q.title)+'</div><div class=\"opts\">'+q.choices.map(function(c){return '<button type=\"button\" data-v=\"'+esc(c.value)+'\">'+esc(c.text)+'</button>';}).join('')+'</div></div>';});\n    app.innerHTML=h+'<div class=\"row\"><button class=\"btn\" id=\"go\">Continue</button></div><div class=\"err\"></div></div>';\n    function skip(){var off=V.s9===0;['s10','s11'].forEach(function(n){var it=app.querySelector('.it[data-n=\"'+n+'\"]');if(!it)return;it.style.display=off?'none':'';if(off){V[n]=0;}else if(it.getAttribute('data-auto')==='1'){delete V[n];it.querySelectorAll('button').forEach(function(x){x.classList.remove('sel');});}it.setAttribute('data-auto',off?'1':'0');});}\n    app.querySelectorAll('.it').forEach(function(it){var n=it.getAttribute('data-n');\n      it.querySelectorAll('button').forEach(function(b){b.onclick=function(){V[n]=Number(b.getAttribute('data-v'));it.classList.remove('miss');it.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b);});if(n==='s9')skip();err('');};});});\n    document.getElementById('go').onclick=function(){var miss=P.names.filter(function(n){return V[n]==null;});\n      if(miss.length){app.querySelectorAll('.it').forEach(function(it){it.classList.toggle('miss',V[it.getAttribute('data-n')]==null);});var f=app.querySelector('.it.miss');if(f)f.scrollIntoView({block:'center'});return err('Please answer every question. '+miss.length+(miss.length>1?' are':' is')+' still open.');}\n      saveAll(P.names.map(function(n){return [n,V[n]];}),this,next);};}\n  function compute(){var sum=0;SEG.concat(CRO).forEach(function(n){sum+=Number(A[n])||0;});\n    return {total_points:sum,max_points:21,percent:Math.round(sum/21*1000)/10};}\n  function score(){var s=compute();SPSite.answer('maps_mini_score',s).then(function(r){if(!ok(r)){app.innerHTML='<p class=\"err\">'+esc(r.error)+'</p>';return;}A.maps_mini_score=s;finish();});}\n  function finish(){\n    var s=A.maps_mini_score||compute();\n    app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>Score for this block: <b>'+s.total_points+' of 21 points ('+s.percent+'%)</b>. A higher score means the street has more features that support walking and bicycling.</p><p>To audit another block, open the survey link again.</p><p id=\"fin\">Submitting…</p><div class=\"err\"></div></div>';\n    SPSite.complete().then(function(r){if(!ok(r)){err(r.error||'Some answers are missing.');return;}var e=document.getElementById('fin');if(e)e.textContent='Your answers have been saved. You can close this window now.';});}\n  SPSite.onReady(function(ctx){A=(ctx&&ctx.answers)||{};next();});\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-11-29T07:42:48.929Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-11-29T07:42:48.929Z"
+  },
+  "description": "The 15-item Microscale Audit of Pedestrian Streetscapes (MAPS-Mini): an observer walks one street segment and one crossing and records features that support walking and bicycling.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Is your neighborhood designed to support physical activity? A brief streetscape audit tool",
+  "authors": [
+   "Sallis J.F.",
+   "Cain K.L.",
+   "Conway T.L.",
+   "Gavand K.A.",
+   "Millstein R.A.",
+   "Geremia C.M.",
+   "Frank L.D.",
+   "Saelens B.E.",
+   "Glanz K.",
+   "King A.C."
+  ],
+  "year": 2015,
+  "venue": "Preventing Chronic Disease",
+  "doi": "10.5888/pcd12.150098",
+  "url": "https://doi.org/10.5888/pcd12.150098"
+ }
+}
