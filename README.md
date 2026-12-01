@@ -614,18 +614,22 @@ Every study carries the same tags: the kind of place, what people were asked to 
 
 ## Citation
 
-If you use a template, cite its paper (linked in the list). Cite the software with GitHub's **Cite this repository** button (from [CITATION.cff](./CITATION.cff)). The study SP-Survey was first built for:
+If you use SP-Survey, please cite the platform paper (accepted, in press):
+
+> Yang, S., Liang, X., Gu, Y., Quintana, M., Ito, K., Li, J., Torkko, J., Fan, Z., & Biljecki, F. (in press). SP-Survey: An Open-source Platform for Visual Assessment of Urban Environments. Environment and Planning B: Urban Analytics and City Science.
 
 ```bibtex
-@article{yang2025thermal,
-  title={Thermal comfort in sight: Thermal affordance and its visual assessment for sustainable streetscape design},
-  author={Yang, Sijie and Chong, Adrian and Liu, Pengyuan and Biljecki, Filip},
-  journal={Building and Environment},
-  pages={112569},
-  year={2025},
-  publisher={Elsevier}
+@article{yang2026spsurvey,
+  title   = {SP-Survey: An Open-source Platform for Visual Assessment of Urban Environments},
+  author  = {Yang, Sijie and Liang, Xiucheng and Gu, Youlong and Quintana, Matias and Ito, Koichi and Li, Jiatong and Torkko, Jussi and Fan, Zicheng and Biljecki, Filip},
+  journal = {Environment and Planning B: Urban Analytics and City Science},
+  year    = {2026},
+  note    = {Accepted for publication, in press},
+  url     = {https://sp-survey.org}
 }
 ```
+
+GitHub's **Cite this repository** button gives the same citation (from [CITATION.cff](./CITATION.cff)). If you use a template, please also cite its paper (linked in the list).
 
 ## Community
 
