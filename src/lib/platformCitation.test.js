@@ -13,25 +13,24 @@ test('version matches package.json', () => {
   expect(PLATFORM_VERSION).toBe(pkg.version);
 });
 
-test('before the paper is published, only the software is cited', () => {
+test('the published paper (hard-coded DOI) is cited first, with the software', () => {
   delete process.env.REACT_APP_PLATFORM_PAPER_DOI;
+  delete process.env.REACT_APP_PLATFORM_DOI;
   const c = platformCitations({ version: '1.2.3' });
-  expect(c.paper).toBeNull();
-  expect(c.apa).toBe(c.software.apa);
+  expect(c.paper).not.toBeNull();
+  expect(c.apa).toBe('Yang, S., Liang, X., Gu, Y., Quintana, M., Ito, K., Li, J., Torkko, J., Fan, Z., & Biljecki, F. (2026). SP-Survey: An open-source platform and template library for visual assessment of urban environments. *Environment and Planning B: Urban Analytics and City Science*. https://doi.org/10.1177/23998083261516170');
+  expect(c.bibtex).toMatch(/doi     = \{10\.1177\/23998083261516170\}/);
+  expect(c.bibtex).toMatch(/title   = \{\{SP-Survey\}: An open-source platform/);
   expect(c.software.apa).toMatch(/^Urban Analytics Lab, National University of Singapore\. \(2026\)\. \*SP-Survey\* \(Version 1\.2\.3\)/);
-  expect(c.software.bibtex).toMatch(/version = \{1\.2\.3\}/);
-  expect(c.software.bibtex).toMatch(/author  = \{\{Urban Analytics Lab, National University of Singapore\}\}/);
-  expect(c.text).toBe('Data were collected with SP-Survey (version 1.2.3, https://sp-survey.org).');
-  const all = `${c.all.apa}\n${c.all.bibtex}`;
-  expect(all).not.toMatch(/Environment and Planning|under review|Yang|@article/);
-  expect(platformInText()).toEqual({ author: null, year: '2026' });
+  expect(`${c.all.apa}\n${c.all.bibtex}`).not.toMatch(/in press|under review|accepted/i);
+  expect(platformInText()).toEqual({ author: 'Yang et al.', year: '2026' });
 });
 
-test('once the paper DOI is set, the paper with all nine authors comes first', () => {
+test('a build-time DOI still overrides the hard-coded one', () => {
   process.env.REACT_APP_PLATFORM_PAPER_DOI = 'https://doi.org/10.1177/2399808X26000001';
   process.env.REACT_APP_PLATFORM_DOI = '10.5281/zenodo.123';
   const c = platformCitations({ version: '1.2.3' });
-  expect(c.apa).toMatch(/^Yang, S\., Liang, X\., Gu, Y\., Quintana, M\., Ito, K\., Li, J\., Torkko, J\., Fan, Z\., & Biljecki, F\. \(2026\)\. SP-Survey: An Open-source Platform/);
+  expect(c.apa).toMatch(/^Yang, S\., Liang, X\., Gu, Y\., Quintana, M\., Ito, K\., Li, J\., Torkko, J\., Fan, Z\., & Biljecki, F\. \(2026\)\. SP-Survey: An open-source platform/);
   expect(c.apa).toMatch(/https:\/\/doi\.org\/10\.1177\/2399808X26000001$/);
   expect(c.bibtex).toMatch(/^@article\{yang2026spsurvey,/);
   expect(c.bibtex).toMatch(/doi     = \{10\.1177\/2399808X26000001\}/);
@@ -42,22 +41,20 @@ test('once the paper DOI is set, the paper with all nine authors comes first', (
   expect(PLATFORM_PAPER.authors).toHaveLength(9);
 });
 
-test('results CITATION.cff is valid YAML; it lists the paper only once published', () => {
+test('results CITATION.cff is valid YAML and lists the paper, then the software', () => {
   delete process.env.REACT_APP_PLATFORM_PAPER_DOI;
-  let doc = yaml.load(resultsCitationCff({ project: { name: 'Street "safety"' }, releaseDate: '2026-10-22' }));
+  const doc = yaml.load(resultsCitationCff({ project: { name: 'Street "safety"' }, releaseDate: '2026-10-22' }));
   expect(doc['cff-version']).toBe('1.2.0');
   expect(doc.title).toBe('Street "safety"');
-  expect(doc.references.map((r) => r.type)).toEqual(['software']);
-  expect(doc.references[0].version).toBe(PLATFORM_VERSION);
-  process.env.REACT_APP_PLATFORM_PAPER_DOI = '10.1177/x';
-  doc = yaml.load(resultsCitationCff({ project: { name: 'P' }, releaseDate: '2026-10-22' }));
   expect(doc.references.map((r) => r.type)).toEqual(['article', 'software']);
+  expect(doc.references[0].doi).toBe('10.1177/23998083261516170');
   expect(doc.references[0].authors).toHaveLength(9);
+  expect(doc.references[1].version).toBe(PLATFORM_VERSION);
 });
 
 test('README lines and references.bib', () => {
   expect(howToCiteLines()[0]).toBe('How to cite SP-Survey:');
   expect(howToCiteLines().join('\n')).not.toMatch(/\*/);
   const bib = platformBibtex();
-  expect(bib.match(/^@/gm)).toHaveLength(1);
+  expect(bib.match(/^@/gm)).toHaveLength(2);
 });

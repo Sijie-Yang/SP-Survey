@@ -1,7 +1,8 @@
 /**
  * How to cite SP-Survey. One place for the platform's citation so the cite
  * dialog, the methods text, every export README and CITATION.cff say the same
- * thing. The paper appears only once its DOI is set (see paperPublished).
+ * thing. The paper is published (EPB, online 2026-12-12) and its DOI is
+ * hard-coded below, so every citation names it first.
  */
 
 // Keep in step with package.json "version" (a test checks this).
@@ -18,11 +19,11 @@ function env(name) {
 }
 
 /**
- * The methods paper. It is not cited anywhere until it is published: set
- * REACT_APP_PLATFORM_PAPER_DOI at build time and every citation includes it.
+ * The methods paper, published online first in EPB on 2026-12-12 (no volume
+ * or issue yet: add them here when SAGE assigns one).
  */
 export const PLATFORM_PAPER = Object.freeze({
-  title: 'SP-Survey: An Open-source Platform for Visual Assessment of Urban Environments',
+  title: 'SP-Survey: An open-source platform and template library for visual assessment of urban environments',
   authors: Object.freeze([
     { family: 'Yang', given: 'Sijie' },
     { family: 'Liang', given: 'Xiucheng' },
@@ -36,6 +37,9 @@ export const PLATFORM_PAPER = Object.freeze({
   ].map(Object.freeze)),
   journal: 'Environment and Planning B: Urban Analytics and City Science',
   year: '2026',
+  doi: '10.1177/23998083261516170',
+  volume: '',
+  issue: '',
 });
 
 // The software is credited to the lab; change to named people if preferred.
@@ -43,13 +47,15 @@ export const PLATFORM_SOFTWARE_AUTHORS = Object.freeze([
   { name: 'Urban Analytics Lab, National University of Singapore' },
 ].map(Object.freeze));
 
-/** DOIs come from build-time variables so they can be set without a code change. */
+/** The paper DOI is hard-coded; a build-time variable can still override either DOI. */
 export function platformDois() {
   return {
-    paper: env('REACT_APP_PLATFORM_PAPER_DOI').replace(/^https?:\/\/(dx\.)?doi\.org\//i, ''),
+    paper: (env('REACT_APP_PLATFORM_PAPER_DOI') || PLATFORM_PAPER.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//i, ''),
     software: env('REACT_APP_PLATFORM_DOI').replace(/^https?:\/\/(dx\.)?doi\.org\//i, ''),
   };
 }
+
+const volumePart = (p) => (p.volume ? `, *${p.volume}*${p.issue ? `(${p.issue})` : ''}` : '');
 
 const initials = (given) => given.split(/[\s-]+/).filter(Boolean).map((g) => `${g[0]}.`).join(' ');
 
@@ -70,11 +76,7 @@ function textAuthors(list) {
   return list.map((a) => `${a.given} ${a.family}`).join(' and ');
 }
 
-/**
- * The paper is cited only once it is published, i.e. once
- * REACT_APP_PLATFORM_PAPER_DOI is set. Until then every citation names the
- * software alone, so nothing claims a paper that readers cannot find.
- */
+/** True whenever a paper DOI is known (it is hard-coded since publication). */
 export function paperPublished() {
   return Boolean(platformDois().paper);
 }
@@ -99,17 +101,19 @@ export function platformCitations({ version = PLATFORM_VERSION, accessed = '' } 
   const p = PLATFORM_PAPER;
   const { paper: paperDoi, software: softwareDoi } = platformDois();
   const paper = paperDoi ? {
-    apa: `${apaAuthors(p.authors)} (${p.year}). ${p.title}. *${p.journal}*. https://doi.org/${paperDoi}`,
+    apa: `${apaAuthors(p.authors)} (${p.year}). ${p.title}. *${p.journal}*${volumePart(p)}. https://doi.org/${paperDoi}`,
     bibtex: [
       '@article{yang2026spsurvey,',
-      `  title   = {${p.title}},`,
+      `  title   = {${p.title.replace(/^SP-Survey/, '{SP-Survey}')}},`,
       `  author  = {${bibAuthors(p.authors)}},`,
       `  journal = {${p.journal}},`,
       `  year    = {${p.year}},`,
+      p.volume ? `  volume  = {${p.volume}},` : null,
+      p.issue ? `  number  = {${p.issue}},` : null,
       `  doi     = {${paperDoi}},`,
-      `  url     = {${PLATFORM_URL}}`,
+      `  url     = {https://doi.org/${paperDoi}}`,
       '}',
-    ].join('\n'),
+    ].filter(Boolean).join('\n'),
   } : null;
 
   const swAuthors = PLATFORM_SOFTWARE_AUTHORS;
@@ -209,23 +213,9 @@ export function resultsCitationCff({ project, releaseDate, version = PLATFORM_VE
 }
 
 /**
- * The platform paper as accepted (in press, no DOI yet). The homepage cites
- * it first. Once the DOI is known, set it here and in REACT_APP_PLATFORM_PAPER_DOI
- * and add volume / pages; never call it "published" before that.
+ * The platform paper for the homepage Cite dialog (plain text APA, BibTeX).
  */
-export const ACCEPTED_PLATFORM_PAPER = Object.freeze({
-  shortTitle: 'SP-Survey',
-  status: 'accepted',
-  apa: `${apaAuthors(PLATFORM_PAPER.authors)} (in press). ${PLATFORM_PAPER.title}. ${PLATFORM_PAPER.journal}.`,
-  bibtex: [
-    '@article{yang2026spsurvey,',
-    `  title   = {${PLATFORM_PAPER.title}},`,
-    `  author  = {${bibAuthors(PLATFORM_PAPER.authors)}},`,
-    `  journal = {${PLATFORM_PAPER.journal}},`,
-    `  year    = {${PLATFORM_PAPER.year}},`,
-    '  note    = {Accepted for publication, in press},',
-    `  url     = {${PLATFORM_URL}}`,
-    '}',
-  ].join('\n'),
-});
-
+export const PUBLISHED_PLATFORM_PAPER = Object.freeze((() => {
+  const c = platformCitations();
+  return { shortTitle: 'SP-Survey', status: 'published', apa: c.paper.apa.replace(/\*/g, ''), bibtex: c.paper.bibtex };
+})());

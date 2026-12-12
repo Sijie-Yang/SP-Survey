@@ -614,18 +614,18 @@ Every study carries the same tags: the kind of place, what people were asked to 
 
 ## Citation
 
-If you use SP-Survey, please cite the platform paper (accepted, in press):
+If you use SP-Survey, please cite the platform paper:
 
-> Yang, S., Liang, X., Gu, Y., Quintana, M., Ito, K., Li, J., Torkko, J., Fan, Z., & Biljecki, F. (in press). SP-Survey: An Open-source Platform for Visual Assessment of Urban Environments. Environment and Planning B: Urban Analytics and City Science.
+> Yang, S., Liang, X., Gu, Y., Quintana, M., Ito, K., Li, J., Torkko, J., Fan, Z., & Biljecki, F. (2026). SP-Survey: An open-source platform and template library for visual assessment of urban environments. Environment and Planning B: Urban Analytics and City Science. https://doi.org/10.1177/23998083261516170
 
 ```bibtex
 @article{yang2026spsurvey,
-  title   = {SP-Survey: An Open-source Platform for Visual Assessment of Urban Environments},
+  title   = {{SP-Survey}: An open-source platform and template library for visual assessment of urban environments},
   author  = {Yang, Sijie and Liang, Xiucheng and Gu, Youlong and Quintana, Matias and Ito, Koichi and Li, Jiatong and Torkko, Jussi and Fan, Zicheng and Biljecki, Filip},
   journal = {Environment and Planning B: Urban Analytics and City Science},
   year    = {2026},
-  note    = {Accepted for publication, in press},
-  url     = {https://sp-survey.org}
+  doi     = {10.1177/23998083261516170},
+  url     = {https://doi.org/10.1177/23998083261516170}
 }
 ```
 
