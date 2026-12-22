@@ -1,0 +1,268 @@
+{
+ "id": "2022-fisher-biodiversity",
+ "name": "Biodiversity of your street: perceived species richness and happiness",
+ "description": "Faithful replication of the printed parts of the household questionnaire in Fisher et al. (2022), Environmental Research 212:113154. Adult residents estimate how many species of pollinating insects, flowering plants and trees there are in their 'street environment' (front gardens and the street itself), on the paper's five-point category scales, and rate their happiness with the single item 'In your life in general, how happy would you say you are?' (1 = extremely unhappy … 10 = extremely happy). They also give age, gender, employment status and years living at the address. In the paper perceived richness was compared with species counted on 30 Leeds streetscapes and with traffic noise, NO2 and PM2.5. Differences from the original study: (1) online self-completion instead of a paper questionnaire handed out door to door, one per household; (2) the Short Warwick-Edinburgh Mental Wellbeing Scale, the four noise-sensitivity items and the five social-cohesion items are not included because their wording is only in the paper's supplement (SWEMWBS also needs a licence from its owners); (3) the exact question wording of the three richness questions follows the paper's description, the answer categories are as printed; (4) employment categories are ours (the paper does not list them); (5) no species surveys, noise or air measurements: add them yourself if you want to compare perceived with actual richness.",
+ "author": "Fisher et al.",
+ "year": "2022",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "biodiversity",
+  "wellbeing",
+  "residents",
+  "source:paper",
+  "concept:wellbeing",
+  "concept:greenery",
+  "scene:street",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:100to300",
+  "country:UK",
+  "city:Leeds"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.envres.2022.113154",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:55:41.612+00:00",
+ "updatedAt": "2026-12-21T08:55:44.56+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I am 18 or older, I live permanently at this address, I agree to take part and I know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "street_nature",
+    "elements": [
+     {
+      "name": "perceived_pollinators",
+      "type": "radiogroup",
+      "title": "Across your street environment, how many different kinds (species) of pollinating insects, such as bees, butterflies and hoverflies, do you think there are?",
+      "choices": [
+       {
+        "text": "Fewer than 5",
+        "value": 1
+       },
+       {
+        "text": "5 to 9",
+        "value": 2
+       },
+       {
+        "text": "10 to 13",
+        "value": 3
+       },
+       {
+        "text": "14 to 19",
+        "value": 4
+       },
+       {
+        "text": "20 or more",
+        "value": 5
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "perceived_flowering_plants",
+      "type": "radiogroup",
+      "title": "Across your street environment, how many different kinds (species) of flowering plants do you think there are?",
+      "choices": [
+       {
+        "text": "Fewer than 10",
+        "value": 1
+       },
+       {
+        "text": "10 to 30",
+        "value": 2
+       },
+       {
+        "text": "31 to 50",
+        "value": 3
+       },
+       {
+        "text": "51 to 99",
+        "value": 4
+       },
+       {
+        "text": "100 or more",
+        "value": 5
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "perceived_trees",
+      "type": "radiogroup",
+      "title": "Across your street environment, how many different kinds (species) of trees do you think there are?",
+      "choices": [
+       {
+        "text": "Fewer than 5",
+        "value": 1
+       },
+       {
+        "text": "5 to 10",
+        "value": 2
+       },
+       {
+        "text": "11 to 15",
+        "value": 3
+       },
+       {
+        "text": "16 to 20",
+        "value": 4
+       },
+       {
+        "text": "21 or more",
+        "value": 5
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "happiness",
+    "elements": [
+     {
+      "name": "happiness",
+      "type": "rating",
+      "title": "In your life in general, how happy would you say you are?",
+      "rateMax": 10,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Extremely happy",
+      "minRateDescription": "Extremely unhappy"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "max": 110,
+      "min": 18,
+      "name": "age",
+      "type": "text",
+      "title": "Your age (years) — you may leave this empty",
+      "inputType": "number"
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Other or prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "employment",
+      "type": "radiogroup",
+      "title": "Employment status",
+      "choices": [
+       {
+        "text": "Employed or self-employed",
+        "value": "employed"
+       },
+       {
+        "text": "Not in paid work",
+        "value": "unemployed"
+       },
+       {
+        "text": "Retired",
+        "value": "retired"
+       },
+       {
+        "text": "Student",
+        "value": "student"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 100,
+      "min": 0,
+      "name": "years_at_address",
+      "type": "text",
+      "title": "How many years have you lived at this address?",
+      "inputType": "number",
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Biodiversity of Your Street and Wellbeing",
+  "locale": "en",
+  "spSite": {
+   "id": "site-12a08a3259bdf66c",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Biodiversity of Your Street and Wellbeing</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Biodiversity of Your Street and Wellbeing\",\n    \"description\": \"Faithful replication of the printed parts of the household questionnaire in Fisher et al. (2022), Environmental Research 212:113154. Adult residents estimate how many species of pollinating insects, flowering plants and trees there are in their 'street environment' (front gardens and the street itself), on the paper's five-point category scales, and rate their happiness with the single item 'In your life in general, how happy would you say you are?' (1 = extremely unhappy … 10 = extremely happy). They also give age, gender, employment status and years living at the address. In the paper perceived richness was compared with species counted on 30 Leeds streetscapes and with traffic noise, NO2 and PM2.5. Differences from the original study: (1) online self-completion instead of a paper questionnaire handed out door to door, one per household; (2) the Short Warwick-Edinburgh Mental Wellbeing Scale, the four noise-sensitivity items and the five social-cohesion items are not included because their wording is only in the paper's supplement (SWEMWBS also needs a licence from its owners); (3) the exact question wording of the three richness questions follows the paper's description, the answer categories are as printed; (4) employment categories are ours (the paper does not list them); (5) no species surveys, noise or air measurements: add them yourself if you want to compare perceived with actual richness.\",\n    \"locale\": \"en\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I am 18 or older, I live permanently at this address, I agree to take part and I know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"street_nature\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"perceived_pollinators\", \"title\": \"Across your street environment, how many different kinds (species) of pollinating insects, such as bees, butterflies and hoverflies, do you think there are?\", \"isRequired\": true, \"choices\": [ { \"value\": 1, \"text\": \"Fewer than 5\" }, { \"value\": 2, \"text\": \"5 to 9\" }, { \"value\": 3, \"text\": \"10 to 13\" }, { \"value\": 4, \"text\": \"14 to 19\" }, { \"value\": 5, \"text\": \"20 or more\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"perceived_flowering_plants\", \"title\": \"Across your street environment, how many different kinds (species) of flowering plants do you think there are?\", \"isRequired\": true, \"choices\": [ { \"value\": 1, \"text\": \"Fewer than 10\" }, { \"value\": 2, \"text\": \"10 to 30\" }, { \"value\": 3, \"text\": \"31 to 50\" }, { \"value\": 4, \"text\": \"51 to 99\" }, { \"value\": 5, \"text\": \"100 or more\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"perceived_trees\", \"title\": \"Across your street environment, how many different kinds (species) of trees do you think there are?\", \"isRequired\": true, \"choices\": [ { \"value\": 1, \"text\": \"Fewer than 5\" }, { \"value\": 2, \"text\": \"5 to 10\" }, { \"value\": 3, \"text\": \"11 to 15\" }, { \"value\": 4, \"text\": \"16 to 20\" }, { \"value\": 5, \"text\": \"21 or more\" } ] }\n      ] },\n      { \"name\": \"happiness\", \"elements\": [\n        { \"type\": \"rating\", \"name\": \"happiness\", \"title\": \"In your life in general, how happy would you say you are?\", \"isRequired\": true, \"rateMin\": 1, \"rateMax\": 10, \"minRateDescription\": \"Extremely unhappy\", \"maxRateDescription\": \"Extremely happy\" }\n      ] },\n      { \"name\": \"about_you\", \"elements\": [\n        { \"type\": \"number\", \"name\": \"age\", \"title\": \"Your age (years) — you may leave this empty\", \"min\": 18, \"max\": 110 },\n        { \"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"isRequired\": true, \"choices\": [ { \"value\": \"female\", \"text\": \"Female\" }, { \"value\": \"male\", \"text\": \"Male\" }, { \"value\": \"other\", \"text\": \"Other or prefer not to say\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"employment\", \"title\": \"Employment status\", \"isRequired\": true, \"choices\": [ { \"value\": \"employed\", \"text\": \"Employed or self-employed\" }, { \"value\": \"unemployed\", \"text\": \"Not in paid work\" }, { \"value\": \"retired\", \"text\": \"Retired\" }, { \"value\": \"student\", \"text\": \"Student\" }, { \"value\": \"other\", \"text\": \"Other\" } ] },\n        { \"type\": \"number\", \"name\": \"years_at_address\", \"title\": \"How many years have you lived at this address?\", \"isRequired\": true, \"min\": 0, \"max\": 100 }\n      ] }\n    ]\n  }\n}\n</script>\n\n<style>\n  :root { --bg:#f7f4ee; --card:#fff; --ink:#1d1b18; --muted:#575249; --line:#d9d2c5; --accent:#2f6b3a; --soft:#e5f1e3; --warn:#a1261b; }\n  * { box-sizing:border-box; }\n  html,body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif; }\n  main { max-width:720px; margin:0 auto; padding:22px 18px 48px; }\n  h1 { font-size:1.55rem; line-height:1.25; margin:0 0 14px; }\n  h2 { font-size:1.15rem; margin:0 0 10px; }\n  p { margin:0 0 12px; }\n  .muted { color:var(--muted); }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:16px; }\n  .steps { display:flex; gap:6px; margin-bottom:16px; }\n  .steps i { flex:1; height:8px; border-radius:4px; background:var(--line); }\n  .steps i.on { background:var(--accent); }\n  .q { margin-top:22px; } .q:first-child { margin-top:0; }\n  .q > b { display:block; margin-bottom:8px; }\n  .q.miss > b { color:var(--warn); }\n  label.opt { display:flex; gap:12px; align-items:center; min-height:54px; padding:10px 14px; border:2px solid var(--line); border-radius:12px; margin-top:8px; cursor:pointer; background:#fff; }\n  label.opt input { width:22px; height:22px; accent-color:var(--accent); }\n  label.opt:has(input:checked) { border-color:var(--accent); background:var(--soft); }\n  input[type=text] { font:inherit; width:100%; padding:12px 14px; border:2px solid var(--line); border-radius:12px; }\n  .btn { appearance:none; border:0; border-radius:12px; padding:15px 26px; font:inherit; font-weight:700; cursor:pointer; background:var(--accent); color:#fff; min-height:56px; }\n  .btn.ghost { background:#fff; color:var(--accent); border:2px solid var(--line); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }\n  .statement { font-size:1.45rem; line-height:1.35; font-weight:700; margin:6px 0 20px; }\n  .tag { display:inline-block; font-size:.85rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }\n  .answers { display:grid; gap:10px; }\n  .answers button { appearance:none; text-align:left; font:inherit; font-weight:600; padding:16px 18px; min-height:60px; border:2px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; display:flex; gap:14px; align-items:center; }\n  .answers button span { display:inline-flex; width:34px; height:34px; border-radius:50%; background:var(--soft); color:var(--accent); align-items:center; justify-content:center; font-weight:800; flex:none; }\n  .answers button:hover,.answers button:focus-visible { border-color:var(--accent); outline:none; }\n  .answers button.on { border-color:var(--accent); background:var(--soft); }\n  .back { appearance:none; background:none; border:0; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer; padding:8px 0; margin-top:14px; }\n  .err { color:var(--warn); min-height:1.4em; margin-top:10px; }\n  .note { color:var(--accent); font-size:.9rem; }\n  footer { max-width:720px; margin:0 auto; padding:0 18px 28px; font-size:.78rem; color:var(--muted); }\n  input[type=number] { font:inherit; width:100%; max-width:220px; padding:12px 14px; border:2px solid var(--line); border-radius:12px; }\n  .ten { display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }\n  .ten .cell { position:relative; }\n  .ten .cell input { position:absolute; opacity:0; inset:0; }\n  .ten .cell span { display:flex; align-items:center; justify-content:center; height:50px; border:2px solid var(--line); border-radius:10px; font-weight:700; background:#fff; cursor:pointer; }\n  .ten .cell input:checked + span { border-color:var(--accent); background:var(--soft); color:var(--accent); }\n  .ten .cell input:focus-visible + span { outline:3px solid var(--accent); }\n  .ends { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin-top:6px; gap:10px; }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<footer>Questionnaire: Fisher, J. C., Rankin, E., Irvine, K. N., Goddard, M. A., Davies, Z. G., &amp; Dallimer, M. (2022). Can biodiverse streetscapes mitigate the effects of noise and air pollution on human wellbeing? <i>Environmental Research, 212</i>, 113154. https://doi.org/10.1016/j.envres.2022.113154</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var answers = ctx.answers || {};\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var busy = false;\n  var RICH = ['perceived_pollinators', 'perceived_flowering_plants', 'perceived_trees'];\n  var ICON = { perceived_pollinators: '🐝', perceived_flowering_plants: '🌼', perceived_trees: '🌳' };\n  var ABOUT = ['age', 'gender', 'employment', 'years_at_address'];\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function has(n) { var v = answers[n]; return v != null && v !== ''; }\n  function steps(k) { var h = '<div class=\"steps\" aria-hidden=\"true\">'; for (var i = 0; i < 3; i++) h += '<i class=\"' + (i <= k ? 'on' : '') + '\"></i>'; return h + '</div>'; }\n  function radios(q, pre) {\n    return '<div class=\"q\" data-q=\"' + q.name + '\"><b>' + (pre || '') + esc(q.title) + '</b>' + q.choices.map(function (c) {\n      return '<label class=\"opt\"><input type=\"radio\" name=\"' + q.name + '\" value=\"' + esc(c.value) + '\"' + (String(answers[q.name]) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>';\n    }).join('') + '</div>';\n  }\n  function num(q, step) {\n    return '<div class=\"q\" data-q=\"' + q.name + '\"><b>' + esc(q.title) + '</b><input type=\"number\" inputmode=\"decimal\" name=\"' + q.name + '\" min=\"' + q.min + '\" max=\"' + q.max + '\" step=\"' + step + '\"' + (q.required ? '' : ' data-optional=\"1\"') + ' value=\"' + esc(has(q.name) ? answers[q.name] : '') + '\"></div>';\n  }\n  function saveForm(names, btn, next) {\n    if (busy) return;\n    var miss = false, calls = [], err = app.querySelector('.err');\n    names.forEach(function (n) {\n      var q = SPSite.getQuestion(n), box = app.querySelector('[data-q=\"' + n + '\"]'), v = null;\n      if (q.kind === 'choice') { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); if (x) { var c = q.choices.filter(function (c) { return String(c.value) === x.value; })[0]; v = c ? c.value : x.value; } }\n      else if (q.kind === 'rating') { var r = app.querySelector('input[name=\"' + n + '\"]:checked'); v = r ? Number(r.value) : null; }\n      else { var raw = (app.querySelector('[name=\"' + n + '\"]').value || '').trim(); if (raw !== '') { v = Number(raw); if (!isFinite(v) || v < q.min || v > q.max) { v = null; if (box) box.classList.add('miss'); miss = true; } } }\n      var bad = v == null && q.required; if (box && v != null) box.classList.remove('miss'); if (bad && box) box.classList.add('miss'); if (bad) miss = true;\n      if (v != null) { answers[n] = v; calls.push(SPSite.answer(n, v)); }\n    });\n    if (miss && !PREVIEW) { err.textContent = 'Please answer the questions marked in red.'; return; }\n    busy = true; btn.disabled = true;\n    Promise.all(calls).then(function (rs) {\n      busy = false;\n      var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n      if (bad) { btn.disabled = false; err.textContent = bad.error; return; }\n      var go = function () { window.scrollTo(0, 0); next(); };\n      if (miss) { app.querySelector('.note').textContent = 'Preview: not checked'; setTimeout(go, 600); } else go();\n    });\n  }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    var q = SPSite.getQuestion('consent');\n    app.innerHTML = '<h1>Nature in your street, and how you feel</h1>'\n      + '<div class=\"card\"><p>We would like to know how much wildlife and plant life you think there is in the street where you live, and how happy you are in general.</p>'\n      + '<p class=\"muted\">It takes about 3 minutes. Please answer if you are 18 or older and live permanently at this address. Your answers are anonymous and used for research only.</p>'\n      + '<p><b>' + esc(q.title) + '</b></p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return; busy = true; var b = this; b.disabled = true;\n      SPSite.answer('consent', true).then(function (r) { busy = false; if (r && r.ok === false) { b.disabled = false; app.querySelector('.err').textContent = r.error; return; } answers.consent = true; route(); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () {\n        app.innerHTML = '<h1>Thank you</h1><div class=\"card\" data-end><p>You chose not to take part, so no answers were recorded.</p></div>';\n        SPSite.complete({ screenedOut: true });\n      });\n    };\n  }\n\n  function streetNature() {\n    SPSite.showing('street_nature');\n    app.innerHTML = steps(0) + '<h1>Your street environment</h1>'\n      + '<div class=\"card\"><p><b>“Street environment”</b> means everything green along your street: <b>the front gardens and the street itself</b> (verges, trees, planters), on both sides, for about 100 metres either way from your home.</p>'\n      + '<p class=\"muted\">Nobody knows the exact numbers. Give your best guess.</p></div>'\n      + '<div class=\"card\">' + RICH.map(function (n) { return radios(SPSite.getQuestion(n), '<span aria-hidden=\"true\">' + ICON[n] + ' </span>'); }).join('')\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick = function () { saveForm(RICH, this, happiness); };\n  }\n\n  function happiness() {\n    SPSite.showing('happiness');\n    var q = SPSite.getQuestion('happiness'), cur = has('happiness') ? Number(answers.happiness) : null, cells = '';\n    for (var i = 1; i <= 10; i++) cells += '<label class=\"cell\"><input type=\"radio\" name=\"happiness\" value=\"' + i + '\"' + (cur === i ? ' checked' : '') + '><span>' + i + '</span></label>';\n    app.innerHTML = steps(1) + '<h1>Happiness</h1><div class=\"card\"><div class=\"q\" data-q=\"happiness\"><b>' + esc(q.title) + '</b>'\n      + '<div class=\"ten\" role=\"radiogroup\" aria-label=\"' + esc(q.title) + '\">' + cells + '</div>'\n      + '<div class=\"ends\"><span>1 = ' + esc(q.minRateDescription || 'Extremely unhappy') + '</span><span>10 = ' + esc(q.maxRateDescription || 'Extremely happy') + '</span></div></div>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick = function () { saveForm(['happiness'], this, aboutYou); };\n  }\n\n  function aboutYou() {\n    SPSite.showing('about_you');\n    app.innerHTML = steps(2) + '<h1>About you</h1><div class=\"card\">' + num(SPSite.getQuestion('age'), 1)\n      + radios(SPSite.getQuestion('gender')) + radios(SPSite.getQuestion('employment')) + num(SPSite.getQuestion('years_at_address'), 'any')\n      + '<p class=\"muted\" style=\"margin-top:8px\">For less than a year, write a fraction, for example 0.5 for six months.</p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Submit</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick = function () { saveForm(ABOUT, this, finish); };\n  }\n\n  function thanksScreen(sending) {\n    SPSite.showing('thanks');\n    app.innerHTML = '<h1>Thank you!</h1><div class=\"card\" data-end><p>In the original study 282 households on 30 streets in Leeds (UK) answered these questions while ecologists counted the species on each street. Residents\\' guesses matched the real number of flowering plants and trees, but not of pollinating insects. Streets with more kinds of flowering plants went with better mental wellbeing.</p>'\n      + '<p class=\"muted\">' + (sending ? 'Submitting your answers…' : '') + '</p><div class=\"err\"></div></div>';\n  }\n  function finish() {\n    thanksScreen(true);\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) { app.querySelector('.err').textContent = 'Some answers are missing. Taking you back…'; setTimeout(route, 1500); }\n    });\n  }\n\n  function route() {\n    window.scrollTo(0, 0);\n    if (answers.consent !== true) return welcome();\n    if (!RICH.every(has)) return streetNature();\n    if (!has('happiness')) return happiness();\n    if (!['gender', 'employment', 'years_at_address'].every(has)) return aboutYou();\n    finish();\n  }\n\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'street_nature', title: 'Perceived pollinator, flowering plant and tree richness' },\n    { id: 'happiness', title: 'Happiness (1–10)' },\n    { id: 'about_you', title: 'Age, gender, employment, years at address' },\n    { id: 'thanks', title: 'Thank you' }\n  ], function (id) {\n    if (id === 'welcome') return welcome();\n    if (id === 'street_nature') return streetNature();\n    if (id === 'happiness') return happiness();\n    if (id === 'about_you') return aboutYou();\n    thanksScreen(false);\n  });\n  route();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T08:54:49.889Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T08:54:49.889Z"
+  },
+  "description": "Faithful replication of the printed parts of the household questionnaire in Fisher et al. (2022), Environmental Research 212:113154. Adult residents estimate how many species of pollinating insects, flowering plants and trees there are in their 'street environment' (front gardens and the street itself), on the paper's five-point category scales, and rate their happiness with the single item 'In your life in general, how happy would you say you are?' (1 = extremely unhappy … 10 = extremely happy). They also give age, gender, employment status and years living at the address. In the paper perceived richness was compared with species counted on 30 Leeds streetscapes and with traffic noise, NO2 and PM2.5. Differences from the original study: (1) online self-completion instead of a paper questionnaire handed out door to door, one per household; (2) the Short Warwick-Edinburgh Mental Wellbeing Scale, the four noise-sensitivity items and the five social-cohesion items are not included because their wording is only in the paper's supplement (SWEMWBS also needs a licence from its owners); (3) the exact question wording of the three richness questions follows the paper's description, the answer categories are as printed; (4) employment categories are ours (the paper does not list them); (5) no species surveys, noise or air measurements: add them yourself if you want to compare perceived with actual richness.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Can biodiverse streetscapes mitigate the effects of noise and air pollution on human wellbeing?",
+  "authors": [
+   "Fisher J.C.",
+   "Rankin E.",
+   "Irvine K.N.",
+   "Goddard M.A.",
+   "Davies Z.G.",
+   "Dallimer M."
+  ],
+  "year": 2022,
+  "venue": "Environmental Research",
+  "doi": "10.1016/j.envres.2022.113154",
+  "url": "https://doi.org/10.1016/j.envres.2022.113154"
+ }
+}

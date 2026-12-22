@@ -1,0 +1,209 @@
+{
+ "id": "2026-spsurvey-360",
+ "name": "360° Panorama: Look Around a Street, Then Rate It",
+ "description": "Shows 360° panoramas with the platform's own viewer, on a computer, a phone or a VR headset. Each participant stands in 4 streets drawn at random. Each panorama opens full screen: on a computer they drag the picture (or use the arrow keys), on a phone they can turn the phone, in a headset's browser (Quest Browser and others with WebXR) they press Enter VR and turn their head. Then they rate how pleasant the place feels. The platform records where they looked, about 10 times a second, as places on the panorama (Results: task progress, progress/view.csv), so an analysis panel can draw where people looked on each picture; the page also keeps how long and on what each panorama was viewed. Comes with 8 Singapore street panoramas from Google Street View; replace them with your own full 360° images (twice as wide as high, from Street View or any 360° camera) in the folder panoramas.",
+ "author": "SP-Survey",
+ "year": "2026",
+ "category": "AI Template",
+ "tags": [
+  "360 panorama",
+  "panoramic image",
+  "look around",
+  "immersive",
+  "VR headset",
+  "WebXR",
+  "street view",
+  "viewing direction",
+  "capability demo",
+  "source:ai",
+  "concept:preference",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "setting:online"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": null,
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T15:56:09.621+00:00",
+ "updatedAt": "2026-12-22T05:46:28.39+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "panoramas",
+    "elements": [
+     {
+      "name": "place_pleasant",
+      "type": "imagerating",
+      "title": "How pleasant would it be to spend time here?",
+      "choices": [],
+      "rateMax": 7,
+      "rateMin": 1,
+      "imageCount": 1,
+      "isRequired": true,
+      "trialCount": 4,
+      "mediaFolders": [
+       "panoramas"
+      ],
+      "imageSelectionMode": "huggingface_random",
+      "maxRateDescription": "Very pleasant",
+      "minRateDescription": "Very unpleasant",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": true
+     },
+     {
+      "name": "look_around",
+      "type": "custom",
+      "title": "How each panorama was viewed: seconds, and on what (screen, phone or VR headset). Where the participant looked is kept by the platform in the list view (Results: task progress, progress/view.csv)"
+     }
+    ]
+   }
+  ],
+  "title": "Look around a 360° street panorama, then rate the place",
+  "locale": "en",
+  "spSite": {
+   "id": "site-31bd59bc02fc8abe",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Look around a 360° street panorama, then rate the place</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Look around a 360° street panorama, then rate the place\",\n    \"description\": \"You stand in 4 streets as 360° panoramas: look all around each one, then rate how pleasant the place feels. On a computer drag the picture, on a phone turn the phone, in a VR headset press Enter VR and turn your head. The platform records where you looked. About 4 minutes.\",\n    \"locale\": \"en\",\n    \"imageNote\": \"Each participant sees 4 panoramas, drawn at random from the folder panoramas, one per round, and no panorama is shown twice to the same person. Panoramas must be full 360° equirectangular images (twice as wide as high, like Google Street View or a 360° camera export). Upload at least 4 panoramas to the folder panoramas.\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"panoramas\", \"elements\": [\n        { \"type\": \"imagerating\", \"name\": \"place_pleasant\", \"title\": \"How pleasant would it be to spend time here?\", \"isRequired\": true,\n          \"imageCount\": 1, \"trialCount\": 4, \"rateMin\": 1, \"rateMax\": 7,\n          \"minRateDescription\": \"Very unpleasant\", \"maxRateDescription\": \"Very pleasant\",\n          \"mediaFolders\": [\"panoramas\"],\n          \"imageSelectionMode\": \"huggingface_random\", \"randomImageSelection\": true, \"excludePreviouslyUsedImages\": true, \"choices\": [] },\n        { \"type\": \"custom\", \"name\": \"look_around\", \"title\": \"How each panorama was viewed: seconds, and on what (screen, phone or VR headset). Where the participant looked is kept by the platform in the list view (Results: task progress, progress/view.csv)\" }\n      ] }\n    ]\n  }\n}\n</script>\n\n\n<style>\n  :root { --bg:#f5f4f0; --card:#fff; --ink:#1d2125; --muted:#5b6168; --line:#dcd9d2; --accent:#1f5f8b; --ok:#2e7d4f; --warn:#a4501c; }\n  * { box-sizing:border-box; }\n  body { margin:0; font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif; background:var(--bg); color:var(--ink); }\n  main { max-width:900px; margin:0 auto; padding:22px 16px 48px; }\n  h1 { font-size:1.45rem; line-height:1.25; margin:0 0 10px; }\n  h2 { font-size:1.1rem; margin:0 0 8px; }\n  p { margin:0 0 10px; }\n  .muted { color:var(--muted); }\n  .small { font-size:.88rem; }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:14px; }\n  .tag { display:inline-block; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px; }\n  .row { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; margin-top:8px; }\n  .btn { display:inline-block; margin-top:14px; padding:12px 22px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .btns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }\n  .error { color:#b3261e; min-height:1.2em; margin:8px 0 0; }\n  .note { color:var(--warn); font-size:.9rem; min-height:1.2em; margin:8px 0 0; }\n  .okline { color:var(--ok); font-weight:600; }\n  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:6px 0 14px; }\n  .bar i { display:block; height:100%; background:var(--accent); transition:width .2s; }\n  .scale { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:10px; }\n  .scale button { padding:10px 0; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .scale button.on { background:var(--accent); color:#fff; border-color:var(--accent); }\n  .ends { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin-top:4px; }\n  .linkbox { display:flex; gap:8px; margin-top:8px; }\n  .linkbox input { flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:.85rem; background:#fafafa; }\n  input[type=text], textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }\n  textarea { min-height:90px; }\n  .steps { list-style:none; padding:0; margin:10px 0 0; }\n  .steps li { padding:8px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }\n  .steps li:last-child { border-bottom:0; }\n  .done { color:var(--ok); font-weight:600; }\n  @media (max-width:560px) { .scale { gap:4px; } .scale button { padding:9px 0; } h1 { font-size:1.25rem; } }\n\n  .viewer { position:relative; width:100%; aspect-ratio:16/10; background:#111; border-radius:12px; overflow:hidden; touch-action:pan-y; cursor:grab; user-select:none; }\n  .viewer:active { cursor:grabbing; }\n  .viewer canvas { width:100%; height:100%; display:block; }\n  .viewer .hint { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); background:rgba(0,0,0,.55); color:#fff; font-size:.85rem; padding:4px 10px; border-radius:20px; pointer-events:none; white-space:nowrap; }\n  .compass { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }\n  .ring { display:grid; grid-template-columns:repeat(8,1fr); gap:3px; flex:1; min-width:180px; }\n  .ring i { height:8px; border-radius:4px; background:var(--line); }\n  .ring i.seen { background:var(--ok); }\n  .turn { padding:8px 14px; border:1px solid var(--line); background:#fff; border-radius:8px; font:inherit; cursor:pointer; }\n  .scale .pick { position:relative; display:block; text-align:center; padding:10px 0; border:1px solid var(--line); border-radius:8px; background:#fff; font-weight:600; cursor:pointer; }\n  .scale .pick input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }\n  .scale .pick.on { background:var(--accent); color:#fff; border-color:var(--accent); }\n  .scale .pick:focus-within { outline:2px solid var(--accent); outline-offset:2px; }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };\n  var q = SPSite.getQuestion('place_pleasant');\n  var rounds = q.trials || [{ media: q.media }];\n  var preview = SPSite.isPreview();\n  var MIN_SECTORS = 4;          // look through at least half the circle (4 of 8 directions) before rating\n  var trial = 0, loop = null;\n\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'pano', title: 'Look around the panorama and rate it (4 rounds)' }\n  ], function (id) { stop(); if (id === 'welcome') welcome(); else { trial = firstOpen(); pano(); } });\n\n  function firstOpen() { var a = SPSite.getAnswers().place_pleasant, t = a && a.trials ? a.trials : []; for (var i = 0; i < rounds.length; i += 1) if (!t[i] || t[i].value == null) return i; return rounds.length; }\n  function stop() { if (loop) { clearInterval(loop); loop = null; } }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    app.innerHTML = '<span class=\"tag\">360\\u00b0 panoramas</span><h1>' + esc(ctx.survey.title) + '</h1>'\n      + '<p class=\"muted\">' + esc(ctx.survey.description) + '</p>'\n      + '<div class=\"card\"><p>Imagine you are standing in the middle of each street. Each panorama opens full screen: look in every direction, then rate the place. It works on a computer, a phone, or in a VR headset\\'s browser (Enter VR).</p>'\n      + '<label class=\"row\"><input type=\"checkbox\" id=\"agree\"> <span>' + esc(SPSite.getQuestion('consent').title) + '</span></label>'\n      + '<button class=\"btn\" id=\"go\">Start</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var go = this, ok = document.getElementById('agree').checked;\n      if (!ok && !preview) { document.getElementById('err').textContent = 'Please tick the box to agree.'; return; }\n      go.disabled = true;\n      (ok ? SPSite.answer('consent', true) : Promise.resolve({ ok: true })).then(function (r) {\n        if (!r.ok) { go.disabled = false; document.getElementById('err').textContent = r.error; return; }\n        trial = firstOpen(); pano();\n      });\n    };\n  }\n\n  function pano() {\n    if (trial >= rounds.length) { finish(); return; }\n    SPSite.showing('pano');\n    var file = rounds[trial].media[0];\n    var viewed = null, rating = null;\n    app.innerHTML = '<span class=\"tag\">Place ' + (trial + 1) + ' of ' + rounds.length + '</span>'\n      + '<div class=\"bar\"><i style=\"width:' + (100 * trial / rounds.length) + '%\"></i></div>'\n      + '<h1>Look all around this place</h1>'\n      + '<div class=\"card\"><p>Press the button: the panorama opens full screen. <strong>Drag</strong> the picture (or use the arrow keys) to turn around; on a phone you can press <strong>Turn the phone</strong> and move it; in a VR headset press <strong>Enter VR</strong> and turn your head. Press <strong>Done</strong> when you have looked in every direction.</p>'\n      + '<button class=\"btn\" id=\"look\">Look around</button><p class=\"note\" id=\"seen\"></p></div>'\n      + '<div class=\"card\" id=\"rate\" hidden><h2>' + esc(q.title) + '</h2><div class=\"scale\">'\n      + [1, 2, 3, 4, 5, 6, 7].map(function (v) { return '<label class=\"pick\"><input type=\"radio\" name=\"r' + trial + '\" value=\"' + v + '\"><span>' + v + '</span></label>'; }).join('')\n      + '</div><div class=\"ends\"><span>Very unpleasant</span><span>Very pleasant</span></div>'\n      + '<button class=\"btn\" id=\"go\">' + (trial + 1 < rounds.length ? 'Next place' : 'Finish') + '</button><p class=\"error\" id=\"err\"></p><p class=\"note\" id=\"note\"></p></div>';\n    var look = document.getElementById('look'), rate = document.getElementById('rate'), seenEl = document.getElementById('seen');\n    look.onclick = function () {\n      look.disabled = true;\n      SPSite.vr.show(file, { name: file.name }).then(function (r) {\n        if (!look.isConnected) return; // this screen was left meanwhile\n        look.disabled = false;\n        if (!r || !r.ok) { seenEl.textContent = 'The panorama could not be shown' + (r && r.error ? ' (' + r.error + ')' : '') + '. Please try again.'; return; }\n        viewed = r;\n        look.textContent = 'Look again';\n        seenEl.textContent = 'You looked around for ' + Math.round(r.seconds || 0) + ' seconds.';\n        SPSite.answer('look_around', { panorama: file.name, seconds: r.seconds, mode: r.mode }, { key: file.name, shown: [file.name] });\n        rate.hidden = false;\n      });\n    };\n    if (preview) rate.hidden = false;\n    app.querySelectorAll('.scale input').forEach(function (r) {\n      r.onchange = function () { rating = Number(r.value); app.querySelectorAll('.scale .pick').forEach(function (l) { l.classList.toggle('on', l.contains(r)); }); };\n    });\n    document.getElementById('go').onclick = function () {\n      var go = this, problems = [];\n      if (!viewed) problems.push('look around the panorama first');\n      if (rating == null) problems.push('choose a number');\n      if (problems.length && !preview) { document.getElementById('err').textContent = 'Please ' + problems.join(' and ') + '.'; return; }\n      go.disabled = true;\n      (rating != null ? SPSite.answer('place_pleasant', rating, { trial: trial }) : Promise.resolve({ ok: true })).then(function (r) {\n        if (!r.ok) { go.disabled = false; document.getElementById('err').textContent = r.error; return; }\n        var next = function () { trial += 1; pano(); };\n        if (problems.length) { document.getElementById('note').textContent = 'Preview: not checked (' + problems.join('; ') + ').'; setTimeout(next, 900); } else next();\n      });\n    };\n  }\n\n  function finish() {\n    stop();\n    SPSite.showing('pano');\n    app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>Submitting your answers\\u2026</p><p class=\"error\" id=\"err\"></p></div>';\n    SPSite.complete().then(function (r) {\n      if (r.ok) return;\n      document.getElementById('err').textContent = r.missing && r.missing.length ? 'Some places are not rated yet: going back.' : (r.error || 'Could not submit.');\n      if (r.missing && r.missing.length) setTimeout(start, 1500);\n    });\n  }\n\n  function start() {\n    if (SPSite.getAnswers().consent !== true) { welcome(); return; }\n    trial = firstOpen(); pano();\n  }\n  start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant sees 4 panoramas, drawn at random from the folder panoramas, one per round, and no panorama is shown twice to the same person. Panoramas must be full 360° equirectangular images (twice as wide as high, like Google Street View or a 360° camera export). Upload at least 4 panoramas to the folder panoramas.",
+   "importedAt": "2026-12-22T05:44:02.815Z",
+   "mediaFolders": [
+    "panoramas"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-22T05:44:02.815Z"
+  },
+  "description": "You stand in 4 streets as 360° panoramas: look all around each one, then rate how pleasant the place feels. On a computer drag the picture, on a phone turn the phone, in a VR headset press Enter VR and turn your head. The platform records where you looked. About 4 minutes.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_01__6891aa62-dc75-4852-b1bd-a22d7bacb6f9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_01__6891aa62-dc75-4852-b1bd-a22d7bacb6f9.jpg",
+   "name": "sg_pano_01.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_01__6891aa62-dc75-4852-b1bd-a22d7bacb6f9.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 541748,
+   "uploaded_bytes": 541748,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_02__055cbcf6-dff5-4fb1-ad30-fe63e2b80be6.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_02__055cbcf6-dff5-4fb1-ad30-fe63e2b80be6.jpg",
+   "name": "sg_pano_02.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_02__055cbcf6-dff5-4fb1-ad30-fe63e2b80be6.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 432862,
+   "uploaded_bytes": 432862,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_03__479b021e-025d-48be-baae-1d445b7ed558.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_03__479b021e-025d-48be-baae-1d445b7ed558.jpg",
+   "name": "sg_pano_03.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_03__479b021e-025d-48be-baae-1d445b7ed558.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 353604,
+   "uploaded_bytes": 353604,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_04__a48af131-edcc-40d5-8a4a-f93459586b67.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_04__a48af131-edcc-40d5-8a4a-f93459586b67.jpg",
+   "name": "sg_pano_04.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_04__a48af131-edcc-40d5-8a4a-f93459586b67.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 356675,
+   "uploaded_bytes": 356675,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_05__2e923c27-0673-4adf-8781-a5f5a3305977.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_05__2e923c27-0673-4adf-8781-a5f5a3305977.jpg",
+   "name": "sg_pano_05.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_05__2e923c27-0673-4adf-8781-a5f5a3305977.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 387095,
+   "uploaded_bytes": 387095,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_06__0fc4a7f4-5008-40f7-9427-9ebb898aa1fe.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_06__0fc4a7f4-5008-40f7-9427-9ebb898aa1fe.jpg",
+   "name": "sg_pano_06.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_06__0fc4a7f4-5008-40f7-9427-9ebb898aa1fe.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 421987,
+   "uploaded_bytes": 421987,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_07__fac448c6-87dc-4ce3-a66e-71914cdd0b81.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_07__fac448c6-87dc-4ce3-a66e-71914cdd0b81.jpg",
+   "name": "sg_pano_07.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_07__fac448c6-87dc-4ce3-a66e-71914cdd0b81.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 431778,
+   "uploaded_bytes": 431778,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-360/panoramas/sg_pano_08__f979c15a-a62d-48be-bf28-887e9adeda31.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-360/panoramas/sg_pano_08__f979c15a-a62d-48be-bf28-887e9adeda31.jpg",
+   "name": "sg_pano_08.jpg",
+   "type": "image",
+   "folder": "panoramas",
+   "media_id": "templates/2026-spsurvey-360/panoramas/sg_pano_08__f979c15a-a62d-48be-bf28-887e9adeda31.jpg",
+   "logicalFolder": "panoramas",
+   "original_bytes": 550542,
+   "uploaded_bytes": 550542,
+   "image_compressed": false
+  }
+ ],
+ "paper": null
+}

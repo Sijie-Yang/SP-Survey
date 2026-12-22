@@ -1,0 +1,1117 @@
+{
+ "id": "2023-hwang-trash",
+ "name": "Trash in street view – yes/no labels and pairwise comparisons",
+ "description": "Method replication: images are not the paper's stimuli. Hwang, Dahir, Sarukkai and Wright (2023, Sociological Methods & Research 52(3)) built training data for a computer-vision model of trash (garbage or litter in public spaces) in Google Street View images of Boston, Detroit and Los Angeles. Images faced the address, toward the sidewalk and street in front of it. US-based Amazon Mechanical Turk workers first read a training module with instructions and examples (exclude trash bins and bags on the curb awaiting pick-up; beware of shadows, leaves and snow that look like trash) and had to score at least 80% on a qualification test. In stage 1 they saw single images and said whether each had trash, or whether the image was too obstructed to tell (each image rated by 5 workers; 4,560 Detroit images, 58 workers). In stage 2 they compared two images and chose which had more trash ('neither' was allowed but discouraged; each image in at least 18 pairs; 20,826 Detroit pairs, 45 workers); TrueSkill scores from these choices were cut into none, a little, some and a lot of trash. Each survey had 20 images or pairs including one attention check. This template runs both stages in one session: training and a short qualification test, 10 single images, then 10 pairs plus one attention check. Differences from the original study: (1) 68 new Google Street View images of Detroit (2017–2026), each a 90° view to the side of the road at eye level, not the paper's images and not aimed at a parcel address or tilted toward the sidewalk; images were not pre-filtered for obstruction or oversampled from high-poverty block groups; (2) both stages are in one session for every participant, whereas the paper ran them as separate surveys and only images with trash went on to stage 2; (3) the qualification test does not exclude anyone: each answer and the score are recorded and the correct answers are shown, so researchers can drop participants under 80% (the paper required 80% before taking part); (4) there is no CAPTCHA (the platform has its own quality checks); (5) the platform scores images with TrueSkill once, not 1,000 runs averaged, and does not cut the scores into four levels. Items reconstructed from the paper's description (not verbatim): the instructions, the four qualification questions, the stage 1 question and its three answers, the stage 2 question and the attention check (the original wording is in the paper's online supplement).",
+ "author": "Hwang et al.",
+ "year": "2023",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "street-view",
+  "pairwise",
+  "trash",
+  "Detroit",
+  "source:paper",
+  "concept:order",
+  "concept:overall_quality",
+  "scene:street",
+  "modality:street_view",
+  "task:pairwise",
+  "task:annotation",
+  "setting:online",
+  "participants:public",
+  "sample:100to300",
+  "country:USA"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1177/00491241231171945",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T13:11:11.585+00:00",
+ "updatedAt": "2026-12-22T08:59:29.111+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "us_resident",
+      "type": "radiogroup",
+      "title": "Do you live in the United States?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "qualification",
+    "elements": [
+     {
+      "name": "quiz_bin",
+      "type": "radiogroup",
+      "title": "A trash bin or bagged garbage set out on the curb for collection",
+      "choices": [
+       {
+        "text": "Counts as trash",
+        "value": "trash"
+       },
+       {
+        "text": "Does not count as trash",
+        "value": "not_trash"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "quiz_litter",
+      "type": "radiogroup",
+      "title": "Cups, wrappers or bottles lying on the sidewalk or in the street",
+      "choices": [
+       {
+        "text": "Counts as trash",
+        "value": "trash"
+       },
+       {
+        "text": "Does not count as trash",
+        "value": "not_trash"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "quiz_shadow",
+      "type": "radiogroup",
+      "title": "Dark shadows, fallen leaves or patches of snow on the ground",
+      "choices": [
+       {
+        "text": "Counts as trash",
+        "value": "trash"
+       },
+       {
+        "text": "Does not count as trash",
+        "value": "not_trash"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "quiz_dumped",
+      "type": "radiogroup",
+      "title": "Dumped furniture, tyres or building debris left on a lot or a sidewalk",
+      "choices": [
+       {
+        "text": "Counts as trash",
+        "value": "trash"
+       },
+       {
+        "text": "Does not count as trash",
+        "value": "not_trash"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 100,
+      "min": 0,
+      "name": "quiz_score",
+      "type": "text",
+      "title": "Qualification score (share of the 4 questions answered correctly, %)",
+      "inputType": "number"
+     }
+    ]
+   },
+   {
+    "name": "stage1",
+    "elements": [
+     {
+      "name": "trash_present",
+      "type": "radiogroup",
+      "title": "Is there trash (garbage or litter) in this image?",
+      "choices": [
+       {
+        "text": "Yes, there is trash",
+        "value": "yes"
+       },
+       {
+        "text": "No trash",
+        "value": "no"
+       },
+       {
+        "text": "Too obstructed to tell",
+        "value": "obstructed"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "stage2",
+    "elements": [
+     {
+      "name": "more_trash",
+      "type": "imagepicker",
+      "title": "Which image has more trash?",
+      "choices": [],
+      "allowTie": true,
+      "tieLabel": "Neither",
+      "imageCount": 2,
+      "trialCount": 10,
+      "description": "Choose the image with more garbage or litter. Choose 'Neither' only if you really cannot tell.",
+      "mediaFolders": [
+       "streets"
+      ],
+      "imageSelectionMode": "huggingface_random",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": false
+     },
+     {
+      "name": "attention_check",
+      "type": "radiogroup",
+      "title": "Attention check: please choose 'Neither' for this item.",
+      "choices": [
+       {
+        "text": "Image A",
+        "value": "left"
+       },
+       {
+        "text": "Image B",
+        "value": "right"
+       },
+       {
+        "text": "Neither",
+        "value": "neither"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Trash in street view images: yes/no labels and pairwise comparisons (Hwang et al. 2023)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-fbcedc45594ca97f",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Trash in street view images</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Trash in street view images: yes/no labels and pairwise comparisons (Hwang et al. 2023)\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Hwang, Dahir, Sarukkai and Wright (2023, Sociological Methods & Research 52(3)) built training data for a computer-vision model of trash (garbage or litter in public spaces) in Google Street View images of Boston, Detroit and Los Angeles. Images faced the address, toward the sidewalk and street in front of it. US-based Amazon Mechanical Turk workers first read a training module with instructions and examples (exclude trash bins and bags on the curb awaiting pick-up; beware of shadows, leaves and snow that look like trash) and had to score at least 80% on a qualification test. In stage 1 they saw single images and said whether each had trash, or whether the image was too obstructed to tell (each image rated by 5 workers; 4,560 Detroit images, 58 workers). In stage 2 they compared two images and chose which had more trash ('neither' was allowed but discouraged; each image in at least 18 pairs; 20,826 Detroit pairs, 45 workers); TrueSkill scores from these choices were cut into none, a little, some and a lot of trash. Each survey had 20 images or pairs including one attention check. This template runs both stages in one session: training and a short qualification test, 10 single images, then 10 pairs plus one attention check. Differences from the original study: (1) 68 new Google Street View images of Detroit (2017–2026), each a 90° view to the side of the road at eye level, not the paper's images and not aimed at a parcel address or tilted toward the sidewalk; images were not pre-filtered for obstruction or oversampled from high-poverty block groups; (2) both stages are in one session for every participant, whereas the paper ran them as separate surveys and only images with trash went on to stage 2; (3) the qualification test does not exclude anyone: each answer and the score are recorded and the correct answers are shown, so researchers can drop participants under 80% (the paper required 80% before taking part); (4) there is no CAPTCHA (the platform has its own quality checks); (5) the platform scores images with TrueSkill once, not 1,000 runs averaged, and does not cut the scores into four levels. Items reconstructed from the paper's description (not verbatim): the instructions, the four qualification questions, the stage 1 question and its three answers, the stage 2 question and the attention check (the original wording is in the paper's online supplement).\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\"streets\", \"examples\"],\n  \"imageNote\": \"Stage 1 shows 10 single images drawn at random from the folder \\\"streets\\\"; stage 2 lets the platform draw 2 images from \\\"streets\\\" for each of 10 comparisons. The folder \\\"examples\\\" holds the 3 example images of the training screen (dumped debris = trash; a bin at the curb = not trash; snow). The example library has 68 Google Street View images of Detroit (2017–2026), 1000 × 667, looking to the side of the road. Put your own street views in \\\"streets\\\"; keep or replace the 3 examples.\",\n  \"exampleFiles\": [\"det_05.jpg\", \"det_23.jpg\", \"det_62.jpg\"],\n  \"pages\": [\n   {\"name\": \"welcome\", \"elements\": [\n    {\"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\"},\n    {\"type\": \"radiogroup\", \"name\": \"us_resident\", \"title\": \"Do you live in the United States?\", \"isRequired\": true, \"choices\": [{\"value\": \"yes\", \"text\": \"Yes\"}, {\"value\": \"no\", \"text\": \"No\"}]}\n   ]},\n   {\"name\": \"qualification\", \"elements\": [\n    {\"type\": \"radiogroup\", \"name\": \"quiz_bin\", \"title\": \"A trash bin or bagged garbage set out on the curb for collection\", \"isRequired\": true, \"choices\": [{\"value\": \"trash\", \"text\": \"Counts as trash\"}, {\"value\": \"not_trash\", \"text\": \"Does not count as trash\"}]},\n    {\"type\": \"radiogroup\", \"name\": \"quiz_litter\", \"title\": \"Cups, wrappers or bottles lying on the sidewalk or in the street\", \"isRequired\": true, \"choices\": [{\"value\": \"trash\", \"text\": \"Counts as trash\"}, {\"value\": \"not_trash\", \"text\": \"Does not count as trash\"}]},\n    {\"type\": \"radiogroup\", \"name\": \"quiz_shadow\", \"title\": \"Dark shadows, fallen leaves or patches of snow on the ground\", \"isRequired\": true, \"choices\": [{\"value\": \"trash\", \"text\": \"Counts as trash\"}, {\"value\": \"not_trash\", \"text\": \"Does not count as trash\"}]},\n    {\"type\": \"radiogroup\", \"name\": \"quiz_dumped\", \"title\": \"Dumped furniture, tyres or building debris left on a lot or a sidewalk\", \"isRequired\": true, \"choices\": [{\"value\": \"trash\", \"text\": \"Counts as trash\"}, {\"value\": \"not_trash\", \"text\": \"Does not count as trash\"}]},\n    {\"type\": \"number\", \"name\": \"quiz_score\", \"title\": \"Qualification score (share of the 4 questions answered correctly, %)\", \"min\": 0, \"max\": 100}\n   ]},\n   {\"name\": \"stage1\", \"elements\": [\n    {\"type\": \"radiogroup\", \"name\": \"trash_present\", \"title\": \"Is there trash (garbage or litter) in this image?\", \"isRequired\": true, \"choices\": [{\"value\": \"yes\", \"text\": \"Yes, there is trash\"}, {\"value\": \"no\", \"text\": \"No trash\"}, {\"value\": \"obstructed\", \"text\": \"Too obstructed to tell\"}]}\n   ]},\n   {\"name\": \"stage2\", \"elements\": [\n    {\"type\": \"imagepicker\", \"name\": \"more_trash\", \"title\": \"Which image has more trash?\", \"description\": \"Choose the image with more garbage or litter. Choose 'Neither' only if you really cannot tell.\", \"imageCount\": 2, \"trialCount\": 10, \"mediaFolders\": [\"streets\"], \"randomImageSelection\": true, \"excludePreviouslyUsedImages\": false, \"allowTie\": true, \"tieLabel\": \"Neither\", \"choices\": []},\n    {\"type\": \"radiogroup\", \"name\": \"attention_check\", \"title\": \"Attention check: please choose 'Neither' for this item.\", \"isRequired\": true, \"choices\": [{\"value\": \"left\", \"text\": \"Image A\"}, {\"value\": \"right\", \"text\": \"Image B\"}, {\"value\": \"neither\", \"text\": \"Neither\"}]}\n   ]}\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f3f1;--ink:#20221f;--muted:#5d605a;--line:#d8d9d3;--acc:#2f5d50;--warn:#b3261e;--good:#2e7d32}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:1000px;margin:0 auto;padding:16px 14px 30px}\n.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:14px}\nh1{font-size:1.35rem;line-height:1.25;margin:0 0 12px}\np,li{color:var(--muted)}p{margin:0 0 12px}\nul{margin:0 0 12px;padding-left:20px}\n.q{margin:14px 0}.q b{display:block;margin-bottom:6px}.q.miss b{color:var(--warn)}\n.q label{display:inline-block;padding:4px 14px 4px 0}\ninput[type=radio]{width:19px;height:19px;accent-color:var(--acc);vertical-align:-3px}\n.fb{font-size:.9rem;margin-top:2px}.fb.ok{color:var(--good)}.fb.no{color:var(--warn)}\n.top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}\n.bar{height:4px;background:var(--line);border-radius:2px;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px}\n.stmt{font-size:1.15rem;font-weight:700;margin:4px 0 10px}\n.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}\n.ex figure{margin:0}.ex img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#ddd;display:block}\n.ex figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}\n.one img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:#ddd}\n.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.opt{display:block;width:100%;border:3px solid transparent;border-radius:10px;padding:0;background:#fff;cursor:pointer;overflow:hidden;font:inherit;color:var(--ink);text-align:left}\n.opt:hover,.opt:focus-visible{border-color:var(--acc)}\n.opt img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#ddd}\n.opt span{display:block;padding:6px 10px;font-weight:600}\n.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}\n.btn{appearance:none;border:0;border-radius:9px;padding:11px 22px;font:inherit;font-weight:600;background:var(--acc);color:#fff;cursor:pointer}\n.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}\n.btn:disabled,.opt:disabled{opacity:.5}\n.err{color:var(--warn);min-height:1.3em;margin-top:8px}\n.note{color:#8a5a00;font-size:.85rem}\nfooter{max-width:1000px;margin:0 auto;padding:0 14px 24px;font-size:.76rem;color:var(--muted)}\n@media (max-width:640px){.pair,.ex{grid-template-columns:1fr}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer>Study: Hwang, J., Dahir, N., Sarukkai, M., &amp; Wright, G. (2023). Curating training data for reliable large-scale visual data analysis: Lessons from identifying trash in street view imagery. <i>Sociological Methods &amp; Research, 52</i>(3), 1155–1200. https://doi.org/10.1177/00491241231171945 · Method replication: images are Google Street View views of Detroit (2017–2026), not the paper's images. Instructions and questions reconstructed from the paper's description.</footer>\n<script>\n(function () {\n  var KEY = 'hwang2023trash:', PQ = 'more_trash', N1 = 10, ATT_AT = 5;\n  var app = document.getElementById('app'), answers = {}, PREVIEW = false, busy = false, st = {}, picked = {}, s1 = {}, walk = 0, list1 = [];\n  var QUIZ = [\n    ['quiz_bin', 'A trash bin or bagged garbage set out on the curb for collection', 'not_trash', 'Bins and bags waiting to be picked up are not counted.'],\n    ['quiz_litter', 'Cups, wrappers or bottles lying on the sidewalk or in the street', 'trash', 'Litter in public space is what we count.'],\n    ['quiz_shadow', 'Dark shadows, fallen leaves or patches of snow on the ground', 'not_trash', 'These can look like trash, but they are not.'],\n    ['quiz_dumped', 'Dumped furniture, tyres or building debris left on a lot or a sidewalk', 'trash', 'Dumped items in public view are garbage.']\n  ];\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  function err(m) { var e = app.querySelector('.err'); if (e) e.textContent = m || ''; }\n  function save() { try { localStorage.setItem(KEY + 'st', JSON.stringify(st)); } catch (e) {} }\n  function load() { try { return JSON.parse(localStorage.getItem(KEY + 'st')) || {}; } catch (e) { return {}; } }\n  function ok(r) { return !(r && r.ok === false); }\n  function on(id) { busy = false; SPSite.showing(id); window.scrollTo(0, 0); }\n  function trials() { var x = SPSite.getQuestion(PQ); return (x && x.trials) || []; }\n  function nextPair() { var t = trials(); for (var i = 0; i < t.length; i++) if (picked[i] == null) return i; return -1; }\n  function media(folder) { try { return SPSite.getMedia(folder) || []; } catch (e) { return []; } }\n  var SCREENS = [\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'training', title: 'Training: what counts as trash' },\n    { id: 'quiz', title: 'Qualification test (4 questions)' },\n    { id: 'stage1', title: 'Stage 1: is there trash? (10 images)' },\n    { id: 'stage2', title: 'Stage 2: which has more trash? (10 pairs + attention check)' },\n    { id: 'thanks', title: 'Thank you' }\n  ];\n  function radios(name, opts, cur) { return opts.map(function (c) { return '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + c[0] + '\"' + (cur === c[0] ? ' checked' : '') + '> ' + c[1] + '</label>'; }).join(''); }\n  function welcome() {\n    on('welcome');\n    app.innerHTML = '<div class=\"card\"><h1>Spotting trash in street images</h1><p>This study collects human labels of trash (garbage or litter in public spaces) in street view images, the kind of labels used to teach a computer to measure trash across a whole city. You will read short instructions, answer 4 check questions, say whether 10 images have trash, and then compare 10 pairs of images. It takes about 8 minutes. Taking part is voluntary and your answers are anonymous.</p>' +\n      '<div class=\"q\" data-q=\"us_resident\"><b>Do you live in the United States?</b>' + radios('us_resident', [['yes', 'Yes'], ['no', 'No']], answers.us_resident) + '</div>' +\n      '<p style=\"color:var(--ink)\">I agree to take part in this study.</p><div class=\"btns\"><button class=\"btn\" id=\"yes\" data-next>I agree</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return;\n      var u = app.querySelector('input[name=us_resident]:checked');\n      app.querySelector('[data-q=us_resident]').classList.toggle('miss', !u);\n      if (!u && !PREVIEW) return err('Please answer the question marked in red.');\n      busy = true; var b = this; b.disabled = true;\n      var calls = [SPSite.answer('consent', true)]; if (u) calls.push(SPSite.answer('us_resident', u.value));\n      Promise.all(calls).then(function (rs) {\n        var bad = rs.filter(function (r) { return !ok(r); })[0]; if (bad) { busy = false; b.disabled = false; return err(bad.error); }\n        answers.consent = true; if (u) answers.us_resident = u.value; st.bgDone = true; save();\n        if (!u) { document.getElementById('pv').textContent = 'Preview: not checked'; var mine = walk; return setTimeout(function () { if (mine === walk) go(); }, 400); }\n        go();\n      });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); });\n    };\n  }\n  function exImg(name, cap) {\n    var m = media('examples').filter(function (x) { return x.name === name; })[0];\n    return '<figure>' + (m ? '<img alt=\"' + esc(cap) + '\" src=\"' + esc(m.url) + '\">' : '<img alt=\"\">') + '<figcaption>' + cap + '</figcaption></figure>';\n  }\n  function training() {\n    on('training');\n    app.innerHTML = '<div class=\"card\"><h1>What counts as trash</h1><p>Count <b style=\"color:var(--ink)\">garbage or litter in public spaces</b>: on the sidewalk, in the street, on the curb, on empty lots and in front yards facing the street. Examples: cups, wrappers, bottles, bags of loose litter, dumped furniture, tyres, mattresses or building debris.</p>' +\n      '<ul><li><b style=\"color:var(--ink)\">Do not count</b> trash bins, or trash bags set out on the curb waiting to be picked up.</li><li><b style=\"color:var(--ink)\">Look carefully:</b> shadows, fallen leaves and snow can look like trash but are not.</li><li>If parked cars, trees or blur hide the sidewalk and street so that you cannot tell, say the image is <b style=\"color:var(--ink)\">too obstructed</b>.</li></ul>' +\n      '<div class=\"ex\">' + exImg('ex_dumped.jpg', 'Trash: dumped boards and debris at the curb.') + exImg('ex_bin.jpg', 'Not trash: a bin at the curb waiting for collection.') + exImg('ex_snow.jpg', 'Not trash: snow and footprints.') + '</div>' +\n      '<div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>Continue to the check questions</button></div></div>';\n    document.getElementById('go').onclick = function () { st.trainDone = true; save(); go(); };\n  }\n  function quiz() {\n    on('quiz');\n    var showFb = !!st.quizChecked;\n    app.innerHTML = '<div class=\"card\"><h1>Check questions</h1><p>Does each of these count as trash in this study?</p>' +\n      QUIZ.map(function (q) {\n        var cur = answers[q[0]], fb = '';\n        if (showFb && cur) fb = '<div class=\"fb ' + (cur === q[2] ? 'ok\">Correct. ' : 'no\">Not quite. ') + q[3] + '</div>';\n        return '<div class=\"q\" data-q=\"' + q[0] + '\"><b>' + esc(q[1]) + '</b>' + radios(q[0], [['trash', 'Counts as trash'], ['not_trash', 'Does not count as trash']], cur) + fb + '</div>';\n      }).join('') +\n      (showFb ? '<p style=\"color:var(--ink)\">You answered ' + st.quizRight + ' of 4 correctly. Keep these rules in mind for the images.</p>' : '') +\n      '<div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>' + (showFb ? 'Start the images' : 'Check my answers') + '</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      if (showFb) { st.quizDone = true; save(); return go(); }\n      var vals = {}, miss = 0;\n      QUIZ.forEach(function (q) { var c = app.querySelector('input[name=' + q[0] + ']:checked'); app.querySelector('[data-q=' + q[0] + ']').classList.toggle('miss', !c); if (c) vals[q[0]] = c.value; else miss++; });\n      if (miss && !PREVIEW) return err('Please answer the questions marked in red.');\n      busy = true; this.disabled = true;\n      var right = QUIZ.filter(function (q) { return vals[q[0]] === q[2]; }).length;\n      var calls = Object.keys(vals).map(function (k) { return SPSite.answer(k, vals[k]); });\n      if (!miss) calls.push(SPSite.answer('quiz_score', Math.round(100 * right / 4)));\n      Promise.all(calls).then(function (rs) {\n        var bad = rs.filter(function (r) { return !ok(r); })[0]; if (bad) { busy = false; return err(bad.error); }\n        Object.keys(vals).forEach(function (k) { answers[k] = vals[k]; });\n        st.quizChecked = true; st.quizRight = right; save();\n        if (miss) { st.quizDone = true; save(); var b = document.getElementById('pv'); if (b) b.textContent = 'Preview: not checked'; var mine = walk; return setTimeout(function () { if (mine === walk) go(); }, 400); }\n        quiz();\n      });\n    };\n  }\n  function next1() { for (var i = 0; i < list1.length; i++) if (s1[list1[i].name] == null) return i; return -1; }\n  function stage1() {\n    on('stage1');\n    var i = next1();\n    if (i < 0) {\n      if (!list1.length) { app.innerHTML = '<div class=\"card\"><h1>Not ready yet</h1><p>' + (PREVIEW ? 'Preview: the images come from the folder \"streets\" on the platform.' : 'This survey is not ready yet: its images have not been uploaded.') + '</p><div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div></div>'; document.getElementById('go').onclick = function () { st.s1Done = true; save(); go(); }; return; }\n      st.s1Done = true; save(); return go();\n    }\n    var m = list1[i];\n    app.innerHTML = '<div class=\"card\"><div class=\"top\"><span>Stage 1 · Image ' + (i + 1) + ' of ' + list1.length + '</span></div><div class=\"bar\"><i style=\"width:' + (100 * i / list1.length).toFixed(1) + '%\"></i></div>' +\n      '<div class=\"stmt\">Is there trash (garbage or litter) in this image?</div><div class=\"one\"><img alt=\"Street image ' + (i + 1) + '\" src=\"' + esc(m.url) + '\"></div>' +\n      '<div class=\"btns\"><button class=\"btn\" data-pick data-v=\"yes\">Yes, there is trash</button><button class=\"btn\" data-pick data-v=\"no\">No trash</button><button class=\"btn ghost\" data-pick data-v=\"obstructed\">Too obstructed to tell</button></div><div class=\"err\"></div></div>';\n    [].forEach.call(app.querySelectorAll('[data-pick]'), function (b) {\n      b.onclick = function () {\n        if (busy) return; busy = true; var v = b.getAttribute('data-v');\n        [].forEach.call(app.querySelectorAll('[data-pick]'), function (x) { x.disabled = true; });\n        SPSite.answer('trash_present', v, { key: m.name, shown: [m] }).then(function (r) {\n          if (!ok(r)) { busy = false; [].forEach.call(app.querySelectorAll('[data-pick]'), function (x) { x.disabled = false; }); return err(r.error); }\n          s1[m.name] = v; busy = false; setTimeout(stage1, 120);\n        });\n      };\n    });\n  }\n  function attention() {\n    var n = trials().length;\n    app.innerHTML = '<div class=\"card\"><div class=\"top\"><span>Stage 2 · Attention check</span></div><div class=\"bar\"><i style=\"width:' + (100 * ATT_AT / (n + 1)).toFixed(1) + '%\"></i></div>' +\n      '<div class=\"stmt\">Attention check: please choose \\u201cNeither\\u201d for this item.</div>' +\n      '<div class=\"btns\"><button class=\"btn\" data-pick data-v=\"left\">Image A</button><button class=\"btn\" data-pick data-v=\"right\">Image B</button><button class=\"btn\" data-pick data-v=\"neither\">Neither</button></div><div class=\"err\"></div></div>';\n    [].forEach.call(app.querySelectorAll('[data-pick]'), function (b) {\n      b.onclick = function () {\n        if (busy) return; busy = true; var v = b.getAttribute('data-v');\n        SPSite.answer('attention_check', v).then(function (r) {\n          if (!ok(r)) { busy = false; return err(r.error); }\n          answers.attention_check = v; busy = false; setTimeout(stage2, 120);\n        });\n      };\n    });\n  }\n  function stage2() {\n    on('stage2');\n    var i = nextPair(), t = trials();\n    if (!t.length) { app.innerHTML = '<div class=\"card\"><h1>Not ready yet</h1><p>' + (PREVIEW ? 'Preview: the images come from the folder \"streets\" on the platform.' : 'This survey is not ready yet: its images have not been uploaded.') + '</p><div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div></div>'; document.getElementById('go').onclick = function () { st.s2Done = true; save(); go(); }; return; }\n    if ((i >= ATT_AT || i < 0) && answers.attention_check == null) return attention();\n    if (i < 0) { st.s2Done = true; save(); return go(); }\n    var tr = t[i], all = tr.choices || [], imgs = all.filter(function (c) { return !c.tie && c.imageUrl; }).slice(0, 2);\n    if (imgs.length < 2) imgs = all.slice(0, 2);\n    var tie = all.filter(function (c) { return c.tie; })[0] || { value: 'Neither' };\n    var pos = i < ATT_AT ? i : i + 1;\n    app.innerHTML = '<div class=\"card\"><div class=\"top\"><span>Stage 2 · Pair ' + (pos + 1) + ' of ' + (t.length + 1) + '</span></div><div class=\"bar\"><i style=\"width:' + (100 * pos / (t.length + 1)).toFixed(1) + '%\"></i></div>' +\n      '<div class=\"stmt\">Which image has more trash?</div><div class=\"pair\">' +\n      imgs.map(function (c, k) { return '<button type=\"button\" class=\"opt\" data-pick data-v=\"' + esc(c.value) + '\"><img alt=\"Image ' + (k ? 'B' : 'A') + '\" src=\"' + esc(c.imageUrl || (tr.media && tr.media[k] && tr.media[k].url)) + '\"><span>' + (k ? 'B: this one' : 'A: this one') + '</span></button>'; }).join('') +\n      '</div><div class=\"btns\"><button type=\"button\" class=\"btn ghost\" id=\"tie\" data-v=\"' + esc(tie.value) + '\">Neither (only if you really cannot tell)</button></div><div class=\"err\"></div></div>';\n    function pick(b) {\n      if (busy) return; busy = true; var v = b.getAttribute('data-v');\n      [].forEach.call(app.querySelectorAll('.opt,#tie'), function (x) { x.disabled = true; });\n      SPSite.answer(PQ, v, { trial: i }).then(function (r) {\n        if (!ok(r)) { busy = false; [].forEach.call(app.querySelectorAll('.opt,#tie'), function (x) { x.disabled = false; }); return err(r.error); }\n        picked[i] = v; busy = false; setTimeout(stage2, 120);\n      });\n    }\n    [].forEach.call(app.querySelectorAll('.opt,#tie'), function (b) { b.onclick = function () { pick(b); }; });\n  }\n  function thanks(submit) {\n    on('thanks');\n    app.innerHTML = '<div class=\"card\"><h1>Thank you!</h1><p>In the original study, about 15,000 crowd-labelled images from Boston, Detroit and Los Angeles trained a model that told images with and without trash apart with 86% accuracy on average. Labels from simple yes/no questions and pairwise comparisons by crowd workers were more consistent and reliable than ratings by moderately trained students, and most street images had no trash at all.</p><p style=\"color:var(--ink)\">' + (submit ? 'Submitting your answers…' : 'Your answers are saved.') + '</p><div class=\"err\"></div></div>';\n    if (submit) SPSite.complete().then(function (r) { if (!ok(r)) err(r.error || 'Some answers are missing.'); });\n  }\n  function go() {\n    walk++;\n    if (answers.consent !== true || !st.bgDone) return welcome();\n    if (!st.trainDone) return training();\n    if (!st.quizDone) return quiz();\n    if (!st.s1Done) return stage1();\n    if (!st.s2Done) return stage2();\n    thanks(true);\n  }\n  function show(id) { walk++; ({ welcome: welcome, training: training, quiz: quiz, stage1: stage1, stage2: stage2, thanks: function () { thanks(false); } }[id] || welcome)(); }\n  SPSite.onReady(function (ctx) {\n    PREVIEW = !!((ctx && ctx.preview) || (SPSite.isPreview && SPSite.isPreview()));\n    var got = (ctx && ctx.answers) || {};\n    st = load();\n    if (got.consent === true) answers.consent = true;\n    if (got.us_resident) { answers.us_resident = String(got.us_resident); st.bgDone = true; }\n    QUIZ.forEach(function (q) { if (got[q[0]] != null) answers[q[0]] = String(got[q[0]]); });\n    if (got.quiz_score != null && st.quizRight == null) { st.quizChecked = true; st.quizRight = Math.round(Number(got.quiz_score) * 4 / 100); }\n    if (got.attention_check != null) answers.attention_check = String(got.attention_check);\n    try { list1 = SPSite.draw('streets', N1) || []; } catch (e) { list1 = []; }\n    var a1 = got.trash_present; ((a1 && a1.trials) || []).forEach(function (t) { if (t && t.key != null && t.value != null) s1[t.key] = String(t.value); });\n    var a = got[PQ]; ((a && a.trials) || []).forEach(function (t, k) { if (t && t.value != null) picked[k] = t.value; });\n    SPSite.screens(SCREENS, show);\n    go();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Stage 1 shows 10 single images drawn at random from the folder \"streets\"; stage 2 lets the platform draw 2 images from \"streets\" for each of 10 comparisons. The folder \"examples\" holds the 3 example images of the training screen (dumped debris = trash; a bin at the curb = not trash; snow). The example library has 68 Google Street View images of Detroit (2017–2026), 1000 × 667, looking to the side of the road. Put your own street views in \"streets\"; keep or replace the 3 examples.",
+   "importedAt": "2026-12-21T13:03:19.430Z",
+   "exampleFiles": [
+    "det_05.jpg",
+    "det_23.jpg",
+    "det_62.jpg"
+   ],
+   "mediaFolders": [
+    "streets",
+    "examples"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T13:03:19.430Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Hwang, Dahir, Sarukkai and Wright (2023, Sociological Methods & Research 52(3)) built training data for a computer-vision model of trash (garbage or litter in public spaces) in Google Street View images of Boston, Detroit and Los Angeles. Images faced the address, toward the sidewalk and street in front of it. US-based Amazon Mechanical Turk workers first read a training module with instructions and examples (exclude trash bins and bags on the curb awaiting pick-up; beware of shadows, leaves and snow that look like trash) and had to score at least 80% on a qualification test. In stage 1 they saw single images and said whether each had trash, or whether the image was too obstructed to tell (each image rated by 5 workers; 4,560 Detroit images, 58 workers). In stage 2 they compared two images and chose which had more trash ('neither' was allowed but discouraged; each image in at least 18 pairs; 20,826 Detroit pairs, 45 workers); TrueSkill scores from these choices were cut into none, a little, some and a lot of trash. Each survey had 20 images or pairs including one attention check. This template runs both stages in one session: training and a short qualification test, 10 single images, then 10 pairs plus one attention check. Differences from the original study: (1) 68 new Google Street View images of Detroit (2017–2026), each a 90° view to the side of the road at eye level, not the paper's images and not aimed at a parcel address or tilted toward the sidewalk; images were not pre-filtered for obstruction or oversampled from high-poverty block groups; (2) both stages are in one session for every participant, whereas the paper ran them as separate surveys and only images with trash went on to stage 2; (3) the qualification test does not exclude anyone: each answer and the score are recorded and the correct answers are shown, so researchers can drop participants under 80% (the paper required 80% before taking part); (4) there is no CAPTCHA (the platform has its own quality checks); (5) the platform scores images with TrueSkill once, not 1,000 runs averaged, and does not cut the scores into four levels. Items reconstructed from the paper's description (not verbatim): the instructions, the four qualification questions, the stage 1 question and its three answers, the stage 2 question and the attention check (the original wording is in the paper's online supplement).",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2023-hwang-trash/examples/ex_bin__6d946fb4-f674-463b-9ac7-e0f737a67384.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/examples/ex_bin__6d946fb4-f674-463b-9ac7-e0f737a67384.jpg",
+   "name": "ex_bin.jpg",
+   "type": "image",
+   "folder": "examples",
+   "media_id": "templates/2023-hwang-trash/examples/ex_bin__6d946fb4-f674-463b-9ac7-e0f737a67384.jpg",
+   "logicalFolder": "examples",
+   "original_bytes": 153266,
+   "uploaded_bytes": 153266,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/examples/ex_dumped__4ce357f6-af4f-4ace-8dfb-7406a8788172.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/examples/ex_dumped__4ce357f6-af4f-4ace-8dfb-7406a8788172.jpg",
+   "name": "ex_dumped.jpg",
+   "type": "image",
+   "folder": "examples",
+   "media_id": "templates/2023-hwang-trash/examples/ex_dumped__4ce357f6-af4f-4ace-8dfb-7406a8788172.jpg",
+   "logicalFolder": "examples",
+   "original_bytes": 268426,
+   "uploaded_bytes": 268426,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/examples/ex_snow__b6ef4204-abf1-44c1-a186-48a6a9739e9f.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/examples/ex_snow__b6ef4204-abf1-44c1-a186-48a6a9739e9f.jpg",
+   "name": "ex_snow.jpg",
+   "type": "image",
+   "folder": "examples",
+   "media_id": "templates/2023-hwang-trash/examples/ex_snow__b6ef4204-abf1-44c1-a186-48a6a9739e9f.jpg",
+   "logicalFolder": "examples",
+   "original_bytes": 255507,
+   "uploaded_bytes": 255507,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_01__275554b1-c106-4cab-87cb-e1d85db2fb4b.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_01__275554b1-c106-4cab-87cb-e1d85db2fb4b.jpg",
+   "name": "det_01.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_01__275554b1-c106-4cab-87cb-e1d85db2fb4b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 137081,
+   "uploaded_bytes": 137081,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_02__38cd27b5-d18d-4210-bb31-0a075f0aba61.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_02__38cd27b5-d18d-4210-bb31-0a075f0aba61.jpg",
+   "name": "det_02.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_02__38cd27b5-d18d-4210-bb31-0a075f0aba61.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 205530,
+   "uploaded_bytes": 205530,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_04__6b96b258-fe87-4b39-948e-befb6b4e7c5c.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_04__6b96b258-fe87-4b39-948e-befb6b4e7c5c.jpg",
+   "name": "det_04.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_04__6b96b258-fe87-4b39-948e-befb6b4e7c5c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 206016,
+   "uploaded_bytes": 206016,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_05__41bde981-a8b0-4733-9fba-d16219c31d1a.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_05__41bde981-a8b0-4733-9fba-d16219c31d1a.jpg",
+   "name": "det_05.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_05__41bde981-a8b0-4733-9fba-d16219c31d1a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 177568,
+   "uploaded_bytes": 177568,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_06__b95fcc4a-d453-4ac7-b707-4761df587c09.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_06__b95fcc4a-d453-4ac7-b707-4761df587c09.jpg",
+   "name": "det_06.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_06__b95fcc4a-d453-4ac7-b707-4761df587c09.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165751,
+   "uploaded_bytes": 165751,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_08__9bede6ae-6552-4b9d-a98e-6c5ca056c429.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_08__9bede6ae-6552-4b9d-a98e-6c5ca056c429.jpg",
+   "name": "det_08.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_08__9bede6ae-6552-4b9d-a98e-6c5ca056c429.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 155821,
+   "uploaded_bytes": 155821,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_09__bfa666ca-4c5c-45bd-b526-a670c6961368.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_09__bfa666ca-4c5c-45bd-b526-a670c6961368.jpg",
+   "name": "det_09.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_09__bfa666ca-4c5c-45bd-b526-a670c6961368.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 197170,
+   "uploaded_bytes": 197170,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_10__088360b4-01f4-421d-8eff-16d92bf9b90e.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_10__088360b4-01f4-421d-8eff-16d92bf9b90e.jpg",
+   "name": "det_10.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_10__088360b4-01f4-421d-8eff-16d92bf9b90e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 237823,
+   "uploaded_bytes": 237823,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_11__814af423-4569-4fea-8bd9-1b3934143f8f.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_11__814af423-4569-4fea-8bd9-1b3934143f8f.jpg",
+   "name": "det_11.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_11__814af423-4569-4fea-8bd9-1b3934143f8f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 255447,
+   "uploaded_bytes": 255447,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_12__ddac3ea9-8a8a-4aee-b18b-54bf4c1074a0.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_12__ddac3ea9-8a8a-4aee-b18b-54bf4c1074a0.jpg",
+   "name": "det_12.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_12__ddac3ea9-8a8a-4aee-b18b-54bf4c1074a0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 205439,
+   "uploaded_bytes": 205439,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_13__cfc18a3f-7b56-4b0b-b7c8-b894ea42ce0f.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_13__cfc18a3f-7b56-4b0b-b7c8-b894ea42ce0f.jpg",
+   "name": "det_13.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_13__cfc18a3f-7b56-4b0b-b7c8-b894ea42ce0f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 192395,
+   "uploaded_bytes": 192395,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_14__a334ed8d-f557-497b-a343-945d258803b0.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_14__a334ed8d-f557-497b-a343-945d258803b0.jpg",
+   "name": "det_14.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_14__a334ed8d-f557-497b-a343-945d258803b0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 207084,
+   "uploaded_bytes": 207084,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_15__6c5f2d56-4801-4d25-b10e-050eac32229e.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_15__6c5f2d56-4801-4d25-b10e-050eac32229e.jpg",
+   "name": "det_15.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_15__6c5f2d56-4801-4d25-b10e-050eac32229e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 232032,
+   "uploaded_bytes": 232032,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_16__474e82a8-de18-4a69-9103-7aadd8359481.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_16__474e82a8-de18-4a69-9103-7aadd8359481.jpg",
+   "name": "det_16.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_16__474e82a8-de18-4a69-9103-7aadd8359481.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 266302,
+   "uploaded_bytes": 266302,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_17__f95f04ec-07a0-4679-9f7c-53a7cb36c703.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_17__f95f04ec-07a0-4679-9f7c-53a7cb36c703.jpg",
+   "name": "det_17.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_17__f95f04ec-07a0-4679-9f7c-53a7cb36c703.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 218727,
+   "uploaded_bytes": 218727,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_18__50adc6ec-d27b-436b-9207-0f60227da073.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_18__50adc6ec-d27b-436b-9207-0f60227da073.jpg",
+   "name": "det_18.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_18__50adc6ec-d27b-436b-9207-0f60227da073.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 182088,
+   "uploaded_bytes": 182088,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_19__dd2c1987-85b5-402e-965c-ce63aa34ada8.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_19__dd2c1987-85b5-402e-965c-ce63aa34ada8.jpg",
+   "name": "det_19.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_19__dd2c1987-85b5-402e-965c-ce63aa34ada8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 195988,
+   "uploaded_bytes": 195988,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_20__31efbc1f-5ab8-4479-bf01-ca5b8ab1acee.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_20__31efbc1f-5ab8-4479-bf01-ca5b8ab1acee.jpg",
+   "name": "det_20.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_20__31efbc1f-5ab8-4479-bf01-ca5b8ab1acee.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165019,
+   "uploaded_bytes": 165019,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_21__ede8777f-77a8-430b-9c61-ef4d257dcdd5.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_21__ede8777f-77a8-430b-9c61-ef4d257dcdd5.jpg",
+   "name": "det_21.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_21__ede8777f-77a8-430b-9c61-ef4d257dcdd5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 290257,
+   "uploaded_bytes": 290257,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_22__bf0101ab-d25f-4aec-9fc6-30e6e3cfb2dd.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_22__bf0101ab-d25f-4aec-9fc6-30e6e3cfb2dd.jpg",
+   "name": "det_22.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_22__bf0101ab-d25f-4aec-9fc6-30e6e3cfb2dd.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 141199,
+   "uploaded_bytes": 141199,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_23__a076b16d-3b12-40f4-ab75-38f63d7739b2.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_23__a076b16d-3b12-40f4-ab75-38f63d7739b2.jpg",
+   "name": "det_23.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_23__a076b16d-3b12-40f4-ab75-38f63d7739b2.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 212457,
+   "uploaded_bytes": 212457,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_24__a5d8e6c2-3c96-47e0-8d8f-cf86b3f10ae9.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_24__a5d8e6c2-3c96-47e0-8d8f-cf86b3f10ae9.jpg",
+   "name": "det_24.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_24__a5d8e6c2-3c96-47e0-8d8f-cf86b3f10ae9.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 128679,
+   "uploaded_bytes": 128679,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_25__7d2041e7-e2aa-4346-8976-54d460bf8edb.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_25__7d2041e7-e2aa-4346-8976-54d460bf8edb.jpg",
+   "name": "det_25.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_25__7d2041e7-e2aa-4346-8976-54d460bf8edb.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 278607,
+   "uploaded_bytes": 278607,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_26__f4393b2e-a358-40d7-8272-34fefc6c8b41.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_26__f4393b2e-a358-40d7-8272-34fefc6c8b41.jpg",
+   "name": "det_26.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_26__f4393b2e-a358-40d7-8272-34fefc6c8b41.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 224854,
+   "uploaded_bytes": 224854,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_27__235f7be4-de2b-4279-8b45-90480924c9d3.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_27__235f7be4-de2b-4279-8b45-90480924c9d3.jpg",
+   "name": "det_27.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_27__235f7be4-de2b-4279-8b45-90480924c9d3.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 177098,
+   "uploaded_bytes": 177098,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_28__1e48cbd3-1260-42e4-ae69-94d248fccf2c.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_28__1e48cbd3-1260-42e4-ae69-94d248fccf2c.jpg",
+   "name": "det_28.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_28__1e48cbd3-1260-42e4-ae69-94d248fccf2c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 238802,
+   "uploaded_bytes": 238802,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_29__13ce81f4-6a7c-4fa9-a20d-b4c5e7c89a0a.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_29__13ce81f4-6a7c-4fa9-a20d-b4c5e7c89a0a.jpg",
+   "name": "det_29.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_29__13ce81f4-6a7c-4fa9-a20d-b4c5e7c89a0a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 270173,
+   "uploaded_bytes": 270173,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_30__cd4583a9-4aee-420e-809f-a3d84a31bcb3.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_30__cd4583a9-4aee-420e-809f-a3d84a31bcb3.jpg",
+   "name": "det_30.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_30__cd4583a9-4aee-420e-809f-a3d84a31bcb3.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 290397,
+   "uploaded_bytes": 290397,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_32__84efab56-47c7-4944-be93-2cf60e3b421e.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_32__84efab56-47c7-4944-be93-2cf60e3b421e.jpg",
+   "name": "det_32.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_32__84efab56-47c7-4944-be93-2cf60e3b421e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 234071,
+   "uploaded_bytes": 234071,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_33__7e0fa748-e2dc-4abe-98aa-be62c11dd61f.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_33__7e0fa748-e2dc-4abe-98aa-be62c11dd61f.jpg",
+   "name": "det_33.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_33__7e0fa748-e2dc-4abe-98aa-be62c11dd61f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 198575,
+   "uploaded_bytes": 198575,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_34__77f513ef-fdc6-4bb8-9997-ccb2ce97be03.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_34__77f513ef-fdc6-4bb8-9997-ccb2ce97be03.jpg",
+   "name": "det_34.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_34__77f513ef-fdc6-4bb8-9997-ccb2ce97be03.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 186507,
+   "uploaded_bytes": 186507,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_35__076a1794-0a87-4f03-9969-534f805035b9.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_35__076a1794-0a87-4f03-9969-534f805035b9.jpg",
+   "name": "det_35.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_35__076a1794-0a87-4f03-9969-534f805035b9.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 129293,
+   "uploaded_bytes": 129293,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_36__74d86c6f-50e2-46ce-b398-3387d7eca587.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_36__74d86c6f-50e2-46ce-b398-3387d7eca587.jpg",
+   "name": "det_36.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_36__74d86c6f-50e2-46ce-b398-3387d7eca587.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 188370,
+   "uploaded_bytes": 188370,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_37__b2743398-28d1-47fe-a451-b8312c4f9405.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_37__b2743398-28d1-47fe-a451-b8312c4f9405.jpg",
+   "name": "det_37.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_37__b2743398-28d1-47fe-a451-b8312c4f9405.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 147663,
+   "uploaded_bytes": 147663,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_38__c30131ef-a173-4642-bd11-3985d0890a7b.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_38__c30131ef-a173-4642-bd11-3985d0890a7b.jpg",
+   "name": "det_38.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_38__c30131ef-a173-4642-bd11-3985d0890a7b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 201487,
+   "uploaded_bytes": 201487,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_39__c17f5928-47ab-4fc8-b2da-b5e50bcf4302.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_39__c17f5928-47ab-4fc8-b2da-b5e50bcf4302.jpg",
+   "name": "det_39.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_39__c17f5928-47ab-4fc8-b2da-b5e50bcf4302.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 273517,
+   "uploaded_bytes": 273517,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_40__947d6f98-479d-4f1f-9506-1f9139b1ed44.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_40__947d6f98-479d-4f1f-9506-1f9139b1ed44.jpg",
+   "name": "det_40.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_40__947d6f98-479d-4f1f-9506-1f9139b1ed44.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 243575,
+   "uploaded_bytes": 243575,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_41__1d52a682-a00c-4b7a-88ec-4455c673f427.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_41__1d52a682-a00c-4b7a-88ec-4455c673f427.jpg",
+   "name": "det_41.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_41__1d52a682-a00c-4b7a-88ec-4455c673f427.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 177094,
+   "uploaded_bytes": 177094,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_42__3737bd3d-d639-4164-889a-b4ba3dac4e49.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_42__3737bd3d-d639-4164-889a-b4ba3dac4e49.jpg",
+   "name": "det_42.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_42__3737bd3d-d639-4164-889a-b4ba3dac4e49.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 223454,
+   "uploaded_bytes": 223454,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_43__83a8a351-8fe9-40cf-956b-86f117a8ae37.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_43__83a8a351-8fe9-40cf-956b-86f117a8ae37.jpg",
+   "name": "det_43.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_43__83a8a351-8fe9-40cf-956b-86f117a8ae37.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 144020,
+   "uploaded_bytes": 144020,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_44__95513096-6a82-4778-a328-ff8b1c2eae04.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_44__95513096-6a82-4778-a328-ff8b1c2eae04.jpg",
+   "name": "det_44.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_44__95513096-6a82-4778-a328-ff8b1c2eae04.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 160431,
+   "uploaded_bytes": 160431,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_45__05c701bb-14d8-4380-9502-380eac5cfc16.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_45__05c701bb-14d8-4380-9502-380eac5cfc16.jpg",
+   "name": "det_45.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_45__05c701bb-14d8-4380-9502-380eac5cfc16.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 149222,
+   "uploaded_bytes": 149222,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_46__1e58bc42-9fe9-4269-a0c4-76608117533b.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_46__1e58bc42-9fe9-4269-a0c4-76608117533b.jpg",
+   "name": "det_46.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_46__1e58bc42-9fe9-4269-a0c4-76608117533b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 244838,
+   "uploaded_bytes": 244838,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_47__814f8a74-a703-4c2d-b663-85492ccb0607.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_47__814f8a74-a703-4c2d-b663-85492ccb0607.jpg",
+   "name": "det_47.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_47__814f8a74-a703-4c2d-b663-85492ccb0607.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 249866,
+   "uploaded_bytes": 249866,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_48__7bd0f312-7660-403f-8d01-f1808824bbbc.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_48__7bd0f312-7660-403f-8d01-f1808824bbbc.jpg",
+   "name": "det_48.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_48__7bd0f312-7660-403f-8d01-f1808824bbbc.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 117188,
+   "uploaded_bytes": 117188,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_49__b7b33885-ceb5-4f43-9dfd-0b5569c57e71.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_49__b7b33885-ceb5-4f43-9dfd-0b5569c57e71.jpg",
+   "name": "det_49.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_49__b7b33885-ceb5-4f43-9dfd-0b5569c57e71.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 232282,
+   "uploaded_bytes": 232282,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_50__2d9c8c1f-b522-4c33-a619-450060ad24d7.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_50__2d9c8c1f-b522-4c33-a619-450060ad24d7.jpg",
+   "name": "det_50.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_50__2d9c8c1f-b522-4c33-a619-450060ad24d7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 159820,
+   "uploaded_bytes": 159820,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_51__0b2d11e6-e84a-4794-bbe6-1d92b6ab952a.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_51__0b2d11e6-e84a-4794-bbe6-1d92b6ab952a.jpg",
+   "name": "det_51.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_51__0b2d11e6-e84a-4794-bbe6-1d92b6ab952a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 126686,
+   "uploaded_bytes": 126686,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_52__41ba57db-82b5-409d-8efe-ee0776f05f35.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_52__41ba57db-82b5-409d-8efe-ee0776f05f35.jpg",
+   "name": "det_52.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_52__41ba57db-82b5-409d-8efe-ee0776f05f35.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 228233,
+   "uploaded_bytes": 228233,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_53__09b04ead-8aa4-46c0-afea-b2b00d11df53.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_53__09b04ead-8aa4-46c0-afea-b2b00d11df53.jpg",
+   "name": "det_53.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_53__09b04ead-8aa4-46c0-afea-b2b00d11df53.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 196953,
+   "uploaded_bytes": 196953,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_54__e7d3faad-cb23-4c4a-a93a-14ba2c0bd361.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_54__e7d3faad-cb23-4c4a-a93a-14ba2c0bd361.jpg",
+   "name": "det_54.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_54__e7d3faad-cb23-4c4a-a93a-14ba2c0bd361.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 208842,
+   "uploaded_bytes": 208842,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_55__304effdf-b42e-4fff-b3da-215416862788.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_55__304effdf-b42e-4fff-b3da-215416862788.jpg",
+   "name": "det_55.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_55__304effdf-b42e-4fff-b3da-215416862788.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 206289,
+   "uploaded_bytes": 206289,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_56__9e7f1dc0-f932-43b4-a596-785598852028.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_56__9e7f1dc0-f932-43b4-a596-785598852028.jpg",
+   "name": "det_56.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_56__9e7f1dc0-f932-43b4-a596-785598852028.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 191114,
+   "uploaded_bytes": 191114,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_57__26cd828d-b894-4986-b293-014848f0f254.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_57__26cd828d-b894-4986-b293-014848f0f254.jpg",
+   "name": "det_57.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_57__26cd828d-b894-4986-b293-014848f0f254.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 200604,
+   "uploaded_bytes": 200604,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_58__2599b15a-a407-45d6-932f-1f4069506a2a.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_58__2599b15a-a407-45d6-932f-1f4069506a2a.jpg",
+   "name": "det_58.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_58__2599b15a-a407-45d6-932f-1f4069506a2a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 148267,
+   "uploaded_bytes": 148267,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_59__a410cbf7-32e2-4505-9546-8a77271ae93b.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_59__a410cbf7-32e2-4505-9546-8a77271ae93b.jpg",
+   "name": "det_59.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_59__a410cbf7-32e2-4505-9546-8a77271ae93b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 217783,
+   "uploaded_bytes": 217783,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_60__92c9d5ff-6672-4feb-b26c-fcd30c4171f4.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_60__92c9d5ff-6672-4feb-b26c-fcd30c4171f4.jpg",
+   "name": "det_60.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_60__92c9d5ff-6672-4feb-b26c-fcd30c4171f4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 237503,
+   "uploaded_bytes": 237503,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_61__ceaa4e6a-497e-4ec2-a4c6-c547c8ee41e1.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_61__ceaa4e6a-497e-4ec2-a4c6-c547c8ee41e1.jpg",
+   "name": "det_61.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_61__ceaa4e6a-497e-4ec2-a4c6-c547c8ee41e1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 287412,
+   "uploaded_bytes": 287412,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_62__87076269-e000-4a9f-b537-3ad9d0b6c81c.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_62__87076269-e000-4a9f-b537-3ad9d0b6c81c.jpg",
+   "name": "det_62.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_62__87076269-e000-4a9f-b537-3ad9d0b6c81c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 216562,
+   "uploaded_bytes": 216562,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_63__26027291-9a71-4fdb-8c29-6f6ecd56fb55.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_63__26027291-9a71-4fdb-8c29-6f6ecd56fb55.jpg",
+   "name": "det_63.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_63__26027291-9a71-4fdb-8c29-6f6ecd56fb55.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 243598,
+   "uploaded_bytes": 243598,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_64__f602c5a5-f56a-4798-b4a4-a5beb110dbfd.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_64__f602c5a5-f56a-4798-b4a4-a5beb110dbfd.jpg",
+   "name": "det_64.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_64__f602c5a5-f56a-4798-b4a4-a5beb110dbfd.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 280623,
+   "uploaded_bytes": 280623,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_65__b7778a05-262a-48ac-b5ca-fece9793744c.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_65__b7778a05-262a-48ac-b5ca-fece9793744c.jpg",
+   "name": "det_65.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_65__b7778a05-262a-48ac-b5ca-fece9793744c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 182342,
+   "uploaded_bytes": 182342,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_66__1bdea739-a8e7-4f19-87fa-9f1899e5fb73.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_66__1bdea739-a8e7-4f19-87fa-9f1899e5fb73.jpg",
+   "name": "det_66.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_66__1bdea739-a8e7-4f19-87fa-9f1899e5fb73.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 244652,
+   "uploaded_bytes": 244652,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_68__3960e132-1a92-4044-9d46-aa656b0a0c80.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_68__3960e132-1a92-4044-9d46-aa656b0a0c80.jpg",
+   "name": "det_68.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_68__3960e132-1a92-4044-9d46-aa656b0a0c80.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 246935,
+   "uploaded_bytes": 246935,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_69__d45c0161-e05d-4242-a75f-adb22a2d7c04.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_69__d45c0161-e05d-4242-a75f-adb22a2d7c04.jpg",
+   "name": "det_69.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_69__d45c0161-e05d-4242-a75f-adb22a2d7c04.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 210231,
+   "uploaded_bytes": 210231,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_70__45091152-18fe-4167-8a2b-e621f674e15a.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_70__45091152-18fe-4167-8a2b-e621f674e15a.jpg",
+   "name": "det_70.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_70__45091152-18fe-4167-8a2b-e621f674e15a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 167775,
+   "uploaded_bytes": 167775,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_71__7b07dff2-43d5-4413-9da2-007ceef3add7.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_71__7b07dff2-43d5-4413-9da2-007ceef3add7.jpg",
+   "name": "det_71.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_71__7b07dff2-43d5-4413-9da2-007ceef3add7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165680,
+   "uploaded_bytes": 165680,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2023-hwang-trash/streets/det_72__1fae4dad-00ec-4b98-ab1c-030bf655a166.jpg",
+   "url": "https://media.sp-survey.org/templates/2023-hwang-trash/streets/det_72__1fae4dad-00ec-4b98-ab1c-030bf655a166.jpg",
+   "name": "det_72.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2023-hwang-trash/streets/det_72__1fae4dad-00ec-4b98-ab1c-030bf655a166.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 185880,
+   "uploaded_bytes": 185880,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Curating Training Data for Reliable Large-Scale Visual Data Analysis: Lessons from Identifying Trash in Street View Imagery",
+  "authors": [
+   "Hwang J.",
+   "Dahir N.",
+   "Sarukkai M.",
+   "Wright G."
+  ],
+  "year": 2023,
+  "venue": "Sociological Methods and Research",
+  "doi": "10.1177/00491241231171945",
+  "url": "https://doi.org/10.1177/00491241231171945"
+ }
+}

@@ -1,0 +1,739 @@
+{
+ "id": "2025-yang-walkability",
+ "name": "Walkability of Wuhan streets: indicator satisfaction and four-direction street-view ratings",
+ "description": "Method replication: images are not the paper's stimuli. After Yang et al. (2025), Scientific Reports 15, 25377. Part 1: satisfaction with the 14 walking-environment indicators of the paper's Fig. 3 (road safety facilities, greening level, sidewalk congestion, sky visibility, width of the sidewalk, degree of motorization, occupancy of sidewalk, roadside rest facilities, cultural landscape, density of public transport stations, architectural features along the street, pavement material of sidewalk, interface transparency, commercial abundance along the street) on a 5-point scale from very dissatisfied to very satisfied; the paper used these ratings to weight its walkability model. Part 2: walkability of 20 locations, each shown as four Baidu street views of one point (0°, 90°, 180°, 270°) in a 2 × 2 grid, rated from 1 (low walkability) to 5 (high walkability); drawn at random from 42 new Wuhan locations. Original: 120 Wuhan residents (Wenjuanxing, IP-verified) for Part 1, and 30 other volunteers with 20 random sampling points each for Part 2. Items reconstructed from the paper's description (not verbatim): the question stem of Part 1 and the short explanations of the indicators (the full questionnaires are in Appendices B and C, not in the PDF), and the Part 2 question stem. Differences from the original study: (1) the two surveys of the paper are joined into one; (2) the paper's location check by IP address is replaced by a \"Do you live in Wuhan?\" question; (3) new Baidu street views of central Wuhan instead of the paper's sampling points, shown as one 2 × 2 grid per location.",
+ "author": "Yang et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "walkability",
+  "street view",
+  "Baidu",
+  "rating",
+  "source:paper",
+  "concept:walkability",
+  "concept:satisfaction",
+  "concept:greenery",
+  "concept:safety",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "task:questionnaire",
+  "setting:online",
+  "participants:locals",
+  "sample:100to300",
+  "country:China",
+  "city:Wuhan"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1038/s41598-025-09779-1",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:05:59.879+00:00",
+ "updatedAt": "2026-12-21T12:06:04.077+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this survey.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "lives_in_wuhan",
+      "type": "boolean",
+      "title": "Do you live in Wuhan?",
+      "labelTrue": "Yes",
+      "isRequired": true,
+      "labelFalse": "No"
+     }
+    ]
+   },
+   {
+    "name": "indicators",
+    "elements": [
+     {
+      "name": "indicator_satisfaction",
+      "rows": [
+       {
+        "text": "Road safety facilities (traffic signs, crossings, barriers)",
+        "value": "road_safety_facilities"
+       },
+       {
+        "text": "Greening level",
+        "value": "greening_level"
+       },
+       {
+        "text": "Sidewalk congestion",
+        "value": "sidewalk_congestion"
+       },
+       {
+        "text": "Sky visibility",
+        "value": "sky_visibility"
+       },
+       {
+        "text": "Width of the sidewalk",
+        "value": "sidewalk_width"
+       },
+       {
+        "text": "Degree of motorization (motor traffic)",
+        "value": "motorization"
+       },
+       {
+        "text": "Occupancy of the sidewalk (parked vehicles, stalls)",
+        "value": "sidewalk_occupancy"
+       },
+       {
+        "text": "Roadside rest facilities",
+        "value": "rest_facilities"
+       },
+       {
+        "text": "Cultural landscape",
+        "value": "cultural_landscape"
+       },
+       {
+        "text": "Density of public transport stations",
+        "value": "transit_stops"
+       },
+       {
+        "text": "Architectural features along the street",
+        "value": "architectural_features"
+       },
+       {
+        "text": "Pavement material of the sidewalk",
+        "value": "pavement_material"
+       },
+       {
+        "text": "Interface transparency (open, visible shop fronts)",
+        "value": "interface_transparency"
+       },
+       {
+        "text": "Commercial abundance along the street",
+        "value": "commercial_abundance"
+       }
+      ],
+      "type": "matrix",
+      "title": "Thinking of the streets you walk along in daily life, how satisfied are you with each of the following?",
+      "columns": [
+       {
+        "text": "Very dissatisfied",
+        "value": "1"
+       },
+       {
+        "text": "Dissatisfied",
+        "value": "2"
+       },
+       {
+        "text": "Neutral",
+        "value": "3"
+       },
+       {
+        "text": "Satisfied",
+        "value": "4"
+       },
+       {
+        "text": "Very satisfied",
+        "value": "5"
+       }
+      ],
+      "isRequired": true,
+      "description": "1 = very dissatisfied, 5 = very satisfied"
+     }
+    ]
+   },
+   {
+    "name": "locations",
+    "elements": [
+     {
+      "name": "walkability",
+      "type": "imagerating",
+      "title": "How walkable is this location?",
+      "choices": [],
+      "rateMax": 5,
+      "rateMin": 1,
+      "imageCount": 1,
+      "isRequired": true,
+      "rateLabels": [
+       "1 · Low walkability",
+       "2",
+       "3",
+       "4",
+       "5 · High walkability"
+      ],
+      "trialCount": 20,
+      "description": "The four pictures show the same point, looking north, east, south and west.",
+      "mediaFolders": [
+       "wuhan"
+      ],
+      "imageSelectionMode": "huggingface_random",
+      "maxRateDescription": "High walkability",
+      "minRateDescription": "Low walkability",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": true
+     }
+    ]
+   }
+  ],
+  "title": "Walkability of Wuhan streets: indicator ratings and street-view walkability",
+  "locale": "en",
+  "spSite": {
+   "id": "site-7d4b34b427f2b7ec",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Walkability of Wuhan streets: indicator ratings and street-view walkability</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Walkability of Wuhan streets: indicator ratings and street-view walkability\",\n    \"description\": \"After Yang et al. (2025): Part 1 rates 14 street-environment indicators of daily walking on a 5-point satisfaction scale (the paper used these ratings to weight its walkability model); Part 2 rates the walkability of 20 Wuhan locations, each shown as four street-view images (0°, 90°, 180°, 270°), from 1 (low walkability) to 5 (high walkability).\",\n    \"locale\": \"en\",\n    \"imageNote\": \"Part 2 shows 20 locations, one at a time. Each image in the folder 'wuhan' is one location: a 2 × 2 grid of four Baidu street views of the same point facing north, east, south and west (top left, top right, bottom left, bottom right). Each participant gets 20 different locations drawn at random from the folder, none twice. Upload at least 20 such grid images; the page needs nothing else.\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this survey.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" },\n        { \"type\": \"boolean\", \"name\": \"lives_in_wuhan\", \"title\": \"Do you live in Wuhan?\", \"isRequired\": true, \"labelTrue\": \"Yes\", \"labelFalse\": \"No\" }\n      ] },\n      { \"name\": \"indicators\", \"elements\": [\n        { \"type\": \"matrix\", \"name\": \"indicator_satisfaction\", \"isRequired\": true,\n          \"title\": \"Thinking of the streets you walk along in daily life, how satisfied are you with each of the following?\",\n          \"description\": \"1 = very dissatisfied, 5 = very satisfied\",\n          \"rows\": [\n            {\"value\":\"road_safety_facilities\",\"text\":\"Road safety facilities (traffic signs, crossings, barriers)\"},\n            {\"value\":\"greening_level\",\"text\":\"Greening level\"},\n            {\"value\":\"sidewalk_congestion\",\"text\":\"Sidewalk congestion\"},\n            {\"value\":\"sky_visibility\",\"text\":\"Sky visibility\"},\n            {\"value\":\"sidewalk_width\",\"text\":\"Width of the sidewalk\"},\n            {\"value\":\"motorization\",\"text\":\"Degree of motorization (motor traffic)\"},\n            {\"value\":\"sidewalk_occupancy\",\"text\":\"Occupancy of the sidewalk (parked vehicles, stalls)\"},\n            {\"value\":\"rest_facilities\",\"text\":\"Roadside rest facilities\"},\n            {\"value\":\"cultural_landscape\",\"text\":\"Cultural landscape\"},\n            {\"value\":\"transit_stops\",\"text\":\"Density of public transport stations\"},\n            {\"value\":\"architectural_features\",\"text\":\"Architectural features along the street\"},\n            {\"value\":\"pavement_material\",\"text\":\"Pavement material of the sidewalk\"},\n            {\"value\":\"interface_transparency\",\"text\":\"Interface transparency (open, visible shop fronts)\"},\n            {\"value\":\"commercial_abundance\",\"text\":\"Commercial abundance along the street\"}\n          ],\n          \"columns\": [ {\"value\":\"1\",\"text\":\"Very dissatisfied\"}, {\"value\":\"2\",\"text\":\"Dissatisfied\"}, {\"value\":\"3\",\"text\":\"Neutral\"}, {\"value\":\"4\",\"text\":\"Satisfied\"}, {\"value\":\"5\",\"text\":\"Very satisfied\"} ] }\n      ] },\n      { \"name\": \"locations\", \"elements\": [\n        { \"type\": \"imagerating\", \"name\": \"walkability\", \"title\": \"How walkable is this location?\", \"isRequired\": true,\n          \"description\": \"The four pictures show the same point, looking north, east, south and west.\",\n          \"imageCount\": 1, \"trialCount\": 20, \"rateMin\": 1, \"rateMax\": 5,\n          \"rateLabels\": [\"1 · Low walkability\", \"2\", \"3\", \"4\", \"5 · High walkability\"],\n          \"minRateDescription\": \"Low walkability\", \"maxRateDescription\": \"High walkability\",\n          \"imageSelectionMode\": \"huggingface_random\", \"randomImageSelection\": true, \"excludePreviouslyUsedImages\": true, \"choices\": [], \"mediaFolders\": [\"wuhan\"] }\n      ] }\n    ]\n  }\n}\n</script>\n\n<style>\n:root{--bg:#f3f5f8;--card:#fff;--ink:#16202b;--muted:#566270;--line:#d5dce5;--accent:#0f7a6c;--warn:#a1261b}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",sans-serif}\nmain{max-width:980px;margin:0 auto;padding:14px 14px 30px}\n.narrow{max-width:720px;margin:0 auto}\nh1{font-size:1.4rem;line-height:1.3;margin:4px 0 8px}\np{margin:0 0 10px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:12px}\n.top{font:600 .85rem/1.4 system-ui,sans-serif;color:var(--muted)}\n.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 10px}\n.bar i{display:block;height:100%;background:var(--accent)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;background:#fff}\nlabel.opt input{width:20px;height:20px;flex:none;accent-color:var(--accent)}\n.q{margin-top:12px}.q>b{display:block}.q.miss>b{color:var(--warn)}\n.yn{display:flex;gap:8px}.yn label.opt{flex:1}\n.st{padding:11px 0;border-top:1px solid var(--line)}\n.st.miss .stt{color:var(--warn)}\n.stt{margin-bottom:7px}\n.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}\n.sc label{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:8px 0;cursor:pointer;font-weight:600;background:#fff}\n.sc input{position:absolute;opacity:0;pointer-events:none}\n.sc label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}\n.sc label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}\n.poles{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:3px}\n.grid{position:relative;border-radius:8px;overflow:hidden;background:#ccd}\n.grid img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}\n.grid .cross:before,.grid .cross:after{content:\"\";position:absolute;background:#fff}\n.grid .cross:before{left:50%;top:0;bottom:0;width:4px;margin-left:-2px}\n.grid .cross:after{top:50%;left:0;right:0;height:4px;margin-top:-2px}\n.dir{position:absolute;background:rgba(0,0,0,.55);color:#fff;font:600 .75rem system-ui,sans-serif;padding:1px 7px;border-radius:5px}\n.btn{appearance:none;border:0;border-radius:10px;padding:13px 24px;font:600 1rem system-ui,sans-serif;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:none;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:default}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}\n.err{color:var(--warn);min-height:1.3em;margin-top:8px}\n.note{color:var(--accent);font-size:.85rem}\nfooter{max-width:980px;margin:0 auto;padding:0 14px 24px;font-size:.78rem;color:var(--muted)}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer>Survey after Yang, X., Li, T., Cao, Y., Zheng, X., &amp; Tang, L. (2025). A novel framework integrating GeoAI and human perceptions to estimate walkability in Wuhan, China. <i>Scientific Reports</i>, 15, 25377. https://doi.org/10.1038/s41598-025-09779-1. Street images: Baidu Street View, Wuhan (© Baidu), new images, not the paper's sampling points.</footer>\n<script>\n(function () {\n  var app = document.getElementById('app');\n  var answers = {}, preview = false, busy = false, round = 0;\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  function err(m) { var e = app.querySelector('.err'); if (e) e.textContent = m || ''; }\n  function top() { window.scrollTo(0, 0); }\n  function scheme() { try { return JSON.parse(document.getElementById('sp-scheme').textContent).survey; } catch (e) { return { pages: [] }; } }\n  var MATRIX = null;\n\n  function welcome() {\n    SPSite.showing('welcome');\n    var lw = answers.lives_in_wuhan;\n    app.innerHTML = '<div class=\"narrow\"><h1>Walking in Wuhan</h1><div class=\"card\">' +\n      '<p>This survey is about the street environment you meet when walking. Part 1 asks how satisfied you are with 14 features of the streets you walk along every day. Part 2 shows 20 places in Wuhan, each as four street-view pictures, and asks how walkable each place looks.</p>' +\n      '<p>It takes about 8 minutes. No personal identity information is collected; answers are used only for research.</p>' +\n      '<div class=\"q\" data-q=\"lives_in_wuhan\"><b>Do you live in Wuhan?</b><div class=\"yn\">' +\n      '<label class=\"opt\"><input type=\"radio\" name=\"lives_in_wuhan\" value=\"true\"' + (lw === true ? ' checked' : '') + '> Yes</label>' +\n      '<label class=\"opt\"><input type=\"radio\" name=\"lives_in_wuhan\" value=\"false\"' + (lw === false ? ' checked' : '') + '> No</label></div></div>' +\n      '<label class=\"opt\" style=\"margin-top:14px\"><input type=\"checkbox\" id=\"agree\"> I agree to take part in this survey.</label>' +\n      '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>Start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div><div class=\"note\"></div></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return;\n      var r = app.querySelector('input[name=lives_in_wuhan]:checked');\n      app.querySelector('[data-q=lives_in_wuhan]').classList.toggle('miss', !r);\n      if (!document.getElementById('agree').checked) return err('Please tick the box to agree, or choose \"I do not agree\".');\n      if (!r && !preview) return err('Please say whether you live in Wuhan.');\n      busy = true; var b = this; b.disabled = true;\n      var calls = [SPSite.answer('consent', true)];\n      if (r) calls.push(SPSite.answer('lives_in_wuhan', r.value === 'true'));\n      Promise.all(calls).then(function (rs) {\n        busy = false;\n        var bad = rs.filter(function (x) { return x && x.ok === false; })[0];\n        if (bad) { b.disabled = false; return err(bad.error); }\n        answers = SPSite.getAnswers() || answers;\n        var go = function () { top(); indicators(); };\n        if (!r) { app.querySelector('.note').textContent = 'Preview: not checked'; setTimeout(go, 400); } else go();\n      });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () {\n        SPSite.showing('thanks');\n        app.innerHTML = '<div class=\"narrow\"><h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div></div>';\n        SPSite.complete({ screenedOut: true });\n      });\n    };\n  }\n\n  function indicators() {\n    var q = MATRIX, v = answers.indicator_satisfaction || {};\n    SPSite.showing('indicators');\n    app.innerHTML = '<div class=\"narrow\"><div class=\"top\">Part 1 of 2</div><div class=\"bar\"><i style=\"width:5%\"></i></div><h1>' + esc(q.title) + '</h1><p>' + esc(q.description) + '</p><div class=\"card\">' +\n      q.rows.map(function (r, i) {\n        return '<div class=\"st\" data-r=\"' + r.value + '\"><div class=\"stt\">' + (i + 1) + '. ' + esc(r.text) + '</div><div class=\"sc\" role=\"radiogroup\" aria-label=\"' + esc(r.text) + '\">' +\n          q.columns.map(function (c) { return '<label title=\"' + esc(c.text) + '\"><input type=\"radio\" name=\"' + r.value + '\" value=\"' + c.value + '\"' + (v[r.value] === c.value ? ' checked' : '') + ' aria-label=\"' + esc(c.text) + '\">' + c.value + '</label>'; }).join('') +\n          '</div><div class=\"poles\"><span>Very dissatisfied</span><span>Very satisfied</span></div></div>';\n      }).join('') + '<div class=\"row\"><button class=\"btn ghost\" id=\"back\">Back</button><button class=\"btn\" id=\"go\" data-next>Next: the 20 places</button></div><div class=\"err\"></div><div class=\"note\"></div></div></div>';\n    document.getElementById('back').onclick = function () { top(); welcome(); };\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var val = {}, all = true;\n      q.rows.forEach(function (r) {\n        var x = app.querySelector('input[name=' + r.value + ']:checked');\n        app.querySelector('[data-r=' + r.value + ']').classList.toggle('miss', !x);\n        if (x) val[r.value] = x.value; else all = false;\n      });\n      if (!all && !preview) return err('Please rate every feature marked in red.');\n      var b = this, go = function () { top(); round = firstOpen(); place(); };\n      if (!all) { app.querySelector('.note').textContent = 'Preview: not checked'; return setTimeout(go, 400); }\n      busy = true; b.disabled = true;\n      SPSite.answer('indicator_satisfaction', val).then(function (r) {\n        busy = false; if (r && r.ok === false) { b.disabled = false; return err(r.error); }\n        answers = SPSite.getAnswers() || answers; go();\n      });\n    };\n  }\n\n  function firstOpen() {\n    var a = answers.walkability, t = a && a.trials ? a.trials : [], n = SPSite.getQuestion('walkability').trialCount;\n    for (var i = 0; i < n; i++) if (!t[i] || t[i].value == null) return i;\n    return n;\n  }\n\n  function place() {\n    var q = SPSite.getQuestion('walkability'), m = q.trials[round].media[0], mine = round;\n    SPSite.showing('locations');\n    app.innerHTML = '<div class=\"top\">Part 2 of 2 · Place ' + (round + 1) + ' of ' + q.trialCount + '</div><div class=\"bar\"><i style=\"width:' + Math.round(10 + 90 * round / q.trialCount) + '%\"></i></div>' +\n      '<h1>' + esc(q.title) + '</h1><p>' + esc(q.description) + '</p>' +\n      '<div class=\"grid\"><img alt=\"Four street views of one place in Wuhan, looking north, east, south and west\" src=\"' + m.url + '\"><div class=\"cross\"></div>' +\n      '<span class=\"dir\" style=\"left:6px;top:6px\">N</span><span class=\"dir\" style=\"left:calc(50% + 6px);top:6px\">E</span><span class=\"dir\" style=\"left:6px;top:calc(50% + 6px)\">S</span><span class=\"dir\" style=\"left:calc(50% + 6px);top:calc(50% + 6px)\">W</span></div>' +\n      '<div class=\"card\" style=\"margin-top:10px\"><div class=\"sc\" role=\"radiogroup\" aria-label=\"Walkability from 1 to 5\">' +\n      [1, 2, 3, 4, 5].map(function (k) { return '<label><input type=\"radio\" name=\"walk\" value=\"' + k + '\" aria-label=\"' + k + '\">' + k + '</label>'; }).join('') +\n      '</div><div class=\"poles\"><span>1 · Low walkability</span><span>5 · High walkability</span></div>' +\n      '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>' + (round + 1 < q.trialCount ? 'Next place' : 'Finish') + '</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    var after = function () {\n      if (mine !== round) return;\n      top();\n      if (round + 1 < q.trialCount) { round += 1; place(); } else thanks(true);\n    };\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var c = app.querySelector('input[name=walk]:checked');\n      if (!c) {\n        if (!preview) return err('Please choose a number from 1 to 5.');\n        app.querySelector('.note').textContent = 'Preview: not checked';\n        return setTimeout(after, 400);\n      }\n      var b = this; busy = true; b.disabled = true;\n      SPSite.answer('walkability', Number(c.value), { trial: round }).then(function (r) {\n        busy = false; if (r && r.ok === false) { b.disabled = false; return err(r.error); }\n        after();\n      });\n    };\n  }\n\n  function thanks(submit) {\n    SPSite.showing('thanks');\n    app.innerHTML = '<div class=\"narrow\"><h1>Thank you!</h1><div class=\"card\"><p>In the original study, 120 Wuhan residents rated these indicators (road safety facilities, greening level and sidewalk congestion mattered most), and 30 more volunteers rated the walkability of 20 street-view locations each to check the model, whose predictions matched their ratings.</p>' +\n      '<p style=\"color:var(--ink)\">' + (submit ? 'Saving your answers…' : '') + '</p><div class=\"err\"></div></div></div>';\n    if (!submit) return;\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) {\n        err(r.error); var m = r.missing || [];\n        setTimeout(function () {\n          if (m.indexOf('consent') >= 0 || m.indexOf('lives_in_wuhan') >= 0) return welcome();\n          if (m.indexOf('indicator_satisfaction') >= 0) return indicators();\n          round = Math.min(firstOpen(), SPSite.getQuestion('walkability').trialCount - 1); place();\n        }, 1500);\n      }\n    });\n  }\n\n  function show(id) {\n    busy = false;\n    if (id === 'welcome') return welcome();\n    if (id === 'indicators') return indicators();\n    if (id === 'locations') { round = Math.min(firstOpen(), SPSite.getQuestion('walkability').trialCount - 1); return place(); }\n    if (id === 'thanks') return thanks(false);\n  }\n\n  SPSite.onReady(function (ctx) {\n    preview = !!((ctx && ctx.preview) || (SPSite.isPreview && SPSite.isPreview()));\n    answers = (ctx && ctx.answers) || SPSite.getAnswers() || {};\n    var s = scheme(); MATRIX = s.pages[1].elements[0];\n    SPSite.screens([\n      { id: 'welcome', title: 'Welcome, lives in Wuhan, consent' },\n      { id: 'indicators', title: 'Part 1 · Satisfaction with 14 walking-environment indicators' },\n      { id: 'locations', title: 'Part 2 · Walkability of 20 places (four views each)' },\n      { id: 'thanks', title: 'Thank you' }\n    ], show);\n    if (answers.consent !== true || answers.lives_in_wuhan == null) return welcome();\n    if (!answers.indicator_satisfaction) return indicators();\n    round = firstOpen();\n    if (round < SPSite.getQuestion('walkability').trialCount) return place();\n    thanks(true);\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Part 2 shows 20 locations, one at a time. Each image in the folder 'wuhan' is one location: a 2 × 2 grid of four Baidu street views of the same point facing north, east, south and west (top left, top right, bottom left, bottom right). Each participant gets 20 different locations drawn at random from the folder, none twice. Upload at least 20 such grid images; the page needs nothing else.",
+   "importedAt": "2026-12-21T12:04:41.158Z",
+   "mediaFolders": [
+    "wuhan"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:04:41.158Z"
+  },
+  "description": "After Yang et al. (2025): Part 1 rates 14 street-environment indicators of daily walking on a 5-point satisfaction scale (the paper used these ratings to weight its walkability model); Part 2 rates the walkability of 20 Wuhan locations, each shown as four street-view images (0°, 90°, 180°, 270°), from 1 (low walkability) to 5 (high walkability).",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_001__b394dfe7-af57-4eac-895f-b78000b340e0.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_001__b394dfe7-af57-4eac-895f-b78000b340e0.jpg",
+   "name": "wh_a_001.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_001__b394dfe7-af57-4eac-895f-b78000b340e0.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 210375,
+   "uploaded_bytes": 210375,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_002__f07ebaa3-e80e-4054-8a24-760a85546c0d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_002__f07ebaa3-e80e-4054-8a24-760a85546c0d.jpg",
+   "name": "wh_a_002.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_002__f07ebaa3-e80e-4054-8a24-760a85546c0d.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 250709,
+   "uploaded_bytes": 250709,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_003__384ced75-abbb-4a8a-b974-6380d468162d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_003__384ced75-abbb-4a8a-b974-6380d468162d.jpg",
+   "name": "wh_a_003.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_003__384ced75-abbb-4a8a-b974-6380d468162d.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 373705,
+   "uploaded_bytes": 373705,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_004__a9db8f94-feb3-42b2-a7d2-6f0267a24418.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_004__a9db8f94-feb3-42b2-a7d2-6f0267a24418.jpg",
+   "name": "wh_a_004.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_004__a9db8f94-feb3-42b2-a7d2-6f0267a24418.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 235500,
+   "uploaded_bytes": 235500,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_005__794a7d48-b154-4916-8bf1-9ba990a29190.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_005__794a7d48-b154-4916-8bf1-9ba990a29190.jpg",
+   "name": "wh_a_005.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_005__794a7d48-b154-4916-8bf1-9ba990a29190.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 256913,
+   "uploaded_bytes": 256913,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_006__c1900a74-dc00-48a2-b178-52276d88a4ca.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_006__c1900a74-dc00-48a2-b178-52276d88a4ca.jpg",
+   "name": "wh_a_006.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_006__c1900a74-dc00-48a2-b178-52276d88a4ca.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 374367,
+   "uploaded_bytes": 374367,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_008__0d369090-b0ff-4a40-9f83-394b04bd3165.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_008__0d369090-b0ff-4a40-9f83-394b04bd3165.jpg",
+   "name": "wh_a_008.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_008__0d369090-b0ff-4a40-9f83-394b04bd3165.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 208230,
+   "uploaded_bytes": 208230,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_009__39b8e65f-819a-441f-bb43-cc4393b429fc.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_009__39b8e65f-819a-441f-bb43-cc4393b429fc.jpg",
+   "name": "wh_a_009.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_009__39b8e65f-819a-441f-bb43-cc4393b429fc.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 274917,
+   "uploaded_bytes": 274917,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_010__82f186b6-c255-4518-8fdb-8ad06360297e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_010__82f186b6-c255-4518-8fdb-8ad06360297e.jpg",
+   "name": "wh_a_010.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_010__82f186b6-c255-4518-8fdb-8ad06360297e.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 190565,
+   "uploaded_bytes": 190565,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_011__c78fc584-ec64-44fc-aae8-32ba4edf02d2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_011__c78fc584-ec64-44fc-aae8-32ba4edf02d2.jpg",
+   "name": "wh_a_011.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_011__c78fc584-ec64-44fc-aae8-32ba4edf02d2.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 264810,
+   "uploaded_bytes": 264810,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_012__880e50e1-89ae-4820-8b32-ed69ffdd3f06.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_012__880e50e1-89ae-4820-8b32-ed69ffdd3f06.jpg",
+   "name": "wh_a_012.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_012__880e50e1-89ae-4820-8b32-ed69ffdd3f06.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 227963,
+   "uploaded_bytes": 227963,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_013__0c0cb497-ef17-42c0-aea3-8169b70dad35.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_013__0c0cb497-ef17-42c0-aea3-8169b70dad35.jpg",
+   "name": "wh_a_013.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_013__0c0cb497-ef17-42c0-aea3-8169b70dad35.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 295212,
+   "uploaded_bytes": 295212,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_014__336dff4e-3deb-488b-9155-1699cae31ed4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_014__336dff4e-3deb-488b-9155-1699cae31ed4.jpg",
+   "name": "wh_a_014.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_014__336dff4e-3deb-488b-9155-1699cae31ed4.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 241140,
+   "uploaded_bytes": 241140,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_015__bf50e708-d2f5-4abe-a5e1-5fc17663d30c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_015__bf50e708-d2f5-4abe-a5e1-5fc17663d30c.jpg",
+   "name": "wh_a_015.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_015__bf50e708-d2f5-4abe-a5e1-5fc17663d30c.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 278054,
+   "uploaded_bytes": 278054,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_016__1f213fca-5cb5-43a6-9ec2-604eddc798c6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_016__1f213fca-5cb5-43a6-9ec2-604eddc798c6.jpg",
+   "name": "wh_a_016.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_016__1f213fca-5cb5-43a6-9ec2-604eddc798c6.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 423666,
+   "uploaded_bytes": 423666,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_017__63993335-8558-42f5-b83a-d14909bbd979.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_017__63993335-8558-42f5-b83a-d14909bbd979.jpg",
+   "name": "wh_a_017.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_017__63993335-8558-42f5-b83a-d14909bbd979.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 228935,
+   "uploaded_bytes": 228935,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_018__fc479b2d-c977-4e43-8e4b-7428ccb38438.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_018__fc479b2d-c977-4e43-8e4b-7428ccb38438.jpg",
+   "name": "wh_a_018.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_018__fc479b2d-c977-4e43-8e4b-7428ccb38438.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 208224,
+   "uploaded_bytes": 208224,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_019__3fc8cd32-2c67-4b01-bd1a-77303a435275.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_019__3fc8cd32-2c67-4b01-bd1a-77303a435275.jpg",
+   "name": "wh_a_019.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_019__3fc8cd32-2c67-4b01-bd1a-77303a435275.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 305810,
+   "uploaded_bytes": 305810,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_020__6f972c5f-0ac3-43a9-86ca-2550c17cce3f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_020__6f972c5f-0ac3-43a9-86ca-2550c17cce3f.jpg",
+   "name": "wh_a_020.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_020__6f972c5f-0ac3-43a9-86ca-2550c17cce3f.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 212427,
+   "uploaded_bytes": 212427,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_021__2c883fac-fc7a-42d7-a87b-f0f9cd8868fa.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_021__2c883fac-fc7a-42d7-a87b-f0f9cd8868fa.jpg",
+   "name": "wh_a_021.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_021__2c883fac-fc7a-42d7-a87b-f0f9cd8868fa.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 241732,
+   "uploaded_bytes": 241732,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_a_022__17e017f3-2f01-42e0-89e6-776ac996e8ae.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_a_022__17e017f3-2f01-42e0-89e6-776ac996e8ae.jpg",
+   "name": "wh_a_022.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_a_022__17e017f3-2f01-42e0-89e6-776ac996e8ae.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 252119,
+   "uploaded_bytes": 252119,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_001__889ae706-0322-4963-bc63-22e632765ad2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_001__889ae706-0322-4963-bc63-22e632765ad2.jpg",
+   "name": "wh_b_001.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_001__889ae706-0322-4963-bc63-22e632765ad2.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 267263,
+   "uploaded_bytes": 267263,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_003__65c41144-4367-4204-a1b8-4538e433b539.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_003__65c41144-4367-4204-a1b8-4538e433b539.jpg",
+   "name": "wh_b_003.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_003__65c41144-4367-4204-a1b8-4538e433b539.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 218492,
+   "uploaded_bytes": 218492,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_004__2e50a037-cdae-4d6d-855a-0b37ea3580d6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_004__2e50a037-cdae-4d6d-855a-0b37ea3580d6.jpg",
+   "name": "wh_b_004.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_004__2e50a037-cdae-4d6d-855a-0b37ea3580d6.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 292321,
+   "uploaded_bytes": 292321,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_005__adcceee4-9d50-4bbf-b23d-2ac10d031421.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_005__adcceee4-9d50-4bbf-b23d-2ac10d031421.jpg",
+   "name": "wh_b_005.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_005__adcceee4-9d50-4bbf-b23d-2ac10d031421.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 359648,
+   "uploaded_bytes": 359648,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_006__0d9470c0-9d71-4708-b60c-4bc4624e4d7b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_006__0d9470c0-9d71-4708-b60c-4bc4624e4d7b.jpg",
+   "name": "wh_b_006.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_006__0d9470c0-9d71-4708-b60c-4bc4624e4d7b.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 340698,
+   "uploaded_bytes": 340698,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_007__d985869c-012e-449e-a783-33f959667276.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_007__d985869c-012e-449e-a783-33f959667276.jpg",
+   "name": "wh_b_007.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_007__d985869c-012e-449e-a783-33f959667276.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 315013,
+   "uploaded_bytes": 315013,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_008__1f89d96a-935c-49a6-be1f-f79b1f4d006e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_008__1f89d96a-935c-49a6-be1f-f79b1f4d006e.jpg",
+   "name": "wh_b_008.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_008__1f89d96a-935c-49a6-be1f-f79b1f4d006e.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 329015,
+   "uploaded_bytes": 329015,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_009__fb155ec3-0679-47c4-929f-5042e0cd4c8b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_009__fb155ec3-0679-47c4-929f-5042e0cd4c8b.jpg",
+   "name": "wh_b_009.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_009__fb155ec3-0679-47c4-929f-5042e0cd4c8b.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 219374,
+   "uploaded_bytes": 219374,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_010__dc6f2f36-13f9-43ed-a342-b139b05ba4b5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_010__dc6f2f36-13f9-43ed-a342-b139b05ba4b5.jpg",
+   "name": "wh_b_010.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_010__dc6f2f36-13f9-43ed-a342-b139b05ba4b5.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 202992,
+   "uploaded_bytes": 202992,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_011__49212203-3f41-4cca-a1fd-a1dd9f2a92d4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_011__49212203-3f41-4cca-a1fd-a1dd9f2a92d4.jpg",
+   "name": "wh_b_011.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_011__49212203-3f41-4cca-a1fd-a1dd9f2a92d4.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 150462,
+   "uploaded_bytes": 150462,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_012__baa598d6-1128-4880-88f5-f70282caa4e7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_012__baa598d6-1128-4880-88f5-f70282caa4e7.jpg",
+   "name": "wh_b_012.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_012__baa598d6-1128-4880-88f5-f70282caa4e7.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 219603,
+   "uploaded_bytes": 219603,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_013__c40a8d8b-4e4c-446a-afde-cecccb40b5d6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_013__c40a8d8b-4e4c-446a-afde-cecccb40b5d6.jpg",
+   "name": "wh_b_013.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_013__c40a8d8b-4e4c-446a-afde-cecccb40b5d6.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 303372,
+   "uploaded_bytes": 303372,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_014__cedba8d7-bc41-4466-aab2-b7b73a6c6740.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_014__cedba8d7-bc41-4466-aab2-b7b73a6c6740.jpg",
+   "name": "wh_b_014.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_014__cedba8d7-bc41-4466-aab2-b7b73a6c6740.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 185557,
+   "uploaded_bytes": 185557,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_015__cb0c5fea-6735-413f-afea-f8fd53954751.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_015__cb0c5fea-6735-413f-afea-f8fd53954751.jpg",
+   "name": "wh_b_015.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_015__cb0c5fea-6735-413f-afea-f8fd53954751.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 274302,
+   "uploaded_bytes": 274302,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_016__26e15ad1-b615-4f7c-b842-9b25c8b4a6a2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_016__26e15ad1-b615-4f7c-b842-9b25c8b4a6a2.jpg",
+   "name": "wh_b_016.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_016__26e15ad1-b615-4f7c-b842-9b25c8b4a6a2.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 294333,
+   "uploaded_bytes": 294333,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_017__6a3b6306-e75f-4a45-836f-d31803bb9f09.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_017__6a3b6306-e75f-4a45-836f-d31803bb9f09.jpg",
+   "name": "wh_b_017.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_017__6a3b6306-e75f-4a45-836f-d31803bb9f09.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 225601,
+   "uploaded_bytes": 225601,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_018__35357766-8ccf-41e9-b3cc-b4cbff10b604.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_018__35357766-8ccf-41e9-b3cc-b4cbff10b604.jpg",
+   "name": "wh_b_018.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_018__35357766-8ccf-41e9-b3cc-b4cbff10b604.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 207025,
+   "uploaded_bytes": 207025,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_019__46531eea-a95a-4adb-9377-18ea4a111407.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_019__46531eea-a95a-4adb-9377-18ea4a111407.jpg",
+   "name": "wh_b_019.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_019__46531eea-a95a-4adb-9377-18ea4a111407.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 312527,
+   "uploaded_bytes": 312527,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_020__376fb01f-91a0-4e3f-b23f-9f2fa74074ae.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_020__376fb01f-91a0-4e3f-b23f-9f2fa74074ae.jpg",
+   "name": "wh_b_020.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_020__376fb01f-91a0-4e3f-b23f-9f2fa74074ae.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 234943,
+   "uploaded_bytes": 234943,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_021__d0816a11-de11-48a5-84d9-457816be7a07.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_021__d0816a11-de11-48a5-84d9-457816be7a07.jpg",
+   "name": "wh_b_021.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_021__d0816a11-de11-48a5-84d9-457816be7a07.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 403815,
+   "uploaded_bytes": 403815,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-yang-walkability/wuhan/wh_b_022__8f32e932-bac4-4b01-b87e-853677c74c51.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-yang-walkability/wuhan/wh_b_022__8f32e932-bac4-4b01-b87e-853677c74c51.jpg",
+   "name": "wh_b_022.jpg",
+   "type": "image",
+   "folder": "wuhan",
+   "media_id": "templates/2025-yang-walkability/wuhan/wh_b_022__8f32e932-bac4-4b01-b87e-853677c74c51.jpg",
+   "logicalFolder": "wuhan",
+   "original_bytes": 268818,
+   "uploaded_bytes": 268818,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "A novel framework integrating GeoAI and human perceptions to estimate walkability in Wuhan, China",
+  "authors": [
+   "Yang X.",
+   "Li T.",
+   "Cao Y.",
+   "Zheng X.",
+   "Tang L."
+  ],
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "doi": "10.1038/s41598-025-09779-1",
+  "url": "https://doi.org/10.1038/s41598-025-09779-1"
+ }
+}

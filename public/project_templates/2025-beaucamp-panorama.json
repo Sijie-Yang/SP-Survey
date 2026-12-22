@@ -1,0 +1,1784 @@
+{
+ "id": "2025-beaucamp-panorama",
+ "name": "Panorama context and perceived safety (360° rotation vs single view)",
+ "description": "Faithful replication of Beaucamp, Leduc, Tourre & Servières (2025, International Journal of Geographical Information Science): does seeing the whole 360° panorama change how safe a place looks? Each participant is assigned to one of the paper's 12 playlists and rates \"Does this place look safe?\" on a continuous 1–5 slider (very unsafe – very safe): 2 reference images, then image, panorama, image, image, panorama, image. In a panorama task the view rotates once in 24 s (1 s pause at each of the 4 views to be rated), returns to the random starting view, and the participant rates the 4 views (90° apart) one by one, then can revise them. A place is never seen both as a single image and as a panorama by the same person. Familiarity with each place (1–5) and gender, age range, country of residence and education are also asked.\nStimuli: the paper's own 26 Google Street View panoramas, fetched by the panorama IDs and the compass headings in the authors' open data (figshare 10.6084/m9.figshare.25358932); views are 90° horizontal field of view.\nDifferences from the original study: (1) 6 of the 26 original panorama IDs no longer exist; they were replaced by the panorama at the same point with the closest capture date (Berlin 52.437,13.549 and 52.434,13.460, Atlanta reference image and one Nantes point use newer captures; one Madrid point 2012-06 instead of 2012-05; one Paris point 2014-08 instead of 2014-07). (2) The panorama is shown in the page's own viewer, not the Google Maps JavaScript API viewer. (3) English only (the original also offered French). (4) Items reconstructed from the paper's description and data (not verbatim): the familiarity question and the demographic answer options (taken from the categories in the released data).",
+ "author": "Beaucamp et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "street-view",
+  "panorama",
+  "safety",
+  "source:paper",
+  "concept:safety",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "setting:online",
+  "participants:public",
+  "sample:300to500",
+  "country:France"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1080/13658816.2025.2483857",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:16:40.806+00:00",
+ "updatedAt": "2026-12-21T12:16:52.163+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "start",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I have read the information above and agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "playlist",
+      "type": "radiogroup",
+      "title": "Playlist the participant was assigned to (set by the page)",
+      "choices": [
+       {
+        "text": "Playlist 1",
+        "value": "1"
+       },
+       {
+        "text": "Playlist 2",
+        "value": "2"
+       },
+       {
+        "text": "Playlist 3",
+        "value": "3"
+       },
+       {
+        "text": "Playlist 10",
+        "value": "10"
+       },
+       {
+        "text": "Playlist 11",
+        "value": "11"
+       },
+       {
+        "text": "Playlist 12",
+        "value": "12"
+       },
+       {
+        "text": "Playlist 13",
+        "value": "13"
+       },
+       {
+        "text": "Playlist 14",
+        "value": "14"
+       },
+       {
+        "text": "Playlist 15",
+        "value": "15"
+       },
+       {
+        "text": "Playlist 16",
+        "value": "16"
+       },
+       {
+        "text": "Playlist 17",
+        "value": "17"
+       },
+       {
+        "text": "Playlist 18",
+        "value": "18"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "tasks",
+    "elements": [
+     {
+      "name": "safety_reference",
+      "type": "rating",
+      "title": "Does this place look safe? (reference image)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "Continuous scale, steps of 0.1. One record per reference image.",
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Very unsafe"
+     },
+     {
+      "name": "safety_image",
+      "type": "rating",
+      "title": "Does this place look safe? (image task, no context)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "Continuous scale, steps of 0.1. One record per view; key = place_heading.",
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Very unsafe"
+     },
+     {
+      "name": "safety_panorama",
+      "type": "rating",
+      "title": "Does this place look safe? (view rated after exploring the whole panorama)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "Continuous scale, steps of 0.1. One record per view of a panorama; key = place_heading.",
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Very unsafe"
+     },
+     {
+      "name": "familiarity",
+      "type": "rating",
+      "title": "How familiar are you with this place?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "One record per task (key img:… or pano:…).",
+      "maxRateDescription": "Very familiar",
+      "minRateDescription": "Not familiar at all"
+     },
+     {
+      "name": "panorama_start",
+      "type": "custom",
+      "title": "Where the rotation of each panorama started (random) and the order its views were rated",
+      "description": "{ place, start_heading, view_order: [headings] }"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Non-binary",
+        "value": "non_binary"
+       }
+      ]
+     },
+     {
+      "name": "age_range",
+      "type": "dropdown",
+      "title": "Age range",
+      "choices": [
+       {
+        "text": "15–19",
+        "value": "15-19"
+       },
+       {
+        "text": "20–24",
+        "value": "20-24"
+       },
+       {
+        "text": "25–29",
+        "value": "25-29"
+       },
+       {
+        "text": "30–34",
+        "value": "30-34"
+       },
+       {
+        "text": "35–39",
+        "value": "35-39"
+       },
+       {
+        "text": "40–44",
+        "value": "40-44"
+       },
+       {
+        "text": "45–49",
+        "value": "45-49"
+       },
+       {
+        "text": "50–54",
+        "value": "50-54"
+       },
+       {
+        "text": "55–59",
+        "value": "55-59"
+       },
+       {
+        "text": "60–64",
+        "value": "60-64"
+       },
+       {
+        "text": "65–69",
+        "value": "65-69"
+       },
+       {
+        "text": "70 or older",
+        "value": "70+"
+       }
+      ]
+     },
+     {
+      "name": "country",
+      "type": "text",
+      "title": "Country of residence"
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "Highest level of education",
+      "choices": [
+       {
+        "text": "No degree",
+        "value": "no_degree"
+       },
+       {
+        "text": "High school",
+        "value": "high_school"
+       },
+       {
+        "text": "Bachelor's degree",
+        "value": "bachelor"
+       },
+       {
+        "text": "Master's degree",
+        "value": "master"
+       },
+       {
+        "text": "Doctorate",
+        "value": "doctorate"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "title": "Beyond the frame: does seeing the whole panorama change how safe a place looks?",
+  "locale": "en",
+  "spSite": {
+   "id": "site-b93008a5b7385b25",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Beyond the frame: panoramas vs. single images (Beaucamp et al., 2025)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Beyond the frame: does seeing the whole panorama change how safe a place looks?\",\n    \"description\": \"Faithful replication of Beaucamp, Leduc, Tourre & Servières (2025, IJGIS). Participants rate how safe places look on a continuous 1–5 scale: two reference images, four single street images and two 360° panoramas that rotate once before their four views are rated. About 10 minutes.\",\n    \"locale\": \"en\",\n    \"mediaFolders\": [\"ref\", \"pov\", \"pano\"],\n    \"imageNote\": \"Each participant is put at random into one of the paper's 12 playlists. They first rate the 2 reference images (folder ref), then 4 single street views (folder pov) and 2 panoramas (folder pano, each followed by its 4 views from folder pov), alternating image, panorama, image, image, panorama, image in a random order within the playlist. A place is never shown both as a single image and as a panorama to the same person. All 98 views and 24 panoramas are fixed files named by place and compass heading (for example L07_h248.jpg); do not rename them.\",\n    \"pages\": [\n      { \"name\": \"start\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I have read the information above and agree to take part in this study.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" },\n        { \"type\": \"radiogroup\", \"name\": \"playlist\", \"title\": \"Playlist the participant was assigned to (set by the page)\", \"isRequired\": true,\n          \"choices\": [{\"value\":\"1\",\"text\":\"Playlist 1\"},{\"value\":\"2\",\"text\":\"Playlist 2\"},{\"value\":\"3\",\"text\":\"Playlist 3\"},{\"value\":\"10\",\"text\":\"Playlist 10\"},{\"value\":\"11\",\"text\":\"Playlist 11\"},{\"value\":\"12\",\"text\":\"Playlist 12\"},{\"value\":\"13\",\"text\":\"Playlist 13\"},{\"value\":\"14\",\"text\":\"Playlist 14\"},{\"value\":\"15\",\"text\":\"Playlist 15\"},{\"value\":\"16\",\"text\":\"Playlist 16\"},{\"value\":\"17\",\"text\":\"Playlist 17\"},{\"value\":\"18\",\"text\":\"Playlist 18\"}] }\n      ] },\n      { \"name\": \"tasks\", \"elements\": [\n        { \"type\": \"rating\", \"name\": \"safety_reference\", \"title\": \"Does this place look safe? (reference image)\", \"description\": \"Continuous scale, steps of 0.1. One record per reference image.\", \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Very unsafe\", \"maxRateDescription\": \"Very safe\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"safety_image\", \"title\": \"Does this place look safe? (image task, no context)\", \"description\": \"Continuous scale, steps of 0.1. One record per view; key = place_heading.\", \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Very unsafe\", \"maxRateDescription\": \"Very safe\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"safety_panorama\", \"title\": \"Does this place look safe? (view rated after exploring the whole panorama)\", \"description\": \"Continuous scale, steps of 0.1. One record per view of a panorama; key = place_heading.\", \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Very unsafe\", \"maxRateDescription\": \"Very safe\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"familiarity\", \"title\": \"How familiar are you with this place?\", \"description\": \"One record per task (key img:… or pano:…).\", \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Not familiar at all\", \"maxRateDescription\": \"Very familiar\", \"isRequired\": true },\n        { \"type\": \"custom\", \"name\": \"panorama_start\", \"title\": \"Where the rotation of each panorama started (random) and the order its views were rated\", \"description\": \"{ place, start_heading, view_order: [headings] }\" }\n      ] },\n      { \"name\": \"about_you\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"choices\": [{\"value\":\"female\",\"text\":\"Female\"},{\"value\":\"male\",\"text\":\"Male\"},{\"value\":\"non_binary\",\"text\":\"Non-binary\"}] },\n        { \"type\": \"dropdown\", \"name\": \"age_range\", \"title\": \"Age range\", \"choices\": [{\"value\":\"15-19\",\"text\":\"15–19\"},{\"value\":\"20-24\",\"text\":\"20–24\"},{\"value\":\"25-29\",\"text\":\"25–29\"},{\"value\":\"30-34\",\"text\":\"30–34\"},{\"value\":\"35-39\",\"text\":\"35–39\"},{\"value\":\"40-44\",\"text\":\"40–44\"},{\"value\":\"45-49\",\"text\":\"45–49\"},{\"value\":\"50-54\",\"text\":\"50–54\"},{\"value\":\"55-59\",\"text\":\"55–59\"},{\"value\":\"60-64\",\"text\":\"60–64\"},{\"value\":\"65-69\",\"text\":\"65–69\"},{\"value\":\"70+\",\"text\":\"70 or older\"}] },\n        { \"type\": \"text\", \"name\": \"country\", \"title\": \"Country of residence\" },\n        { \"type\": \"radiogroup\", \"name\": \"education\", \"title\": \"Highest level of education\", \"choices\": [{\"value\":\"no_degree\",\"text\":\"No degree\"},{\"value\":\"high_school\",\"text\":\"High school\"},{\"value\":\"bachelor\",\"text\":\"Bachelor's degree\"},{\"value\":\"master\",\"text\":\"Master's degree\"},{\"value\":\"doctorate\",\"text\":\"Doctorate\"}] }\n      ] }\n    ]\n  }\n}\n</script>\n\n<style>\n  :root { --ink:#1d2430; --muted:#5d6675; --line:#d9dee6; --accent:#2f5d8a; --bg:#f4f6f9; }\n  * { box-sizing: border-box; }\n  body { margin:0; font-family: -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; color:var(--ink); background:var(--bg); }\n  #app { max-width: 980px; margin: 0 auto; padding: 18px 16px 40px; }\n  header.top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:12px; }\n  .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; flex:1; margin-left:14px; max-width:320px; }\n  .bar i { display:block; height:100%; background:var(--accent); width:0; transition:width .3s; }\n  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; }\n  h1 { font-size:22px; margin:0 0 12px; } h2 { font-size:18px; margin:0 0 10px; }\n  p, li { line-height:1.55; }\n  .viewer { position:relative; width:100%; aspect-ratio: 5 / 3; background:#111; border-radius:6px; overflow:hidden; }\n  .viewer img, .viewer canvas { width:100%; height:100%; display:block; object-fit:cover; }\n  .q { font-size:17px; font-weight:600; margin:18px 0 6px; text-align:center; }\n  .scale { max-width:640px; margin:0 auto; }\n  .scale input[type=range] { width:100%; accent-color: var(--accent); }\n  .scale input[type=range]:not([data-touched]) { opacity:.55; accent-color:#c9ced6; }\n  .scale input[type=range]:not([data-touched])::-webkit-slider-thumb { visibility:hidden; }\n  .scale input[type=range]:not([data-touched])::-moz-range-thumb { visibility:hidden; }\n  .ticks { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); padding:0 2px; }\n  .val { text-align:center; font-size:13px; color:var(--muted); min-height:18px; }\n  .fam { margin:16px auto 0; max-width:640px; text-align:center; }\n  .fam .row { display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-top:6px; }\n  .fam label { display:flex; flex-direction:column; align-items:center; font-size:12px; color:var(--muted); min-width:52px; cursor:pointer; }\n  .fam .ends { display:flex; justify-content:space-between; max-width:330px; margin:2px auto 0; font-size:12px; color:var(--muted); }\n  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:20px; gap:10px; }\n  button { font:inherit; border-radius:6px; padding:10px 20px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }\n  button.ghost { background:#fff; color:var(--accent); }\n  button:disabled { opacity:.4; cursor:not-allowed; }\n  .note { font-size:13px; color:#8a5a00; min-height:18px; }\n  .err { color:#b3261e; font-size:13px; min-height:18px; }\n  .grid4 { display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }\n  .grid4 .cell { border:1px solid var(--line); border-radius:8px; padding:8px; }\n  .grid4 img { width:100%; aspect-ratio:5/3; object-fit:cover; border-radius:4px; display:block; }\n  .grid4 .q { font-size:14px; margin:8px 0 2px; }\n  .field { margin:14px 0; } .field > div:first-child { font-weight:600; margin-bottom:6px; }\n  .opts label { display:block; padding:4px 0; }\n  select, input[type=text] { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; min-width:240px; max-width:100%; }\n  footer { font-size:12px; color:var(--muted); margin-top:18px; line-height:1.5; }\n  .pill { display:inline-block; font-size:12px; background:#e8eef5; color:var(--accent); border-radius:10px; padding:2px 8px; margin-left:6px; }\n  @media (max-width:600px) { .grid4 { grid-template-columns: 1fr; } .card { padding:14px; } }\n</style>\n</head>\n<body>\n<div id=\"app\" role=\"main\"></div>\n<script>\n(function () {\n  'use strict';\n  var PLAYLISTS = [{\"id\": 1, \"images\": [\"L07_h248\", \"L08_h243\", \"L10_h090\", \"L11_h352\"], \"panoramas\": [\"L06\", \"L09\"]}, {\"id\": 2, \"images\": [\"L06_h165\", \"L09_h170\", \"L10_h000\", \"L11_h172\"], \"panoramas\": [\"L07\", \"L08\"]}, {\"id\": 3, \"images\": [\"L06_h075\", \"L07_h158\", \"L08_h063\", \"L09_h350\"], \"panoramas\": [\"L10\", \"L11\"]}, {\"id\": 10, \"images\": [\"L01_h142\", \"L02_h162\", \"L03_h266\", \"L05_h152\"], \"panoramas\": [\"L16\", \"L17\"]}, {\"id\": 11, \"images\": [\"L01_h322\", \"L03_h086\", \"L16_h347\", \"L17_h223\"], \"panoramas\": [\"L02\", \"L05\"]}, {\"id\": 12, \"images\": [\"L02_h342\", \"L05_h332\", \"L16_h167\", \"L17_h043\"], \"panoramas\": [\"L01\", \"L03\"]}, {\"id\": 13, \"images\": [\"L14_h128\", \"L15_h098\", \"L18_h103\", \"L19_h188\"], \"panoramas\": [\"L12\", \"L13\"]}, {\"id\": 14, \"images\": [\"L12_h210\", \"L13_h035\", \"L18_h283\", \"L19_h008\"], \"panoramas\": [\"L14\", \"L15\"]}, {\"id\": 15, \"images\": [\"L12_h030\", \"L13_h215\", \"L14_h308\", \"L15_h278\"], \"panoramas\": [\"L18\", \"L19\"]}, {\"id\": 16, \"images\": [\"L20_h152\", \"L21_h058\", \"L22_h344\", \"L23_h011\"], \"panoramas\": [\"L24\", \"L25\"]}, {\"id\": 17, \"images\": [\"L21_h238\", \"L22_h164\", \"L24_h325\", \"L25_h305\"], \"panoramas\": [\"L20\", \"L23\"]}, {\"id\": 18, \"images\": [\"L20_h332\", \"L23_h191\", \"L24_h145\", \"L25_h125\"], \"panoramas\": [\"L21\", \"L22\"]}];\n  var POV_HEADINGS = {\"L01\": [52, 142, 232, 322], \"L02\": [72, 162, 252, 342], \"L03\": [86, 176, 266, 356], \"L05\": [62, 152, 242, 332], \"L06\": [75, 165, 255, 345], \"L07\": [68, 158, 248, 338], \"L08\": [63, 153, 243, 333], \"L09\": [80, 170, 260, 350], \"L10\": [0, 90, 180, 270], \"L11\": [82, 172, 262, 352], \"L12\": [30, 120, 210, 300], \"L13\": [35, 125, 215, 305], \"L14\": [38, 128, 218, 308], \"L15\": [8, 98, 188, 278], \"L16\": [77, 167, 257, 347], \"L17\": [43, 133, 223, 313], \"L18\": [13, 103, 193, 283], \"L19\": [8, 98, 188, 278], \"L20\": [62, 152, 242, 332], \"L21\": [58, 148, 238, 328], \"L22\": [74, 164, 254, 344], \"L23\": [11, 101, 191, 281], \"L24\": [55, 145, 235, 325], \"L25\": [35, 125, 215, 305]};\n  var CAMERA = {\"L01\": 141.92, \"L02\": 73.86, \"L03\": 270.47, \"L05\": 150.24, \"L06\": 55.15, \"L07\": 151.89, \"L08\": 246.0, \"L09\": 164.77, \"L10\": 172.25, \"L11\": 174.8, \"L12\": 205.51, \"L13\": 35.23, \"L14\": 125.04, \"L15\": 91.4, \"L16\": 347.3, \"L17\": 228.06, \"L18\": 93.85, \"L19\": 190.68, \"L20\": 153.41, \"L21\": 57.69, \"L22\": 300.77, \"L23\": 15.43, \"L24\": 325.02, \"L25\": 121.15};\n  var REFS = ['ref_a_h224.jpg', 'ref_b_h346.jpg'];\n  var app = document.getElementById('app');\n  var PREVIEW = false, media = { ref: {}, pov: {}, pano: {} }, plan = null, state = { step: 0, sub: 0 }, answers = {};\n  var rotTimer = null;\n\n  function esc(s) { return String(s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  function url(folder, name) { var m = media[folder][name]; return m ? m.url : ''; }\n  function rec(name) { var a = answers[name]; return (a && a.trials) ? a.trials : []; }\n  function got(name, key) { var t = rec(name); for (var i = 0; i < t.length; i += 1) if (t[i].key === key && t[i].value != null) return Number(t[i].value); return null; }\n  function save() { try { localStorage.setItem('beaucamp2025', JSON.stringify({ plan: plan, state: state })); } catch (e) {} }\n\n  function makePlan() {\n    var pl = SPSite.shuffle(PLAYLISTS)[0];\n    var imgs = SPSite.shuffle(pl.images), panos = SPSite.shuffle(pl.panoramas);\n    // Paper's order: 2 reference images, then image, panorama, image, image, panorama, image.\n    var tasks = [{ kind: 'ref', file: REFS[0] }, { kind: 'ref', file: REFS[1] }];\n    var pattern = ['I', 'P', 'I', 'I', 'P', 'I'], ii = 0, pi = 0;\n    pattern.forEach(function (k) {\n      if (k === 'I') tasks.push({ kind: 'img', key: imgs[ii++] });\n      else { var loc = panos[pi++]; var hs = POV_HEADINGS[loc]; var s = Math.floor(Math.random() * 4); tasks.push({ kind: 'pano', loc: loc, order: [0, 1, 2, 3].map(function (i) { return hs[(s + i) % 4]; }) }); }\n    });\n    return { playlist: String(pl.id), tasks: tasks };\n  }\n\n  // Flat list of screens a participant meets.\n  function steps() {\n    var s = [{ id: 'consent' }, { id: 'intro' }];\n    plan.tasks.forEach(function (t, i) {\n      if (t.kind === 'pano') { s.push({ id: 'pano_rotate', task: i }); s.push({ id: 'pano_rate', task: i }); s.push({ id: 'pano_review', task: i }); }\n      else s.push({ id: t.kind === 'ref' ? 'reference' : 'image', task: i });\n    });\n    s.push({ id: 'about' });\n    return s;\n  }\n  function taskDone(t) {\n    if (t.kind === 'ref') return got('safety_reference', t.file.replace('.jpg', '')) != null && got('familiarity', 'ref:' + t.file.replace('.jpg', '')) != null;\n    if (t.kind === 'img') return got('safety_image', t.key) != null && got('familiarity', 'img:' + t.key) != null;\n    return t.order.every(function (h) { return got('safety_panorama', povKey(t.loc, h)) != null; }) && got('familiarity', 'pano:' + t.loc) != null;\n  }\n  function povKey(loc, h) { return loc + '_h' + ('00' + h).slice(-3); }\n  function firstOpen() {\n    var s = steps();\n    if (answers.consent !== true) return 0;\n    for (var i = 2; i < s.length; i += 1) {\n      if (s[i].task == null) return i;\n      var t = plan.tasks[s[i].task];\n      if (!taskDone(t)) { return s[i].id === 'pano_review' || s[i].id === 'pano_rate' ? s.findIndex(function (x) { return x.task === s[i].task; }) : i; }\n    }\n    return s.length - 1;\n  }\n\n  function progress() { var s = steps(); return Math.round(100 * state.step / (s.length - 1)); }\n  function frame(inner, label) {\n    return '<header class=\"top\"><span>' + esc(label || 'Urban perception study') + '</span><div class=\"bar\"><i style=\"width:' + progress() + '%\"></i></div></header>' +\n      '<div class=\"card\">' + inner + '</div>' +\n      '<footer>Replication of: Beaucamp, B., Leduc, T., Tourre, V., & Servières, M. (2025). Beyond the frame: Evaluating panoramic vs. perspective images for assessing place perception. <i>International Journal of Geographical Information Science</i>. https://doi.org/10.1080/13658816.2025.2483857 · Panoramas and views: Google Street View (© Google), panorama IDs and headings from the authors\\' open data (figshare 10.6084/m9.figshare.25358932).</footer>';\n  }\n  function go(i) { stopRotation(); state.step = i; save(); draw(); window.scrollTo(0, 0); }\n  function next() { state.sub = 0; go(state.step + 1); }\n\n  function scaleHtml(id, value) {\n    var has = value != null;\n    return '<div class=\"scale\"><input type=\"range\" id=\"' + id + '\" min=\"1\" max=\"5\" step=\"0.1\" value=\"' + (has ? value : 3) + '\"' + (has ? ' data-touched=\"1\"' : '') + ' aria-label=\"Does this place look safe? 1 very unsafe, 5 very safe\">' +\n      '<div class=\"ticks\"><span>1<br>Very unsafe</span><span>2</span><span>3</span><span>4</span><span>5<br>Very safe</span></div>' +\n      '<div class=\"val\" id=\"' + id + '_v\">' + (has ? 'Your rating: ' + Number(value).toFixed(1) : 'Move the slider to give your rating') + '</div></div>';\n  }\n  function famHtml(name, value) {\n    var r = '';\n    for (var v = 1; v <= 5; v += 1) r += '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + v + '\"' + (Number(value) === v ? ' checked' : '') + '>' + v + '</label>';\n    return '<div class=\"fam\"><div>How familiar are you with this place?</div><div class=\"row\">' + r + '</div><div class=\"ends\"><span>Not familiar at all</span><span>Very familiar</span></div></div>';\n  }\n  function wireScale(id, onValue) {\n    var el = document.getElementById(id);\n    el.addEventListener('input', function () { el.setAttribute('data-touched', '1'); document.getElementById(id + '_v').textContent = 'Your rating: ' + Number(el.value).toFixed(1); onValue(Math.round(Number(el.value) * 10) / 10); });\n  }\n  function send(name, value, opts, errEl) {\n    return SPSite.answer(name, value, opts).then(function (r) { if (r && r.ok === false && errEl) errEl.textContent = r.error || 'Could not save this answer.'; return r; });\n  }\n\n  function drawConsent() {\n    SPSite.showing('consent');\n    app.innerHTML = frame('<h1>Urban perception study</h1>' +\n      '<p>This study is about how safe urban places look from the point of view of a pedestrian. You will rate a series of street images and 360° panoramas, then answer a short questionnaire. It takes about 10 minutes.</p>' +\n      '<p>Participation is voluntary and anonymous: we do not ask for your name or contact details, and your answers are stored for research only. You may stop at any time by closing this page.</p>' +\n      '<div class=\"field opts\"><label><input type=\"radio\" name=\"consent\" value=\"yes\"' + (answers.consent === true ? ' checked' : '') + '> I have read the information above and agree to take part in this study.</label>' +\n      '<label><input type=\"radio\" name=\"consent\" value=\"no\"> I do not agree</label></div>' +\n      '<div class=\"err\" id=\"err\"></div><div class=\"nav\"><span></span><button data-next id=\"nx\" disabled>Continue</button></div>');\n    var nx = document.getElementById('nx'), choice = null;\n    app.querySelectorAll('input[name=consent]').forEach(function (i) { i.addEventListener('change', function () { choice = i.value; nx.disabled = false; }); });\n    if (answers.consent === true) { choice = 'yes'; nx.disabled = false; }\n    if (PREVIEW) nx.disabled = false;\n    nx.addEventListener('click', function () {\n      if (choice === 'no') {\n        send('consent', false).then(function () { app.innerHTML = frame('<h2>Thank you</h2><p>You chose not to take part. You can close this page.</p>'); SPSite.complete({ screenedOut: true }); });\n        return;\n      }\n      if (choice !== 'yes' && PREVIEW) { document.getElementById('err').textContent = 'Preview: not checked'; next(); return; }\n      send('consent', true, null, document.getElementById('err')).then(function (r) {\n        if (r && r.ok === false) return;\n        return send('playlist', plan.playlist).then(function () { next(); });\n      });\n    });\n  }\n\n  function drawIntro() {\n    SPSite.showing('intro');\n    app.innerHTML = frame('<h2>Instructions</h2>' +\n      '<p><b>Answer the questions from the point of view of a pedestrian.</b></p>' +\n      '<p>You will have to give your opinion on a series of images and 360° panoramas. At the end of the experiment, you will fill out a short questionnaire.</p>' +\n      '<p>For each image, move the slider to say whether the place looks safe, from 1 (very unsafe) to 5 (very safe); any point between the numbers is fine. For a panorama, first press <b>Rotate</b>: the view turns slowly once around the place, pausing at the four views you will then rate one after the other.</p>' +\n      '<div class=\"nav\"><span></span><button data-next id=\"nx\">Start</button></div>');\n    document.getElementById('nx').addEventListener('click', next);\n  }\n\n  function drawImageTask(t, screenId) {\n    SPSite.showing(screenId);\n    var isRef = t.kind === 'ref';\n    var key = isRef ? t.file.replace('.jpg', '') : t.key;\n    var src = isRef ? url('ref', t.file) : url('pov', t.key + '.jpg');\n    var qn = isRef ? 'safety_reference' : 'safety_image';\n    var famKey = (isRef ? 'ref:' : 'img:') + key;\n    var shown = [isRef ? t.file : t.key + '.jpg'];\n    var n = plan.tasks.indexOf(t) + 1;\n    app.innerHTML = frame('<div class=\"viewer\">' + (src ? '<img src=\"' + esc(src) + '\" alt=\"Street view of an urban place\">' : '<p style=\"color:#fff;padding:20px\">This survey is not ready yet: an image is missing from the media library.</p>') + '</div>' +\n      '<div class=\"q\">Does this place look safe?</div>' + scaleHtml('s', got(qn, key)) + famHtml('fam', got('familiarity', famKey)) +\n      '<div class=\"err\" id=\"err\"></div><div class=\"nav\"><span class=\"note\" id=\"note\"></span><button data-next id=\"nx\">Next</button></div>', 'Task ' + n + ' of ' + plan.tasks.length);\n    var nx = document.getElementById('nx'), err = document.getElementById('err');\n    function ready() { return got(qn, key) != null && got('familiarity', famKey) != null; }\n    function upd() { nx.disabled = !ready() && !PREVIEW; }\n    // The platform accepts no answer while a slider on screen is untouched: keep the familiarity choice until the slider was moved.\n    var famPending = null;\n    function sendFam() { if (famPending == null) return Promise.resolve(); var v = famPending; famPending = null; return send('familiarity', v, { key: famKey, shown: shown }, err).then(upd); }\n    wireScale('s', function (v) { err.textContent = ''; send(qn, v, { key: key, shown: shown }, err).then(sendFam).then(upd); });\n    app.querySelectorAll('input[name=fam]').forEach(function (i) { i.addEventListener('change', function () { famPending = Number(i.value); if (document.getElementById('s').hasAttribute('data-touched')) sendFam(); }); });\n    upd();\n    nx.addEventListener('click', function () { if (!ready()) document.getElementById('note').textContent = 'Preview: not checked'; next(); });\n  }\n\n  // ---- panorama: rectilinear view of the equirectangular image, drawn column by column (no pixel reads needed)\n  var panoImg = null;\n  function renderView(canvas, img, heading, cam) {\n    var ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, SW = img.naturalWidth, SH = img.naturalHeight;\n    var f = W / 2, STEP = 3, SEG = 10, yaw = (heading - cam) * Math.PI / 180;\n    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);\n    for (var x0 = 0; x0 < W; x0 += STEP) {\n      var xa = x0 - W / 2, xb = xa + STEP;\n      var ua = (((yaw + Math.atan2(xa, f)) / (2 * Math.PI) + 0.5) % 1 + 1) % 1 * SW;\n      var ub = (((yaw + Math.atan2(xb, f)) / (2 * Math.PI) + 0.5) % 1 + 1) % 1 * SW;\n      var sw = ub - ua; if (sw <= 0) sw += SW; if (sw > SW / 2) continue;\n      var r = Math.sqrt(xa * xa + f * f);\n      for (var k = 0; k < SEG; k += 1) {\n        var y0 = k * H / SEG, y1 = (k + 1) * H / SEG;\n        var va = (0.5 - Math.atan2(-(y0 - H / 2), r) / Math.PI) * SH, vb = (0.5 - Math.atan2(-(y1 - H / 2), r) / Math.PI) * SH;\n        if (ua + sw <= SW) ctx.drawImage(img, ua, va, Math.max(sw, 0.5), vb - va, x0, y0, STEP + 0.6, y1 - y0 + 0.6);\n        else { var w1 = SW - ua, d1 = STEP * w1 / sw; // the column crosses the panorama's seam: draw both sides\n          if (w1 > 0.01) ctx.drawImage(img, ua, va, w1, vb - va, x0, y0, d1 + 0.6, y1 - y0 + 0.6);\n          ctx.drawImage(img, 0, va, Math.max(sw - w1, 0.5), vb - va, x0 + d1, y0, STEP - d1 + 0.6, y1 - y0 + 0.6); }\n      }\n    }\n  }\n  function stopRotation() { if (rotTimer) { cancelAnimationFrame(rotTimer); rotTimer = null; } }\n\n  function drawPanoRotate(t) {\n    SPSite.showing('pano_rotate');\n    var n = plan.tasks.indexOf(t) + 1, src = url('pano', t.loc + '.jpg');\n    app.innerHTML = frame('<div class=\"viewer\"><canvas id=\"cv\" width=\"900\" height=\"540\" aria-label=\"360° street panorama\"></canvas></div>' +\n      '<p style=\"text-align:center;margin:14px 0 0\">This is a 360° panorama. Press <b>Rotate</b> to explore the whole place. The view turns once (about 24 seconds) and pauses briefly at the four views you will rate next.</p>' +\n      '<div class=\"nav\"><button class=\"ghost\" id=\"rot\" data-pick>Rotate</button><span class=\"note\" id=\"note\"></span><button data-next id=\"nx\" disabled>Rate the views</button></div>', 'Task ' + n + ' of ' + plan.tasks.length + ' · panorama');\n    var cv = document.getElementById('cv'), nx = document.getElementById('nx'), rot = document.getElementById('rot');\n    var start = t.order[0], cam = CAMERA[t.loc], done = !!state.rotated && state.rotated[t.loc];\n    if (!src) { cv.outerHTML = '<p style=\"color:#fff;padding:20px\">This survey is not ready yet: a panorama is missing from the media library.</p>'; }\n    panoImg = new Image(); panoImg.alt = '';\n    panoImg.onload = function () { if (document.getElementById('cv')) renderView(cv, panoImg, start, cam); };\n    if (src) panoImg.src = src;\n    nx.disabled = !(done || PREVIEW);\n    if (done) { rot.removeAttribute('data-pick'); rot.textContent = 'Rotate again'; }\n    if (PREVIEW && !done) document.getElementById('note').textContent = 'Preview: rotation not required';\n    rot.addEventListener('click', function () {\n      if (!panoImg.complete) return;\n      rot.disabled = true; nx.disabled = true;\n      // 4 × (1 s pause at a view + 5 s turn of 90°) = 24 s, then back at the starting view\n      var t0 = performance.now();\n      function tick(now) {\n        if (!document.getElementById('cv')) return;\n        var s = (now - t0) / 1000, seg = Math.floor(s / 6), within = s - seg * 6, h;\n        if (s >= 24) { renderView(cv, panoImg, start, cam); rot.disabled = false; rot.removeAttribute('data-pick'); rot.textContent = 'Rotate again'; state.rotated = state.rotated || {}; state.rotated[t.loc] = true; save(); nx.disabled = false; rotTimer = null; return; }\n        h = start + seg * 90 + (within <= 1 ? 0 : (within - 1) / 5 * 90);\n        renderView(cv, panoImg, h, cam);\n        rotTimer = requestAnimationFrame(tick);\n      }\n      rotTimer = requestAnimationFrame(tick);\n    });\n    nx.addEventListener('click', function () {\n      if (!(state.rotated && state.rotated[t.loc])) document.getElementById('note').textContent = 'Preview: not checked';\n      send('panorama_start', { place: t.loc, start_heading: start, view_order: t.order }).then(function () { state.sub = 0; go(state.step + 1); });\n    });\n  }\n\n  function drawPanoRate(t) {\n    SPSite.showing('pano_rate');\n    var allRated = t.order.every(function (x) { return got('safety_panorama', povKey(t.loc, x)) != null; });\n    var j = Math.min(state.sub || 0, 3), h = t.order[j], key = povKey(t.loc, h), file = key + '.jpg', n = plan.tasks.indexOf(t) + 1;\n    app.innerHTML = frame('<div class=\"viewer\"><img src=\"' + esc(url('pov', file)) + '\" alt=\"One view of the panorama\"></div>' +\n      '<div class=\"q\">Does this place look safe? <span class=\"pill\">view ' + (j + 1) + ' of 4</span></div>' + scaleHtml('s', got('safety_panorama', key)) +\n      '<div class=\"err\" id=\"err\"></div><div class=\"nav\"><button class=\"ghost\" id=\"pv\"' + (j === 0 ? ' disabled' : '') + '>Previous view</button><span class=\"note\" id=\"note\"></span>' + (allRated ? '<button class=\"ghost\" id=\"rv\">Back to the review</button>' : '') + '<button data-next id=\"nx\">' + (j < 3 ? 'Next view' : 'Review') + '</button></div>', 'Task ' + n + ' of ' + plan.tasks.length + ' · panorama');\n    var nx = document.getElementById('nx'), err = document.getElementById('err');\n    function upd() { nx.disabled = got('safety_panorama', key) == null && !PREVIEW; }\n    wireScale('s', function (v) { send('safety_panorama', v, { key: key, shown: [file] }, err).then(upd); });\n    upd();\n    document.getElementById('pv').addEventListener('click', function () { state.sub = j - 1; save(); draw(); });\n    if (allRated) document.getElementById('rv').addEventListener('click', function () { state.sub = 0; go(state.step + 1); });\n    nx.addEventListener('click', function () {\n      if (got('safety_panorama', key) == null) document.getElementById('note').textContent = 'Preview: not checked';\n      if (j < 3) { state.sub = j + 1; save(); draw(); window.scrollTo(0, 0); } else { state.sub = 0; go(state.step + 1); }\n    });\n  }\n\n  function drawPanoReview(t) {\n    SPSite.showing('pano_review');\n    var n = plan.tasks.indexOf(t) + 1, cells = '';\n    t.order.forEach(function (h, j) {\n      var key = povKey(t.loc, h), v = got('safety_panorama', key);\n      cells += '<div class=\"cell\"><img src=\"' + esc(url('pov', key + '.jpg')) + '\" alt=\"View ' + (j + 1) + '\"><div class=\"q\">View ' + (j + 1) + ': ' + (v != null ? 'your rating ' + v.toFixed(1) : 'not rated yet') + '</div>' +\n        '<div style=\"text-align:center\"><button class=\"ghost\" data-change=\"' + j + '\">Change this rating</button></div></div>';\n    });\n    // No sliders on this screen: a rating is changed on its own view (the platform takes an answer only from a slider that was moved).\n    app.innerHTML = frame('<h2>Your ratings for this panorama</h2><p>You can go back and change any rating before moving on.</p><div class=\"grid4\">' + cells + '</div>' +\n      famHtml('fam', got('familiarity', 'pano:' + t.loc)) +\n      '<div class=\"err\" id=\"err\"></div><div class=\"nav\"><span></span><span class=\"note\" id=\"note\"></span><button data-next id=\"nx\">Next task</button></div>', 'Task ' + n + ' of ' + plan.tasks.length + ' · panorama');\n    var nx = document.getElementById('nx'), err = document.getElementById('err');\n    function ready() { return taskDone(t); }\n    function upd() { nx.disabled = !ready() && !PREVIEW; }\n    app.querySelectorAll('[data-change]').forEach(function (b) { b.addEventListener('click', function () { var j = Number(b.getAttribute('data-change')); stopRotation(); state.step = state.step - 1; state.sub = j; save(); draw(); window.scrollTo(0, 0); }); });\n    app.querySelectorAll('input[name=fam]').forEach(function (i) { i.addEventListener('change', function () { send('familiarity', Number(i.value), { key: 'pano:' + t.loc, shown: [t.loc + '.jpg'] }, err).then(upd); }); });\n    upd();\n    nx.addEventListener('click', function () { if (!ready()) document.getElementById('note').textContent = 'Preview: not checked'; next(); });\n  }\n\n  function drawAbout() {\n    SPSite.showing('about');\n    function radios(name, q) { return q.choices.map(function (c) { return '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + esc(c.value) + '\"' + (String(answers[name]) === c.value ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join(''); }\n    var g = SPSite.getQuestion('gender'), a = SPSite.getQuestion('age_range'), e = SPSite.getQuestion('education');\n    app.innerHTML = frame('<h2>A short questionnaire</h2>' +\n      '<div class=\"field\"><div>Gender</div><div class=\"opts\">' + radios('gender', g) + '</div></div>' +\n      '<div class=\"field\"><div>Age range</div><select id=\"age\"><option value=\"\">Choose…</option>' + a.choices.map(function (c) { return '<option value=\"' + esc(c.value) + '\"' + (String(answers.age_range) === c.value ? ' selected' : '') + '>' + esc(c.text) + '</option>'; }).join('') + '</select></div>' +\n      '<div class=\"field\"><div>Country of residence</div><input type=\"text\" id=\"country\" maxlength=\"80\" value=\"' + esc(answers.country || '') + '\"></div>' +\n      '<div class=\"field\"><div>Highest level of education</div><div class=\"opts\">' + radios('education', e) + '</div></div>' +\n      '<div class=\"err\" id=\"err\"></div><div class=\"nav\"><span></span><button data-next id=\"nx\">Finish</button></div>', 'Questionnaire');\n    var err = document.getElementById('err');\n    app.querySelectorAll('input[name=gender]').forEach(function (i) { i.addEventListener('change', function () { send('gender', i.value, null, err); }); });\n    app.querySelectorAll('input[name=education]').forEach(function (i) { i.addEventListener('change', function () { send('education', i.value, null, err); }); });\n    document.getElementById('age').addEventListener('change', function (ev) { send('age_range', ev.target.value || null, null, err); });\n    document.getElementById('country').addEventListener('change', function (ev) { send('country', ev.target.value.trim() || null, null, err); });\n    document.getElementById('nx').addEventListener('click', function () {\n      var c = document.getElementById('country').value.trim();\n      var p = c ? send('country', c, null, err) : Promise.resolve();\n      p.then(function () {\n        document.getElementById('nx').disabled = true; err.textContent = 'Submitting…';\n        return SPSite.complete();\n      }).then(function (r) {\n        if (r && r.ok === false) {\n          document.getElementById('nx').disabled = false;\n          err.textContent = 'Some answers are missing. Taking you back to the first unanswered task.';\n          setTimeout(function () { go(firstOpen()); }, 1200);\n        }\n      });\n    });\n  }\n\n  function draw() {\n    var s = steps(), cur = s[Math.min(state.step, s.length - 1)];\n    var t = cur.task != null ? plan.tasks[cur.task] : null;\n    if (cur.id === 'consent') return drawConsent();\n    if (cur.id === 'intro') return drawIntro();\n    if (cur.id === 'reference' || cur.id === 'image') return drawImageTask(t, cur.id);\n    if (cur.id === 'pano_rotate') return drawPanoRotate(t);\n    if (cur.id === 'pano_rate') return drawPanoRate(t);\n    if (cur.id === 'pano_review') return drawPanoReview(t);\n    return drawAbout();\n  }\n\n  function show(id) {\n    var s = steps(), idx = -1, i;\n    var open = firstOpen();\n    // the first screen of this kind whose task is not done, else the first of its kind\n    for (i = 0; i < s.length; i += 1) if (s[i].id === id && (s[i].task == null || !taskDone(plan.tasks[s[i].task]))) { idx = i; break; }\n    if (idx < 0) for (i = 0; i < s.length; i += 1) if (s[i].id === id) { idx = i; break; }\n    if (idx < 0) idx = open;\n    stopRotation(); state.step = idx; state.sub = 0; draw();\n  }\n\n  SPSite.onReady(function (ctx) {\n    PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n    answers = SPSite.getAnswers ? SPSite.getAnswers() : (ctx.answers || {});\n    ['ref', 'pov', 'pano'].forEach(function (f) { (SPSite.getMedia(f) || []).forEach(function (m) { media[f][m.name] = m; }); });\n    var saved = null; try { saved = JSON.parse(localStorage.getItem('beaucamp2025') || 'null'); } catch (e) {}\n    plan = saved && saved.plan ? saved.plan : makePlan();\n    state = saved && saved.state ? saved.state : { step: 0, sub: 0 };\n    save();\n    SPSite.screens([\n      { id: 'consent', title: 'Information and consent' },\n      { id: 'intro', title: 'Instructions' },\n      { id: 'reference', title: 'Reference images (2)' },\n      { id: 'image', title: 'Image task: rate a single view (4)' },\n      { id: 'pano_rotate', title: 'Panorama task: rotate the 360° panorama (2)' },\n      { id: 'pano_rate', title: 'Panorama task: rate its 4 views' },\n      { id: 'pano_review', title: 'Panorama task: review ratings and familiarity' },\n      { id: 'about', title: 'Questionnaire (gender, age, country, education)' }\n    ], show);\n    state.step = answers.consent === true ? Math.max(firstOpen(), 1) : 0;\n    if (answers.consent === true && state.step === 2 && !(rec('safety_reference').length)) state.step = 1;\n    draw();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant is put at random into one of the paper's 12 playlists. They first rate the 2 reference images (folder ref), then 4 single street views (folder pov) and 2 panoramas (folder pano, each followed by its 4 views from folder pov), alternating image, panorama, image, image, panorama, image in a random order within the playlist. A place is never shown both as a single image and as a panorama to the same person. All 98 views and 24 panoramas are fixed files named by place and compass heading (for example L07_h248.jpg); do not rename them.",
+   "importedAt": "2026-12-21T12:14:33.631Z",
+   "mediaFolders": [
+    "ref",
+    "pov",
+    "pano"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:14:33.631Z"
+  },
+  "description": "Faithful replication of Beaucamp, Leduc, Tourre & Servières (2025, IJGIS). Participants rate how safe places look on a continuous 1–5 scale: two reference images, four single street images and two 360° panoramas that rotate once before their four views are rated. About 10 minutes.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L01__38f24ef6-f402-4c4c-8999-08dfa79e524f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L01__38f24ef6-f402-4c4c-8999-08dfa79e524f.jpg",
+   "name": "L01.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L01__38f24ef6-f402-4c4c-8999-08dfa79e524f.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 621075,
+   "uploaded_bytes": 621075,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L02__8137677c-4c29-49a4-a57d-94637f03d38d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L02__8137677c-4c29-49a4-a57d-94637f03d38d.jpg",
+   "name": "L02.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L02__8137677c-4c29-49a4-a57d-94637f03d38d.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 437206,
+   "uploaded_bytes": 437206,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L03__c35d64fa-82eb-41c7-8cad-c3759114c9f2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L03__c35d64fa-82eb-41c7-8cad-c3759114c9f2.jpg",
+   "name": "L03.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L03__c35d64fa-82eb-41c7-8cad-c3759114c9f2.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 313020,
+   "uploaded_bytes": 313020,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L05__6ff0888a-7569-4ff2-98bf-81337dbbfbd6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L05__6ff0888a-7569-4ff2-98bf-81337dbbfbd6.jpg",
+   "name": "L05.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L05__6ff0888a-7569-4ff2-98bf-81337dbbfbd6.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 266585,
+   "uploaded_bytes": 266585,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L06__347da3fb-3d94-4abd-8416-4055e934009c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L06__347da3fb-3d94-4abd-8416-4055e934009c.jpg",
+   "name": "L06.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L06__347da3fb-3d94-4abd-8416-4055e934009c.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 213047,
+   "uploaded_bytes": 213047,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L07__54fb80c3-51f6-47e9-afed-b0933eeb6f30.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L07__54fb80c3-51f6-47e9-afed-b0933eeb6f30.jpg",
+   "name": "L07.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L07__54fb80c3-51f6-47e9-afed-b0933eeb6f30.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 323965,
+   "uploaded_bytes": 323965,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L08__3bf22968-3627-44f3-b5db-f0d88ce62747.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L08__3bf22968-3627-44f3-b5db-f0d88ce62747.jpg",
+   "name": "L08.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L08__3bf22968-3627-44f3-b5db-f0d88ce62747.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 349063,
+   "uploaded_bytes": 349063,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L09__3c6913ed-1bff-4eed-adb0-22cde6325273.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L09__3c6913ed-1bff-4eed-adb0-22cde6325273.jpg",
+   "name": "L09.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L09__3c6913ed-1bff-4eed-adb0-22cde6325273.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 450903,
+   "uploaded_bytes": 450903,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L10__b58d94da-5241-44f1-b4bd-edd93e2e4750.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L10__b58d94da-5241-44f1-b4bd-edd93e2e4750.jpg",
+   "name": "L10.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L10__b58d94da-5241-44f1-b4bd-edd93e2e4750.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 303499,
+   "uploaded_bytes": 303499,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L11__f56d157e-26c2-44a2-ad0f-6d0dac790735.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L11__f56d157e-26c2-44a2-ad0f-6d0dac790735.jpg",
+   "name": "L11.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L11__f56d157e-26c2-44a2-ad0f-6d0dac790735.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 538166,
+   "uploaded_bytes": 538166,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L12__556e5012-3daa-4e9b-929f-160251f2f704.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L12__556e5012-3daa-4e9b-929f-160251f2f704.jpg",
+   "name": "L12.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L12__556e5012-3daa-4e9b-929f-160251f2f704.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 313663,
+   "uploaded_bytes": 313663,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L13__2a28325b-460d-4df5-8ad7-3038ec0062bb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L13__2a28325b-460d-4df5-8ad7-3038ec0062bb.jpg",
+   "name": "L13.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L13__2a28325b-460d-4df5-8ad7-3038ec0062bb.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 342441,
+   "uploaded_bytes": 342441,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L14__1b0b8443-ec2b-499d-b953-607de5efc7bf.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L14__1b0b8443-ec2b-499d-b953-607de5efc7bf.jpg",
+   "name": "L14.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L14__1b0b8443-ec2b-499d-b953-607de5efc7bf.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 364834,
+   "uploaded_bytes": 364834,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L15__b4f050bf-5a43-4084-a911-a8a91bc8c94f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L15__b4f050bf-5a43-4084-a911-a8a91bc8c94f.jpg",
+   "name": "L15.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L15__b4f050bf-5a43-4084-a911-a8a91bc8c94f.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 303271,
+   "uploaded_bytes": 303271,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L16__e9e18733-e5b1-4414-9c40-7200d685d5fa.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L16__e9e18733-e5b1-4414-9c40-7200d685d5fa.jpg",
+   "name": "L16.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L16__e9e18733-e5b1-4414-9c40-7200d685d5fa.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 371326,
+   "uploaded_bytes": 371326,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L17__aee41b51-d793-44bf-be4c-555725320232.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L17__aee41b51-d793-44bf-be4c-555725320232.jpg",
+   "name": "L17.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L17__aee41b51-d793-44bf-be4c-555725320232.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 293875,
+   "uploaded_bytes": 293875,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L18__13c56fde-9f76-4525-988a-cfba9585a3f3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L18__13c56fde-9f76-4525-988a-cfba9585a3f3.jpg",
+   "name": "L18.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L18__13c56fde-9f76-4525-988a-cfba9585a3f3.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 250984,
+   "uploaded_bytes": 250984,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L19__c6b5a824-83f9-40c0-ab99-6823aaee88fe.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L19__c6b5a824-83f9-40c0-ab99-6823aaee88fe.jpg",
+   "name": "L19.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L19__c6b5a824-83f9-40c0-ab99-6823aaee88fe.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 234067,
+   "uploaded_bytes": 234067,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L20__daa8ab2b-9624-42ba-95bc-02db4641b6fa.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L20__daa8ab2b-9624-42ba-95bc-02db4641b6fa.jpg",
+   "name": "L20.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L20__daa8ab2b-9624-42ba-95bc-02db4641b6fa.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 342586,
+   "uploaded_bytes": 342586,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L21__3867fd4d-6e82-4cb1-a739-8a1f62285e1a.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L21__3867fd4d-6e82-4cb1-a739-8a1f62285e1a.jpg",
+   "name": "L21.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L21__3867fd4d-6e82-4cb1-a739-8a1f62285e1a.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 282432,
+   "uploaded_bytes": 282432,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L22__23459dd0-6155-4cef-9d64-f41a448fc095.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L22__23459dd0-6155-4cef-9d64-f41a448fc095.jpg",
+   "name": "L22.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L22__23459dd0-6155-4cef-9d64-f41a448fc095.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 291421,
+   "uploaded_bytes": 291421,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L23__2ff6b082-dc0a-4396-ba29-bc19ac867973.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L23__2ff6b082-dc0a-4396-ba29-bc19ac867973.jpg",
+   "name": "L23.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L23__2ff6b082-dc0a-4396-ba29-bc19ac867973.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 263478,
+   "uploaded_bytes": 263478,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L24__9bec2af5-fa47-4427-9b18-2e5a87f1d112.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L24__9bec2af5-fa47-4427-9b18-2e5a87f1d112.jpg",
+   "name": "L24.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L24__9bec2af5-fa47-4427-9b18-2e5a87f1d112.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 349995,
+   "uploaded_bytes": 349995,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pano/L25__bdac6f20-1d2a-4443-8a5c-71a77cb9955a.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pano/L25__bdac6f20-1d2a-4443-8a5c-71a77cb9955a.jpg",
+   "name": "L25.jpg",
+   "type": "image",
+   "folder": "pano",
+   "media_id": "templates/2025-beaucamp-panorama/pano/L25__bdac6f20-1d2a-4443-8a5c-71a77cb9955a.jpg",
+   "logicalFolder": "pano",
+   "original_bytes": 377159,
+   "uploaded_bytes": 377159,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L01_h052__e4118abb-6841-413c-875a-cf3ca614190e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L01_h052__e4118abb-6841-413c-875a-cf3ca614190e.jpg",
+   "name": "L01_h052.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L01_h052__e4118abb-6841-413c-875a-cf3ca614190e.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 203265,
+   "uploaded_bytes": 203265,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L01_h142__0e9d46a0-45a2-4f5b-9fde-bfd5eae7f253.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L01_h142__0e9d46a0-45a2-4f5b-9fde-bfd5eae7f253.jpg",
+   "name": "L01_h142.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L01_h142__0e9d46a0-45a2-4f5b-9fde-bfd5eae7f253.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 200256,
+   "uploaded_bytes": 200256,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L01_h232__e29af094-8872-4285-9162-02fcea9953b1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L01_h232__e29af094-8872-4285-9162-02fcea9953b1.jpg",
+   "name": "L01_h232.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L01_h232__e29af094-8872-4285-9162-02fcea9953b1.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 165940,
+   "uploaded_bytes": 165940,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L01_h322__c81176da-6ca0-467a-958e-f52edbd1e4b4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L01_h322__c81176da-6ca0-467a-958e-f52edbd1e4b4.jpg",
+   "name": "L01_h322.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L01_h322__c81176da-6ca0-467a-958e-f52edbd1e4b4.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 210080,
+   "uploaded_bytes": 210080,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L02_h072__d4a2a474-7d99-40f4-b971-0dd4e9b0c3ad.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L02_h072__d4a2a474-7d99-40f4-b971-0dd4e9b0c3ad.jpg",
+   "name": "L02_h072.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L02_h072__d4a2a474-7d99-40f4-b971-0dd4e9b0c3ad.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 132982,
+   "uploaded_bytes": 132982,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L02_h162__7a7d3a78-5845-4e04-bf2d-9560f0ddf956.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L02_h162__7a7d3a78-5845-4e04-bf2d-9560f0ddf956.jpg",
+   "name": "L02_h162.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L02_h162__7a7d3a78-5845-4e04-bf2d-9560f0ddf956.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 196791,
+   "uploaded_bytes": 196791,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L02_h252__9ef94224-27f9-4153-8a03-5849dc69d524.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L02_h252__9ef94224-27f9-4153-8a03-5849dc69d524.jpg",
+   "name": "L02_h252.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L02_h252__9ef94224-27f9-4153-8a03-5849dc69d524.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 189590,
+   "uploaded_bytes": 189590,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L02_h342__40fe2d16-cc8d-49c5-89cb-e75ff9e95314.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L02_h342__40fe2d16-cc8d-49c5-89cb-e75ff9e95314.jpg",
+   "name": "L02_h342.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L02_h342__40fe2d16-cc8d-49c5-89cb-e75ff9e95314.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 166271,
+   "uploaded_bytes": 166271,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L03_h086__a5a08219-d7d9-4a9f-83c7-268cfc08fc91.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L03_h086__a5a08219-d7d9-4a9f-83c7-268cfc08fc91.jpg",
+   "name": "L03_h086.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L03_h086__a5a08219-d7d9-4a9f-83c7-268cfc08fc91.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 137311,
+   "uploaded_bytes": 137311,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L03_h176__08bed81d-37c1-4a63-b586-f22cdad102cc.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L03_h176__08bed81d-37c1-4a63-b586-f22cdad102cc.jpg",
+   "name": "L03_h176.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L03_h176__08bed81d-37c1-4a63-b586-f22cdad102cc.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 97630,
+   "uploaded_bytes": 97630,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L03_h266__3d05843a-464d-4b4e-9e49-a3ce50007f39.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L03_h266__3d05843a-464d-4b4e-9e49-a3ce50007f39.jpg",
+   "name": "L03_h266.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L03_h266__3d05843a-464d-4b4e-9e49-a3ce50007f39.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 102680,
+   "uploaded_bytes": 102680,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L03_h356__bc13efbf-3714-48ac-ba35-3d371218707c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L03_h356__bc13efbf-3714-48ac-ba35-3d371218707c.jpg",
+   "name": "L03_h356.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L03_h356__bc13efbf-3714-48ac-ba35-3d371218707c.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 141981,
+   "uploaded_bytes": 141981,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L05_h062__f6f9b2b0-a008-4293-9b6c-76a745aaa66e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L05_h062__f6f9b2b0-a008-4293-9b6c-76a745aaa66e.jpg",
+   "name": "L05_h062.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L05_h062__f6f9b2b0-a008-4293-9b6c-76a745aaa66e.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 137350,
+   "uploaded_bytes": 137350,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L05_h152__2f75bd33-27f0-4dcf-a633-e62105029d6c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L05_h152__2f75bd33-27f0-4dcf-a633-e62105029d6c.jpg",
+   "name": "L05_h152.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L05_h152__2f75bd33-27f0-4dcf-a633-e62105029d6c.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 99079,
+   "uploaded_bytes": 99079,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L05_h242__87f18fe3-8a34-4480-8e0e-866d59360188.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L05_h242__87f18fe3-8a34-4480-8e0e-866d59360188.jpg",
+   "name": "L05_h242.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L05_h242__87f18fe3-8a34-4480-8e0e-866d59360188.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 77334,
+   "uploaded_bytes": 77334,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L05_h332__7af6a243-784e-48f2-8c1a-f5be6904941d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L05_h332__7af6a243-784e-48f2-8c1a-f5be6904941d.jpg",
+   "name": "L05_h332.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L05_h332__7af6a243-784e-48f2-8c1a-f5be6904941d.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 99666,
+   "uploaded_bytes": 99666,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L06_h075__ea57c007-30ad-43a9-8961-b4027ae0dab6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L06_h075__ea57c007-30ad-43a9-8961-b4027ae0dab6.jpg",
+   "name": "L06_h075.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L06_h075__ea57c007-30ad-43a9-8961-b4027ae0dab6.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 80938,
+   "uploaded_bytes": 80938,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L06_h165__6102a260-dcbb-4bbd-917a-0bc484937ae6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L06_h165__6102a260-dcbb-4bbd-917a-0bc484937ae6.jpg",
+   "name": "L06_h165.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L06_h165__6102a260-dcbb-4bbd-917a-0bc484937ae6.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 97983,
+   "uploaded_bytes": 97983,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L06_h255__d70a56ba-d19d-44a7-ae5c-3087fd56b421.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L06_h255__d70a56ba-d19d-44a7-ae5c-3087fd56b421.jpg",
+   "name": "L06_h255.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L06_h255__d70a56ba-d19d-44a7-ae5c-3087fd56b421.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 109381,
+   "uploaded_bytes": 109381,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L06_h345__96a57e82-11ae-4586-a084-4e0220c72f87.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L06_h345__96a57e82-11ae-4586-a084-4e0220c72f87.jpg",
+   "name": "L06_h345.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L06_h345__96a57e82-11ae-4586-a084-4e0220c72f87.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 91773,
+   "uploaded_bytes": 91773,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L07_h068__dc7da50b-1300-4343-ac7a-00b90a40109c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L07_h068__dc7da50b-1300-4343-ac7a-00b90a40109c.jpg",
+   "name": "L07_h068.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L07_h068__dc7da50b-1300-4343-ac7a-00b90a40109c.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 124515,
+   "uploaded_bytes": 124515,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L07_h158__ace89114-68a8-47c2-859d-fa260af70724.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L07_h158__ace89114-68a8-47c2-859d-fa260af70724.jpg",
+   "name": "L07_h158.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L07_h158__ace89114-68a8-47c2-859d-fa260af70724.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 146498,
+   "uploaded_bytes": 146498,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L07_h248__4bf73178-24f8-451c-a18f-da4069e708ec.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L07_h248__4bf73178-24f8-451c-a18f-da4069e708ec.jpg",
+   "name": "L07_h248.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L07_h248__4bf73178-24f8-451c-a18f-da4069e708ec.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 151573,
+   "uploaded_bytes": 151573,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L07_h338__889d8693-2543-40df-8810-1276001cc7a8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L07_h338__889d8693-2543-40df-8810-1276001cc7a8.jpg",
+   "name": "L07_h338.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L07_h338__889d8693-2543-40df-8810-1276001cc7a8.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 135890,
+   "uploaded_bytes": 135890,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L08_h063__01d9acc0-cfa6-414b-81f7-77fdc9ed6ff5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L08_h063__01d9acc0-cfa6-414b-81f7-77fdc9ed6ff5.jpg",
+   "name": "L08_h063.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L08_h063__01d9acc0-cfa6-414b-81f7-77fdc9ed6ff5.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 114151,
+   "uploaded_bytes": 114151,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L08_h153__007e7546-41c8-4b1f-8009-e87901966d38.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L08_h153__007e7546-41c8-4b1f-8009-e87901966d38.jpg",
+   "name": "L08_h153.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L08_h153__007e7546-41c8-4b1f-8009-e87901966d38.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 121903,
+   "uploaded_bytes": 121903,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L08_h243__33aeb0cd-d236-4438-907f-29c60f747dbf.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L08_h243__33aeb0cd-d236-4438-907f-29c60f747dbf.jpg",
+   "name": "L08_h243.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L08_h243__33aeb0cd-d236-4438-907f-29c60f747dbf.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 120183,
+   "uploaded_bytes": 120183,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L08_h333__2bbcc394-0ccf-4808-9add-e2da045ec39d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L08_h333__2bbcc394-0ccf-4808-9add-e2da045ec39d.jpg",
+   "name": "L08_h333.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L08_h333__2bbcc394-0ccf-4808-9add-e2da045ec39d.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 101228,
+   "uploaded_bytes": 101228,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L09_h080__8b39eada-442b-42df-aa5c-5a2868d74b4d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L09_h080__8b39eada-442b-42df-aa5c-5a2868d74b4d.jpg",
+   "name": "L09_h080.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L09_h080__8b39eada-442b-42df-aa5c-5a2868d74b4d.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 133878,
+   "uploaded_bytes": 133878,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L09_h170__b30866a2-d30b-449a-8953-53861a39c03c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L09_h170__b30866a2-d30b-449a-8953-53861a39c03c.jpg",
+   "name": "L09_h170.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L09_h170__b30866a2-d30b-449a-8953-53861a39c03c.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 173504,
+   "uploaded_bytes": 173504,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L09_h260__7228b145-9957-482c-9d41-20e3d7e8d919.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L09_h260__7228b145-9957-482c-9d41-20e3d7e8d919.jpg",
+   "name": "L09_h260.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L09_h260__7228b145-9957-482c-9d41-20e3d7e8d919.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 126571,
+   "uploaded_bytes": 126571,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L09_h350__54768a43-fda3-40b8-95a1-7cc38575f4ea.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L09_h350__54768a43-fda3-40b8-95a1-7cc38575f4ea.jpg",
+   "name": "L09_h350.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L09_h350__54768a43-fda3-40b8-95a1-7cc38575f4ea.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 142130,
+   "uploaded_bytes": 142130,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L10_h000__972b9a41-0caf-4fe8-8c5c-f9856aaef098.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L10_h000__972b9a41-0caf-4fe8-8c5c-f9856aaef098.jpg",
+   "name": "L10_h000.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L10_h000__972b9a41-0caf-4fe8-8c5c-f9856aaef098.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 116285,
+   "uploaded_bytes": 116285,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L10_h090__bf880121-382b-4224-9b81-d83b8ef6eee2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L10_h090__bf880121-382b-4224-9b81-d83b8ef6eee2.jpg",
+   "name": "L10_h090.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L10_h090__bf880121-382b-4224-9b81-d83b8ef6eee2.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 128842,
+   "uploaded_bytes": 128842,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L10_h180__e94bbc46-be0b-4fa5-8354-31e8b201d804.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L10_h180__e94bbc46-be0b-4fa5-8354-31e8b201d804.jpg",
+   "name": "L10_h180.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L10_h180__e94bbc46-be0b-4fa5-8354-31e8b201d804.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 107827,
+   "uploaded_bytes": 107827,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L10_h270__00b2f29b-c623-455b-a29b-8aca2f0d2577.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L10_h270__00b2f29b-c623-455b-a29b-8aca2f0d2577.jpg",
+   "name": "L10_h270.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L10_h270__00b2f29b-c623-455b-a29b-8aca2f0d2577.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 89952,
+   "uploaded_bytes": 89952,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L11_h082__408f0cb4-5bb3-4447-980e-859a297bbc2f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L11_h082__408f0cb4-5bb3-4447-980e-859a297bbc2f.jpg",
+   "name": "L11_h082.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L11_h082__408f0cb4-5bb3-4447-980e-859a297bbc2f.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 190025,
+   "uploaded_bytes": 190025,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L11_h172__c70e0878-fed2-47b6-bfd3-ae223e6c3037.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L11_h172__c70e0878-fed2-47b6-bfd3-ae223e6c3037.jpg",
+   "name": "L11_h172.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L11_h172__c70e0878-fed2-47b6-bfd3-ae223e6c3037.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 155009,
+   "uploaded_bytes": 155009,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L11_h262__9423de9d-48b3-4090-98a4-1c071842d1f6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L11_h262__9423de9d-48b3-4090-98a4-1c071842d1f6.jpg",
+   "name": "L11_h262.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L11_h262__9423de9d-48b3-4090-98a4-1c071842d1f6.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 99639,
+   "uploaded_bytes": 99639,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L11_h352__5978204d-5006-4ca6-b290-00b630305362.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L11_h352__5978204d-5006-4ca6-b290-00b630305362.jpg",
+   "name": "L11_h352.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L11_h352__5978204d-5006-4ca6-b290-00b630305362.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 161713,
+   "uploaded_bytes": 161713,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L12_h030__f8a1d12f-a878-4b8b-834a-4a0c25f1d02d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L12_h030__f8a1d12f-a878-4b8b-834a-4a0c25f1d02d.jpg",
+   "name": "L12_h030.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L12_h030__f8a1d12f-a878-4b8b-834a-4a0c25f1d02d.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 116520,
+   "uploaded_bytes": 116520,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L12_h120__0b7c7c5f-0566-438d-9af5-5e1ea47438ad.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L12_h120__0b7c7c5f-0566-438d-9af5-5e1ea47438ad.jpg",
+   "name": "L12_h120.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L12_h120__0b7c7c5f-0566-438d-9af5-5e1ea47438ad.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 104654,
+   "uploaded_bytes": 104654,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L12_h210__b150bd75-dc30-46db-98fc-d9ae281f099c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L12_h210__b150bd75-dc30-46db-98fc-d9ae281f099c.jpg",
+   "name": "L12_h210.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L12_h210__b150bd75-dc30-46db-98fc-d9ae281f099c.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 88580,
+   "uploaded_bytes": 88580,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L12_h300__80522e98-cb70-4ae2-b539-1ce96a4a3c5b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L12_h300__80522e98-cb70-4ae2-b539-1ce96a4a3c5b.jpg",
+   "name": "L12_h300.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L12_h300__80522e98-cb70-4ae2-b539-1ce96a4a3c5b.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 77879,
+   "uploaded_bytes": 77879,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L13_h035__079646f3-e902-48ce-b34d-c9f844b7d5f9.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L13_h035__079646f3-e902-48ce-b34d-c9f844b7d5f9.jpg",
+   "name": "L13_h035.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L13_h035__079646f3-e902-48ce-b34d-c9f844b7d5f9.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 102479,
+   "uploaded_bytes": 102479,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L13_h125__1aed1629-7f95-4320-be75-0d703e4a019f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L13_h125__1aed1629-7f95-4320-be75-0d703e4a019f.jpg",
+   "name": "L13_h125.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L13_h125__1aed1629-7f95-4320-be75-0d703e4a019f.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 124153,
+   "uploaded_bytes": 124153,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L13_h215__b4026471-6897-494b-832c-6c60782aefe8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L13_h215__b4026471-6897-494b-832c-6c60782aefe8.jpg",
+   "name": "L13_h215.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L13_h215__b4026471-6897-494b-832c-6c60782aefe8.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 112161,
+   "uploaded_bytes": 112161,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L13_h305__c6d92e3e-8b62-4240-bd64-0a8fce5c73f1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L13_h305__c6d92e3e-8b62-4240-bd64-0a8fce5c73f1.jpg",
+   "name": "L13_h305.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L13_h305__c6d92e3e-8b62-4240-bd64-0a8fce5c73f1.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 67750,
+   "uploaded_bytes": 67750,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L14_h038__6960b6b9-0695-4189-8088-dfb93e49d97d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L14_h038__6960b6b9-0695-4189-8088-dfb93e49d97d.jpg",
+   "name": "L14_h038.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L14_h038__6960b6b9-0695-4189-8088-dfb93e49d97d.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 138653,
+   "uploaded_bytes": 138653,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L14_h128__66a5daea-610f-4de1-851d-c4360ff4bc31.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L14_h128__66a5daea-610f-4de1-851d-c4360ff4bc31.jpg",
+   "name": "L14_h128.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L14_h128__66a5daea-610f-4de1-851d-c4360ff4bc31.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 137300,
+   "uploaded_bytes": 137300,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L14_h218__1325d67b-eae9-4c6b-8ea7-3d7896dfe5e8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L14_h218__1325d67b-eae9-4c6b-8ea7-3d7896dfe5e8.jpg",
+   "name": "L14_h218.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L14_h218__1325d67b-eae9-4c6b-8ea7-3d7896dfe5e8.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 89106,
+   "uploaded_bytes": 89106,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L14_h308__aff00d82-3653-4cbd-9864-e5696144e6fd.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L14_h308__aff00d82-3653-4cbd-9864-e5696144e6fd.jpg",
+   "name": "L14_h308.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L14_h308__aff00d82-3653-4cbd-9864-e5696144e6fd.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 141063,
+   "uploaded_bytes": 141063,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L15_h008__47913406-a83e-4910-87d5-03b30d59672f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L15_h008__47913406-a83e-4910-87d5-03b30d59672f.jpg",
+   "name": "L15_h008.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L15_h008__47913406-a83e-4910-87d5-03b30d59672f.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 106361,
+   "uploaded_bytes": 106361,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L15_h098__8bdd9e3e-ad60-44eb-a372-2e283c9f6ae3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L15_h098__8bdd9e3e-ad60-44eb-a372-2e283c9f6ae3.jpg",
+   "name": "L15_h098.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L15_h098__8bdd9e3e-ad60-44eb-a372-2e283c9f6ae3.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 112931,
+   "uploaded_bytes": 112931,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L15_h188__12b40627-5a95-4338-8382-7cd5accffd77.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L15_h188__12b40627-5a95-4338-8382-7cd5accffd77.jpg",
+   "name": "L15_h188.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L15_h188__12b40627-5a95-4338-8382-7cd5accffd77.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 84088,
+   "uploaded_bytes": 84088,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L15_h278__92f50700-a19b-4813-8ece-668749f5bbf2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L15_h278__92f50700-a19b-4813-8ece-668749f5bbf2.jpg",
+   "name": "L15_h278.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L15_h278__92f50700-a19b-4813-8ece-668749f5bbf2.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 111723,
+   "uploaded_bytes": 111723,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L16_h077__d558f62e-8abc-4c6e-8470-814b85188463.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L16_h077__d558f62e-8abc-4c6e-8470-814b85188463.jpg",
+   "name": "L16_h077.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L16_h077__d558f62e-8abc-4c6e-8470-814b85188463.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 106729,
+   "uploaded_bytes": 106729,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L16_h167__f0c23ddb-5fb3-4709-a36d-f960a7a53f72.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L16_h167__f0c23ddb-5fb3-4709-a36d-f960a7a53f72.jpg",
+   "name": "L16_h167.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L16_h167__f0c23ddb-5fb3-4709-a36d-f960a7a53f72.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 111850,
+   "uploaded_bytes": 111850,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L16_h257__71d2a610-130b-4b21-88d6-91014372de7b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L16_h257__71d2a610-130b-4b21-88d6-91014372de7b.jpg",
+   "name": "L16_h257.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L16_h257__71d2a610-130b-4b21-88d6-91014372de7b.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 102018,
+   "uploaded_bytes": 102018,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L16_h347__e393515f-3d70-46cc-a351-b7204b1685a0.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L16_h347__e393515f-3d70-46cc-a351-b7204b1685a0.jpg",
+   "name": "L16_h347.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L16_h347__e393515f-3d70-46cc-a351-b7204b1685a0.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 128899,
+   "uploaded_bytes": 128899,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L17_h043__89f0efd9-bef2-4d89-9693-79c952816598.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L17_h043__89f0efd9-bef2-4d89-9693-79c952816598.jpg",
+   "name": "L17_h043.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L17_h043__89f0efd9-bef2-4d89-9693-79c952816598.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 123353,
+   "uploaded_bytes": 123353,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L17_h133__179b7fe8-f401-4d5e-8beb-878df3784ba8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L17_h133__179b7fe8-f401-4d5e-8beb-878df3784ba8.jpg",
+   "name": "L17_h133.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L17_h133__179b7fe8-f401-4d5e-8beb-878df3784ba8.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 100619,
+   "uploaded_bytes": 100619,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L17_h223__f772dd7a-c471-4218-a153-4c495dd2a402.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L17_h223__f772dd7a-c471-4218-a153-4c495dd2a402.jpg",
+   "name": "L17_h223.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L17_h223__f772dd7a-c471-4218-a153-4c495dd2a402.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 113192,
+   "uploaded_bytes": 113192,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L17_h313__5b07ce3d-cd02-4485-b865-764b7fb5f47c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L17_h313__5b07ce3d-cd02-4485-b865-764b7fb5f47c.jpg",
+   "name": "L17_h313.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L17_h313__5b07ce3d-cd02-4485-b865-764b7fb5f47c.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 169697,
+   "uploaded_bytes": 169697,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L18_h013__d59976ca-43ef-46c7-92f7-ce30721459c3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L18_h013__d59976ca-43ef-46c7-92f7-ce30721459c3.jpg",
+   "name": "L18_h013.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L18_h013__d59976ca-43ef-46c7-92f7-ce30721459c3.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 99230,
+   "uploaded_bytes": 99230,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L18_h103__c0cdb1b3-b34a-47ba-9e86-a1ed4e95e359.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L18_h103__c0cdb1b3-b34a-47ba-9e86-a1ed4e95e359.jpg",
+   "name": "L18_h103.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L18_h103__c0cdb1b3-b34a-47ba-9e86-a1ed4e95e359.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 109586,
+   "uploaded_bytes": 109586,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L18_h193__f97b8bb2-5af0-4177-a918-ba2ddebe4094.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L18_h193__f97b8bb2-5af0-4177-a918-ba2ddebe4094.jpg",
+   "name": "L18_h193.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L18_h193__f97b8bb2-5af0-4177-a918-ba2ddebe4094.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 87296,
+   "uploaded_bytes": 87296,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L18_h283__3c3ba94b-ebc9-4dbd-91ad-9743cbeb2aae.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L18_h283__3c3ba94b-ebc9-4dbd-91ad-9743cbeb2aae.jpg",
+   "name": "L18_h283.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L18_h283__3c3ba94b-ebc9-4dbd-91ad-9743cbeb2aae.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 103933,
+   "uploaded_bytes": 103933,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L19_h008__da6f35de-7507-4b78-9dd7-b926002f7c94.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L19_h008__da6f35de-7507-4b78-9dd7-b926002f7c94.jpg",
+   "name": "L19_h008.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L19_h008__da6f35de-7507-4b78-9dd7-b926002f7c94.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 113793,
+   "uploaded_bytes": 113793,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L19_h098__b626136a-4e9b-4310-bfe3-d7ee085909f7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L19_h098__b626136a-4e9b-4310-bfe3-d7ee085909f7.jpg",
+   "name": "L19_h098.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L19_h098__b626136a-4e9b-4310-bfe3-d7ee085909f7.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 107813,
+   "uploaded_bytes": 107813,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L19_h188__7f37fcce-db26-43e4-8b18-2b5655e6cf14.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L19_h188__7f37fcce-db26-43e4-8b18-2b5655e6cf14.jpg",
+   "name": "L19_h188.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L19_h188__7f37fcce-db26-43e4-8b18-2b5655e6cf14.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 88703,
+   "uploaded_bytes": 88703,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L19_h278__761ce2e3-bd15-42b3-be0e-ebb1a47be3f1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L19_h278__761ce2e3-bd15-42b3-be0e-ebb1a47be3f1.jpg",
+   "name": "L19_h278.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L19_h278__761ce2e3-bd15-42b3-be0e-ebb1a47be3f1.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 52761,
+   "uploaded_bytes": 52761,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L20_h062__aaefeb47-8821-462d-8c3b-9a40932bc6bb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L20_h062__aaefeb47-8821-462d-8c3b-9a40932bc6bb.jpg",
+   "name": "L20_h062.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L20_h062__aaefeb47-8821-462d-8c3b-9a40932bc6bb.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 159470,
+   "uploaded_bytes": 159470,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L20_h152__bb80b224-2a75-4af9-ab21-6288b4eff136.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L20_h152__bb80b224-2a75-4af9-ab21-6288b4eff136.jpg",
+   "name": "L20_h152.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L20_h152__bb80b224-2a75-4af9-ab21-6288b4eff136.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 134004,
+   "uploaded_bytes": 134004,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L20_h242__7227b95c-25ea-4868-afcc-9429c51aceb5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L20_h242__7227b95c-25ea-4868-afcc-9429c51aceb5.jpg",
+   "name": "L20_h242.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L20_h242__7227b95c-25ea-4868-afcc-9429c51aceb5.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 124880,
+   "uploaded_bytes": 124880,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L20_h332__f0c10532-2c55-4922-8fc5-29169a9f270a.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L20_h332__f0c10532-2c55-4922-8fc5-29169a9f270a.jpg",
+   "name": "L20_h332.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L20_h332__f0c10532-2c55-4922-8fc5-29169a9f270a.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 135746,
+   "uploaded_bytes": 135746,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L21_h058__a18dcfe1-8b5c-427b-9a56-97bd0c27ecfb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L21_h058__a18dcfe1-8b5c-427b-9a56-97bd0c27ecfb.jpg",
+   "name": "L21_h058.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L21_h058__a18dcfe1-8b5c-427b-9a56-97bd0c27ecfb.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 102767,
+   "uploaded_bytes": 102767,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L21_h148__61bd61d0-2cb5-4676-b395-d826bb7ae601.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L21_h148__61bd61d0-2cb5-4676-b395-d826bb7ae601.jpg",
+   "name": "L21_h148.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L21_h148__61bd61d0-2cb5-4676-b395-d826bb7ae601.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 101150,
+   "uploaded_bytes": 101150,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L21_h238__322dc2c6-5464-4ba0-908e-dc9d2ffe29a7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L21_h238__322dc2c6-5464-4ba0-908e-dc9d2ffe29a7.jpg",
+   "name": "L21_h238.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L21_h238__322dc2c6-5464-4ba0-908e-dc9d2ffe29a7.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 96123,
+   "uploaded_bytes": 96123,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L21_h328__542bfbc3-9e72-41f6-978f-79d08d759dda.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L21_h328__542bfbc3-9e72-41f6-978f-79d08d759dda.jpg",
+   "name": "L21_h328.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L21_h328__542bfbc3-9e72-41f6-978f-79d08d759dda.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 119246,
+   "uploaded_bytes": 119246,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L22_h074__896d6944-43b2-42ed-8ad1-da9a9f248e5e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L22_h074__896d6944-43b2-42ed-8ad1-da9a9f248e5e.jpg",
+   "name": "L22_h074.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L22_h074__896d6944-43b2-42ed-8ad1-da9a9f248e5e.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 116141,
+   "uploaded_bytes": 116141,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L22_h164__a60816d9-d203-4df4-8565-b35218953138.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L22_h164__a60816d9-d203-4df4-8565-b35218953138.jpg",
+   "name": "L22_h164.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L22_h164__a60816d9-d203-4df4-8565-b35218953138.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 82467,
+   "uploaded_bytes": 82467,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L22_h254__209aae7b-981e-4686-9260-6f5a9d1754bb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L22_h254__209aae7b-981e-4686-9260-6f5a9d1754bb.jpg",
+   "name": "L22_h254.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L22_h254__209aae7b-981e-4686-9260-6f5a9d1754bb.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 95277,
+   "uploaded_bytes": 95277,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L22_h344__d92cba5c-1639-408e-adfc-365944a800ad.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L22_h344__d92cba5c-1639-408e-adfc-365944a800ad.jpg",
+   "name": "L22_h344.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L22_h344__d92cba5c-1639-408e-adfc-365944a800ad.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 116789,
+   "uploaded_bytes": 116789,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L23_h011__d0f8ccbf-9693-4e8c-a88b-08249fdcff02.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L23_h011__d0f8ccbf-9693-4e8c-a88b-08249fdcff02.jpg",
+   "name": "L23_h011.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L23_h011__d0f8ccbf-9693-4e8c-a88b-08249fdcff02.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 139984,
+   "uploaded_bytes": 139984,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L23_h101__e5ded322-50a2-4f47-8621-7970afe039a7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L23_h101__e5ded322-50a2-4f47-8621-7970afe039a7.jpg",
+   "name": "L23_h101.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L23_h101__e5ded322-50a2-4f47-8621-7970afe039a7.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 103706,
+   "uploaded_bytes": 103706,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L23_h191__2745ee6c-c53f-4b71-8887-282ccf753a3f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L23_h191__2745ee6c-c53f-4b71-8887-282ccf753a3f.jpg",
+   "name": "L23_h191.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L23_h191__2745ee6c-c53f-4b71-8887-282ccf753a3f.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 122254,
+   "uploaded_bytes": 122254,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L23_h281__3fc3af02-4c19-4400-ba1b-5fc73b3b67c5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L23_h281__3fc3af02-4c19-4400-ba1b-5fc73b3b67c5.jpg",
+   "name": "L23_h281.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L23_h281__3fc3af02-4c19-4400-ba1b-5fc73b3b67c5.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 153782,
+   "uploaded_bytes": 153782,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L24_h055__a03e7649-0890-4ce4-abe4-70e20c0a4f95.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L24_h055__a03e7649-0890-4ce4-abe4-70e20c0a4f95.jpg",
+   "name": "L24_h055.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L24_h055__a03e7649-0890-4ce4-abe4-70e20c0a4f95.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 128545,
+   "uploaded_bytes": 128545,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L24_h145__6ae6f3c1-d8af-40ce-9822-5beb7fa256c4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L24_h145__6ae6f3c1-d8af-40ce-9822-5beb7fa256c4.jpg",
+   "name": "L24_h145.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L24_h145__6ae6f3c1-d8af-40ce-9822-5beb7fa256c4.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 139944,
+   "uploaded_bytes": 139944,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L24_h235__52f12d2e-ac52-4355-8d86-9063edef2c66.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L24_h235__52f12d2e-ac52-4355-8d86-9063edef2c66.jpg",
+   "name": "L24_h235.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L24_h235__52f12d2e-ac52-4355-8d86-9063edef2c66.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 165879,
+   "uploaded_bytes": 165879,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L24_h325__a52f47bd-f3d4-41f9-8bd8-51a9e19ae385.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L24_h325__a52f47bd-f3d4-41f9-8bd8-51a9e19ae385.jpg",
+   "name": "L24_h325.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L24_h325__a52f47bd-f3d4-41f9-8bd8-51a9e19ae385.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 128917,
+   "uploaded_bytes": 128917,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L25_h035__1ee0b463-c815-4c57-85b2-86f57db4500f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L25_h035__1ee0b463-c815-4c57-85b2-86f57db4500f.jpg",
+   "name": "L25_h035.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L25_h035__1ee0b463-c815-4c57-85b2-86f57db4500f.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 169842,
+   "uploaded_bytes": 169842,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L25_h125__fd2058a0-f294-4e52-a3f2-83aa60f2a8b2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L25_h125__fd2058a0-f294-4e52-a3f2-83aa60f2a8b2.jpg",
+   "name": "L25_h125.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L25_h125__fd2058a0-f294-4e52-a3f2-83aa60f2a8b2.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 168709,
+   "uploaded_bytes": 168709,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L25_h215__46f0b9a1-d564-4343-a50c-eab843192800.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L25_h215__46f0b9a1-d564-4343-a50c-eab843192800.jpg",
+   "name": "L25_h215.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L25_h215__46f0b9a1-d564-4343-a50c-eab843192800.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 174410,
+   "uploaded_bytes": 174410,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/pov/L25_h305__bd1316c7-63d1-4ddf-8c65-9cbcb8d87e94.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/pov/L25_h305__bd1316c7-63d1-4ddf-8c65-9cbcb8d87e94.jpg",
+   "name": "L25_h305.jpg",
+   "type": "image",
+   "folder": "pov",
+   "media_id": "templates/2025-beaucamp-panorama/pov/L25_h305__bd1316c7-63d1-4ddf-8c65-9cbcb8d87e94.jpg",
+   "logicalFolder": "pov",
+   "original_bytes": 143012,
+   "uploaded_bytes": 143012,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/ref/ref_a_h224__2a834e49-6076-40c3-8e10-13459cef342d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/ref/ref_a_h224__2a834e49-6076-40c3-8e10-13459cef342d.jpg",
+   "name": "ref_a_h224.jpg",
+   "type": "image",
+   "folder": "ref",
+   "media_id": "templates/2025-beaucamp-panorama/ref/ref_a_h224__2a834e49-6076-40c3-8e10-13459cef342d.jpg",
+   "logicalFolder": "ref",
+   "original_bytes": 141114,
+   "uploaded_bytes": 141114,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-beaucamp-panorama/ref/ref_b_h346__4c3cc344-4a68-4f53-af1e-f97d623c5e72.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-beaucamp-panorama/ref/ref_b_h346__4c3cc344-4a68-4f53-af1e-f97d623c5e72.jpg",
+   "name": "ref_b_h346.jpg",
+   "type": "image",
+   "folder": "ref",
+   "media_id": "templates/2025-beaucamp-panorama/ref/ref_b_h346__4c3cc344-4a68-4f53-af1e-f97d623c5e72.jpg",
+   "logicalFolder": "ref",
+   "original_bytes": 77255,
+   "uploaded_bytes": 77255,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Beyond the frame: evaluating panoramic vs. perspective images for assessing place perception",
+  "authors": [
+   "Benjamin Beaucamp",
+   "Thomas Leduc",
+   "Vincent Tourre",
+   "Myriam Servières"
+  ],
+  "year": 2025,
+  "venue": "International Journal of Geographical Information Science",
+  "doi": "10.1080/13658816.2025.2483857",
+  "url": "https://doi.org/10.1080/13658816.2025.2483857"
+ }
+}

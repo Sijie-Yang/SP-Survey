@@ -1,0 +1,260 @@
+{
+ "id": "2017-ahmetovic-crossing",
+ "name": "Crossing Without Sight: O&M Expert Survey",
+ "description": "Replication of the expert survey in Ahmetovic, Manduchi, Coughlan & Mascetti (2017), \"Mind your crossings: Mining GIS imagery for crosswalk localization\", ACM Transactions on Accessible Computing 9(4), Article 39. Orientation and Mobility (O&M) specialists answer the paper's four questions (printed in its Appendix) on how blind travelers should choose where to cross a street: whether they should preferentially cross on marked crosswalks (U.S. or Italian version, since crossing rules differ), which of two paths they would recommend in the paper's hypothetical scenario (Fig. 14: a shorter path crossing at an unmarked intersection vs. a 70 m longer path over a marked mid-block crosswalk) with and without a crosswalk-finding app, what information a blind traveler needs at an unfamiliar crossing and whether apps such as BlindSquare give it, and what an intersection app should tell its users. Image: Fig. 14 of the article. Differences from the original study: (1) an online form instead of answers by e-mail or telephone; (2) the Question 2 recommendation is asked as a choice for each of the two cases plus an open box for the deciding factors (the paper asked it as one open question), and Question 3 is split into one box per sub-question; (3) a question on the respondent's role is added; (4) the paper's crowdsourced validation of detected zebra crossings on satellite and Street View images (PCHV web tool) is not part of this template.",
+ "author": "Ahmetovic et al.",
+ "year": "2017",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "accessibility",
+  "crosswalk",
+  "experts",
+  "source:paper",
+  "concept:accessibility",
+  "concept:safety",
+  "concept:walkability",
+  "scene:street",
+  "modality:map",
+  "task:open_ended",
+  "task:choose_from_set",
+  "participants:experts",
+  "sample:lt100",
+  "country:USA",
+  "country:Italy"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1145/3046790",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:50:34.191+00:00",
+ "updatedAt": "2026-12-22T08:59:28.045+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about",
+    "elements": [
+     {
+      "name": "role",
+      "type": "radiogroup",
+      "title": "Which describes you best?",
+      "choices": [
+       {
+        "text": "Orientation and Mobility (O&M) specialist",
+        "value": "om_specialist"
+       },
+       {
+        "text": "Other professional working with blind or visually impaired people",
+        "value": "other_professional"
+       },
+       {
+        "text": "Blind or visually impaired traveler",
+        "value": "blind_traveler"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "rules_version",
+      "type": "radiogroup",
+      "title": "Which version of the questions fits the street-crossing rules where you work?",
+      "choices": [
+       {
+        "text": "U.S. version (crosswalks exist at all intersections, marked or not)",
+        "value": "us"
+       },
+       {
+        "text": "Italian version (cross on a marked crosswalk if one is within 100 m)",
+        "value": "italy"
+       }
+      ],
+      "isRequired": true,
+      "description": "The paper worded Question 1 differently for the U.S. and Italy."
+     }
+    ]
+   },
+   {
+    "name": "q1",
+    "elements": [
+     {
+      "name": "q1_marked_crosswalks",
+      "type": "comment",
+      "title": "Do you think, based on your experience, that blind travelers should preferentially cross a street on marked crosswalks?",
+      "isRequired": true,
+      "description": "Question 1; shown with the U.S. or Italian introduction chosen in rules_version."
+     }
+    ]
+   },
+   {
+    "name": "q2",
+    "elements": [
+     {
+      "name": "q2_path_without_app",
+      "type": "radiogroup",
+      "title": "Which one of the two paths would you recommend when the traveler, during the trip, will need to figure out by himself where the crosswalk is?",
+      "choices": [
+       {
+        "text": "Path 1 (shortest, unmarked crossing at the intersection)",
+        "value": "path1"
+       },
+       {
+        "text": "Path 2 (longer, marked mid-block crosswalk)",
+        "value": "path2"
+       },
+       {
+        "text": "It depends",
+        "value": "depends"
+       }
+      ],
+      "isRequired": true,
+      "description": "Question 2, first case (scenario of Fig. 14)."
+     },
+     {
+      "name": "q2_path_with_app",
+      "type": "radiogroup",
+      "title": "Which one of the two paths would you recommend when the traveler has an app in his smartphone that helps him find out the location of the marked crosswalk?",
+      "choices": [
+       {
+        "text": "Path 1 (shortest, unmarked crossing at the intersection)",
+        "value": "path1"
+       },
+       {
+        "text": "Path 2 (longer, marked mid-block crosswalk)",
+        "value": "path2"
+       },
+       {
+        "text": "It depends",
+        "value": "depends"
+       }
+      ],
+      "isRequired": true,
+      "description": "Question 2, second case."
+     },
+     {
+      "name": "q2_factors",
+      "type": "comment",
+      "title": "Which factors would determine whether the traveler should prefer one path over the other?",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "q3",
+    "elements": [
+     {
+      "name": "q3_information_needed",
+      "type": "comment",
+      "title": "What type of information would she need to access in order to determine where to cross the street, that she would be unable to obtain by herself?",
+      "isRequired": true
+     },
+     {
+      "name": "q3_existing_apps",
+      "type": "comment",
+      "title": "In your opinion, are existing apps (e.g. Blindsquare) capable of providing this type of information?",
+      "isRequired": true
+     },
+     {
+      "name": "q3_missing_information",
+      "type": "comment",
+      "title": "What other type of information that is not currently achievable by an existing app would be useful to this blind traveler?",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "q4",
+    "elements": [
+     {
+      "name": "q4_intersection_app",
+      "type": "comment",
+      "title": "What would be the most relevant information that this app should be able to provide?",
+      "isRequired": true,
+      "description": "Question 4: advising the designer of an app that gives a person who is blind information about a specific street intersection."
+     }
+    ]
+   }
+  ],
+  "title": "Where Should a Blind Traveler Cross? An O&M Expert Survey",
+  "locale": "en",
+  "spSite": {
+   "id": "site-69ffdc5448f527ac",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Where Should a Blind Traveler Cross? An O&M Expert Survey</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Where Should a Blind Traveler Cross? An O&M Expert Survey\",\n  \"description\": \"Replication of the expert survey in Ahmetovic, Manduchi, Coughlan & Mascetti (2017), \\\"Mind your crossings: Mining GIS imagery for crosswalk localization\\\", ACM Transactions on Accessible Computing 9(4), Article 39. Orientation and Mobility (O&M) specialists answer the paper's four questions (printed in its Appendix) on how blind travelers should choose where to cross a street: whether they should preferentially cross on marked crosswalks (U.S. or Italian version, since crossing rules differ), which of two paths they would recommend in the paper's hypothetical scenario (Fig. 14: a shorter path crossing at an unmarked intersection vs. a 70 m longer path over a marked mid-block crosswalk) with and without a crosswalk-finding app, what information a blind traveler needs at an unfamiliar crossing and whether apps such as BlindSquare give it, and what an intersection app should tell its users. Image: Fig. 14 of the article. Differences from the original study: (1) an online form instead of answers by e-mail or telephone; (2) the Question 2 recommendation is asked as a choice for each of the two cases plus an open box for the deciding factors (the paper asked it as one open question), and Question 3 is split into one box per sub-question; (3) a question on the respondent's role is added; (4) the paper's crowdsourced validation of detected zebra crossings on satellite and Street View images (PCHV web tool) is not part of this template.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\n   \"scenario\"\n  ],\n  \"imageNote\": \"Folder scenario holds one file, fig14_crossing_scenario.png (Fig. 14 of the paper: the street crossing scenario of Question 2). Every participant sees it on the Question 2 screen. Keep this file name if you replace it.\",\n  \"exampleFiles\": [\n   \"fig14_crossing_scenario.png\"\n  ],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study and know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"about\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"role\",\n      \"title\": \"Which describes you best?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"om_specialist\",\n        \"text\": \"Orientation and Mobility (O&M) specialist\"\n       },\n       {\n        \"value\": \"other_professional\",\n        \"text\": \"Other professional working with blind or visually impaired people\"\n       },\n       {\n        \"value\": \"blind_traveler\",\n        \"text\": \"Blind or visually impaired traveler\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"rules_version\",\n      \"title\": \"Which version of the questions fits the street-crossing rules where you work?\",\n      \"description\": \"The paper worded Question 1 differently for the U.S. and Italy.\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"us\",\n        \"text\": \"U.S. version (crosswalks exist at all intersections, marked or not)\"\n       },\n       {\n        \"value\": \"italy\",\n        \"text\": \"Italian version (cross on a marked crosswalk if one is within 100 m)\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"q1\",\n    \"elements\": [\n     {\n      \"type\": \"comment\",\n      \"name\": \"q1_marked_crosswalks\",\n      \"title\": \"Do you think, based on your experience, that blind travelers should preferentially cross a street on marked crosswalks?\",\n      \"description\": \"Question 1; shown with the U.S. or Italian introduction chosen in rules_version.\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"q2\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"q2_path_without_app\",\n      \"title\": \"Which one of the two paths would you recommend when the traveler, during the trip, will need to figure out by himself where the crosswalk is?\",\n      \"description\": \"Question 2, first case (scenario of Fig. 14).\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"path1\",\n        \"text\": \"Path 1 (shortest, unmarked crossing at the intersection)\"\n       },\n       {\n        \"value\": \"path2\",\n        \"text\": \"Path 2 (longer, marked mid-block crosswalk)\"\n       },\n       {\n        \"value\": \"depends\",\n        \"text\": \"It depends\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"q2_path_with_app\",\n      \"title\": \"Which one of the two paths would you recommend when the traveler has an app in his smartphone that helps him find out the location of the marked crosswalk?\",\n      \"description\": \"Question 2, second case.\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"path1\",\n        \"text\": \"Path 1 (shortest, unmarked crossing at the intersection)\"\n       },\n       {\n        \"value\": \"path2\",\n        \"text\": \"Path 2 (longer, marked mid-block crosswalk)\"\n       },\n       {\n        \"value\": \"depends\",\n        \"text\": \"It depends\"\n       }\n      ]\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"q2_factors\",\n      \"title\": \"Which factors would determine whether the traveler should prefer one path over the other?\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"q3\",\n    \"elements\": [\n     {\n      \"type\": \"comment\",\n      \"name\": \"q3_information_needed\",\n      \"title\": \"What type of information would she need to access in order to determine where to cross the street, that she would be unable to obtain by herself?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"q3_existing_apps\",\n      \"title\": \"In your opinion, are existing apps (e.g. Blindsquare) capable of providing this type of information?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"q3_missing_information\",\n      \"title\": \"What other type of information that is not currently achievable by an existing app would be useful to this blind traveler?\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"q4\",\n    \"elements\": [\n     {\n      \"type\": \"comment\",\n      \"name\": \"q4_intersection_app\",\n      \"title\": \"What would be the most relevant information that this app should be able to provide?\",\n      \"description\": \"Question 4: advising the designer of an app that gives a person who is blind information about a specific street intersection.\",\n      \"isRequired\": true\n     }\n    ]\n   }\n  ]\n }\n}</script>\n\n<style>\n:root{--bg:#f4f6f9;--card:#fff;--ink:#17202b;--muted:#5b6675;--line:#d8dee7;--acc:#245b9e;--acc2:#e8f0fa;--red:#c0392b;--warn:#b3261e}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,\"Times New Roman\",serif}\n#app{max-width:760px;margin:0 auto;padding:22px 16px 40px;min-height:80vh}\n.sans,.btn,.top,label.rb,.err,.note,.tag{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\n.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\n.top span{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);background:#fff}\n.top span.on{border-color:var(--acc);color:var(--acc);font-weight:600}\n.top span.done{color:var(--acc)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}\nh1{font-size:1.55rem;line-height:1.25;margin:0 0 12px;font-weight:600}\nh2{font-size:1.15rem;margin:0 0 6px}\n.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}\np{margin:0 0 12px;color:var(--muted)}\n.lead{color:var(--ink)}\n.ask{font-style:italic;color:var(--ink);background:var(--acc2);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0 10px}\n.fig{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start;margin:10px 0 6px}\n.fig img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}\n.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}\ntextarea{width:100%;min-height:120px;font:15px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical;background:#fff}\n.q{margin-top:16px}.q>b{display:block;margin-bottom:6px}.q.miss>b{color:var(--warn)}\nlabel.rb{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;font-size:.95rem;background:#fff}\nlabel.rb input{margin-top:4px}\nlabel.rb:has(input:checked){border-color:var(--acc);background:var(--acc2)}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}\n.btn{appearance:none;border:0;border-radius:8px;padding:11px 22px;font-size:1rem;font-weight:600;cursor:pointer;background:var(--acc);color:#fff}\n.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--line)}\n.btn:disabled{opacity:.45}\n.err{color:var(--warn);min-height:1.4em;margin-top:8px;visibility:hidden;font-size:.92rem}\n.note{color:var(--muted);font-size:.85rem;min-height:1.2em}\n.credit{max-width:760px;margin:0 auto;padding:0 16px 24px;font:12px/1.5 system-ui,sans-serif;color:var(--muted)}\n@media (max-width:640px){.fig{grid-template-columns:1fr}.fig img{max-width:320px}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Ahmetovic, D., Manduchi, R., Coughlan, J. M., &amp; Mascetti, S. (2017). Mind your crossings: Mining GIS imagery for crosswalk localization. <i>ACM Transactions on Accessible Computing</i>, 9(4), Article 39. https://doi.org/10.1145/3046790 · Questions: Appendix of the article; scenario image: Fig. 14.</footer>\n<script>\n(function(){\n  var app=document.getElementById('app'),KEY='ahmetovic2017:';\n  var st={},answers={},PREVIEW=false,busy=false,FIG=null;\n  var STEPS=['about','q1','q2','q3','q4'];\n  var LABEL={about:'About you',q1:'Question 1',q2:'Question 2',q3:'Question 3',q4:'Question 4'};\n  var PATH=[['path1','Path 1 (shortest, unmarked crossing at the intersection)'],['path2','Path 2 (longer, marked mid-block crosswalk)'],['depends','It depends']];\n  var Q1INTRO={\n    us:'As you know, while many crosswalks are marked by painted lines, others crosswalks at street intersections are not. According to the Federal Highway Administration, marked crosswalks are used to “define the pedestrian path of travel across the roadway and alert drivers to the crosswalk location”.',\n    italy:'As you know, in Italy pedestrians must cross a street on a marked crosswalk, provided that one is available within 100m from the crossing position. Regardless of the crossing location, vehicles should always yield to blind pedestrians with a white cane or a guide dog.'};\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function enter(id){busy=false;SPSite.showing(id);window.scrollTo(0,0);}\n  function crumbs(cur){return '<div class=\"top\">'+STEPS.map(function(s){return '<span class=\"'+(s===cur?'on':(st.done&&st.done[s]?'done':''))+'\">'+LABEL[s]+'</span>';}).join('')+'</div>';}\n  function radios(name,opts){return opts.map(function(o){return '<label class=\"rb\"><input type=\"radio\" name=\"'+name+'\" value=\"'+o[0]+'\"'+(String(answers[name])===o[0]?' checked':'')+'> <span>'+esc(o[1])+'</span></label>';}).join('');}\n  function box(name,label){return '<div class=\"q\" data-q=\"'+name+'\"><b>'+esc(label)+'</b><textarea name=\"'+name+'\">'+esc(answers[name]||'')+'</textarea></div>';}\n  function buttons(id){var i=STEPS.indexOf(id);return '<div class=\"row\">'+(i>0?'<button class=\"btn ghost\" id=\"back\">Back</button>':'')+'<button class=\"btn\" id=\"go\" data-auto>'+(i===STEPS.length-1?'Send my answers':'Next')+'</button></div><div class=\"err\"></div><div class=\"note\"></div>';}\n  // read the fields of a screen, record them, then move on\n  function submit(id,fields){\n    document.getElementById('go').onclick=function(){if(busy)return;var b=this,calls=[],miss=false;\n      fields.forEach(function(f){var v;if(f.t==='radio'){var x=app.querySelector('input[name=\"'+f.n+'\"]:checked');v=x?x.value:null;}else v=app.querySelector('[name=\"'+f.n+'\"]').value.trim()||null;\n        var q=app.querySelector('[data-q=\"'+f.n+'\"]');if(q)q.classList.toggle('miss',v==null);if(v==null)miss=true;else calls.push(SPSite.answer(f.n,v).then(function(r){if(ok(r))answers[f.n]=v;return r;}));});\n      if(miss&&!PREVIEW)return err('Please answer every question on this page.');\n      busy=true;b.disabled=true;\n      Promise.all(calls).then(function(rs){var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){busy=false;b.disabled=false;return err(bad.error);}\n        if(miss)app.querySelector('.note').textContent='Preview: not checked';\n        st.done=st.done||{};st.done[id]=true;save();setTimeout(go,miss?500:0);});};\n    var back=document.getElementById('back');if(back)back.onclick=function(){var i=STEPS.indexOf(id);open(STEPS[i-1]);};\n  }\n  function welcome(){\n    enter('welcome');\n    app.innerHTML='<div class=\"card\"><div class=\"tag\">Survey for O&amp;M specialists</div><h1>Where should a blind traveler cross the street?</h1>'+\n      '<p class=\"lead\">We are studying how information about marked crosswalks (zebra crossings) could help people who are blind plan their routes and cross streets. Orientation and Mobility specialists help blind travelers in every part of urban navigation, so your experience is what we are asking for.</p>'+\n      '<p>There are four open questions. Please answer in as much detail as you like; it takes about 15 minutes. Answers are anonymous and used for research only.</p>'+\n      '<p class=\"lead\">I agree to take part in this study and know I can stop at any time.</p>'+\n      '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-auto>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick=function(){if(busy)return;busy=true;var b=this;b.disabled=true;SPSite.answer('consent',true).then(function(r){if(!ok(r)){busy=false;b.disabled=false;return err(r.error);}answers.consent=true;go();});};\n    document.getElementById('no').onclick=function(){if(busy)return;busy=true;SPSite.answer('consent',false).then(function(){enter('declined');app.innerHTML='<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};\n  }\n  function about(){\n    enter('about');\n    app.innerHTML=crumbs('about')+'<div class=\"card\"><h2>About you</h2>'+\n      '<div class=\"q\" data-q=\"role\"><b>Which describes you best?</b>'+radios('role',[['om_specialist','Orientation and Mobility (O&M) specialist'],['other_professional','Other professional working with blind or visually impaired people'],['blind_traveler','Blind or visually impaired traveler'],['other','Other']])+'</div>'+\n      '<div class=\"q\" data-q=\"rules_version\"><b>Which version of the questions fits the street-crossing rules where you work?</b><p class=\"sans\" style=\"font-size:.88rem\">Crossing rules differ between countries, so the first question comes in two versions, as in the original study.</p>'+radios('rules_version',[['us','U.S. version (crosswalks exist at all intersections, marked or not)'],['italy','Italian version (cross on a marked crosswalk if one is within 100 m)']])+'</div>'+buttons('about')+'</div>';\n    submit('about',[{n:'role',t:'radio'},{n:'rules_version',t:'radio'}]);\n  }\n  function q1(){\n    enter('q1');var v=answers.rules_version==='italy'?'italy':'us';\n    app.innerHTML=crumbs('q1')+'<div class=\"card\"><div class=\"tag\">Question 1 · '+(v==='italy'?'Italian':'U.S.')+' version</div><p class=\"lead\">'+esc(Q1INTRO[v])+'</p><div class=\"ask\">Do you think, based on your experience, that blind travelers should preferentially cross a street on marked crosswalks?</div>'+\n      box('q1_marked_crosswalks','Your answer')+buttons('q1')+'</div>';\n    submit('q1',[{n:'q1_marked_crosswalks'}]);\n  }\n  function q2(){\n    enter('q2');\n    var img=FIG?'<figure style=\"margin:0\"><img src=\"'+esc(FIG.url)+'\" alt=\"Street crossing scenario: path 1 crosses directly at an intersection without marked crosswalks; path 2 walks 70 metres (230 feet) down the street to a marked mid-block crosswalk and back.\"><figcaption class=\"sans\">A hypothetical street crossing scenario (Fig. 14 of the paper).</figcaption></figure>':'<p class=\"sans\">The scenario image has not been uploaded yet.</p>';\n    app.innerHTML=crumbs('q2')+'<div class=\"card\"><div class=\"tag\">Question 2</div><p class=\"lead\">Suppose that you are helping an independent blind traveler plan a path that requires crossing one or more streets. Consider the following hypothetical case.</p>'+\n      '<div class=\"fig\">'+img+'<div><p class=\"lead\">The shortest path (path 1) requires crossing a street at an intersection where there are no marked crosswalks (but where crossing is legal). However, it would be possible to cross the same street on a marked crosswalk that is placed mid-block; this would result in a longer path (path 2).</p></div></div>'+\n      '<div class=\"ask\">Which one of the two paths would you recommend? In your answer, please consider two different cases.</div>'+\n      '<div class=\"q\" data-q=\"q2_path_without_app\"><b>Case 1. The traveler, during the trip, will need to figure out by himself where the crosswalk is.</b>'+radios('q2_path_without_app',PATH)+'</div>'+\n      '<div class=\"q\" data-q=\"q2_path_with_app\"><b>Case 2. The traveler has an app in his smartphone that helps him find out the location of the marked crosswalk.</b>'+radios('q2_path_with_app',PATH)+'</div>'+\n      box('q2_factors','Also, please evaluate which factors would determine whether the traveler should prefer one path over the other.')+buttons('q2')+'</div>';\n    submit('q2',[{n:'q2_path_without_app',t:'radio'},{n:'q2_path_with_app',t:'radio'},{n:'q2_factors'}]);\n  }\n  function q3(){\n    enter('q3');\n    app.innerHTML=crumbs('q3')+'<div class=\"card\"><div class=\"tag\">Question 3</div><p class=\"lead\">Suppose that a person who is blind is going to a destination she has never visited before. This blind traveler has not planned a complete path beforehand, or, due to unexpected circumstances, had to take a detour. At some point, she realizes that she needs to cross a street she is not familiar with.</p>'+\n      box('q3_information_needed','What type of information would she need to access in order to determine where to cross the street, that she would be unable to obtain by herself?')+\n      box('q3_existing_apps','In your opinion, are existing apps (e.g. Blindsquare) capable of providing this type of information?')+\n      box('q3_missing_information','What other type of information that is not currently achievable by an existing app would be useful to this blind traveler?')+buttons('q3')+'</div>';\n    submit('q3',[{n:'q3_information_needed'},{n:'q3_existing_apps'},{n:'q3_missing_information'}]);\n  }\n  function q4(){\n    enter('q4');\n    app.innerHTML=crumbs('q4')+'<div class=\"card\"><div class=\"tag\">Question 4</div><p class=\"lead\">Suppose you were to advise the designer of an app that gives a person who is blind information about a specific street intersection.</p><div class=\"ask\">What would be the most relevant information that this app should be able to provide?</div><p>In this answer, please consider the unique challenges posed to blind travelers by complex intersections, or intersections with non-standard and/or unexpected features.</p>'+\n      box('q4_intersection_app','Your answer')+buttons('q4')+'</div>';\n    submit('q4',[{n:'q4_intersection_app'}]);\n  }\n  function thanks(submitNow){\n    enter('thanks');\n    app.innerHTML='<div class=\"card\"><h1>Thank you!</h1><p>In the original study the five U.S. specialists did not think that crossing at a marked crosswalk is any safer than at an unmarked intersection, and mostly advised Path 1; the four Italian specialists unanimously recommended crossing on marked crosswalks whenever possible and favoured Path 2. The authors traced this sharp difference to the two countries&rsquo; traffic rules. For an intersection app, the specialists asked for the shape of the intersection, one-way or two-way streets, traffic signals and acoustic pedestrian signals, medians and islands, and unusual layouts such as roundabouts.</p><p class=\"lead\">'+(submitNow?'Sending your answers…':'')+'</p><div class=\"err\"></div></div>';\n    if(!submitNow)return;\n    SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      setTimeout(function(){var map={role:'about',rules_version:'about',q1_marked_crosswalks:'q1',q2_path_without_app:'q2',q2_path_with_app:'q2',q2_factors:'q2',q3_information_needed:'q3',q3_existing_apps:'q3',q3_missing_information:'q3',q4_intersection_app:'q4'};\n        m.forEach(function(n){if(map[n]&&st.done)st.done[map[n]]=false;});if(m.indexOf('consent')>=0)answers.consent=null;save();go();},1800);});\n  }\n  function open(id){({welcome:welcome,about:about,q1:q1,q2:q2,q3:q3,q4:q4,thanks:function(){thanks(false);}}[id]||welcome)();}\n  function go(){\n    if(answers.consent!==true)return welcome();\n    for(var i=0;i<STEPS.length;i++)if(!(st.done&&st.done[STEPS[i]]))return open(STEPS[i]);\n    thanks(true);\n  }\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!((ctx&&ctx.preview)||(SPSite.isPreview&&SPSite.isPreview()));\n    answers=(ctx&&ctx.answers)||SPSite.getAnswers()||{};\n    var fs=SPSite.getMedia('scenario')||[];FIG=fs.filter(function(f){return /fig14/i.test(f.name);})[0]||fs[0]||null;\n    st=load();st.done=st.done||{};\n    var need={about:['role','rules_version'],q1:['q1_marked_crosswalks'],q2:['q2_path_without_app','q2_path_with_app','q2_factors'],q3:['q3_information_needed','q3_existing_apps','q3_missing_information'],q4:['q4_intersection_app']};\n    STEPS.forEach(function(s){if(need[s].every(function(n){return answers[n]!=null&&answers[n]!=='';}))st.done[s]=true;});save();\n    SPSite.screens([{id:'welcome',title:'Welcome and consent'},{id:'about',title:'About you (role, U.S. or Italian version)'},{id:'q1',title:'Question 1 · marked crosswalks'},{id:'q2',title:'Question 2 · path 1 or path 2 (Fig. 14)'},{id:'q3',title:'Question 3 · crossing an unfamiliar street'},{id:'q4',title:'Question 4 · advice for an intersection app'},{id:'thanks',title:'Thank you'}],open);\n    go();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Folder scenario holds one file, fig14_crossing_scenario.png (Fig. 14 of the paper: the street crossing scenario of Question 2). Every participant sees it on the Question 2 screen. Keep this file name if you replace it.",
+   "importedAt": "2026-12-21T08:49:38.639Z",
+   "exampleFiles": [
+    "fig14_crossing_scenario.png"
+   ],
+   "mediaFolders": [
+    "scenario"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T08:49:38.639Z"
+  },
+  "description": "Replication of the expert survey in Ahmetovic, Manduchi, Coughlan & Mascetti (2017), \"Mind your crossings: Mining GIS imagery for crosswalk localization\", ACM Transactions on Accessible Computing 9(4), Article 39. Orientation and Mobility (O&M) specialists answer the paper's four questions (printed in its Appendix) on how blind travelers should choose where to cross a street: whether they should preferentially cross on marked crosswalks (U.S. or Italian version, since crossing rules differ), which of two paths they would recommend in the paper's hypothetical scenario (Fig. 14: a shorter path crossing at an unmarked intersection vs. a 70 m longer path over a marked mid-block crosswalk) with and without a crosswalk-finding app, what information a blind traveler needs at an unfamiliar crossing and whether apps such as BlindSquare give it, and what an intersection app should tell its users. Image: Fig. 14 of the article. Differences from the original study: (1) an online form instead of answers by e-mail or telephone; (2) the Question 2 recommendation is asked as a choice for each of the two cases plus an open box for the deciding factors (the paper asked it as one open question), and Question 3 is split into one box per sub-question; (3) a question on the respondent's role is added; (4) the paper's crowdsourced validation of detected zebra crossings on satellite and Street View images (PCHV web tool) is not part of this template.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2017-ahmetovic-crossing/scenario/fig14_crossing_scenario__7f072514-3f87-4493-a36d-5b7c4694b7cc.png",
+   "url": "https://media.sp-survey.org/templates/2017-ahmetovic-crossing/scenario/fig14_crossing_scenario__7f072514-3f87-4493-a36d-5b7c4694b7cc.png",
+   "name": "fig14_crossing_scenario.png",
+   "type": "image",
+   "folder": "scenario",
+   "media_id": "templates/2017-ahmetovic-crossing/scenario/fig14_crossing_scenario__7f072514-3f87-4493-a36d-5b7c4694b7cc.png",
+   "logicalFolder": "scenario",
+   "original_bytes": 29214,
+   "uploaded_bytes": 29214,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Mind your crossings: Mining GIS imagery for crosswalk localization",
+  "authors": [
+   "Ahmetovic D.",
+   "Manduchi R.",
+   "Coughlan J.M.",
+   "Mascetti S."
+  ],
+  "year": 2017,
+  "venue": "ACM Transactions on Accessible Computing",
+  "doi": "10.1145/3046790",
+  "url": "https://doi.org/10.1145/3046790"
+ }
+}

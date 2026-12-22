@@ -1,0 +1,739 @@
+{
+ "id": "2024-zhang-childrens",
+ "name": "Children's street activities – satisfaction with the streets near home",
+ "description": "Online version of the children's street-environment questionnaire of Zhang, Zhai, Hou & Liu (2024, Sustainability; Xi'an historic district): child background (age, gender, height/weight for BMI, school travel, play partners, parents' education, hukou), willingness, type, frequency and hours of street activity, and satisfaction with 23 street factors in four groups (safety, comfort, interest, convenience; 1–5). Items reconstructed from the paper's description (not verbatim): all questions, from Table 1, Table 2 and Figure 4.",
+ "author": "Zhang et al.",
+ "year": "2024",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "children",
+  "physical-activity",
+  "questionnaire",
+  "source:paper",
+  "concept:satisfaction",
+  "concept:safety",
+  "concept:comfort",
+  "concept:walkability",
+  "concept:greenery",
+  "scene:street",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:specific",
+  "sample:300to500",
+  "country:China",
+  "city:Xi'an"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.3390/su16177345",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:51:43.624+00:00",
+ "updatedAt": "2026-12-21T12:51:46.781+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "title": "Welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part (a parent agrees for a child under 18).",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "respondent",
+      "type": "radiogroup",
+      "title": "Who is filling in this questionnaire?",
+      "choices": [
+       {
+        "text": "The child (aged 6–12)",
+        "value": "child"
+       },
+       {
+        "text": "A parent, together with the child",
+        "value": "parent"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "child",
+    "title": "About the child",
+    "elements": [
+     {
+      "max": 12,
+      "min": 6,
+      "name": "age",
+      "type": "text",
+      "title": "How old is the child (years)?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Is the child a boy or a girl?",
+      "choices": [
+       {
+        "text": "Boy",
+        "value": "boy"
+       },
+       {
+        "text": "Girl",
+        "value": "girl"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 190,
+      "min": 90,
+      "name": "height_cm",
+      "type": "text",
+      "title": "Child's height (cm)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 120,
+      "min": 12,
+      "name": "weight_kg",
+      "type": "text",
+      "title": "Child's weight (kg)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "school_travel",
+      "type": "radiogroup",
+      "title": "How does the child usually go to school?",
+      "choices": [
+       {
+        "text": "Walk",
+        "value": "walk"
+       },
+       {
+        "text": "Bicycle, scooter or other non-motorized vehicle",
+        "value": "non_motorized"
+       },
+       {
+        "text": "Car, bus or other motor vehicle",
+        "value": "motor"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "activity_partner",
+      "type": "radiogroup",
+      "title": "Who does the child usually play with in the street?",
+      "choices": [
+       {
+        "text": "Friends",
+        "value": "friends"
+       },
+       {
+        "text": "Family",
+        "value": "family"
+       },
+       {
+        "text": "Alone",
+        "value": "alone"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "parent_education",
+      "type": "radiogroup",
+      "title": "Parents' highest education",
+      "choices": [
+       {
+        "text": "High school or below",
+        "value": "high_school"
+       },
+       {
+        "text": "Undergraduate",
+        "value": "undergraduate"
+       },
+       {
+        "text": "Master's degree or above",
+        "value": "masters_plus"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "local_hukou",
+      "type": "boolean",
+      "title": "Does the child have a local household registration (hukou)?",
+      "labelTrue": "Yes",
+      "isRequired": true,
+      "labelFalse": "No"
+     },
+     {
+      "max": 120,
+      "min": 0,
+      "name": "distance_min",
+      "type": "text",
+      "title": "How many minutes does it take to walk from home to where the child usually plays in the street?",
+      "inputType": "number",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "activity",
+    "title": "Activities in the street",
+    "elements": [
+     {
+      "name": "willing_street_activity",
+      "type": "boolean",
+      "title": "Does the child want to play or be active in the street?",
+      "labelTrue": "Yes",
+      "isRequired": true,
+      "labelFalse": "No"
+     },
+     {
+      "name": "main_activity_type",
+      "type": "radiogroup",
+      "title": "What does the child mostly do in the street?",
+      "choices": [
+       {
+        "text": "Vigorous activity: makes them out of breath, e.g. chasing games, ball games",
+        "value": "vigorous"
+       },
+       {
+        "text": "Moderate activity: not out of breath, e.g. playing with toys, exploring, hanging out",
+        "value": "moderate"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "freq_vigorous",
+      "type": "radiogroup",
+      "title": "How often does the child do vigorous activity in the street?",
+      "choices": [
+       {
+        "text": "Never",
+        "value": "0"
+       },
+       {
+        "text": "1–2 times a week",
+        "value": "1-2"
+       },
+       {
+        "text": "3–4 times a week",
+        "value": "3-4"
+       },
+       {
+        "text": "5–6 times a week",
+        "value": "5-6"
+       },
+       {
+        "text": "7 or more times a week",
+        "value": "7+"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "hours_vigorous",
+      "type": "radiogroup",
+      "title": "How many hours a week of vigorous activity in the street?",
+      "choices": [
+       {
+        "text": "None",
+        "value": "0"
+       },
+       {
+        "text": "Less than 1 hour a week",
+        "value": "<1"
+       },
+       {
+        "text": "1–2 hours a week",
+        "value": "1-2"
+       },
+       {
+        "text": "3–4 hours a week",
+        "value": "3-4"
+       },
+       {
+        "text": "5–6 hours a week",
+        "value": "5-6"
+       },
+       {
+        "text": "7 or more hours a week",
+        "value": "7+"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "freq_moderate",
+      "type": "radiogroup",
+      "title": "How often does the child do moderate activity in the street?",
+      "choices": [
+       {
+        "text": "Never",
+        "value": "0"
+       },
+       {
+        "text": "1–2 times a week",
+        "value": "1-2"
+       },
+       {
+        "text": "3–4 times a week",
+        "value": "3-4"
+       },
+       {
+        "text": "5–6 times a week",
+        "value": "5-6"
+       },
+       {
+        "text": "7 or more times a week",
+        "value": "7+"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "hours_moderate",
+      "type": "radiogroup",
+      "title": "How many hours a week of moderate activity in the street?",
+      "choices": [
+       {
+        "text": "None",
+        "value": "0"
+       },
+       {
+        "text": "Less than 1 hour a week",
+        "value": "<1"
+       },
+       {
+        "text": "1–2 hours a week",
+        "value": "1-2"
+       },
+       {
+        "text": "3–4 hours a week",
+        "value": "3-4"
+       },
+       {
+        "text": "5–6 hours a week",
+        "value": "5-6"
+       },
+       {
+        "text": "7 or more hours a week",
+        "value": "7+"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "satisfaction",
+    "title": "The streets near home",
+    "elements": [
+     {
+      "name": "se_traffic_volume",
+      "type": "rating",
+      "title": "the amount of traffic",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_parking",
+      "type": "rating",
+      "title": "parking along the street",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_traffic_speed",
+      "type": "rating",
+      "title": "the speed of the traffic",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_sidewalk_width",
+      "type": "rating",
+      "title": "the width of the sidewalk",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_lighting",
+      "type": "rating",
+      "title": "the street lighting",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_turning_radius",
+      "type": "rating",
+      "title": "street corners (how sharply cars turn)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_sidewalk_continuity",
+      "type": "rating",
+      "title": "the sidewalk being continuous",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_social_surveillance",
+      "type": "rating",
+      "title": "people around who can keep an eye on children",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_street_monitoring",
+      "type": "rating",
+      "title": "street security cameras",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_pavement_evenness",
+      "type": "rating",
+      "title": "how even the pavement is",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Safety: how satisfied are you with…"
+     },
+     {
+      "name": "se_recreational_facilities",
+      "type": "rating",
+      "title": "places and things to play on",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Comfort: how satisfied are you with…"
+     },
+     {
+      "name": "se_facility_size",
+      "type": "rating",
+      "title": "the size of these play places",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Comfort: how satisfied are you with…"
+     },
+     {
+      "name": "se_odor_noise",
+      "type": "rating",
+      "title": "smells and noise",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Comfort: how satisfied are you with…"
+     },
+     {
+      "name": "se_greening",
+      "type": "rating",
+      "title": "trees and greenery",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Comfort: how satisfied are you with…"
+     },
+     {
+      "name": "se_streetscape",
+      "type": "rating",
+      "title": "how the street looks",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Comfort: how satisfied are you with…"
+     },
+     {
+      "name": "se_commercial_richness",
+      "type": "rating",
+      "title": "the variety of shops",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Interest: how satisfied are you with…"
+     },
+     {
+      "name": "se_play_space",
+      "type": "rating",
+      "title": "space for children to play",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Interest: how satisfied are you with…"
+     },
+     {
+      "name": "se_intelligibility",
+      "type": "rating",
+      "title": "how easy it is to find your way",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Interest: how satisfied are you with…"
+     },
+     {
+      "name": "se_facade_color",
+      "type": "rating",
+      "title": "the colours of the building fronts",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Interest: how satisfied are you with…"
+     },
+     {
+      "name": "se_fun_signs",
+      "type": "rating",
+      "title": "fun signs and guide marks",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Interest: how satisfied are you with…"
+     },
+     {
+      "name": "se_recreation_space",
+      "type": "rating",
+      "title": "space for recreation",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Convenience: how satisfied are you with…"
+     },
+     {
+      "name": "se_daily_activity_space",
+      "type": "rating",
+      "title": "space for daily activities",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Convenience: how satisfied are you with…"
+     },
+     {
+      "name": "se_public_transport",
+      "type": "rating",
+      "title": "public transport",
+      "rateMax": 5,
+      "rateMin": 1,
+      "rateLabels": [
+       "Very dissatisfied",
+       "Dissatisfied",
+       "Neutral",
+       "Satisfied",
+       "Very satisfied"
+      ],
+      "description": "Convenience: how satisfied are you with…"
+     }
+    ]
+   }
+  ],
+  "title": "Children's street activities and satisfaction with the street environment (Zhang et al. 2024)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-367812b743ed6f13",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Children and the streets near home</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Children's street activities and satisfaction with the street environment (Zhang et al. 2024)\",\n  \"description\": \"Zhang et al. (2024, Sustainability 16(17), 7345) surveyed 343 children aged 6–12 (and, for the youngest, their parents) by random intercept in the historic Mingcheng district of Xi'an, China, to link children's BMI and street activities with their satisfaction with the street environment. The questionnaire covered basic characteristics (age, gender, height and weight for BMI, travel mode to school, activity partners, parents' education, local hukou, distance from home to the activity place), street activity (willingness to be active in the street; main activity type, vigorous such as chasing and ball games or moderate such as toy play, exploring and hanging out; times and hours per week of each) and satisfaction with 23 street-environment factors in four groups (safety 10, comfort 5, interest 5, convenience 3) on a 1–5 scale. This template is an online version of that questionnaire about the streets around the child's home. Differences from the original study: (1) online instead of street intercepts, so it can be used in any neighbourhood; (2) the answer bands for times and hours per week follow the categories of the paper's Figure 4; distance is asked in walking minutes because the paper does not give its categories. Items reconstructed from the paper's description (not verbatim): all questions; the 23 satisfaction items follow the factor names in Table 1, with 1 = least and 5 = most satisfied as in the paper.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"title\": \"Welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part (a parent agrees for a child under 18).\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"respondent\",\n      \"title\": \"Who is filling in this questionnaire?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"child\",\n        \"text\": \"The child (aged 6–12)\"\n       },\n       {\n        \"value\": \"parent\",\n        \"text\": \"A parent, together with the child\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"child\",\n    \"title\": \"About the child\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"How old is the child (years)?\",\n      \"isRequired\": true,\n      \"min\": 6,\n      \"max\": 12\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Is the child a boy or a girl?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"boy\",\n        \"text\": \"Boy\"\n       },\n       {\n        \"value\": \"girl\",\n        \"text\": \"Girl\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"height_cm\",\n      \"title\": \"Child's height (cm)\",\n      \"isRequired\": true,\n      \"min\": 90,\n      \"max\": 190\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"weight_kg\",\n      \"title\": \"Child's weight (kg)\",\n      \"isRequired\": true,\n      \"min\": 12,\n      \"max\": 120\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"school_travel\",\n      \"title\": \"How does the child usually go to school?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"walk\",\n        \"text\": \"Walk\"\n       },\n       {\n        \"value\": \"non_motorized\",\n        \"text\": \"Bicycle, scooter or other non-motorized vehicle\"\n       },\n       {\n        \"value\": \"motor\",\n        \"text\": \"Car, bus or other motor vehicle\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"activity_partner\",\n      \"title\": \"Who does the child usually play with in the street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"friends\",\n        \"text\": \"Friends\"\n       },\n       {\n        \"value\": \"family\",\n        \"text\": \"Family\"\n       },\n       {\n        \"value\": \"alone\",\n        \"text\": \"Alone\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"parent_education\",\n      \"title\": \"Parents' highest education\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"high_school\",\n        \"text\": \"High school or below\"\n       },\n       {\n        \"value\": \"undergraduate\",\n        \"text\": \"Undergraduate\"\n       },\n       {\n        \"value\": \"masters_plus\",\n        \"text\": \"Master's degree or above\"\n       }\n      ]\n     },\n     {\n      \"type\": \"boolean\",\n      \"name\": \"local_hukou\",\n      \"title\": \"Does the child have a local household registration (hukou)?\",\n      \"isRequired\": true,\n      \"labelTrue\": \"Yes\",\n      \"labelFalse\": \"No\"\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"distance_min\",\n      \"title\": \"How many minutes does it take to walk from home to where the child usually plays in the street?\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 120\n     }\n    ]\n   },\n   {\n    \"name\": \"activity\",\n    \"title\": \"Activities in the street\",\n    \"elements\": [\n     {\n      \"type\": \"boolean\",\n      \"name\": \"willing_street_activity\",\n      \"title\": \"Does the child want to play or be active in the street?\",\n      \"isRequired\": true,\n      \"labelTrue\": \"Yes\",\n      \"labelFalse\": \"No\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"main_activity_type\",\n      \"title\": \"What does the child mostly do in the street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"vigorous\",\n        \"text\": \"Vigorous activity: makes them out of breath, e.g. chasing games, ball games\"\n       },\n       {\n        \"value\": \"moderate\",\n        \"text\": \"Moderate activity: not out of breath, e.g. playing with toys, exploring, hanging out\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"freq_vigorous\",\n      \"title\": \"How often does the child do vigorous activity in the street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"1-2\",\n        \"text\": \"1–2 times a week\"\n       },\n       {\n        \"value\": \"3-4\",\n        \"text\": \"3–4 times a week\"\n       },\n       {\n        \"value\": \"5-6\",\n        \"text\": \"5–6 times a week\"\n       },\n       {\n        \"value\": \"7+\",\n        \"text\": \"7 or more times a week\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"hours_vigorous\",\n      \"title\": \"How many hours a week of vigorous activity in the street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"<1\",\n        \"text\": \"Less than 1 hour a week\"\n       },\n       {\n        \"value\": \"1-2\",\n        \"text\": \"1–2 hours a week\"\n       },\n       {\n        \"value\": \"3-4\",\n        \"text\": \"3–4 hours a week\"\n       },\n       {\n        \"value\": \"5-6\",\n        \"text\": \"5–6 hours a week\"\n       },\n       {\n        \"value\": \"7+\",\n        \"text\": \"7 or more hours a week\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"freq_moderate\",\n      \"title\": \"How often does the child do moderate activity in the street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"1-2\",\n        \"text\": \"1–2 times a week\"\n       },\n       {\n        \"value\": \"3-4\",\n        \"text\": \"3–4 times a week\"\n       },\n       {\n        \"value\": \"5-6\",\n        \"text\": \"5–6 times a week\"\n       },\n       {\n        \"value\": \"7+\",\n        \"text\": \"7 or more times a week\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"hours_moderate\",\n      \"title\": \"How many hours a week of moderate activity in the street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"<1\",\n        \"text\": \"Less than 1 hour a week\"\n       },\n       {\n        \"value\": \"1-2\",\n        \"text\": \"1–2 hours a week\"\n       },\n       {\n        \"value\": \"3-4\",\n        \"text\": \"3–4 hours a week\"\n       },\n       {\n        \"value\": \"5-6\",\n        \"text\": \"5–6 hours a week\"\n       },\n       {\n        \"value\": \"7+\",\n        \"text\": \"7 or more hours a week\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"satisfaction\",\n    \"title\": \"The streets near home\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_traffic_volume\",\n      \"title\": \"the amount of traffic\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_parking\",\n      \"title\": \"parking along the street\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_traffic_speed\",\n      \"title\": \"the speed of the traffic\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_sidewalk_width\",\n      \"title\": \"the width of the sidewalk\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_lighting\",\n      \"title\": \"the street lighting\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_turning_radius\",\n      \"title\": \"street corners (how sharply cars turn)\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_sidewalk_continuity\",\n      \"title\": \"the sidewalk being continuous\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_social_surveillance\",\n      \"title\": \"people around who can keep an eye on children\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_street_monitoring\",\n      \"title\": \"street security cameras\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_pavement_evenness\",\n      \"title\": \"how even the pavement is\",\n      \"description\": \"Safety: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_recreational_facilities\",\n      \"title\": \"places and things to play on\",\n      \"description\": \"Comfort: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_facility_size\",\n      \"title\": \"the size of these play places\",\n      \"description\": \"Comfort: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_odor_noise\",\n      \"title\": \"smells and noise\",\n      \"description\": \"Comfort: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_greening\",\n      \"title\": \"trees and greenery\",\n      \"description\": \"Comfort: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_streetscape\",\n      \"title\": \"how the street looks\",\n      \"description\": \"Comfort: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_commercial_richness\",\n      \"title\": \"the variety of shops\",\n      \"description\": \"Interest: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_play_space\",\n      \"title\": \"space for children to play\",\n      \"description\": \"Interest: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_intelligibility\",\n      \"title\": \"how easy it is to find your way\",\n      \"description\": \"Interest: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_facade_color\",\n      \"title\": \"the colours of the building fronts\",\n      \"description\": \"Interest: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_fun_signs\",\n      \"title\": \"fun signs and guide marks\",\n      \"description\": \"Interest: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_recreation_space\",\n      \"title\": \"space for recreation\",\n      \"description\": \"Convenience: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_daily_activity_space\",\n      \"title\": \"space for daily activities\",\n      \"description\": \"Convenience: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"se_public_transport\",\n      \"title\": \"public transport\",\n      \"description\": \"Convenience: how satisfied are you with…\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very dissatisfied\",\n       \"Dissatisfied\",\n       \"Neutral\",\n       \"Satisfied\",\n       \"Very satisfied\"\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f4f6;--ink:#1f2328;--muted:#5b616a;--line:#d6dae0;--acc:#2f6a8a;--warn:#b3261e}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:900px;margin:0 auto;padding:18px 14px 30px}\n.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:14px}\nh1{font-size:1.35rem;line-height:1.25;margin:0 0 12px}h3{font-size:1rem;margin:18px 0 4px}\np{margin:0 0 12px;color:var(--muted)}\ntable{width:100%;border-collapse:collapse;font-size:.92rem}\nth{font-weight:600;font-size:.78rem;color:var(--muted);text-align:center;padding:4px 2px}\ntd{padding:7px 2px;border-top:1px solid var(--line);text-align:center}\ntd.it{text-align:left;padding-right:8px;width:44%}\ntr.miss td.it{color:var(--warn);font-weight:600}\n.q{margin:16px 0}.q b{display:block;margin-bottom:6px}.q.miss b{color:var(--warn)}\n.q label{display:block;padding:4px 0}\ninput[type=radio]{width:19px;height:19px;accent-color:var(--acc)}\ninput[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:140px}\n.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}\n.btn{appearance:none;border:0;border-radius:9px;padding:11px 24px;font:inherit;font-weight:600;background:var(--acc);color:#fff;cursor:pointer}\n.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}\n.btn:disabled{opacity:.45}\n.err{color:var(--warn);min-height:1.3em;margin-top:8px}\n.note{color:#8a5a00;font-size:.85rem}.cnt{font-size:.85rem;color:var(--muted)}\nfooter{max-width:900px;margin:0 auto;padding:0 14px 24px;font-size:.76rem;color:var(--muted)}\n@media (max-width:600px){table{font-size:.8rem}th{font-size:.62rem}td.it{width:34%}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer>Study: Zhang, Z., Zhai, B., Hou, S., &amp; Liu, S. (2024). Health perspectives on the impact of historic neighborhood street environments on children's activities. <i>Sustainability, 16</i>(17), 7345. https://doi.org/10.3390/su16177345 · All questions reconstructed from the paper's description (Table 1, Table 2, Figure 4).</footer>\n<script>\nwindow.QKEY='zhang2024kids';\nwindow.QHEAD='Children and the streets near home';\nwindow.QWELCOME='This questionnaire is about how children aged 6 to 12 use the streets near their home and how satisfied they are with them. A child can answer with help from a parent, or a parent can answer together with the child. It takes about 6 minutes. Taking part is voluntary and your answers are anonymous.';\nwindow.QINTRO={satisfaction:'Think about the streets near home where the child plays or walks. How satisfied is the child with each of these? (1 = very dissatisfied, 5 = very satisfied)'};\nwindow.QTHANKS='In the original study in Xi\\'an, boys and children with a local hukou or with more educated parents were active in the street more often. Children were least satisfied with traffic volume, traffic speed, parking, odour and noise, and recreation space; the authors suggest widening sidewalks, reducing parking and enriching recreation spaces to get children more active in the street.';\n</script>\n<script>\n(function () {\n  var C = JSON.parse(document.getElementById('sp-scheme').textContent).survey;\n  var KEY = (window.QKEY || 'q') + ':';\n  var app = document.getElementById('app'), PREVIEW = false, busy = false, st = {}, walk = 0;\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  function err(m) { var e = app.querySelector('.err'); if (e) e.textContent = m || ''; }\n  function save() { try { localStorage.setItem(KEY + 'st', JSON.stringify(st)); } catch (e) {} }\n  function load() { try { return JSON.parse(localStorage.getItem(KEY + 'st')) || {}; } catch (e) { return {}; } }\n  function ok(r) { return !(r && r.ok === false); }\n  var PAGES = C.pages, INTRO = window.QINTRO || {}, THANKS = window.QTHANKS || '';\n  var SCREENS = PAGES.map(function (p) { return { id: p.name, title: p.title || p.name }; }).concat([{ id: 'thanks', title: 'Thank you' }]);\n  function visible(el) { if (!el.visibleIf) return true; var m = /^\\{(\\w+)\\} = '(.*)'$/.exec(el.visibleIf); return !m || st.v[m[1]] === m[2]; }\n  function choiceHtml(el) {\n    var cur = st.v[el.name];\n    if (el.type === 'boolean') return [[true, el.labelTrue || 'Yes'], [false, el.labelFalse || 'No']].map(function (c) { return '<label><input type=\"radio\" name=\"' + el.name + '\" value=\"' + c[0] + '\"' + (cur === c[0] ? ' checked' : '') + '> ' + esc(c[1]) + '</label>'; }).join('');\n    return el.choices.map(function (c) { return '<label><input type=\"radio\" name=\"' + el.name + '\" value=\"' + esc(c.value) + '\"' + (cur === c.value ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('');\n  }\n  function render(i) {\n    var p = PAGES[i]; SPSite.showing(p.name); window.scrollTo(0, 0); busy = false;\n    var html = '<div class=\"card\"><p class=\"cnt\">Part ' + (i + 1) + ' of ' + PAGES.length + '</p>' + (p.title ? '<h1>' + esc(p.title) + '</h1>' : '') + (INTRO[p.name] ? '<p>' + INTRO[p.name] + '</p>' : '');\n    var els = p.elements.filter(function (e) { return e.type !== 'consent'; }), k = 0;\n    while (k < els.length) {\n      var el = els[k];\n      if (el.type === 'rating') {\n        var grp = []; while (k < els.length && els[k].type === 'rating' && (els[k].description || '') === (el.description || '')) grp.push(els[k++]);\n        var labs = el.rateLabels;\n        html += (el.description ? '<h3>' + esc(el.description) + '</h3>' : '') + '<table><tr><th></th>' + labs.map(function (s) { return '<th>' + esc(s) + '</th>'; }).join('') + '</tr>' +\n          grp.map(function (g) { return '<tr data-q=\"' + g.name + '\"><td class=\"it\">' + esc(g.title) + '</td>' + labs.map(function (s, j) { var v = g.rateMin + j; return '<td><input type=\"radio\" name=\"' + g.name + '\" value=\"' + v + '\" aria-label=\"' + esc(g.title) + ': ' + esc(s) + '\"' + (st.v[g.name] === v ? ' checked' : '') + '></td>'; }).join('') + '</tr>'; }).join('') + '</table>';\n        continue;\n      }\n      var hid = visible(el) ? '' : ' style=\"display:none\"';\n      if (el.type === 'number') html += '<div class=\"q\" data-q=\"' + el.name + '\"' + hid + '><b>' + esc(el.title) + '</b><input type=\"number\" name=\"' + el.name + '\" min=\"' + el.min + '\" max=\"' + el.max + '\" step=\"any\" inputmode=\"decimal\" value=\"' + (st.v[el.name] != null ? esc(st.v[el.name]) : '') + '\"></div>';\n      else html += '<div class=\"q\" data-q=\"' + el.name + '\"' + hid + '><b>' + esc(el.title) + '</b>' + choiceHtml(el) + '</div>';\n      k++;\n    }\n    html += '<div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>' + (i === PAGES.length - 1 ? 'Finish' : 'Next') + '</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    app.innerHTML = html;\n    [].forEach.call(app.querySelectorAll('input'), function (inp) {\n      inp.onchange = inp.oninput = function () {\n        var el = els.filter(function (e) { return e.name === inp.name; })[0]; if (!el) return;\n        st.v[el.name] = inp.type === 'number' ? (inp.value === '' ? null : Number(inp.value)) : el.type === 'rating' ? Number(inp.value) : el.type === 'boolean' ? inp.value === 'true' : inp.value;\n        save(); var row = app.querySelector('[data-q=\"' + el.name + '\"]'); if (row) row.classList.remove('miss');\n        els.forEach(function (e) { if (e.visibleIf) { var d = app.querySelector('[data-q=\"' + e.name + '\"]'); if (d) d.style.display = visible(e) ? '' : 'none'; } });\n      };\n    });\n    var go = document.getElementById('go');\n    go.onclick = function () {\n      if (busy) return;\n      var need = els.filter(visible), miss = need.filter(function (e) { var v = st.v[e.name]; if (v == null || v === '') return true; if (e.type === 'number') return !(v >= e.min && v <= e.max); return false; });\n      need.forEach(function (e) { var d = app.querySelector('[data-q=\"' + e.name + '\"]'); if (d) d.classList.toggle('miss', miss.indexOf(e) >= 0); });\n      if (miss.length && !PREVIEW) return err('Please answer the questions marked in red (' + miss.length + ' left).');\n      busy = true; go.disabled = true;\n      var todo = need.filter(function (e) { return miss.indexOf(e) < 0; });\n      Promise.all(todo.map(function (e) { return SPSite.answer(e.name, st.v[e.name]); })).then(function (rs) {\n        var bad = rs.filter(function (r) { return !ok(r); })[0]; if (bad) { busy = false; go.disabled = false; return err(bad.error || 'Saving failed, please try again.'); }\n        st.done = Math.max(st.done || 0, i + 1); save();\n        if (miss.length) { document.getElementById('pv').textContent = 'Preview: not checked'; var mine = walk; return setTimeout(function () { if (mine === walk) next(); }, 400); }\n        next();\n      });\n    };\n  }\n  function welcome() {\n    var p = PAGES[0]; SPSite.showing(p.name); window.scrollTo(0, 0); busy = false;\n    var c = p.elements.filter(function (e) { return e.type === 'consent'; })[0];\n    app.innerHTML = '<div class=\"card\"><h1>' + esc(window.QHEAD || C.title) + '</h1><p>' + (window.QWELCOME || '') + '</p><p style=\"color:var(--ink)\">' + esc(c.title) + '</p><div class=\"btns\"><button class=\"btn\" id=\"yes\" data-next>' + esc(c.labelTrue || 'I agree') + '</button><button class=\"btn ghost\" id=\"no\">' + esc(c.labelFalse || 'I do not agree') + '</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () { if (busy) return; busy = true; var b = this; b.disabled = true; SPSite.answer(c.name, true).then(function (r) { if (!ok(r)) { busy = false; b.disabled = false; return err(r.error); } st.consent = true; save(); next(); }); };\n    document.getElementById('no').onclick = function () { if (busy) return; busy = true; this.disabled = true; SPSite.answer(c.name, false).then(function () { app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); }); };\n  }\n  function thanks(submit) {\n    SPSite.showing('thanks'); window.scrollTo(0, 0);\n    app.innerHTML = '<div class=\"card\"><h1>Thank you!</h1><p>' + THANKS + '</p><p style=\"color:var(--ink)\">' + (submit ? 'Submitting your answers…' : 'Your answers are saved.') + '</p><div class=\"err\"></div></div>';\n    if (submit) SPSite.complete().then(function (r) { if (!ok(r)) err(r.error || 'Some answers are missing.'); });\n  }\n  var FIRSTHAS = PAGES[0].elements.filter(function (e) { return e.type !== 'consent'; }).length > 0;\n  function next() {\n    walk++;\n    if (!st.consent) return welcome();\n    var d = st.done || 0; if (!FIRSTHAS && d < 1) d = 1;\n    if (d < PAGES.length) return render(d);\n    thanks(true);\n  }\n  function show(id) { walk++; if (id === 'thanks') return thanks(false); var i = PAGES.map(function (p) { return p.name; }).indexOf(id); if (i <= 0 && !FIRSTHAS) return welcome(); if (i === 0 && !st.consent) return welcome(); render(Math.max(i, 0)); }\n  SPSite.onReady(function (ctx) {\n    PREVIEW = !!((ctx && ctx.preview) || (SPSite.isPreview && SPSite.isPreview()));\n    var got = (ctx && ctx.answers) || {};\n    st = load(); st.v = st.v || {};\n    if (got && Object.keys(got).length) { Object.keys(got).forEach(function (k) { if (got[k] != null && typeof got[k] !== 'object') st.v[k] = got[k]; }); if (got[PAGES[0].elements[0].name] === true) st.consent = true;\n      var d = 0; PAGES.forEach(function (p, i) { var req = p.elements.filter(function (e) { return e.type !== 'consent' && !e.visibleIf; }); if (req.length && req.every(function (e) { return got[e.name] != null; }) && d === i) d = i + 1; else if (!req.length && d === i) d = i + 1; }); st.done = Math.max(st.done || 0, d); }\n    SPSite.screens(SCREENS, show);\n    next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T12:50:55.491Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:50:55.491Z"
+  },
+  "description": "Zhang et al. (2024, Sustainability 16(17), 7345) surveyed 343 children aged 6–12 (and, for the youngest, their parents) by random intercept in the historic Mingcheng district of Xi'an, China, to link children's BMI and street activities with their satisfaction with the street environment. The questionnaire covered basic characteristics (age, gender, height and weight for BMI, travel mode to school, activity partners, parents' education, local hukou, distance from home to the activity place), street activity (willingness to be active in the street; main activity type, vigorous such as chasing and ball games or moderate such as toy play, exploring and hanging out; times and hours per week of each) and satisfaction with 23 street-environment factors in four groups (safety 10, comfort 5, interest 5, convenience 3) on a 1–5 scale. This template is an online version of that questionnaire about the streets around the child's home. Differences from the original study: (1) online instead of street intercepts, so it can be used in any neighbourhood; (2) the answer bands for times and hours per week follow the categories of the paper's Figure 4; distance is asked in walking minutes because the paper does not give its categories. Items reconstructed from the paper's description (not verbatim): all questions; the 23 satisfaction items follow the factor names in Table 1, with 1 = least and 5 = most satisfied as in the paper.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Health Perspectives on the Impact of Historic Neighborhood Street Environments on Children’s Activities",
+  "authors": [
+   "Zhang Z.",
+   "Zhai B.",
+   "Hou S.",
+   "Liu S."
+  ],
+  "year": 2024,
+  "venue": "Sustainability (Switzerland)",
+  "doi": "10.3390/su16177345",
+  "url": "https://doi.org/10.3390/su16177345"
+ }
+}

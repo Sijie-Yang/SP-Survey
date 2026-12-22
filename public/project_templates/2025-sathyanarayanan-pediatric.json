@@ -1,0 +1,406 @@
+{
+ "id": "2025-sathyanarayanan-pediatric",
+ "name": "Pediatric patient rooms: comfort, care and likeability (thumbs rating)",
+ "description": "Faithful replication of the rating task of Sathyanarayanan et al. (2025): children (8–17) and parents look at photographs of acute-care patient rooms in US children's hospitals. Each photograph stays on screen for 20 seconds with the paper's instruction (\"Imagine that you are recovering in the patient room that you are viewing…\"), then is rated on comfort, perceived quality of care and likeability with the paper's 3-point thumbs scale (thumbs up / sideways / down). At the end participants list three design features that stood out and mark each as positive or negative, and say what they would improve. Stimuli: the 9 room photographs printed in the paper's Fig. 3 (photographers and hospitals credited there); the template is taken down if the authors object. Differences from the original study: (1) 9 of the 32 photographs (only these are printed), shown in one random set instead of two sets of 16; (2) shown on a phone or computer screen instead of in a VR headset, so there is no eye tracking or heat map; (3) the semi-structured interview and the in-VR exit survey are replaced by the written feature recall and an optional improvement question. Reference: Sathyanarayanan, H., Jiang, Y., Caldas, L., & Cheshire, C. (2025). Visual engagement and comfort perceptions in pediatric patient rooms: A virtual reality and eye-tracking study using photographic stimuli. Computers in Human Behavior Reports, 18, 100636. https://doi.org/10.1016/j.chbr.2025.100636",
+ "author": "Sathyanarayanan et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "healthcare",
+  "interior",
+  "children",
+  "source:paper",
+  "concept:comfort",
+  "concept:preference",
+  "scene:indoor",
+  "modality:scene_photo",
+  "task:rating",
+  "task:open_ended",
+  "setting:vr",
+  "participants:specific",
+  "sample:lt100",
+  "country:USA",
+  "city:Berkeley"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.chbr.2025.100636",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:39:43.659+00:00",
+ "updatedAt": "2026-12-21T08:39:47.759+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study (for participants under 18: a parent or guardian has given permission and I agree too).",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "role",
+      "type": "radiogroup",
+      "title": "Who is answering?",
+      "choices": [
+       {
+        "text": "A child aged 8 to 11",
+        "value": "child_8_11"
+       },
+       {
+        "text": "A child aged 12 to 17",
+        "value": "child_12_17"
+       },
+       {
+        "text": "A parent or caregiver",
+        "value": "parent"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Girl / woman",
+        "value": "girl_woman"
+       },
+       {
+        "text": "Boy / man",
+        "value": "boy_man"
+       },
+       {
+        "text": "Another way",
+        "value": "other"
+       },
+       {
+        "text": "Prefer not to say",
+        "value": "no_say"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "hospital_stay",
+      "type": "radiogroup",
+      "title": "Have you (or your child) stayed overnight in a hospital before?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       },
+       {
+        "text": "Not sure",
+        "value": "not_sure"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "rooms",
+    "elements": [
+     {
+      "name": "comfort",
+      "type": "rating",
+      "title": "How comfortable would you feel in this room?",
+      "rateMax": 3,
+      "rateMin": 1,
+      "isRequired": true,
+      "rateLabels": [
+       "Thumbs down",
+       "Thumbs sideways",
+       "Thumbs up"
+      ],
+      "description": "Answered once per room photograph (key = file name, folder rooms). 1 = thumbs down (negative), 2 = thumbs sideways (neutral), 3 = thumbs up (positive).",
+      "maxRateDescription": "Thumbs up",
+      "minRateDescription": "Thumbs down"
+     },
+     {
+      "name": "care",
+      "type": "rating",
+      "title": "How well do you think you would be cared for in this room?",
+      "rateMax": 3,
+      "rateMin": 1,
+      "isRequired": true,
+      "rateLabels": [
+       "Thumbs down",
+       "Thumbs sideways",
+       "Thumbs up"
+      ],
+      "description": "Perceived quality of care, once per room photograph (key = file name). 1 = thumbs down, 2 = sideways, 3 = thumbs up.",
+      "maxRateDescription": "Thumbs up",
+      "minRateDescription": "Thumbs down"
+     },
+     {
+      "name": "likeability",
+      "type": "rating",
+      "title": "How much do you like this room?",
+      "rateMax": 3,
+      "rateMin": 1,
+      "isRequired": true,
+      "rateLabels": [
+       "Thumbs down",
+       "Thumbs sideways",
+       "Thumbs up"
+      ],
+      "description": "Overall likeability, once per room photograph (key = file name). 1 = thumbs down, 2 = sideways, 3 = thumbs up.",
+      "maxRateDescription": "Thumbs up",
+      "minRateDescription": "Thumbs down"
+     }
+    ]
+   },
+   {
+    "name": "recall",
+    "elements": [
+     {
+      "name": "feature_1",
+      "type": "text",
+      "title": "Design feature you remember most (1)",
+      "isRequired": true
+     },
+     {
+      "name": "feature_1_effect",
+      "type": "radiogroup",
+      "title": "Was feature 1 positive or negative for you?",
+      "choices": [
+       {
+        "text": "Positive",
+        "value": "positive"
+       },
+       {
+        "text": "Negative",
+        "value": "negative"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "feature_2",
+      "type": "text",
+      "title": "Design feature you remember most (2)",
+      "isRequired": true
+     },
+     {
+      "name": "feature_2_effect",
+      "type": "radiogroup",
+      "title": "Was feature 2 positive or negative for you?",
+      "choices": [
+       {
+        "text": "Positive",
+        "value": "positive"
+       },
+       {
+        "text": "Negative",
+        "value": "negative"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "feature_3",
+      "type": "text",
+      "title": "Design feature you remember most (3)",
+      "isRequired": true
+     },
+     {
+      "name": "feature_3_effect",
+      "type": "radiogroup",
+      "title": "Was feature 3 positive or negative for you?",
+      "choices": [
+       {
+        "text": "Positive",
+        "value": "positive"
+       },
+       {
+        "text": "Negative",
+        "value": "negative"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "enhancements",
+      "rows": 3,
+      "type": "comment",
+      "title": "What would you add or change to make a patient room better for you?"
+     }
+    ]
+   }
+  ],
+  "title": "Pediatric patient rooms: comfort, care and likeability",
+  "locale": "en",
+  "spSite": {
+   "id": "site-7ead51e786e8c4cd",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Pediatric patient rooms: comfort, care and likeability</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Pediatric patient rooms: comfort, care and likeability\",\n  \"description\": \"You will look at photographs of patient rooms in children's hospitals and say how you think you would feel in each room. About 8 minutes.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\n   \"rooms\"\n  ],\n  \"imageNote\": \"Every participant sees all photographs of the folder rooms, one at a time, in a new random order for each person; no photograph is shown twice. Each photograph stays on screen for 20 seconds before the three ratings open. The template holds the 9 room photographs printed in the paper (Fig. 3); upload more room photographs to the same folder to get closer to the 32 of the original study.\",\n  \"exampleFiles\": [\n   \"room01_example.jpg\",\n   \"room02_example.jpg\",\n   \"room03_example.jpg\"\n  ],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study (for participants under 18: a parent or guardian has given permission and I agree too).\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"role\",\n      \"title\": \"Who is answering?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"child_8_11\",\n        \"text\": \"A child aged 8 to 11\"\n       },\n       {\n        \"value\": \"child_12_17\",\n        \"text\": \"A child aged 12 to 17\"\n       },\n       {\n        \"value\": \"parent\",\n        \"text\": \"A parent or caregiver\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"girl_woman\",\n        \"text\": \"Girl / woman\"\n       },\n       {\n        \"value\": \"boy_man\",\n        \"text\": \"Boy / man\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Another way\"\n       },\n       {\n        \"value\": \"no_say\",\n        \"text\": \"Prefer not to say\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"hospital_stay\",\n      \"title\": \"Have you (or your child) stayed overnight in a hospital before?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       },\n       {\n        \"value\": \"not_sure\",\n        \"text\": \"Not sure\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"rooms\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"comfort\",\n      \"title\": \"How comfortable would you feel in this room?\",\n      \"description\": \"Answered once per room photograph (key = file name, folder rooms). 1 = thumbs down (negative), 2 = thumbs sideways (neutral), 3 = thumbs up (positive).\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 3,\n      \"rateLabels\": [\n       \"Thumbs down\",\n       \"Thumbs sideways\",\n       \"Thumbs up\"\n      ],\n      \"minRateDescription\": \"Thumbs down\",\n      \"maxRateDescription\": \"Thumbs up\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"care\",\n      \"title\": \"How well do you think you would be cared for in this room?\",\n      \"description\": \"Perceived quality of care, once per room photograph (key = file name). 1 = thumbs down, 2 = sideways, 3 = thumbs up.\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 3,\n      \"rateLabels\": [\n       \"Thumbs down\",\n       \"Thumbs sideways\",\n       \"Thumbs up\"\n      ],\n      \"minRateDescription\": \"Thumbs down\",\n      \"maxRateDescription\": \"Thumbs up\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"likeability\",\n      \"title\": \"How much do you like this room?\",\n      \"description\": \"Overall likeability, once per room photograph (key = file name). 1 = thumbs down, 2 = sideways, 3 = thumbs up.\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 3,\n      \"rateLabels\": [\n       \"Thumbs down\",\n       \"Thumbs sideways\",\n       \"Thumbs up\"\n      ],\n      \"minRateDescription\": \"Thumbs down\",\n      \"maxRateDescription\": \"Thumbs up\"\n     }\n    ]\n   },\n   {\n    \"name\": \"recall\",\n    \"elements\": [\n     {\n      \"type\": \"text\",\n      \"name\": \"feature_1\",\n      \"title\": \"Design feature you remember most (1)\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"feature_1_effect\",\n      \"title\": \"Was feature 1 positive or negative for you?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"positive\",\n        \"text\": \"Positive\"\n       },\n       {\n        \"value\": \"negative\",\n        \"text\": \"Negative\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"feature_2\",\n      \"title\": \"Design feature you remember most (2)\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"feature_2_effect\",\n      \"title\": \"Was feature 2 positive or negative for you?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"positive\",\n        \"text\": \"Positive\"\n       },\n       {\n        \"value\": \"negative\",\n        \"text\": \"Negative\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"feature_3\",\n      \"title\": \"Design feature you remember most (3)\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"feature_3_effect\",\n      \"title\": \"Was feature 3 positive or negative for you?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"positive\",\n        \"text\": \"Positive\"\n       },\n       {\n        \"value\": \"negative\",\n        \"text\": \"Negative\"\n       }\n      ]\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"enhancements\",\n      \"title\": \"What would you add or change to make a patient room better for you?\",\n      \"rows\": 3\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n\n<style>\n  :root { --ink:#22303c; --soft:#5b6b78; --bg:#f4f8fb; --card:#fff; --acc:#2f7fb8; --up:#2e9b5f; --mid:#d29b18; --down:#c8553d; }\n  * { box-sizing:border-box; }\n  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif; }\n  #app { max-width:860px; margin:0 auto; padding:20px 16px 60px; }\n  .card { background:var(--card); border-radius:16px; padding:22px 20px; box-shadow:0 2px 14px rgba(30,60,90,.08); }\n  h1 { font-size:1.45rem; margin:0 0 .4em; } h2 { font-size:1.15rem; margin:1.2em 0 .5em; }\n  p { margin:.5em 0; } .muted { color:var(--soft); font-size:.92rem; }\n  .q { margin:18px 0 6px; font-weight:600; }\n  .opts { display:flex; flex-wrap:wrap; gap:8px; }\n  .opts label { display:flex; align-items:center; gap:8px; border:1.5px solid #d3dde6; border-radius:10px; padding:8px 12px; cursor:pointer; background:#fff; }\n  .opts input { accent-color:var(--acc); }\n  .opts label:has(input:checked) { border-color:var(--acc); background:#eaf4fb; }\n  input[type=text], textarea { width:100%; padding:10px; border:1.5px solid #d3dde6; border-radius:10px; font:inherit; }\n  .btn { display:inline-block; border:0; border-radius:12px; padding:12px 22px; font:600 1rem inherit; background:var(--acc); color:#fff; cursor:pointer; margin-top:20px; }\n  .btn[disabled] { background:#a9bccb; cursor:not-allowed; }\n  .btn.ghost { background:#eef3f7; color:var(--ink); }\n  .err { color:var(--down); min-height:1.4em; margin-top:8px; visibility:hidden; }\n  .err.on { visibility:visible; }\n  .note { background:#fff6dc; border-radius:8px; padding:6px 10px; font-size:.88rem; margin-top:10px; }\n  .bar { height:6px; background:#dfe8ef; border-radius:4px; overflow:hidden; margin:4px 0 14px; } .bar i { display:block; height:100%; background:var(--acc); width:0; transition:width .3s; }\n  .photo { position:relative; border-radius:12px; overflow:hidden; background:#cfd8df; }\n  .photo img { display:block; width:100%; height:auto; max-height:62vh; object-fit:contain; background:#222; }\n  .timer { position:absolute; right:10px; top:10px; background:rgba(0,0,0,.6); color:#fff; border-radius:20px; padding:4px 12px; font-weight:600; font-size:.9rem; }\n  .thumbs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }\n  .thumbs label { flex-direction:column; justify-content:center; text-align:center; padding:8px 4px; font-size:.85rem; }\n  .thumbs .ic { font-size:1.7rem; line-height:1; display:inline-block; }\n  .thumbs .side { transform:rotate(-90deg); }\n  .thumbs input { position:absolute; opacity:0; pointer-events:none; }\n  .thumbs label { position:relative; }\n  .thumbs label:has(input[value=\"3\"]:checked) { border-color:var(--up); background:#e8f6ee; }\n  .thumbs label:has(input[value=\"2\"]:checked) { border-color:var(--mid); background:#fdf4de; }\n  .thumbs label:has(input[value=\"1\"]:checked) { border-color:var(--down); background:#fbeae6; }\n  .ratings.locked { opacity:.45; pointer-events:none; }\n  .feat { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; margin-top:8px; }\n  @media (max-width:520px) { .feat { grid-template-columns:1fr; } h1 { font-size:1.25rem; } }\n  footer { margin-top:26px; font-size:.78rem; color:var(--soft); }\n</style>\n</head>\n<body>\n<div id=\"app\"><div class=\"card\"><p>Loading…</p></div></div>\n<script>\n(function () {\n  var app = document.getElementById('app');\n  var VIEW_SECONDS = 20;\n  var CREDIT = 'Sathyanarayanan, H., Jiang, Y., Caldas, L., &amp; Cheshire, C. (2025). Visual engagement and comfort perceptions in pediatric patient rooms: A virtual reality and eye-tracking study using photographic stimuli. <i>Computers in Human Behavior Reports, 18</i>, 100636. https://doi.org/10.1016/j.chbr.2025.100636. Room photographs: Fig. 3 of the paper (photographers and hospitals credited there).';\n  var RATE = [\n    { name: 'comfort', label: 'Comfort', q: 'How comfortable would you feel in this room?' },\n    { name: 'care', label: 'Care', q: 'How well do you think you would be cared for here?' },\n    { name: 'likeability', label: 'Likeability', q: 'How much do you like this room?' }\n  ];\n  var THUMBS = [ { v: 3, ic: '👍', cls: '', t: 'Thumbs up' }, { v: 2, ic: '👍', cls: 'side', t: 'Thumbs sideways' }, { v: 1, ic: '👎', cls: '', t: 'Thumbs down' } ];\n  var ctx, preview = false, files = [], order = [], answers = {};\n  var STORE = 'peds_rooms_state';\n\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c]; }); }\n  function load() { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; } }\n  function save(s) { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {} }\n  function val(name) { var v = answers[name]; return v == null ? null : v; }\n  function rated(file) { // all three ratings recorded for this file?\n    return RATE.every(function (r) { var a = answers[r.name]; return a && a.trials && a.trials.some(function (t) { return t.key === file && t.value != null; }); });\n  }\n  function ratingOf(name, file) { var a = answers[name]; if (!a || !a.trials) return null; for (var i = 0; i < a.trials.length; i++) if (a.trials[i].key === file) return a.trials[i].value; return null; }\n  function radios(name, choices, cur) {\n    return '<div class=\"opts\">' + choices.map(function (c) {\n      return '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + esc(c.value) + '\"' + (String(cur) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>';\n    }).join('') + '</div>';\n  }\n  function picked(name) { var el = app.querySelector('input[name=\"' + name + '\"]:checked'); return el ? el.value : null; }\n  function showErr(msg) { var e = app.querySelector('.err'); if (!e) return; e.textContent = msg; e.classList.add('on'); }\n  function footer() { return '<footer>Based on: ' + CREDIT + '</footer>'; }\n  function send(list) { // list of [name, value, opts]\n    return Promise.all(list.map(function (x) { return SPSite.answer(x[0], x[1], x[2]); })).then(function (rs) {\n      var bad = rs.filter(function (r) { return r && r.ok === false; });\n      if (bad.length) throw new Error(bad[0].error || 'This answer could not be saved.');\n      answers = SPSite.getAnswers ? SPSite.getAnswers() : answers;\n    });\n  }\n\n  var SCREENS = [\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'instructions', title: 'Instructions' },\n    { id: 'rooms', title: 'Room photographs (20 s view + three ratings, repeats per photo)' },\n    { id: 'recall', title: 'Three design features you remember' },\n    { id: 'end', title: 'Finish' }\n  ];\n\n  function welcome() {\n    SPSite.showing('welcome');\n    var role = [{ value: 'child_8_11', text: 'A child aged 8 to 11' }, { value: 'child_12_17', text: 'A child aged 12 to 17' }, { value: 'parent', text: 'A parent or caregiver' }];\n    var gender = [{ value: 'girl_woman', text: 'Girl / woman' }, { value: 'boy_man', text: 'Boy / man' }, { value: 'other', text: 'Another way' }, { value: 'no_say', text: 'Prefer not to say' }];\n    var stay = [{ value: 'yes', text: 'Yes' }, { value: 'no', text: 'No' }, { value: 'not_sure', text: 'Not sure' }];\n    app.innerHTML = '<div class=\"card\"><h1>Patient rooms in children\\'s hospitals</h1>' +\n      '<p>We are studying how the design of hospital rooms for children makes people feel. You will see photographs of patient rooms. Each photograph stays on the screen for 20 seconds; then you give it three ratings with thumbs. At the end you tell us which design features you remember. It takes about 8 minutes.</p>' +\n      '<p class=\"muted\">Children and parents can both take part. Your answers are anonymous and go to the research team. You can stop at any time.</p>' +\n      '<div class=\"q\">Who is answering?</div>' + radios('role', role, val('role')) +\n      '<div class=\"q\">Gender</div>' + radios('gender', gender, val('gender')) +\n      '<div class=\"q\">Have you (or your child) stayed overnight in a hospital before?</div>' + radios('hospital_stay', stay, val('hospital_stay')) +\n      '<div class=\"q\">Do you agree to take part? <span class=\"muted\">(Under 18: a parent or guardian has said yes too.)</span></div>' +\n      '<div class=\"opts\"><label><input type=\"radio\" name=\"consent\" value=\"yes\"' + (val('consent') === true ? ' checked' : '') + '> I agree</label><label><input type=\"radio\" name=\"consent\" value=\"no\"> I do not agree</label></div>' +\n      '<div class=\"err\"></div><button class=\"btn\" id=\"next\">Continue</button>' + footer() + '</div>';\n    document.getElementById('next').onclick = function () {\n      var c = picked('consent'), r = picked('role'), g = picked('gender'), h = picked('hospital_stay');\n      if (c === 'no') { send([['consent', false]]).catch(function () {}).then(function () { SPSite.showing('end'); app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part. Nothing more is asked.</p></div>'; SPSite.complete({ screenedOut: true }); }); return; }\n      var missing = !c || !r || !g || !h;\n      if (missing && !preview) { showErr('Please answer every question and agree to continue.'); return; }\n      var list = [];\n      if (c) list.push(['consent', true]); if (r) list.push(['role', r]); if (g) list.push(['gender', g]); if (h) list.push(['hospital_stay', h]);\n      send(list).then(function () { if (missing) note('Preview: not checked'); instructions(); }).catch(function (e) { showErr(e.message); });\n    };\n  }\n  function note(t) { var n = document.createElement('div'); n.className = 'note'; n.textContent = t; document.body.appendChild(n); setTimeout(function () { n.remove(); }, 2500); n.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9'; }\n\n  function instructions() {\n    SPSite.showing('instructions');\n    app.innerHTML = '<div class=\"card\"><h1>Before you start</h1>' +\n      '<p><b>You will see photographs of patient rooms in children\\'s hospitals. Imagine that you are recovering in the patient room that you are viewing. With this in mind, please answer how you would feel in that situation.</b></p>' +\n      '<p>Respond to each question on comfort, care and likeability by selecting the response that seems to indicate best how you think you would feel in that room. There are no right or wrong answers.</p>' +\n      '<div class=\"thumbs\" style=\"max-width:420px;margin-top:12px\">' + THUMBS.map(function (t) { return '<label style=\"cursor:default\"><span class=\"ic ' + t.cls + '\">' + t.ic + '</span>' + t.t + '</label>'; }).join('') + '</div>' +\n      '<p class=\"muted\">Look at each room for 20 seconds; the thumbs open when the time is up. There are ' + (order.length || 'several') + ' rooms.</p>' +\n      '<button class=\"btn\" id=\"next\">Start</button>' + footer() + '</div>';\n    document.getElementById('next').onclick = function () { nextRoom(); };\n  }\n\n  var timer = null;\n  function nextRoom() {\n    for (var i = 0; i < order.length; i++) if (!rated(order[i])) return room(i);\n    recall();\n  }\n  function room(i) {\n    SPSite.showing('rooms');\n    clearInterval(timer);\n    var name = order[i], f = files.filter(function (x) { return x.name === name; })[0];\n    if (!f) { app.innerHTML = '<div class=\"card\"><h1>Not ready yet</h1><p>This survey is not ready yet: its room photographs have not been added.</p></div>'; return; }\n    var left = VIEW_SECONDS;\n    var done = order.filter(rated).length;\n    app.innerHTML = '<div class=\"card\"><div class=\"muted\">Room ' + (i + 1) + ' of ' + order.length + '</div><div class=\"bar\"><i style=\"width:' + Math.round(100 * done / order.length) + '%\"></i></div>' +\n      '<div class=\"photo\"><img src=\"' + esc(f.url) + '\" alt=\"Photograph of a patient room in a children\\'s hospital\"><span class=\"timer\" id=\"tm\">' + left + ' s</span></div>' +\n      '<p class=\"muted\" style=\"margin-top:10px\">Imagine that you are recovering in this room.</p>' +\n      '<div class=\"ratings locked\" id=\"rt\">' + RATE.map(function (r) {\n        var cur = ratingOf(r.name, name);\n        return '<div class=\"q\">' + esc(r.q) + '</div><div class=\"opts thumbs\">' + THUMBS.map(function (t) {\n          return '<label title=\"' + t.t + '\"><input type=\"radio\" name=\"' + r.name + '\" value=\"' + t.v + '\"' + (String(cur) === String(t.v) ? ' checked' : '') + '><span class=\"ic ' + t.cls + '\">' + t.ic + '</span>' + t.t + '</label>';\n        }).join('') + '</div>';\n      }).join('') + '</div>' +\n      '<div class=\"err\"></div><button class=\"btn\" id=\"next\" disabled>Next room</button>' + footer() + '</div>';\n    var rt = document.getElementById('rt'), nx = document.getElementById('next'), tm = document.getElementById('tm');\n    function open() { clearInterval(timer); rt.classList.remove('locked'); nx.disabled = false; tm.textContent = 'Rate now'; }\n    if (preview) { open(); tm.textContent = 'Preview: 20 s view not enforced'; }\n    else timer = setInterval(function () { left -= 1; tm.textContent = left + ' s'; if (left <= 0) open(); }, 1000);\n    nx.onclick = function () {\n      var vals = RATE.map(function (r) { return picked(r.name); });\n      var missing = vals.some(function (v) { return v == null; });\n      if (missing && !preview) { showErr('Please give all three ratings.'); return; }\n      var list = [];\n      RATE.forEach(function (r, k) { if (vals[k] != null) list.push([r.name, Number(vals[k]), { key: name, shown: [f.url] }]); });\n      nx.disabled = true;\n      send(list).then(function () {\n        if (missing) { var s = load(); s.skipped = s.skipped || {}; s.skipped[name] = true; save(s); }\n        var j = i + 1; while (j < order.length && rated(order[j])) j++;\n        if (preview && missing) { if (j < order.length) room(j); else recall(); } else nextRoom();\n      }).catch(function (e) { nx.disabled = false; showErr(e.message); });\n    };\n  }\n\n  function recall() {\n    SPSite.showing('recall');\n    clearInterval(timer);\n    var pn = [{ value: 'positive', text: 'Positive' }, { value: 'negative', text: 'Negative' }];\n    var rows = [1, 2, 3].map(function (k) {\n      return '<div class=\"feat\"><input type=\"text\" id=\"feature_' + k + '\" placeholder=\"Feature ' + k + ' (for example: big window, toys, couch)\" value=\"' + esc(val('feature_' + k) || '') + '\">' + radios('feature_' + k + '_effect', pn, val('feature_' + k + '_effect')) + '</div>';\n    }).join('');\n    app.innerHTML = '<div class=\"card\"><h1>What do you remember?</h1>' +\n      '<p>Think back over all the rooms. Write down <b>three design features</b> that stood out to you, and say whether each one was <b>positive</b> or <b>negative</b> for you.</p>' + rows +\n      '<div class=\"q\">What would you add or change to make a patient room better for you? <span class=\"muted\">(optional)</span></div><textarea id=\"enhancements\" rows=\"3\">' + esc(val('enhancements') || '') + '</textarea>' +\n      '<div class=\"err\"></div><button class=\"btn\" id=\"next\">Finish</button>' + footer() + '</div>';\n    document.getElementById('next').onclick = function () {\n      var list = [], missing = false;\n      [1, 2, 3].forEach(function (k) {\n        var t = document.getElementById('feature_' + k).value.trim(), e = picked('feature_' + k + '_effect');\n        if (!t || !e) missing = true;\n        if (t) list.push(['feature_' + k, t]); if (e) list.push(['feature_' + k + '_effect', e]);\n      });\n      var en = document.getElementById('enhancements').value.trim(); if (en) list.push(['enhancements', en]);\n      if (missing && !preview) { showErr('Please write three features and mark each as positive or negative.'); return; }\n      send(list).then(finish).catch(function (e) { showErr(e.message); });\n    };\n  }\n  function finish() {\n    SPSite.showing('end');\n    app.innerHTML = '<div class=\"card\"><h1>Submitting…</h1><p class=\"muted\">Thank you for helping us design better rooms for children.</p></div>';\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) {\n        var m = (r.missing || []).join(' ');\n        if (/consent|role|gender|hospital_stay/.test(m)) welcome(); else if (/comfort|care|likeability/.test(m)) nextRoom(); else recall();\n        showErr('Some answers are still missing.');\n      }\n    });\n  }\n  function endScreen() { SPSite.showing('end'); app.innerHTML = '<div class=\"card\"><h1>Finish</h1><p>Your answers are sent when you press Finish on the previous screen. Thank you!</p>' + footer() + '</div>'; }\n\n  SPSite.onReady(function (c) {\n    ctx = c; preview = !!(c.preview || (SPSite.isPreview && SPSite.isPreview()));\n    answers = c.answers || {};\n    files = SPSite.getMedia('rooms') || [];\n    var s = load();\n    var names = files.map(function (f) { return f.name; });\n    if (s.order && s.order.length === names.length && s.order.every(function (n) { return names.indexOf(n) >= 0; })) order = s.order;\n    else { order = SPSite.shuffle(names); s.order = order; save(s); }\n    SPSite.screens(SCREENS, function (id) {\n      if (id === 'welcome') welcome();\n      else if (id === 'instructions') instructions();\n      else if (id === 'rooms') { var i = 0; while (i < order.length && rated(order[i])) i++; if (i >= order.length) i = 0; if (order.length) room(i); else room(0); }\n      else if (id === 'recall') recall();\n      else endScreen();\n    });\n    if (val('consent') !== true || !val('role')) welcome();\n    else nextRoom();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Every participant sees all photographs of the folder rooms, one at a time, in a new random order for each person; no photograph is shown twice. Each photograph stays on screen for 20 seconds before the three ratings open. The template holds the 9 room photographs printed in the paper (Fig. 3); upload more room photographs to the same folder to get closer to the 32 of the original study.",
+   "importedAt": "2026-12-21T08:36:59.008Z",
+   "exampleFiles": [
+    "room01_example.jpg",
+    "room02_example.jpg",
+    "room03_example.jpg"
+   ],
+   "mediaFolders": [
+    "rooms"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T08:36:59.008Z"
+  },
+  "description": "You will look at photographs of patient rooms in children's hospitals and say how you think you would feel in each room. About 8 minutes.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room01_zupicich__5af33814-3d62-4e04-a2b7-5b9dd3590fdd.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room01_zupicich__5af33814-3d62-4e04-a2b7-5b9dd3590fdd.jpg",
+   "name": "room01_zupicich.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room01_zupicich__5af33814-3d62-4e04-a2b7-5b9dd3590fdd.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 79179,
+   "uploaded_bytes": 79179,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room02_chan-fotoworks__27aae816-b0a8-44a2-8e28-b8cbc61ac16c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room02_chan-fotoworks__27aae816-b0a8-44a2-8e28-b8cbc61ac16c.jpg",
+   "name": "room02_chan-fotoworks.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room02_chan-fotoworks__27aae816-b0a8-44a2-8e28-b8cbc61ac16c.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 76467,
+   "uploaded_bytes": 76467,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room03_feinknopf__748b84ed-c381-4bd9-9bbd-c722236177dd.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room03_feinknopf__748b84ed-c381-4bd9-9bbd-c722236177dd.jpg",
+   "name": "room03_feinknopf.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room03_feinknopf__748b84ed-c381-4bd9-9bbd-c722236177dd.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 73514,
+   "uploaded_bytes": 73514,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room04_shepley-bulfinch-1__2bde4ebd-719a-4601-9991-cda63bf52a50.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room04_shepley-bulfinch-1__2bde4ebd-719a-4601-9991-cda63bf52a50.jpg",
+   "name": "room04_shepley-bulfinch-1.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room04_shepley-bulfinch-1__2bde4ebd-719a-4601-9991-cda63bf52a50.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 80646,
+   "uploaded_bytes": 80646,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room05_nationwide__5eb4dabc-2bd2-48a3-8c08-23e5d520a399.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room05_nationwide__5eb4dabc-2bd2-48a3-8c08-23e5d520a399.jpg",
+   "name": "room05_nationwide.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room05_nationwide__5eb4dabc-2bd2-48a3-8c08-23e5d520a399.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 64046,
+   "uploaded_bytes": 64046,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room06_shepley-bulfinch-2__582b7ad0-880f-477f-93a9-461db441f779.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room06_shepley-bulfinch-2__582b7ad0-880f-477f-93a9-461db441f779.jpg",
+   "name": "room06_shepley-bulfinch-2.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room06_shepley-bulfinch-2__582b7ad0-880f-477f-93a9-461db441f779.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 74449,
+   "uploaded_bytes": 74449,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room07_ucsf-benioff__e3c278f6-81b7-4350-89bf-cc9ec37a81bf.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room07_ucsf-benioff__e3c278f6-81b7-4350-89bf-cc9ec37a81bf.jpg",
+   "name": "room07_ucsf-benioff.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room07_ucsf-benioff__e3c278f6-81b7-4350-89bf-cc9ec37a81bf.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 86483,
+   "uploaded_bytes": 86483,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room08_choc__071e3c82-3c7f-4ca7-af9c-1663be2dc2bb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room08_choc__071e3c82-3c7f-4ca7-af9c-1663be2dc2bb.jpg",
+   "name": "room08_choc.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room08_choc__071e3c82-3c7f-4ca7-af9c-1663be2dc2bb.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 84773,
+   "uploaded_bytes": 84773,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-sathyanarayanan-pediatric/rooms/room09_vanderbilt__f2786fb3-e9eb-4a71-8093-e2df67da1d66.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-sathyanarayanan-pediatric/rooms/room09_vanderbilt__f2786fb3-e9eb-4a71-8093-e2df67da1d66.jpg",
+   "name": "room09_vanderbilt.jpg",
+   "type": "image",
+   "folder": "rooms",
+   "media_id": "templates/2025-sathyanarayanan-pediatric/rooms/room09_vanderbilt__f2786fb3-e9eb-4a71-8093-e2df67da1d66.jpg",
+   "logicalFolder": "rooms",
+   "original_bytes": 81885,
+   "uploaded_bytes": 81885,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Visual engagement and comfort perceptions in pediatric patient rooms: A virtual reality and eye-tracking study using photographic stimuli",
+  "authors": [
+   "Sathyanarayanan H.",
+   "Jiang Y.",
+   "Caldas L.",
+   "Cheshire C."
+  ],
+  "year": 2025,
+  "venue": "Computers in Human Behavior Reports",
+  "doi": "10.1016/j.chbr.2025.100636",
+  "url": "https://doi.org/10.1016/j.chbr.2025.100636"
+ }
+}

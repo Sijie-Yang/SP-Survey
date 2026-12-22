@@ -1,0 +1,750 @@
+{
+ "id": "2022-song-perceived",
+ "name": "Perceived Neighborhood Design: Five Perceptions in Street View Pairs (Shanghai)",
+ "description": "Method replication: images are not the paper's stimuli. Based on Song, Liu, Qiu, Liu & Li (2022), Land 11(11):2002. As in the paper's online visual survey (Fig. 3a), two street view images are shown side by side and the participant answers five questions about the same pair, each by choosing one image: Q1 Which image shows better Complexity? Q2 ... Enclosure? Q3 ... Human Scale? Q4 ... Imageability? Q5 ... Safety? Each question carries the paper's one-line definition (verbatim from Fig. 3a). The paper turned the choices into TrueSkill scores for 300 street view images and used them to train models that predict the five perceptions in street views around the properties studied. Differences from the original study: (1) The images are 51 new Baidu street views from across Shanghai (2016-2023 captures), not the paper's 300 images. (2) Each participant judges 10 pairs; the paper does not say how many pairs each of its 43 participants judged. (3) The paper's panel had architecture-related backgrounds; the page asks about background but does not screen anyone out. (4) The order of the two images is random; the paper does not say how pairs were formed.",
+ "author": "Song et al.",
+ "year": "2022",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "street view",
+  "pairwise",
+  "urban design",
+  "SP-Scheme",
+  "source:paper",
+  "concept:complexity",
+  "concept:enclosure",
+  "concept:human_scale",
+  "concept:imageability",
+  "concept:safety",
+  "scene:street",
+  "modality:street_view",
+  "task:pairwise",
+  "setting:online",
+  "participants:experts",
+  "sample:lt100"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.3390/land11112002",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T18:50:04.233+00:00",
+ "updatedAt": "2026-12-21T18:50:08.397+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "background",
+      "type": "radiogroup",
+      "title": "Do you have a background in architecture, urban planning or urban design?",
+      "choices": [
+       {
+        "text": "Yes, I work in one of these fields",
+        "value": "professional"
+       },
+       {
+        "text": "Yes, I study one of these fields",
+        "value": "student"
+       },
+       {
+        "text": "No",
+        "value": "none"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "pairs",
+    "elements": [
+     {
+      "name": "pair_choices",
+      "type": "custom",
+      "title": "Street view pairs: which image shows better Complexity / Enclosure / Human Scale / Imageability / Safety",
+      "isRequired": true,
+      "description": "One record per pair and perception: {pair: 1-10, left, right: file names, perception: complexity | enclosure | human_scale | imageability | safety, chosen: file name of the image chosen, loser: file name of the other image}. Score each image with TrueSkill (or Elo / win rate) per perception, as in the paper."
+     }
+    ]
+   }
+  ],
+  "title": "Shanghai Street Pairs: Five Urban Design Perceptions",
+  "locale": "en",
+  "spSite": {
+   "id": "site-d612b3831c4f2919",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Shanghai Street Pairs: Five Urban Design Perceptions</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Shanghai Street Pairs: Five Urban Design Perceptions\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Based on Song, Liu, Qiu, Liu & Li (2022), Land 11(11):2002. As in the paper's online visual survey (Fig. 3a), two street view images are shown side by side and the participant answers five questions about the same pair, each by choosing one image: Q1 Which image shows better Complexity? Q2 ... Enclosure? Q3 ... Human Scale? Q4 ... Imageability? Q5 ... Safety? Each question carries the paper's one-line definition (verbatim from Fig. 3a). The paper turned the choices into TrueSkill scores for 300 street view images and used them to train models that predict the five perceptions in street views around the properties studied. Differences from the original study: (1) The images are 51 new Baidu street views from across Shanghai (2016-2023 captures), not the paper's 300 images. (2) Each participant judges 10 pairs; the paper does not say how many pairs each of its 43 participants judged. (3) The paper's panel had architecture-related backgrounds; the page asks about background but does not screen anyone out. (4) The order of the two images is random; the paper does not say how pairs were formed.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\"streets\"],\n  \"imageNote\": \"The page reads the folder streets, draws 20 different images at random for each participant and makes 10 pairs of them (no image repeats for a participant); which image is on the left is random. The five questions are asked about each pair. The folder holds 51 Baidu street views from across Shanghai. Upload at least 20 street images of your own to use another city.\",\n  \"pages\": [\n   {\"name\": \"welcome\", \"elements\": [\n    {\"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study and know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\"}\n   ]},\n   {\"name\": \"about_you\", \"elements\": [\n    {\"type\": \"radiogroup\", \"name\": \"background\", \"title\": \"Do you have a background in architecture, urban planning or urban design?\", \"isRequired\": true, \"choices\": [\n     {\"value\": \"professional\", \"text\": \"Yes, I work in one of these fields\"},\n     {\"value\": \"student\", \"text\": \"Yes, I study one of these fields\"},\n     {\"value\": \"none\", \"text\": \"No\"}]}\n   ]},\n   {\"name\": \"pairs\", \"elements\": [\n    {\"type\": \"custom\", \"name\": \"pair_choices\", \"title\": \"Street view pairs: which image shows better Complexity / Enclosure / Human Scale / Imageability / Safety\", \"isRequired\": true,\n     \"description\": \"One record per pair and perception: {pair: 1-10, left, right: file names, perception: complexity | enclosure | human_scale | imageability | safety, chosen: file name of the image chosen, loser: file name of the other image}. Score each image with TrueSkill (or Elo / win rate) per perception, as in the paper.\"}\n   ]}\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f4f5f7;--card:#fff;--ink:#1b2129;--muted:#5d6874;--line:#d7dce2;--accent:#1d5fa8;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",sans-serif}\nmain{max-width:980px;margin:0 auto;padding:14px 14px 24px}\nh1{font-size:1.35rem;margin:6px 0 10px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:22px;padding:11px 28px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:10px}\n.btn:disabled{background:#b9c0c8;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}\n.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent)}\n.meta{font-size:.82rem;color:var(--muted);margin:5px 0 8px}\n.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.pair figure{margin:0}\n.pair img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#dde2e7;display:block;border:3px solid transparent}\n.pair figcaption{text-align:center;font-size:.85rem;color:var(--muted);margin-top:3px}\n.qs{margin-top:12px}\n.qq{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}\n.qq:first-child{border-top:0}\n.qq b{display:block}.qq small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}\n.qq.miss b{color:var(--warn)}\n.lr{display:flex;gap:6px}\n.lr label{border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;background:#fff;font-size:.9rem;white-space:nowrap}\n.lr input{position:absolute;opacity:0;pointer-events:none}\n.lr label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}\n.lr label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}\nlabel.opt:has(input:checked){border-color:var(--accent);background:#e8f0fa}\n.q>b{display:block;margin-bottom:4px}.q.miss>b{color:var(--warn)}\n.err{color:var(--warn);margin-top:8px;min-height:1.2em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px}\n.next{display:flex;justify-content:flex-end;margin-top:10px}\n.credit{max-width:980px;margin:0 auto;padding:0 14px 24px;font-size:.76rem;color:var(--muted)}\n@media (max-width:620px){.qq{grid-template-columns:1fr}.pair{gap:6px}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Method: Song, Q., Liu, Y., Qiu, W., Liu, R., &amp; Li, M. (2022). Investigating the impact of perceived micro-level neighborhood characteristics on housing prices in Shanghai. <i>Land, 11</i>(11), 2002. https://doi.org/10.3390/land11112002 (questions and definitions from Fig. 3a). Street images: Baidu Maps street view (© Baidu), Shanghai; not the paper's images.</footer>\n<script>\n(function(){\n  var NP=10;\n  var ITEMS=[\n    ['complexity','Which image shows better Complexity?','The visual richness of a place, which depends on the variety of features'],\n    ['enclosure','Which image shows better Enclosure?','The degree to which streets and other public spaces are visually defined by buildings and other vertical features'],\n    ['human_scale','Which image shows better Human Scale?','Scale experienced when walking at human speed, e.g. the texture and detail'],\n    ['imageability','Which image shows better Imageability?','The quality of a place that makes it distinct, recognizable, and memorable'],\n    ['safety','Which image shows better Safety?','The quality of a place perceived with no danger']];\n  var SCREENS=[{id:'welcome',title:'Welcome and consent'},{id:'about_you',title:'Your background'}];\n  for(var k=1;k<=NP;k++)SCREENS.push({id:'pair_'+k,title:'Pair '+k+' of '+NP});\n  SCREENS.push({id:'thanks',title:'Thank you'});\n  var KEY='song2022sh:';\n  var app=document.getElementById('app'),answers={},st={},busy=false,PREVIEW=false,FILES=[],cur=0;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function Q(n){return SPSite.getQuestion(n)||{choices:[],title:n};}\n  function fileUrl(name){for(var i=0;i<FILES.length;i++)if(FILES[i].name===name)return FILES[i].url;return '';}\n  function ensurePairs(){\n    if(st.pairs&&st.pairs.length===NP&&st.pairs.every(function(p){return fileUrl(p.left)&&fileUrl(p.right);}))return true;\n    if(FILES.length<2)return false;\n    var d=SPSite.draw('streets',Math.min(FILES.length,NP*2)).map(function(f){return f.name;});\n    st.pairs=[];for(var k=0;k<NP;k++)st.pairs.push({left:d[(2*k)%d.length],right:d[(2*k+1)%d.length],picks:{}});\n    save();return true;}\n  function pairView(k){\n    if(!ensurePairs()){app.innerHTML='<div class=\"card\"><p>This survey is not ready yet: its street images have not been uploaded.</p></div>';return;}\n    var P=st.pairs[k-1],my=++cur;\n    app.innerHTML='<div class=\"prog\"><i style=\"width:'+Math.round(100*(k-1)/NP)+'%\"></i></div><div class=\"meta\">Pair '+k+' of '+NP+'</div>'+\n      '<div class=\"pair\"><figure><img id=\"imL\" alt=\"Left street view\" src=\"'+esc(fileUrl(P.left))+'\"><figcaption>Left</figcaption></figure><figure><img id=\"imR\" alt=\"Right street view\" src=\"'+esc(fileUrl(P.right))+'\"><figcaption>Right</figcaption></figure></div>'+\n      '<div class=\"card qs\">'+ITEMS.map(function(it,i){var v=P.picks[it[0]];\n        return '<div class=\"qq\" data-q=\"'+it[0]+'\"><div><b>Q'+(i+1)+': '+esc(it[1])+'</b><small>'+esc(it[2])+'</small></div><div class=\"lr\" role=\"radiogroup\" aria-label=\"'+esc(it[1])+'\">'+\n        '<label><input type=\"radio\" name=\"'+it[0]+'\" value=\"left\"'+(v==='left'?' checked':'')+'>Left image</label><label><input type=\"radio\" name=\"'+it[0]+'\" value=\"right\"'+(v==='right'?' checked':'')+'>Right image</label></div></div>';}).join('')+\n      '<div class=\"next\"><button class=\"btn\" id=\"go\" data-next>'+(k<NP?'Next pair':'Finish')+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    app.querySelectorAll('.lr input').forEach(function(x){x.addEventListener('change',function(){P.picks[x.name]=x.value;save();app.querySelector('[data-q=\"'+x.name+'\"]').classList.remove('miss');err('');});});\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var b=this;\n      var miss=ITEMS.filter(function(it){return !P.picks[it[0]];});\n      miss.forEach(function(it){app.querySelector('[data-q=\"'+it[0]+'\"]').classList.add('miss');});\n      function advance(){if(my!==cur)return;st['pair_'+k]=true;save();next();}\n      if(miss.length&&!PREVIEW)return err('Please answer all five questions.');\n      var shown=[fileUrl(P.left),fileUrl(P.right)];\n      var calls=ITEMS.filter(function(it){return P.picks[it[0]];}).map(function(it){var side=P.picks[it[0]];\n        return SPSite.answer('pair_choices',{pair:k,left:P.left,right:P.right,perception:it[0],chosen:side==='left'?P.left:P.right,loser:side==='left'?P.right:P.left},{key:'pair'+k+'_'+it[0],shown:shown});});\n      busy=true;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];\n        if(e){b.disabled=false;return err(e.error);}\n        if(miss.length){document.getElementById('pv').textContent='Preview: not checked.';setTimeout(advance,400);return;}\n        advance();});\n    };\n  }\n  function radio(n){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>'+q.choices.map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(v===c.value?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';}\n  var VIEWS={\n    welcome:function(){cur++;\n      app.innerHTML='<h1>Which street view shows better urban design?</h1><div class=\"card\"><p>You will see '+NP+' pairs of street view images from Shanghai. For each pair, answer five questions — Complexity, Enclosure, Human Scale, Imageability and Safety — by choosing the left or the right image. A short definition is given under each question. It takes about 8 minutes.</p><p>Your answers are anonymous and used for research only. You can stop at any time.</p><p style=\"color:var(--ink)\">I agree to take part in this study and know I can stop at any time.</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n      document.getElementById('yes').onclick=function(){if(busy)return;busy=true;var b=this;b.disabled=true;SPSite.answer('consent',true).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}answers.consent=true;st.welcome=true;save();next();});};\n      document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){SPSite.showing('thanks');app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};\n    },\n    about_you:function(){var my=++cur;\n      app.innerHTML='<h1>About you</h1><div class=\"card\">'+radio('background')+'<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n      document.getElementById('go').onclick=function(){if(busy)return;var b=this,x=app.querySelector('input[name=\"background\"]:checked');\n        app.querySelector('[data-q=\"background\"]').classList.toggle('miss',!x);\n        if(!x&&!PREVIEW)return err('Please choose one.');\n        if(!x){document.getElementById('pv').textContent='Preview: not checked.';setTimeout(function(){if(my!==cur)return;st.about_you=true;save();next();},400);return;}\n        busy=true;b.disabled=true;answers.background=x.value;SPSite.answer('background',x.value).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}st.about_you=true;save();next();});};\n    },\n    thanks:function(){cur++;app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>In the original study, 43 people with architecture-related backgrounds compared 300 Shanghai street views on these five qualities. Models trained on their choices showed that perceived qualities, safety above all, explained housing prices better than counts of objects such as trees or buildings in the images.</p><p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div>';}\n  };\n  for(var j=1;j<=NP;j++)(function(k){VIEWS['pair_'+k]=function(){pairView(k);};})(j);\n  function show(id){SPSite.showing(id);window.scrollTo(0,0);VIEWS[id]();}\n  function firstOpen(){for(var i=0;i<SCREENS.length-1;i++){if(!st[SCREENS[i].id])return SCREENS[i].id;}return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      if(m.indexOf('consent')>=0)st.welcome=false;if(m.indexOf('background')>=0)st.about_you=false;\n      if(m.indexOf('pair_choices')>=0){for(var q=1;q<=NP;q++)st['pair_'+q]=false;}save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    FILES=SPSite.getMedia('streets')||[];\n    answers=JSON.parse(JSON.stringify((ctx&&ctx.answers)||{}));\n    st=load();if(answers.consent===true)st.welcome=true;if(answers.background)st.about_you=true;\n    SPSite.screens(SCREENS,show);next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "The page reads the folder streets, draws 20 different images at random for each participant and makes 10 pairs of them (no image repeats for a participant); which image is on the left is random. The five questions are asked about each pair. The folder holds 51 Baidu street views from across Shanghai. Upload at least 20 street images of your own to use another city.",
+   "importedAt": "2026-12-21T18:49:01.228Z",
+   "mediaFolders": [
+    "streets"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T18:49:01.228Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Based on Song, Liu, Qiu, Liu & Li (2022), Land 11(11):2002. As in the paper's online visual survey (Fig. 3a), two street view images are shown side by side and the participant answers five questions about the same pair, each by choosing one image: Q1 Which image shows better Complexity? Q2 ... Enclosure? Q3 ... Human Scale? Q4 ... Imageability? Q5 ... Safety? Each question carries the paper's one-line definition (verbatim from Fig. 3a). The paper turned the choices into TrueSkill scores for 300 street view images and used them to train models that predict the five perceptions in street views around the properties studied. Differences from the original study: (1) The images are 51 new Baidu street views from across Shanghai (2016-2023 captures), not the paper's 300 images. (2) Each participant judges 10 pairs; the paper does not say how many pairs each of its 43 participants judged. (3) The paper's panel had architecture-related backgrounds; the page asks about background but does not screen anyone out. (4) The order of the two images is random; the paper does not say how pairs were formed.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa001__6d3dbbac-90d5-46ad-87f0-10de59e21d76.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa001__6d3dbbac-90d5-46ad-87f0-10de59e21d76.jpg",
+   "name": "sh_sa001.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa001__6d3dbbac-90d5-46ad-87f0-10de59e21d76.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 77214,
+   "uploaded_bytes": 77214,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa002__42ad0f04-a29c-428e-82f2-cb0af47a8f01.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa002__42ad0f04-a29c-428e-82f2-cb0af47a8f01.jpg",
+   "name": "sh_sa002.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa002__42ad0f04-a29c-428e-82f2-cb0af47a8f01.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 162032,
+   "uploaded_bytes": 162032,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa003__28d9ee29-489f-40c6-9794-d45fe64f73ad.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa003__28d9ee29-489f-40c6-9794-d45fe64f73ad.jpg",
+   "name": "sh_sa003.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa003__28d9ee29-489f-40c6-9794-d45fe64f73ad.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 80534,
+   "uploaded_bytes": 80534,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa004__33cc54b5-c79b-4c36-8131-8c3b0021a737.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa004__33cc54b5-c79b-4c36-8131-8c3b0021a737.jpg",
+   "name": "sh_sa004.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa004__33cc54b5-c79b-4c36-8131-8c3b0021a737.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 146702,
+   "uploaded_bytes": 146702,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa005__c0545cd6-ae33-47f1-8a07-b24f9d137721.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa005__c0545cd6-ae33-47f1-8a07-b24f9d137721.jpg",
+   "name": "sh_sa005.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa005__c0545cd6-ae33-47f1-8a07-b24f9d137721.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 122144,
+   "uploaded_bytes": 122144,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa006__33f15456-5f51-4959-96d9-da9f38233780.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa006__33f15456-5f51-4959-96d9-da9f38233780.jpg",
+   "name": "sh_sa006.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa006__33f15456-5f51-4959-96d9-da9f38233780.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 80717,
+   "uploaded_bytes": 80717,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa007__602e256a-d35c-46f7-aae0-f504b6dfbe00.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa007__602e256a-d35c-46f7-aae0-f504b6dfbe00.jpg",
+   "name": "sh_sa007.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa007__602e256a-d35c-46f7-aae0-f504b6dfbe00.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 134233,
+   "uploaded_bytes": 134233,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa008__ffafacae-e600-468f-a314-a573274c3183.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa008__ffafacae-e600-468f-a314-a573274c3183.jpg",
+   "name": "sh_sa008.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa008__ffafacae-e600-468f-a314-a573274c3183.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 161606,
+   "uploaded_bytes": 161606,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa009__03d0128f-4567-4e36-8054-2b617e0738b3.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa009__03d0128f-4567-4e36-8054-2b617e0738b3.jpg",
+   "name": "sh_sa009.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa009__03d0128f-4567-4e36-8054-2b617e0738b3.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 79109,
+   "uploaded_bytes": 79109,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa010__fc56c595-c0a3-4482-8069-24792f59fe2b.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa010__fc56c595-c0a3-4482-8069-24792f59fe2b.jpg",
+   "name": "sh_sa010.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa010__fc56c595-c0a3-4482-8069-24792f59fe2b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139092,
+   "uploaded_bytes": 139092,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa013__2f17bf03-a2bc-4e44-a185-cdf7ee805f34.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa013__2f17bf03-a2bc-4e44-a185-cdf7ee805f34.jpg",
+   "name": "sh_sa013.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa013__2f17bf03-a2bc-4e44-a185-cdf7ee805f34.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 73486,
+   "uploaded_bytes": 73486,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa014__2360a05f-58cd-482c-8c39-14b865b01c2e.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa014__2360a05f-58cd-482c-8c39-14b865b01c2e.jpg",
+   "name": "sh_sa014.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa014__2360a05f-58cd-482c-8c39-14b865b01c2e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 51605,
+   "uploaded_bytes": 51605,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sa015__13e9810d-2cff-4316-af58-e540dff3d236.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sa015__13e9810d-2cff-4316-af58-e540dff3d236.jpg",
+   "name": "sh_sa015.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sa015__13e9810d-2cff-4316-af58-e540dff3d236.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 96044,
+   "uploaded_bytes": 96044,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb001__f5529f02-2e26-44c0-bae2-d02c8ffc5161.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb001__f5529f02-2e26-44c0-bae2-d02c8ffc5161.jpg",
+   "name": "sh_sb001.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb001__f5529f02-2e26-44c0-bae2-d02c8ffc5161.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 70478,
+   "uploaded_bytes": 70478,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb002__5c4e4f1b-eb6d-4d63-9b62-99fcfbac6139.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb002__5c4e4f1b-eb6d-4d63-9b62-99fcfbac6139.jpg",
+   "name": "sh_sb002.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb002__5c4e4f1b-eb6d-4d63-9b62-99fcfbac6139.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 141388,
+   "uploaded_bytes": 141388,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb003__9473d000-ba39-4508-9b0f-2ffc26f68c59.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb003__9473d000-ba39-4508-9b0f-2ffc26f68c59.jpg",
+   "name": "sh_sb003.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb003__9473d000-ba39-4508-9b0f-2ffc26f68c59.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 80202,
+   "uploaded_bytes": 80202,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb004__9a0f1e50-cc61-4890-8c07-36e5bee62627.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb004__9a0f1e50-cc61-4890-8c07-36e5bee62627.jpg",
+   "name": "sh_sb004.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb004__9a0f1e50-cc61-4890-8c07-36e5bee62627.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 95513,
+   "uploaded_bytes": 95513,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb005__c27b4096-2b0b-4384-b951-fde1155f9fd2.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb005__c27b4096-2b0b-4384-b951-fde1155f9fd2.jpg",
+   "name": "sh_sb005.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb005__c27b4096-2b0b-4384-b951-fde1155f9fd2.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 103479,
+   "uploaded_bytes": 103479,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb006__9771ec74-bc2a-425c-b5f0-bb48c1228460.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb006__9771ec74-bc2a-425c-b5f0-bb48c1228460.jpg",
+   "name": "sh_sb006.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb006__9771ec74-bc2a-425c-b5f0-bb48c1228460.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 108964,
+   "uploaded_bytes": 108964,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb007__3e1f5385-9b52-4d51-99c1-38d41cfcca49.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb007__3e1f5385-9b52-4d51-99c1-38d41cfcca49.jpg",
+   "name": "sh_sb007.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb007__3e1f5385-9b52-4d51-99c1-38d41cfcca49.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 137193,
+   "uploaded_bytes": 137193,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb008__d082361b-422f-4174-a95c-663468c10b8b.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb008__d082361b-422f-4174-a95c-663468c10b8b.jpg",
+   "name": "sh_sb008.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb008__d082361b-422f-4174-a95c-663468c10b8b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 120658,
+   "uploaded_bytes": 120658,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb009__241b483f-2e9b-464f-9866-0e539b9a39c4.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb009__241b483f-2e9b-464f-9866-0e539b9a39c4.jpg",
+   "name": "sh_sb009.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb009__241b483f-2e9b-464f-9866-0e539b9a39c4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 109157,
+   "uploaded_bytes": 109157,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb013__8c872eaf-b379-43d9-bd9e-d6d3485ecb3b.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb013__8c872eaf-b379-43d9-bd9e-d6d3485ecb3b.jpg",
+   "name": "sh_sb013.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb013__8c872eaf-b379-43d9-bd9e-d6d3485ecb3b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 94332,
+   "uploaded_bytes": 94332,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sb014__1b4a08d9-294a-40d3-afed-517e36adbcdf.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sb014__1b4a08d9-294a-40d3-afed-517e36adbcdf.jpg",
+   "name": "sh_sb014.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sb014__1b4a08d9-294a-40d3-afed-517e36adbcdf.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 130497,
+   "uploaded_bytes": 130497,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc001__e1b04b48-6820-4d2d-864c-3dd11d15092f.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc001__e1b04b48-6820-4d2d-864c-3dd11d15092f.jpg",
+   "name": "sh_sc001.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc001__e1b04b48-6820-4d2d-864c-3dd11d15092f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 92395,
+   "uploaded_bytes": 92395,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc004__3d5828bc-54d1-450e-8e0a-e18edb86826b.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc004__3d5828bc-54d1-450e-8e0a-e18edb86826b.jpg",
+   "name": "sh_sc004.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc004__3d5828bc-54d1-450e-8e0a-e18edb86826b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 58470,
+   "uploaded_bytes": 58470,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc005__995cf572-f31e-41df-86d2-d32a123ad17d.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc005__995cf572-f31e-41df-86d2-d32a123ad17d.jpg",
+   "name": "sh_sc005.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc005__995cf572-f31e-41df-86d2-d32a123ad17d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 156310,
+   "uploaded_bytes": 156310,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc006__b353bae7-7545-4816-a7ab-03577fb10e8c.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc006__b353bae7-7545-4816-a7ab-03577fb10e8c.jpg",
+   "name": "sh_sc006.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc006__b353bae7-7545-4816-a7ab-03577fb10e8c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 81340,
+   "uploaded_bytes": 81340,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc007__7c6be593-6d37-4cc2-bf08-7b173bd36ecc.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc007__7c6be593-6d37-4cc2-bf08-7b173bd36ecc.jpg",
+   "name": "sh_sc007.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc007__7c6be593-6d37-4cc2-bf08-7b173bd36ecc.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 61224,
+   "uploaded_bytes": 61224,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc008__ad716b73-5aac-42a7-886e-e66b20dc2dcc.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc008__ad716b73-5aac-42a7-886e-e66b20dc2dcc.jpg",
+   "name": "sh_sc008.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc008__ad716b73-5aac-42a7-886e-e66b20dc2dcc.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 89310,
+   "uploaded_bytes": 89310,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc009__d5cfebac-27ab-4bc8-a2e2-8b06cdce29dc.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc009__d5cfebac-27ab-4bc8-a2e2-8b06cdce29dc.jpg",
+   "name": "sh_sc009.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc009__d5cfebac-27ab-4bc8-a2e2-8b06cdce29dc.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 94150,
+   "uploaded_bytes": 94150,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc010__c518db8a-5812-4ded-9c6e-2bf43a8ff10c.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc010__c518db8a-5812-4ded-9c6e-2bf43a8ff10c.jpg",
+   "name": "sh_sc010.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc010__c518db8a-5812-4ded-9c6e-2bf43a8ff10c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 133500,
+   "uploaded_bytes": 133500,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc011__12b5c4ea-56b0-4320-9f37-c4b99d70a780.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc011__12b5c4ea-56b0-4320-9f37-c4b99d70a780.jpg",
+   "name": "sh_sc011.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc011__12b5c4ea-56b0-4320-9f37-c4b99d70a780.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 84154,
+   "uploaded_bytes": 84154,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc012__20f3f68b-2c34-4aa6-b1ca-be74f5b463ee.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc012__20f3f68b-2c34-4aa6-b1ca-be74f5b463ee.jpg",
+   "name": "sh_sc012.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc012__20f3f68b-2c34-4aa6-b1ca-be74f5b463ee.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 81595,
+   "uploaded_bytes": 81595,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc013__5b85d415-0c6e-4309-8bfb-13a973fa9e72.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc013__5b85d415-0c6e-4309-8bfb-13a973fa9e72.jpg",
+   "name": "sh_sc013.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc013__5b85d415-0c6e-4309-8bfb-13a973fa9e72.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 106811,
+   "uploaded_bytes": 106811,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc014__e2df8848-d258-4f42-85fb-1740bab88de0.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc014__e2df8848-d258-4f42-85fb-1740bab88de0.jpg",
+   "name": "sh_sc014.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc014__e2df8848-d258-4f42-85fb-1740bab88de0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 111064,
+   "uploaded_bytes": 111064,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sc015__8c9156cb-3d01-43f0-86b7-b1ec345a892f.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sc015__8c9156cb-3d01-43f0-86b7-b1ec345a892f.jpg",
+   "name": "sh_sc015.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sc015__8c9156cb-3d01-43f0-86b7-b1ec345a892f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 50350,
+   "uploaded_bytes": 50350,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd002__ed795eb9-ea6f-4f48-b479-ab2e6f79a495.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd002__ed795eb9-ea6f-4f48-b479-ab2e6f79a495.jpg",
+   "name": "sh_sd002.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd002__ed795eb9-ea6f-4f48-b479-ab2e6f79a495.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 110394,
+   "uploaded_bytes": 110394,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd003__866bb0bc-825b-420f-81d2-b00218b4f8ea.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd003__866bb0bc-825b-420f-81d2-b00218b4f8ea.jpg",
+   "name": "sh_sd003.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd003__866bb0bc-825b-420f-81d2-b00218b4f8ea.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 106301,
+   "uploaded_bytes": 106301,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd004__10431fe1-31b7-471a-8b77-0fb9ce312365.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd004__10431fe1-31b7-471a-8b77-0fb9ce312365.jpg",
+   "name": "sh_sd004.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd004__10431fe1-31b7-471a-8b77-0fb9ce312365.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 68042,
+   "uploaded_bytes": 68042,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd005__602da6d1-ffaa-443b-b982-5401506125f9.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd005__602da6d1-ffaa-443b-b982-5401506125f9.jpg",
+   "name": "sh_sd005.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd005__602da6d1-ffaa-443b-b982-5401506125f9.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 106734,
+   "uploaded_bytes": 106734,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd006__1a312171-5698-49e0-a6b0-bf6ed542c46d.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd006__1a312171-5698-49e0-a6b0-bf6ed542c46d.jpg",
+   "name": "sh_sd006.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd006__1a312171-5698-49e0-a6b0-bf6ed542c46d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 97756,
+   "uploaded_bytes": 97756,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd007__f66e6456-fd94-4a7a-893d-5ea246e8a2ee.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd007__f66e6456-fd94-4a7a-893d-5ea246e8a2ee.jpg",
+   "name": "sh_sd007.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd007__f66e6456-fd94-4a7a-893d-5ea246e8a2ee.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 126028,
+   "uploaded_bytes": 126028,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd008__0c80836c-5631-4639-b89a-b48af40286d4.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd008__0c80836c-5631-4639-b89a-b48af40286d4.jpg",
+   "name": "sh_sd008.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd008__0c80836c-5631-4639-b89a-b48af40286d4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 105839,
+   "uploaded_bytes": 105839,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd009__8d58eb97-1449-4675-8d90-e5ef14d16e86.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd009__8d58eb97-1449-4675-8d90-e5ef14d16e86.jpg",
+   "name": "sh_sd009.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd009__8d58eb97-1449-4675-8d90-e5ef14d16e86.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 60534,
+   "uploaded_bytes": 60534,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd010__b590a0c8-07d8-4a44-91a1-847a650a5171.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd010__b590a0c8-07d8-4a44-91a1-847a650a5171.jpg",
+   "name": "sh_sd010.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd010__b590a0c8-07d8-4a44-91a1-847a650a5171.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 111027,
+   "uploaded_bytes": 111027,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd011__97de3c55-e797-45a5-a62e-9d64510949a7.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd011__97de3c55-e797-45a5-a62e-9d64510949a7.jpg",
+   "name": "sh_sd011.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd011__97de3c55-e797-45a5-a62e-9d64510949a7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 69068,
+   "uploaded_bytes": 69068,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd012__707aa92e-6546-47e1-9f96-2641d0463091.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd012__707aa92e-6546-47e1-9f96-2641d0463091.jpg",
+   "name": "sh_sd012.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd012__707aa92e-6546-47e1-9f96-2641d0463091.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 105095,
+   "uploaded_bytes": 105095,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd013__1573cee6-6d78-4be6-bb16-45956dd3d7c5.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd013__1573cee6-6d78-4be6-bb16-45956dd3d7c5.jpg",
+   "name": "sh_sd013.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd013__1573cee6-6d78-4be6-bb16-45956dd3d7c5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 112106,
+   "uploaded_bytes": 112106,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd014__2bd51775-2f1d-4376-a480-848bb1aca584.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd014__2bd51775-2f1d-4376-a480-848bb1aca584.jpg",
+   "name": "sh_sd014.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd014__2bd51775-2f1d-4376-a480-848bb1aca584.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 77393,
+   "uploaded_bytes": 77393,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2022-song-perceived/streets/sh_sd015__59f3d4d1-1e44-41cf-a68f-3d46e5b554cc.jpg",
+   "url": "https://media.sp-survey.org/templates/2022-song-perceived/streets/sh_sd015__59f3d4d1-1e44-41cf-a68f-3d46e5b554cc.jpg",
+   "name": "sh_sd015.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2022-song-perceived/streets/sh_sd015__59f3d4d1-1e44-41cf-a68f-3d46e5b554cc.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 93939,
+   "uploaded_bytes": 93939,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Investigating the Impact of Perceived Micro-Level Neighborhood Characteristics on Housing Prices in Shanghai",
+  "authors": [
+   "Song Q.",
+   "Liu Y.",
+   "Qiu W.",
+   "Liu R.",
+   "Li M."
+  ],
+  "year": 2022,
+  "venue": "Land",
+  "doi": "10.3390/land11112002",
+  "url": "https://doi.org/10.3390/land11112002"
+ }
+}

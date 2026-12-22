@@ -1,0 +1,1170 @@
+{
+ "id": "2026-yuan-harbin",
+ "name": "Harbin resident street ratings: six dimensions on a five-point scale",
+ "description": "Method replication: images are not the paper's stimuli. Rebuilt from Yuan, Lan, Gao & Wang (2026), 'Interpretable Multimodal Framework for Human-Centered Street Assessment: Integrating Visual-Language Models for Perceptual Urban Diagnostics', Land 15(3), 449 (method read from the preprint version). To build perception labels for a vision-language model, 320 Harbin residents, recruited on site and through online crowdsourcing, rated a curated selection of Baidu street view images, most from their own communities, on a five-point Likert scale for six dimensions: street accessibility, cleanliness, perceived safety, visual richness, commercial convenience and overall satisfaction. Participants who did not know a place could skip that image; skipped images were left out. Ratings were averaged per image (after per-respondent normalisation) and turned into question–answer pairs such as 'How safe is this street (1 = not safe, 5 = very safe)?'. Here each participant rates 30 images drawn at random from the folder, one per page, and can skip an image they cannot judge. Items reconstructed from the paper's description (not verbatim): only the safety question is printed (as a Q&A example); the other five questions follow the same pattern, and the background questions (age, gender, occupation, whether they live in Harbin) follow the paper's note that the sample varied in age, gender and occupation. Differences from the original study: (1) New Baidu street views of central Harbin (May 2019 and June 2023, perspective views along the road) instead of the paper's 3,500+ panoramas from 30 communities stratified by housing price; images are not matched to each participant's own community. (2) The follow-up semi-structured interviews and the twelve experts' written reviews are not included. (3) The page is in English; the original survey was in Chinese.",
+ "author": "Yuan et al.",
+ "year": "2026",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "rating",
+  "street view",
+  "Harbin",
+  "Baidu",
+  "source:paper",
+  "concept:accessibility",
+  "concept:safety",
+  "concept:complexity",
+  "concept:satisfaction",
+  "concept:walkability",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "setting:online",
+  "participants:locals",
+  "sample:300to500",
+  "country:China",
+  "city:Harbin"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.3390/land15030449",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:27:02.051+00:00",
+ "updatedAt": "2026-12-21T12:27:13.445+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this anonymous study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "basic_information",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Woman",
+        "value": "woman"
+       },
+       {
+        "text": "Man",
+        "value": "man"
+       },
+       {
+        "text": "Other / prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 100,
+      "min": 16,
+      "name": "age",
+      "type": "text",
+      "title": "Age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "occupation",
+      "type": "radiogroup",
+      "title": "Occupation",
+      "choices": [
+       {
+        "text": "Student",
+        "value": "student"
+       },
+       {
+        "text": "Employed",
+        "value": "employed"
+       },
+       {
+        "text": "Self-employed",
+        "value": "self_employed"
+       },
+       {
+        "text": "Retired",
+        "value": "retired"
+       },
+       {
+        "text": "Other / not working",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "live_in_city",
+      "type": "radiogroup",
+      "title": "Do you live in Harbin?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "ratings",
+    "elements": [
+     {
+      "name": "accessibility",
+      "type": "rating",
+      "title": "How accessible is this street (1 = not accessible, 5 = very accessible)?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": false,
+      "description": "One answer per image (key = file name); skipped images have none.",
+      "maxRateDescription": "Very accessible",
+      "minRateDescription": "Not accessible"
+     },
+     {
+      "name": "cleanliness",
+      "type": "rating",
+      "title": "How clean is this street (1 = not clean, 5 = very clean)?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": false,
+      "description": "One answer per image (key = file name); skipped images have none.",
+      "maxRateDescription": "Very clean",
+      "minRateDescription": "Not clean"
+     },
+     {
+      "name": "safety",
+      "type": "rating",
+      "title": "How safe is this street (1 = not safe, 5 = very safe)?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": false,
+      "description": "One answer per image (key = file name); skipped images have none.",
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Not safe"
+     },
+     {
+      "name": "visual_richness",
+      "type": "rating",
+      "title": "How visually rich is this street (1 = not rich, 5 = very rich)?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": false,
+      "description": "One answer per image (key = file name); skipped images have none.",
+      "maxRateDescription": "Very rich",
+      "minRateDescription": "Not rich"
+     },
+     {
+      "name": "commercial_convenience",
+      "type": "rating",
+      "title": "How convenient are shops and services on this street (1 = not convenient, 5 = very convenient)?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": false,
+      "description": "One answer per image (key = file name); skipped images have none.",
+      "maxRateDescription": "Very convenient",
+      "minRateDescription": "Not convenient"
+     },
+     {
+      "name": "satisfaction",
+      "type": "rating",
+      "title": "Overall, how satisfied are you with this street (1 = not satisfied, 5 = very satisfied)?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": false,
+      "description": "One answer per image (key = file name); skipped images have none.",
+      "maxRateDescription": "Very satisfied",
+      "minRateDescription": "Not satisfied"
+     },
+     {
+      "name": "skipped",
+      "type": "boolean",
+      "title": "Skipped: I cannot judge this place",
+      "isRequired": false,
+      "description": "Recorded (true) for each image the participant skipped (key = file name)."
+     }
+    ]
+   }
+  ],
+  "title": "Harbin street views: six resident ratings on a five-point scale",
+  "locale": "en",
+  "spSite": {
+   "id": "site-dc2ba31d1e257681",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Harbin street views: six resident ratings on a five-point scale</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Harbin street views: six resident ratings on a five-point scale\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Rebuilt from Yuan, Lan, Gao & Wang (2026), 'Interpretable Multimodal Framework for Human-Centered Street Assessment: Integrating Visual-Language Models for Perceptual Urban Diagnostics', Land 15(3), 449 (method read from the preprint version). To build perception labels for a vision-language model, 320 Harbin residents, recruited on site and through online crowdsourcing, rated a curated selection of Baidu street view images, most from their own communities, on a five-point Likert scale for six dimensions: street accessibility, cleanliness, perceived safety, visual richness, commercial convenience and overall satisfaction. Participants who did not know a place could skip that image; skipped images were left out. Ratings were averaged per image (after per-respondent normalisation) and turned into question–answer pairs such as 'How safe is this street (1 = not safe, 5 = very safe)?'. Here each participant rates 30 images drawn at random from the folder, one per page, and can skip an image they cannot judge. Items reconstructed from the paper's description (not verbatim): only the safety question is printed (as a Q&A example); the other five questions follow the same pattern, and the background questions (age, gender, occupation, whether they live in Harbin) follow the paper's note that the sample varied in age, gender and occupation. Differences from the original study: (1) New Baidu street views of central Harbin (May 2019 and June 2023, perspective views along the road) instead of the paper's 3,500+ panoramas from 30 communities stratified by housing price; images are not matched to each participant's own community. (2) The follow-up semi-structured interviews and the twelve experts' written reviews are not included. (3) The page is in English; the original survey was in Chinese.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\"streets\"],\n  \"imageNote\": \"The page reads folder streets (Baidu street views of Harbin). Each participant rates 30 images drawn at random from the folder, one per page, no image twice; each image gets the same six ratings or is skipped. Upload at least 30 street images to use your own city (with fewer, everyone sees all of them).\",\n  \"pages\": [\n   {\"name\": \"welcome\", \"elements\": [\n    {\"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this anonymous study and know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\"}\n   ]},\n   {\"name\": \"basic_information\", \"elements\": [\n    {\"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"isRequired\": true, \"choices\": [{\"value\": \"woman\", \"text\": \"Woman\"}, {\"value\": \"man\", \"text\": \"Man\"}, {\"value\": \"other\", \"text\": \"Other / prefer not to say\"}]},\n    {\"type\": \"number\", \"name\": \"age\", \"title\": \"Age (years)\", \"isRequired\": true, \"min\": 16, \"max\": 100},\n    {\"type\": \"radiogroup\", \"name\": \"occupation\", \"title\": \"Occupation\", \"isRequired\": true, \"choices\": [{\"value\": \"student\", \"text\": \"Student\"}, {\"value\": \"employed\", \"text\": \"Employed\"}, {\"value\": \"self_employed\", \"text\": \"Self-employed\"}, {\"value\": \"retired\", \"text\": \"Retired\"}, {\"value\": \"other\", \"text\": \"Other / not working\"}]},\n    {\"type\": \"radiogroup\", \"name\": \"live_in_city\", \"title\": \"Do you live in Harbin?\", \"isRequired\": true, \"choices\": [{\"value\": \"yes\", \"text\": \"Yes\"}, {\"value\": \"no\", \"text\": \"No\"}]}\n   ]},\n   {\"name\": \"ratings\", \"elements\": [\n    {\"type\": \"rating\", \"name\": \"accessibility\", \"title\": \"How accessible is this street (1 = not accessible, 5 = very accessible)?\", \"isRequired\": false, \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Not accessible\", \"maxRateDescription\": \"Very accessible\", \"description\": \"One answer per image (key = file name); skipped images have none.\"},\n    {\"type\": \"rating\", \"name\": \"cleanliness\", \"title\": \"How clean is this street (1 = not clean, 5 = very clean)?\", \"isRequired\": false, \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Not clean\", \"maxRateDescription\": \"Very clean\", \"description\": \"One answer per image (key = file name); skipped images have none.\"},\n    {\"type\": \"rating\", \"name\": \"safety\", \"title\": \"How safe is this street (1 = not safe, 5 = very safe)?\", \"isRequired\": false, \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Not safe\", \"maxRateDescription\": \"Very safe\", \"description\": \"One answer per image (key = file name); skipped images have none.\"},\n    {\"type\": \"rating\", \"name\": \"visual_richness\", \"title\": \"How visually rich is this street (1 = not rich, 5 = very rich)?\", \"isRequired\": false, \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Not rich\", \"maxRateDescription\": \"Very rich\", \"description\": \"One answer per image (key = file name); skipped images have none.\"},\n    {\"type\": \"rating\", \"name\": \"commercial_convenience\", \"title\": \"How convenient are shops and services on this street (1 = not convenient, 5 = very convenient)?\", \"isRequired\": false, \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Not convenient\", \"maxRateDescription\": \"Very convenient\", \"description\": \"One answer per image (key = file name); skipped images have none.\"},\n    {\"type\": \"rating\", \"name\": \"satisfaction\", \"title\": \"Overall, how satisfied are you with this street (1 = not satisfied, 5 = very satisfied)?\", \"isRequired\": false, \"rateMin\": 1, \"rateMax\": 5, \"minRateDescription\": \"Not satisfied\", \"maxRateDescription\": \"Very satisfied\", \"description\": \"One answer per image (key = file name); skipped images have none.\"},\n    {\"type\": \"boolean\", \"name\": \"skipped\", \"title\": \"Skipped: I cannot judge this place\", \"isRequired\": false, \"description\": \"Recorded (true) for each image the participant skipped (key = file name).\"}\n   ]}\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f1f1f4;--card:#fff;--ink:#1f1f28;--muted:#62626e;--line:#d8d8e0;--accent:#c0392b;--soft:#fbe9e7;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:860px;margin:0 auto;padding:14px 14px 28px}\n.narrow{max-width:660px;margin:0 auto}\nh1{font-size:1.25rem;margin:4px 0 8px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}\n.top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.88rem}\n.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;max-width:240px}.bar>i{display:block;height:100%;background:var(--accent)}\n.q{margin-top:14px}.q>b{display:block;margin-bottom:6px}.q.miss>b{color:var(--warn)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\ninput[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:120px}\n.photo{border-radius:10px;overflow:hidden;background:#222;margin-top:8px}\n.photo img{display:block;width:100%;max-height:55vh;object-fit:contain}\n.wait{font-size:.9rem;color:var(--accent);margin-top:6px;min-height:1.4em}\n.rt{padding:9px 0;border-top:1px solid var(--line)}.rt.miss .lab{color:var(--warn)}\n.rt .lab{font-weight:600;margin-bottom:4px}\n.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}\n.sc label{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;border:1px solid var(--line);border-radius:7px;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--muted)}\n.sc input{position:absolute;opacity:0;pointer-events:none}\n.sc label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}\n.sc label:has(input:focus-visible){outline:2px solid var(--ink)}\n.locked .sc{opacity:.4;pointer-events:none}\n.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:2px}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px}\n.credit{max-width:860px;margin:0 auto;padding:0 14px 24px;font-size:.78rem;color:var(--muted)}\n.credit a{color:inherit}\n\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Method from: Yuan, K., Lan, H., Gao, Y., &amp; Wang, K. (2026). Interpretable multimodal framework for human-centered street assessment: Integrating visual-language models for perceptual urban diagnostics. <i>Land, 15</i>(3), 449. <a href=\"https://doi.org/10.3390/land15030449\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.3390/land15030449</a>. Method replication: the images are not the paper's stimuli. Images: Baidu street view, Harbin, May 2019 and June 2023.</footer>\n<script>\n(function(){\n  var N=30;\n  var DIMS=['accessibility','cleanliness','safety','visual_richness','commercial_convenience','satisfaction'];\n  var BASIC=['gender','age','occupation','live_in_city'];\n  var KEY='yuan2026hrb:';\n  var app=document.getElementById('app'),answers={},st={},busy=false,PREVIEW=false,FILES=[],SCREEN=0;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function Q(n){return SPSite.getQuestion(n)||{choices:[],title:n};}\n  var LAB={accessibility:['Not accessible','Very accessible'],cleanliness:['Not clean','Very clean'],safety:['Not safe','Very safe'],visual_richness:['Not rich','Very rich'],commercial_convenience:['Not convenient','Very convenient'],satisfaction:['Not satisfied','Very satisfied']};\n  function byName(n){for(var i=0;i<FILES.length;i++)if(FILES[i].name===n)return FILES[i];return null;}\n  function plan(){\n    if(st.list&&st.list.length&&st.list.every(byName))return st.list;\n    if(!FILES.length)return null;\n    st.list=SPSite.draw('streets',Math.min(N,FILES.length)).map(function(f){return f.name;});st.done={};save();return st.list;\n  }\n  function radio(n){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>'+(q.choices||[]).map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(String(v)===c.value?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';}\n  function num(n,mn,mx){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b><input type=\"number\" id=\"n_'+n+'\" min=\"'+mn+'\" max=\"'+mx+'\" inputmode=\"numeric\" value=\"'+(v!=null?esc(v):'')+'\"></div>';}\n  function rateScreen(i){\n    var L=plan(),me=SCREEN;\n    if(!L){app.innerHTML='<div class=\"card\"><p>This survey is not ready yet: folder streets has no street images.</p></div>';return;}\n    var name=L[i],f=byName(name),prev=(st.vals&&st.vals[name])||{},total=L.length;\n    var h='<div class=\"top\"><span>Image '+(i+1)+' of '+total+'</span><div class=\"bar\"><i style=\"width:'+Math.round(i/total*100)+'%\"></i></div></div>'+\n      '<div class=\"photo\"><img alt=\"Street view image\" src=\"'+esc(f.url)+'\"></div><div class=\"card\" id=\"box\">';\n    DIMS.forEach(function(d){h+='<div class=\"rt\" data-q=\"'+d+'\"><div class=\"lab\">'+esc(Q(d).title)+'</div><div class=\"sc\" role=\"radiogroup\" aria-label=\"'+esc(Q(d).title)+'\">';\n      for(var r=1;r<=5;r++)h+='<label><input type=\"radio\" name=\"'+d+'\" value=\"'+r+'\"'+(prev[d]===r?' checked':'')+'>'+r+'</label>';\n      h+='</div><div class=\"ends\"><span>1 · '+LAB[d][0]+'</span><span>'+LAB[d][1]+' · 5</span></div></div>';});\n    h+='<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>'+(i===total-1?'Finish':'Next image')+'</button><button class=\"btn ghost\" id=\"skip\">I cannot judge this place, skip</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    app.innerHTML=h;\n    app.querySelectorAll('.sc input').forEach(function(x){x.addEventListener('change',function(){st.vals=st.vals||{};st.vals[name]=st.vals[name]||{};st.vals[name][x.name]=Number(x.value);save();x.closest('.rt').classList.remove('miss');err('');});});\n    function after(delay){setTimeout(function(){if(me!==SCREEN)return;st.done=st.done||{};st.done[name]=true;save();next();},delay);}\n    document.getElementById('skip').onclick=function(){\n      if(busy)return;busy=true;var b=this;b.disabled=true;\n      SPSite.answer('skipped',true,{key:name,shown:[f.url]}).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}after(0);});\n    };\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var b=this,miss=[],calls=[];\n      DIMS.forEach(function(d){var x=app.querySelector('input[name=\"'+d+'\"]:checked');app.querySelector('.rt[data-q=\"'+d+'\"]').classList.toggle('miss',!x);if(!x)miss.push(d);else calls.push(SPSite.answer(d,Number(x.value),{key:name,shown:[f.url]}));});\n      if(miss.length&&!PREVIEW)return err('Please give all six ratings, or skip this image.');\n      busy=true;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];if(e){b.disabled=false;return err(e.error);}\n        if(miss.length)document.getElementById('pv').textContent='Preview: not checked.';\n        after(miss.length?400:0);});\n    };\n  }\n  var VIEWS={\n    welcome:function(){\n      app.innerHTML='<div class=\"narrow\"><h1>How do Harbin streets look to you?</h1><div class=\"card\"><p>You will see 30 street view images of Harbin, one at a time. For each image, rate the street on six points from 1 to 5: how accessible, clean, safe and visually rich it is, how convenient its shops and services are, and how satisfied you are with it overall. If you cannot judge a place, you can skip that image.</p><p>Before that, a few questions about you. It takes about 15 minutes. The study is anonymous and used for research only.</p><p style=\"color:var(--ink)\">'+esc(Q('consent').title)+'</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div></div>';\n      document.getElementById('yes').onclick=function(){if(busy)return;busy=true;var b=this;b.disabled=true;SPSite.answer('consent',true).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}answers.consent=true;st.welcome=true;save();next();});};\n      document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){SPSite.showing('declined');app.innerHTML='<div class=\"narrow\"><h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div></div>';SPSite.complete({screenedOut:true});});};\n    },\n    basic:function(){\n      var me=SCREEN;\n      app.innerHTML='<div class=\"narrow\"><h1>About you</h1><div class=\"card\">'+radio('gender')+num('age',16,100)+radio('occupation')+radio('live_in_city')+'<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start rating</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div></div>';\n      document.getElementById('go').onclick=function(){if(busy)return;var b=this,calls=[],miss=[];\n        BASIC.forEach(function(n){var v=null;var inp=document.getElementById('n_'+n);\n          if(inp){var t=inp.value.trim(),x=Number(t);if(t!==''&&x>=Number(inp.min)&&x<=Number(inp.max))v=x;}else{var c=app.querySelector('input[name=\"'+n+'\"]:checked');if(c)v=c.value;}\n          app.querySelector('[data-q=\"'+n+'\"]').classList.toggle('miss',v==null);if(v==null){miss.push(n);return;}answers[n]=v;calls.push(SPSite.answer(n,v));});\n        if(miss.length&&!PREVIEW)return err('Please answer every question marked in red.');\n        busy=true;b.disabled=true;Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];if(e){b.disabled=false;return err(e.error);}\n          if(miss.length)document.getElementById('pv').textContent='Preview: not checked.';setTimeout(function(){if(me!==SCREEN)return;st.basic=true;save();next();},miss.length?400:0);});};\n    },\n    thanks:function(){app.innerHTML='<div class=\"narrow\"><h1>Thank you!</h1><div class=\"card\"><p>In the original study, residents\\' ratings like yours, together with experts\\' written reviews, were used to teach a vision-language model to score Harbin streets and explain its scores in plain words, so that planners can see why a street feels unsafe or unpleasant.</p><p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div></div>';}\n  };\n  function show(id){SCREEN++;SPSite.showing(id);window.scrollTo(0,0);\n    if(id==='rate'){var L=plan(),k=0;if(L)while(k<L.length-1&&st.done&&st.done[L[k]])k++;return rateScreen(k);}\n    VIEWS[id]();}\n  function firstOpen(){if(!st.welcome)return 'welcome';if(!st.basic)return 'basic';var L=plan();if(!L)return 'rate';\n    for(var i=0;i<L.length;i++)if(!(st.done&&st.done[L[i]]))return 'rate';return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      if(m.indexOf('consent')>=0)st.welcome=false;if(BASIC.some(function(x){return m.indexOf(x)>=0;}))st.basic=false;save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    FILES=SPSite.getMedia('streets')||[];\n    answers=JSON.parse(JSON.stringify((ctx&&ctx.answers)||SPSite.getAnswers()||{}));\n    st=load();if(answers.consent===true)st.welcome=true;if(answers.live_in_city!=null)st.basic=true;\n    st.done=st.done||{};\n    ['satisfaction','skipped'].forEach(function(q){var rec=answers[q]&&answers[q].trials;if(rec&&rec.length)rec.forEach(function(r){if(r&&r.key&&r.value!=null)st.done[r.key]=true;});});\n    SPSite.screens([{id:'welcome',title:'Welcome and consent'},{id:'basic',title:'About you'},{id:'rate',title:'Images 1–30: six ratings each (or skip)'},{id:'thanks',title:'Thank you'}],show);\n    next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "The page reads folder streets (Baidu street views of Harbin). Each participant rates 30 images drawn at random from the folder, one per page, no image twice; each image gets the same six ratings or is skipped. Upload at least 30 street images to use your own city (with fewer, everyone sees all of them).",
+   "importedAt": "2026-12-21T12:25:44.954Z",
+   "mediaFolders": [
+    "streets"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:25:44.954Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Rebuilt from Yuan, Lan, Gao & Wang (2026), 'Interpretable Multimodal Framework for Human-Centered Street Assessment: Integrating Visual-Language Models for Perceptual Urban Diagnostics', Land 15(3), 449 (method read from the preprint version). To build perception labels for a vision-language model, 320 Harbin residents, recruited on site and through online crowdsourcing, rated a curated selection of Baidu street view images, most from their own communities, on a five-point Likert scale for six dimensions: street accessibility, cleanliness, perceived safety, visual richness, commercial convenience and overall satisfaction. Participants who did not know a place could skip that image; skipped images were left out. Ratings were averaged per image (after per-respondent normalisation) and turned into question–answer pairs such as 'How safe is this street (1 = not safe, 5 = very safe)?'. Here each participant rates 30 images drawn at random from the folder, one per page, and can skip an image they cannot judge. Items reconstructed from the paper's description (not verbatim): only the safety question is printed (as a Q&A example); the other five questions follow the same pattern, and the background questions (age, gender, occupation, whether they live in Harbin) follow the paper's note that the sample varied in age, gender and occupation. Differences from the original study: (1) New Baidu street views of central Harbin (May 2019 and June 2023, perspective views along the road) instead of the paper's 3,500+ panoramas from 30 communities stratified by housing price; images are not matched to each participant's own community. (2) The follow-up semi-structured interviews and the twelve experts' written reviews are not included. (3) The page is in English; the original survey was in Chinese.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_001__7b9f971d-ec5d-416c-9911-a6c4846d0c0d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_001__7b9f971d-ec5d-416c-9911-a6c4846d0c0d.jpg",
+   "name": "hrb_a_001.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_001__7b9f971d-ec5d-416c-9911-a6c4846d0c0d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 135442,
+   "uploaded_bytes": 135442,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_002__ddba70e4-a2ea-413b-a9b5-7eaf154b5ea5.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_002__ddba70e4-a2ea-413b-a9b5-7eaf154b5ea5.jpg",
+   "name": "hrb_a_002.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_002__ddba70e4-a2ea-413b-a9b5-7eaf154b5ea5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 133161,
+   "uploaded_bytes": 133161,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_003__a30ff170-15dd-42da-943a-139db8380872.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_003__a30ff170-15dd-42da-943a-139db8380872.jpg",
+   "name": "hrb_a_003.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_003__a30ff170-15dd-42da-943a-139db8380872.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 142668,
+   "uploaded_bytes": 142668,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_004__73daf8b2-3b50-4b16-b5d0-0f801a2671ec.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_004__73daf8b2-3b50-4b16-b5d0-0f801a2671ec.jpg",
+   "name": "hrb_a_004.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_004__73daf8b2-3b50-4b16-b5d0-0f801a2671ec.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 78833,
+   "uploaded_bytes": 78833,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_005__9b0306fe-2625-4fd4-894f-e449a4224332.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_005__9b0306fe-2625-4fd4-894f-e449a4224332.jpg",
+   "name": "hrb_a_005.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_005__9b0306fe-2625-4fd4-894f-e449a4224332.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 92190,
+   "uploaded_bytes": 92190,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_006__b425990c-39ac-4c72-96bb-67cddf58b9ce.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_006__b425990c-39ac-4c72-96bb-67cddf58b9ce.jpg",
+   "name": "hrb_a_006.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_006__b425990c-39ac-4c72-96bb-67cddf58b9ce.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 131370,
+   "uploaded_bytes": 131370,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_007__403dc0a4-be03-45c3-96a6-4d01dc9e0e78.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_007__403dc0a4-be03-45c3-96a6-4d01dc9e0e78.jpg",
+   "name": "hrb_a_007.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_007__403dc0a4-be03-45c3-96a6-4d01dc9e0e78.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 125689,
+   "uploaded_bytes": 125689,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_008__70f573d4-05dd-4ca0-a5b9-75938361a1d7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_008__70f573d4-05dd-4ca0-a5b9-75938361a1d7.jpg",
+   "name": "hrb_a_008.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_008__70f573d4-05dd-4ca0-a5b9-75938361a1d7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 137836,
+   "uploaded_bytes": 137836,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_009__f5419c15-82e4-405e-ab6d-5858e4dd236d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_009__f5419c15-82e4-405e-ab6d-5858e4dd236d.jpg",
+   "name": "hrb_a_009.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_009__f5419c15-82e4-405e-ab6d-5858e4dd236d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 97050,
+   "uploaded_bytes": 97050,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_010__5c667aa8-7898-457c-b3f9-a98a8c56ede2.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_010__5c667aa8-7898-457c-b3f9-a98a8c56ede2.jpg",
+   "name": "hrb_a_010.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_010__5c667aa8-7898-457c-b3f9-a98a8c56ede2.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 131344,
+   "uploaded_bytes": 131344,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_011__69f786d3-97b8-4990-960a-3e8ba17cd34d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_011__69f786d3-97b8-4990-960a-3e8ba17cd34d.jpg",
+   "name": "hrb_a_011.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_011__69f786d3-97b8-4990-960a-3e8ba17cd34d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 100394,
+   "uploaded_bytes": 100394,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_012__7822cdf5-b8e7-44e7-9493-2a92e6e0ffad.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_012__7822cdf5-b8e7-44e7-9493-2a92e6e0ffad.jpg",
+   "name": "hrb_a_012.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_012__7822cdf5-b8e7-44e7-9493-2a92e6e0ffad.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 105933,
+   "uploaded_bytes": 105933,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_013__1e9c11fd-1b4c-4137-9fea-183ddba3af23.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_013__1e9c11fd-1b4c-4137-9fea-183ddba3af23.jpg",
+   "name": "hrb_a_013.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_013__1e9c11fd-1b4c-4137-9fea-183ddba3af23.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 130972,
+   "uploaded_bytes": 130972,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_015__89513146-4ed1-4243-bb1a-2d1c94bd2e45.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_015__89513146-4ed1-4243-bb1a-2d1c94bd2e45.jpg",
+   "name": "hrb_a_015.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_015__89513146-4ed1-4243-bb1a-2d1c94bd2e45.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 145891,
+   "uploaded_bytes": 145891,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_016__d907c55f-0eb9-4d35-9969-c015e8ae4a99.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_016__d907c55f-0eb9-4d35-9969-c015e8ae4a99.jpg",
+   "name": "hrb_a_016.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_016__d907c55f-0eb9-4d35-9969-c015e8ae4a99.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 137447,
+   "uploaded_bytes": 137447,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_017__d44c3c1f-0a66-40ad-a0f2-cf9b0efc7b79.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_017__d44c3c1f-0a66-40ad-a0f2-cf9b0efc7b79.jpg",
+   "name": "hrb_a_017.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_017__d44c3c1f-0a66-40ad-a0f2-cf9b0efc7b79.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 106244,
+   "uploaded_bytes": 106244,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_018__9247fdff-fd31-49d8-8213-5922c00e9de8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_018__9247fdff-fd31-49d8-8213-5922c00e9de8.jpg",
+   "name": "hrb_a_018.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_018__9247fdff-fd31-49d8-8213-5922c00e9de8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 175387,
+   "uploaded_bytes": 175387,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_019__c7169bb9-753e-4c11-8c4f-9e59d2e9efa6.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_019__c7169bb9-753e-4c11-8c4f-9e59d2e9efa6.jpg",
+   "name": "hrb_a_019.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_019__c7169bb9-753e-4c11-8c4f-9e59d2e9efa6.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 116323,
+   "uploaded_bytes": 116323,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_021__1ab9e6b6-7914-4547-a182-4342a1e82967.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_021__1ab9e6b6-7914-4547-a182-4342a1e82967.jpg",
+   "name": "hrb_a_021.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_021__1ab9e6b6-7914-4547-a182-4342a1e82967.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 118226,
+   "uploaded_bytes": 118226,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_022__9287d3c5-06c7-40a0-9e40-a7c755abf383.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_022__9287d3c5-06c7-40a0-9e40-a7c755abf383.jpg",
+   "name": "hrb_a_022.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_022__9287d3c5-06c7-40a0-9e40-a7c755abf383.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 75480,
+   "uploaded_bytes": 75480,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_023__d3a6ef18-30b6-4912-a2cc-1abf605592c0.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_023__d3a6ef18-30b6-4912-a2cc-1abf605592c0.jpg",
+   "name": "hrb_a_023.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_023__d3a6ef18-30b6-4912-a2cc-1abf605592c0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 136724,
+   "uploaded_bytes": 136724,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_024__87ad9c92-8ff1-4921-a020-8ae87e4d6342.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_024__87ad9c92-8ff1-4921-a020-8ae87e4d6342.jpg",
+   "name": "hrb_a_024.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_024__87ad9c92-8ff1-4921-a020-8ae87e4d6342.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 122047,
+   "uploaded_bytes": 122047,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_025__a40267c0-8281-4a3a-9149-a6f727d14f13.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_025__a40267c0-8281-4a3a-9149-a6f727d14f13.jpg",
+   "name": "hrb_a_025.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_025__a40267c0-8281-4a3a-9149-a6f727d14f13.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 94907,
+   "uploaded_bytes": 94907,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_026__15fff221-ee55-471f-9137-53a858ffc133.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_026__15fff221-ee55-471f-9137-53a858ffc133.jpg",
+   "name": "hrb_a_026.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_026__15fff221-ee55-471f-9137-53a858ffc133.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 126163,
+   "uploaded_bytes": 126163,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_027__97dfa58d-82f3-4aec-9f07-f5d8f005abf8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_027__97dfa58d-82f3-4aec-9f07-f5d8f005abf8.jpg",
+   "name": "hrb_a_027.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_027__97dfa58d-82f3-4aec-9f07-f5d8f005abf8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 175443,
+   "uploaded_bytes": 175443,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_028__73578c30-39b7-40bd-9cd8-dd955e87fd26.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_028__73578c30-39b7-40bd-9cd8-dd955e87fd26.jpg",
+   "name": "hrb_a_028.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_028__73578c30-39b7-40bd-9cd8-dd955e87fd26.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139970,
+   "uploaded_bytes": 139970,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_029__e6c7e0de-a032-4644-bff6-ead063ece2c5.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_029__e6c7e0de-a032-4644-bff6-ead063ece2c5.jpg",
+   "name": "hrb_a_029.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_029__e6c7e0de-a032-4644-bff6-ead063ece2c5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 129642,
+   "uploaded_bytes": 129642,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_030__e48edd5e-8640-468e-be2e-fc7ab70cb817.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_030__e48edd5e-8640-468e-be2e-fc7ab70cb817.jpg",
+   "name": "hrb_a_030.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_030__e48edd5e-8640-468e-be2e-fc7ab70cb817.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 148439,
+   "uploaded_bytes": 148439,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_031__e8b096e3-ff5a-4a33-a682-50c0ae8c2fe8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_031__e8b096e3-ff5a-4a33-a682-50c0ae8c2fe8.jpg",
+   "name": "hrb_a_031.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_031__e8b096e3-ff5a-4a33-a682-50c0ae8c2fe8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 109610,
+   "uploaded_bytes": 109610,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_032__77f10bc7-d565-4e0e-a7af-be68b792c5da.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_032__77f10bc7-d565-4e0e-a7af-be68b792c5da.jpg",
+   "name": "hrb_a_032.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_032__77f10bc7-d565-4e0e-a7af-be68b792c5da.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 131572,
+   "uploaded_bytes": 131572,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_033__f5a1e448-92fb-4b9d-a0d7-d87a0b4dc623.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_033__f5a1e448-92fb-4b9d-a0d7-d87a0b4dc623.jpg",
+   "name": "hrb_a_033.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_033__f5a1e448-92fb-4b9d-a0d7-d87a0b4dc623.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 168465,
+   "uploaded_bytes": 168465,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_034__f80fba26-37f9-4d54-9408-d8a00f37ea1e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_034__f80fba26-37f9-4d54-9408-d8a00f37ea1e.jpg",
+   "name": "hrb_a_034.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_034__f80fba26-37f9-4d54-9408-d8a00f37ea1e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165906,
+   "uploaded_bytes": 165906,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_035__4e4b5e75-f5d6-4e7a-932b-aa85c02649da.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_035__4e4b5e75-f5d6-4e7a-932b-aa85c02649da.jpg",
+   "name": "hrb_a_035.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_035__4e4b5e75-f5d6-4e7a-932b-aa85c02649da.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 146080,
+   "uploaded_bytes": 146080,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_036__cdc86bae-203b-40be-a9a6-7ba88a003803.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_036__cdc86bae-203b-40be-a9a6-7ba88a003803.jpg",
+   "name": "hrb_a_036.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_036__cdc86bae-203b-40be-a9a6-7ba88a003803.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 130359,
+   "uploaded_bytes": 130359,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_037__bd4d12b0-11bb-4d56-bf27-b0fc2e3bf9ac.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_037__bd4d12b0-11bb-4d56-bf27-b0fc2e3bf9ac.jpg",
+   "name": "hrb_a_037.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_037__bd4d12b0-11bb-4d56-bf27-b0fc2e3bf9ac.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165093,
+   "uploaded_bytes": 165093,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_038__11d349ce-11e8-4f90-b3d2-9b40494eab00.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_038__11d349ce-11e8-4f90-b3d2-9b40494eab00.jpg",
+   "name": "hrb_a_038.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_038__11d349ce-11e8-4f90-b3d2-9b40494eab00.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 111745,
+   "uploaded_bytes": 111745,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_039__1ac4a20a-7e9d-4beb-aac0-d36a3568dab6.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_039__1ac4a20a-7e9d-4beb-aac0-d36a3568dab6.jpg",
+   "name": "hrb_a_039.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_039__1ac4a20a-7e9d-4beb-aac0-d36a3568dab6.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 122604,
+   "uploaded_bytes": 122604,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_a_040__71444964-0c14-494c-a73e-a427ef344df1.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_a_040__71444964-0c14-494c-a73e-a427ef344df1.jpg",
+   "name": "hrb_a_040.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_a_040__71444964-0c14-494c-a73e-a427ef344df1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 133059,
+   "uploaded_bytes": 133059,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_002__c780abe5-5c76-4e29-862b-f3e88896b0dc.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_002__c780abe5-5c76-4e29-862b-f3e88896b0dc.jpg",
+   "name": "hrb_b_002.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_002__c780abe5-5c76-4e29-862b-f3e88896b0dc.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 210501,
+   "uploaded_bytes": 210501,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_003__6f38ed1e-16b7-465a-8871-79cae477bf20.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_003__6f38ed1e-16b7-465a-8871-79cae477bf20.jpg",
+   "name": "hrb_b_003.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_003__6f38ed1e-16b7-465a-8871-79cae477bf20.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 163162,
+   "uploaded_bytes": 163162,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_004__2caebca1-195f-4fc9-b685-18c7daf2fa8c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_004__2caebca1-195f-4fc9-b685-18c7daf2fa8c.jpg",
+   "name": "hrb_b_004.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_004__2caebca1-195f-4fc9-b685-18c7daf2fa8c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 129590,
+   "uploaded_bytes": 129590,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_005__df364f69-32f5-412d-b3eb-df278c1776d7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_005__df364f69-32f5-412d-b3eb-df278c1776d7.jpg",
+   "name": "hrb_b_005.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_005__df364f69-32f5-412d-b3eb-df278c1776d7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 134706,
+   "uploaded_bytes": 134706,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_006__5912c122-9ebc-4c85-82ba-cb78f0f35e24.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_006__5912c122-9ebc-4c85-82ba-cb78f0f35e24.jpg",
+   "name": "hrb_b_006.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_006__5912c122-9ebc-4c85-82ba-cb78f0f35e24.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 153885,
+   "uploaded_bytes": 153885,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_007__b61eae13-efdd-4150-bfe4-1db0d9fcff35.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_007__b61eae13-efdd-4150-bfe4-1db0d9fcff35.jpg",
+   "name": "hrb_b_007.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_007__b61eae13-efdd-4150-bfe4-1db0d9fcff35.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 132503,
+   "uploaded_bytes": 132503,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_008__896bb10a-65bb-477d-9376-913813bcb57c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_008__896bb10a-65bb-477d-9376-913813bcb57c.jpg",
+   "name": "hrb_b_008.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_008__896bb10a-65bb-477d-9376-913813bcb57c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 116016,
+   "uploaded_bytes": 116016,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_009__bc975596-8ff5-433f-b6cd-fdec3005b5d8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_009__bc975596-8ff5-433f-b6cd-fdec3005b5d8.jpg",
+   "name": "hrb_b_009.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_009__bc975596-8ff5-433f-b6cd-fdec3005b5d8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 108516,
+   "uploaded_bytes": 108516,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_010__f21fa222-285c-4897-8cb0-f1cb36ce3f82.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_010__f21fa222-285c-4897-8cb0-f1cb36ce3f82.jpg",
+   "name": "hrb_b_010.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_010__f21fa222-285c-4897-8cb0-f1cb36ce3f82.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 136120,
+   "uploaded_bytes": 136120,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_012__7f04f99a-6919-4674-8193-05f7bb4eead0.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_012__7f04f99a-6919-4674-8193-05f7bb4eead0.jpg",
+   "name": "hrb_b_012.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_012__7f04f99a-6919-4674-8193-05f7bb4eead0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 160914,
+   "uploaded_bytes": 160914,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_013__a9e417ee-6494-42a4-a586-4c30bc52e349.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_013__a9e417ee-6494-42a4-a586-4c30bc52e349.jpg",
+   "name": "hrb_b_013.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_013__a9e417ee-6494-42a4-a586-4c30bc52e349.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 90500,
+   "uploaded_bytes": 90500,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_014__871ec6ae-0a78-4130-bf57-b940209fca3a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_014__871ec6ae-0a78-4130-bf57-b940209fca3a.jpg",
+   "name": "hrb_b_014.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_014__871ec6ae-0a78-4130-bf57-b940209fca3a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 123051,
+   "uploaded_bytes": 123051,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_015__55b16b75-41fb-4db8-a47a-47e112a0c697.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_015__55b16b75-41fb-4db8-a47a-47e112a0c697.jpg",
+   "name": "hrb_b_015.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_015__55b16b75-41fb-4db8-a47a-47e112a0c697.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 119145,
+   "uploaded_bytes": 119145,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_016__bd823cce-3f3a-47fb-8214-8a41c8a664f0.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_016__bd823cce-3f3a-47fb-8214-8a41c8a664f0.jpg",
+   "name": "hrb_b_016.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_016__bd823cce-3f3a-47fb-8214-8a41c8a664f0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 127279,
+   "uploaded_bytes": 127279,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_017__37c7af14-21ad-43b9-8dfc-df5c6d99c350.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_017__37c7af14-21ad-43b9-8dfc-df5c6d99c350.jpg",
+   "name": "hrb_b_017.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_017__37c7af14-21ad-43b9-8dfc-df5c6d99c350.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 107629,
+   "uploaded_bytes": 107629,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_018__c453c946-d47a-4214-a79d-34c64e560cc9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_018__c453c946-d47a-4214-a79d-34c64e560cc9.jpg",
+   "name": "hrb_b_018.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_018__c453c946-d47a-4214-a79d-34c64e560cc9.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 137971,
+   "uploaded_bytes": 137971,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_019__c6aff18c-e2d7-452e-809d-08ca06cf6098.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_019__c6aff18c-e2d7-452e-809d-08ca06cf6098.jpg",
+   "name": "hrb_b_019.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_019__c6aff18c-e2d7-452e-809d-08ca06cf6098.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 180714,
+   "uploaded_bytes": 180714,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_020__800feabc-a110-4506-8064-ab6c31133747.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_020__800feabc-a110-4506-8064-ab6c31133747.jpg",
+   "name": "hrb_b_020.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_020__800feabc-a110-4506-8064-ab6c31133747.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 196590,
+   "uploaded_bytes": 196590,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_021__8f76a071-fd20-4ed6-b629-6ef4d76fed48.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_021__8f76a071-fd20-4ed6-b629-6ef4d76fed48.jpg",
+   "name": "hrb_b_021.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_021__8f76a071-fd20-4ed6-b629-6ef4d76fed48.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 141610,
+   "uploaded_bytes": 141610,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_022__bbcd1c2e-8e92-4972-b770-3d6910e383d8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_022__bbcd1c2e-8e92-4972-b770-3d6910e383d8.jpg",
+   "name": "hrb_b_022.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_022__bbcd1c2e-8e92-4972-b770-3d6910e383d8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 107203,
+   "uploaded_bytes": 107203,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_023__d2f11043-30d0-41d5-8c4b-58b8ee46af17.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_023__d2f11043-30d0-41d5-8c4b-58b8ee46af17.jpg",
+   "name": "hrb_b_023.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_023__d2f11043-30d0-41d5-8c4b-58b8ee46af17.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 106458,
+   "uploaded_bytes": 106458,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_024__d21206c0-7cf0-4cdb-9bf7-40671349a90e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_024__d21206c0-7cf0-4cdb-9bf7-40671349a90e.jpg",
+   "name": "hrb_b_024.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_024__d21206c0-7cf0-4cdb-9bf7-40671349a90e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 80539,
+   "uploaded_bytes": 80539,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_025__cd11be6c-4314-4a55-a455-63c8eaca736e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_025__cd11be6c-4314-4a55-a455-63c8eaca736e.jpg",
+   "name": "hrb_b_025.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_025__cd11be6c-4314-4a55-a455-63c8eaca736e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 120876,
+   "uploaded_bytes": 120876,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_026__807e59f6-6f00-4547-965c-ecd5e6315df0.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_026__807e59f6-6f00-4547-965c-ecd5e6315df0.jpg",
+   "name": "hrb_b_026.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_026__807e59f6-6f00-4547-965c-ecd5e6315df0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 135428,
+   "uploaded_bytes": 135428,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_027__a55e1ced-7ab7-43cf-9cc7-48b0ffac6564.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_027__a55e1ced-7ab7-43cf-9cc7-48b0ffac6564.jpg",
+   "name": "hrb_b_027.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_027__a55e1ced-7ab7-43cf-9cc7-48b0ffac6564.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 163850,
+   "uploaded_bytes": 163850,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_028__a2f1daef-2876-4cfe-870e-f93a1cf2612d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_028__a2f1daef-2876-4cfe-870e-f93a1cf2612d.jpg",
+   "name": "hrb_b_028.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_028__a2f1daef-2876-4cfe-870e-f93a1cf2612d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 153307,
+   "uploaded_bytes": 153307,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_029__bdc3038b-c016-4bb1-bcaa-978c91d0012a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_029__bdc3038b-c016-4bb1-bcaa-978c91d0012a.jpg",
+   "name": "hrb_b_029.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_029__bdc3038b-c016-4bb1-bcaa-978c91d0012a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 141623,
+   "uploaded_bytes": 141623,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_030__e4f866cf-83c0-4e3b-a6c9-3a3754f0287b.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_030__e4f866cf-83c0-4e3b-a6c9-3a3754f0287b.jpg",
+   "name": "hrb_b_030.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_030__e4f866cf-83c0-4e3b-a6c9-3a3754f0287b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 117099,
+   "uploaded_bytes": 117099,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_031__7ad859ab-d834-4dec-9422-edcf315136c5.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_031__7ad859ab-d834-4dec-9422-edcf315136c5.jpg",
+   "name": "hrb_b_031.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_031__7ad859ab-d834-4dec-9422-edcf315136c5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 148535,
+   "uploaded_bytes": 148535,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_032__f1a281e8-bad2-421a-9afb-cc7e470311c8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_032__f1a281e8-bad2-421a-9afb-cc7e470311c8.jpg",
+   "name": "hrb_b_032.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_032__f1a281e8-bad2-421a-9afb-cc7e470311c8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 134936,
+   "uploaded_bytes": 134936,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_033__ccd79bb8-cd0b-4a3d-b88c-4e782edc35b9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_033__ccd79bb8-cd0b-4a3d-b88c-4e782edc35b9.jpg",
+   "name": "hrb_b_033.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_033__ccd79bb8-cd0b-4a3d-b88c-4e782edc35b9.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 184636,
+   "uploaded_bytes": 184636,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_034__59cef305-e682-4eda-8f47-4519554f1132.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_034__59cef305-e682-4eda-8f47-4519554f1132.jpg",
+   "name": "hrb_b_034.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_034__59cef305-e682-4eda-8f47-4519554f1132.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 104562,
+   "uploaded_bytes": 104562,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_035__1bfdf572-449b-4c94-9fec-b608b7dddca4.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_035__1bfdf572-449b-4c94-9fec-b608b7dddca4.jpg",
+   "name": "hrb_b_035.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_035__1bfdf572-449b-4c94-9fec-b608b7dddca4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 75979,
+   "uploaded_bytes": 75979,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_036__ac97351d-db25-43ef-a833-123344d1c9f5.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_036__ac97351d-db25-43ef-a833-123344d1c9f5.jpg",
+   "name": "hrb_b_036.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_036__ac97351d-db25-43ef-a833-123344d1c9f5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 119079,
+   "uploaded_bytes": 119079,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_037__c9208868-b752-4505-a805-32aebbf8715f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_037__c9208868-b752-4505-a805-32aebbf8715f.jpg",
+   "name": "hrb_b_037.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_037__c9208868-b752-4505-a805-32aebbf8715f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 116140,
+   "uploaded_bytes": 116140,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_038__eb8858cb-98eb-4022-9ff5-c12f3bb617a7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_038__eb8858cb-98eb-4022-9ff5-c12f3bb617a7.jpg",
+   "name": "hrb_b_038.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_038__eb8858cb-98eb-4022-9ff5-c12f3bb617a7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 121392,
+   "uploaded_bytes": 121392,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_039__87054a48-0c66-4c45-af62-0b397dca24b2.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_039__87054a48-0c66-4c45-af62-0b397dca24b2.jpg",
+   "name": "hrb_b_039.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_039__87054a48-0c66-4c45-af62-0b397dca24b2.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 143230,
+   "uploaded_bytes": 143230,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-yuan-harbin/streets/hrb_b_040__c1e3e4af-ee33-47d3-9d4e-3be7909d7ec2.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-yuan-harbin/streets/hrb_b_040__c1e3e4af-ee33-47d3-9d4e-3be7909d7ec2.jpg",
+   "name": "hrb_b_040.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-yuan-harbin/streets/hrb_b_040__c1e3e4af-ee33-47d3-9d4e-3be7909d7ec2.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 118474,
+   "uploaded_bytes": 118474,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Interpretable Multimodal Framework for Human-Centered Street Assessment: Integrating Visual-Language Models for Perceptual Urban Diagnostics",
+  "authors": [
+   "Yuan K.",
+   "Lan H.",
+   "Gao Y.",
+   "Wang K."
+  ],
+  "year": 2026,
+  "venue": "Land",
+  "doi": "10.3390/land15030449",
+  "url": "https://doi.org/10.3390/land15030449"
+ }
+}

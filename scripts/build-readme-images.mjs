@@ -55,7 +55,7 @@ body{width:1600px;overflow:hidden;background:#05080f;color:#fff;font-family:Inte
 
 // ---------- cover ----------
 // Names the map data uses for places the library spells differently, and the places it labels.
-const MAP_NAME = { USA: 'United States of America', UK: 'United Kingdom', 'Czech Republic': 'Czechia' };
+const MAP_NAME = { USA: 'United States of America', UK: 'United Kingdom', 'Czech Republic': 'Czechia', 'Northern Cyprus': 'Cyprus' };
 const MAP_LABEL = {
   China: ['Mainland China', -8, -34, 'middle'], USA: ['USA', -10, 5, 'end'], UK: ['UK', -16, -4, 'end'],
   Germany: ['Germany', 6, -26, 'start'], Singapore: ['Singapore', -12, 16, 'end'], Brazil: ['Brazil', 14, 5, 'start'],

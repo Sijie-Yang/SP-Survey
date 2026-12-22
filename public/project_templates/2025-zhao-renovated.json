@@ -1,0 +1,963 @@
+{
+ "id": "2025-zhao-renovated",
+ "name": "Renovated Traditional Facades: Historical-Cultural Atmosphere and Visual Preference",
+ "description": "Method replication: images are not the paper's stimuli. Zhao et al. (2025, Environmental Impact Assessment Review 113, 107862) built a dataset of 560 photos of traditional building facades that had been renovated for commercial use in Beijing's historic districts (Dashilanr, Zhengyang Gate, Shichahai, Drum Tower, Nanluoguxiang, Confucius Temple and Lama Temple). The photos were split at random into 14 online questionnaires of 40 photos; 420 Chinese respondents (30 per questionnaire, screened to match the national census on gender, age and design experience) rated every photo on two 7-point scales printed in the paper's Table 2: historical and cultural atmosphere (1 very uncharacteristic … 7 very characteristic) and visual preference (1 very dislike … 7 very like). Respondents could go back and change scores before submitting; 407 valid questionnaires remained after removing those that gave every photo the highest or the lowest score. The ratings trained a Swin Transformer model (Swin-HV). Images: 64 Baidu street views of traditional-style shopfronts, restaurants and cafés on commercial streets of Beijing's old city (Gulou East/West Street, Di'anmen Outer Street, Meishi Street near Dashilanr, Jiaodaokou South Street, Nanluoguxiang, Baochao Hutong, Guozijian Street, Yonghegong Street, Wudaoying Hutong, Houhai), looking at the building fronts, captured 2016–2023, chosen by hand (dark or backlit views left out). Each participant rates 40 photos drawn at random from the folder, in random order. Items reconstructed from the paper's description (not verbatim): the two question sentences (the paper gives the two dimensions and all seven labels of each scale) and the wording of the design-experience question. Differences from the original study: (1) The paper's 560 photographs are not published; these are Baidu street views from the same districts, taken from the road rather than by researchers on foot, so pedestrian-only streets (Qianmen Street, Dashilanr, most of Nanluoguxiang) are under-represented. (2) The paper used 14 fixed groups of 40; here each participant gets a random 40 (not balanced across participants). (3) The first recruitment survey and the census-based quota screening are not reproduced; gender, age group and design experience are asked at the start. (4) The facade-element annotation (9 elements) and the deep-learning model are not part of the questionnaire. (5) The study was run in Chinese on Wenjuanxing; this version is in English.",
+ "author": "Zhao et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "facade",
+  "heritage",
+  "street view",
+  "Beijing",
+  "source:paper",
+  "concept:sense_of_place",
+  "concept:preference",
+  "scene:building",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "setting:online",
+  "participants:public",
+  "sample:300to500",
+  "country:China"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.eiar.2025.107862",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:36:30.117+00:00",
+ "updatedAt": "2026-12-21T12:36:37.019+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this anonymous survey and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Female",
+        "value": "female"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "age_group",
+      "type": "radiogroup",
+      "title": "Age",
+      "choices": [
+       {
+        "text": "18–34",
+        "value": "18-34"
+       },
+       {
+        "text": "35–59",
+        "value": "35-59"
+       },
+       {
+        "text": "60 or over",
+        "value": "60plus"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "design_experience",
+      "type": "radiogroup",
+      "title": "Do you have design experience (e.g. architecture, planning, landscape or other design training or work)?",
+      "choices": [
+       {
+        "text": "Yes, with design experience",
+        "value": "with"
+       },
+       {
+        "text": "No design experience",
+        "value": "without"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "facades",
+    "elements": [
+     {
+      "name": "atmosphere",
+      "type": "rating",
+      "title": "Historical and cultural atmosphere: how characteristic of traditional Chinese historical culture does this facade look?",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "Historical and cultural atmosphere: one answer per facade photo (the file name is recorded with each answer).",
+      "maxRateDescription": "Very characteristic",
+      "minRateDescription": "Very uncharacteristic"
+     },
+     {
+      "name": "preference",
+      "type": "rating",
+      "title": "Visual preference: how much do you like how this facade looks?",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "Visual preference: one answer per facade photo (the file name is recorded with each answer).",
+      "maxRateDescription": "Very like",
+      "minRateDescription": "Very dislike"
+     }
+    ]
+   }
+  ],
+  "title": "Renovated Traditional Facades: Historical-Cultural Atmosphere and Visual Preference",
+  "locale": "en",
+  "spSite": {
+   "id": "site-935db4f9f436f71d",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Renovated Traditional Facades: Historical-Cultural Atmosphere and Visual Preference</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Renovated Traditional Facades: Historical-Cultural Atmosphere and Visual Preference\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Zhao et al. (2025, Environmental Impact Assessment Review 113, 107862) built a dataset of 560 photos of traditional building facades that had been renovated for commercial use in Beijing's historic districts (Dashilanr, Zhengyang Gate, Shichahai, Drum Tower, Nanluoguxiang, Confucius Temple and Lama Temple). The photos were split at random into 14 online questionnaires of 40 photos; 420 Chinese respondents (30 per questionnaire, screened to match the national census on gender, age and design experience) rated every photo on two 7-point scales printed in the paper's Table 2: historical and cultural atmosphere (1 very uncharacteristic … 7 very characteristic) and visual preference (1 very dislike … 7 very like). Respondents could go back and change scores before submitting; 407 valid questionnaires remained after removing those that gave every photo the highest or the lowest score. The ratings trained a Swin Transformer model (Swin-HV). Images: 64 Baidu street views of traditional-style shopfronts, restaurants and cafés on commercial streets of Beijing's old city (Gulou East/West Street, Di'anmen Outer Street, Meishi Street near Dashilanr, Jiaodaokou South Street, Nanluoguxiang, Baochao Hutong, Guozijian Street, Yonghegong Street, Wudaoying Hutong, Houhai), looking at the building fronts, captured 2016–2023, chosen by hand (dark or backlit views left out). Each participant rates 40 photos drawn at random from the folder, in random order. Items reconstructed from the paper's description (not verbatim): the two question sentences (the paper gives the two dimensions and all seven labels of each scale) and the wording of the design-experience question. Differences from the original study: (1) The paper's 560 photographs are not published; these are Baidu street views from the same districts, taken from the road rather than by researchers on foot, so pedestrian-only streets (Qianmen Street, Dashilanr, most of Nanluoguxiang) are under-represented. (2) The paper used 14 fixed groups of 40; here each participant gets a random 40 (not balanced across participants). (3) The first recruitment survey and the census-based quota screening are not reproduced; gender, age group and design experience are asked at the start. (4) The facade-element annotation (9 elements) and the deep-learning model are not part of the questionnaire. (5) The study was run in Chinese on Wenjuanxing; this version is in English.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\n   \"facades\"\n  ],\n  \"imageNote\": \"Each participant rates 40 photos drawn at random (no repeats) from folder facades (here 64 Baidu street views of renovated traditional shopfronts in Beijing's old city), one per screen, in random order. With fewer than 40 files everyone rates all of them. Replace or add files to rate your own facades.\",\n  \"exampleFiles\": [\n   \"facade_01.jpg\",\n   \"facade_02.jpg\",\n   \"facade_03.jpg\",\n   \"facade_04.jpg\",\n   \"facade_05.jpg\",\n   \"facade_06.jpg\"\n  ],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this anonymous survey and know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"about\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"age_group\",\n      \"title\": \"Age\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"18-34\",\n        \"text\": \"18–34\"\n       },\n       {\n        \"value\": \"35-59\",\n        \"text\": \"35–59\"\n       },\n       {\n        \"value\": \"60plus\",\n        \"text\": \"60 or over\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"design_experience\",\n      \"title\": \"Do you have design experience (e.g. architecture, planning, landscape or other design training or work)?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"with\",\n        \"text\": \"Yes, with design experience\"\n       },\n       {\n        \"value\": \"without\",\n        \"text\": \"No design experience\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"facades\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"atmosphere\",\n      \"title\": \"Historical and cultural atmosphere: how characteristic of traditional Chinese historical culture does this facade look?\",\n      \"description\": \"Historical and cultural atmosphere: one answer per facade photo (the file name is recorded with each answer).\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 7,\n      \"minRateDescription\": \"Very uncharacteristic\",\n      \"maxRateDescription\": \"Very characteristic\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"preference\",\n      \"title\": \"Visual preference: how much do you like how this facade looks?\",\n      \"description\": \"Visual preference: one answer per facade photo (the file name is recorded with each answer).\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 7,\n      \"minRateDescription\": \"Very dislike\",\n      \"maxRateDescription\": \"Very like\"\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f2ee;--card:#fff;--ink:#1f2a1c;--muted:#5d6858;--line:#e2ddd5;--accent:#8a2f1f;--soft:#f6e6e1;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:680px;margin:0 auto;padding:16px 14px 28px}\n.step{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}\nh1{font-size:1.3rem;margin:4px 0 8px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:8px;padding:13px 24px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}\n.photo{display:flex;justify-content:center;background:#1d1b18;border-radius:10px;padding:0;overflow:hidden}\n.photo img{width:100%;max-width:900px;height:auto;border-radius:4px;display:block;image-rendering:auto}\n.cv{text-align:center;margin:8px 0 0;font-weight:600;color:var(--ink)}\n.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}\n.q>b{display:block;font-weight:600;margin-bottom:8px}.q.miss>b,.sd.miss .w{color:var(--warn)}\n.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}\n.scale label{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.72rem;color:var(--muted);text-align:center;min-height:54px}\n.scale label b{font-size:1.05rem;color:var(--ink)}\ninput.vh{position:absolute;opacity:0;pointer-events:none}\n.scale label:has(input:checked),.dots label:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.sd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}\n.sd .w{font-size:.9rem}.sd .w.l{text-align:right}\n.dots{display:flex;gap:4px}\n.dots label{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;cursor:pointer;font-size:.8rem;color:var(--muted)}\n.mx{width:100%;border-collapse:collapse;font-size:.9rem}\n.mx td,.mx th{padding:8px 4px;border-top:1px solid var(--line);vertical-align:middle}\n.mx th{font-size:.72rem;color:var(--muted);font-weight:600;text-align:center}\n.mx td.c{text-align:center;width:52px}\n.mx tr.miss td:first-child{color:var(--warn)}\n.mx input{width:20px;height:20px;accent-color:var(--accent)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin-top:6px;cursor:pointer}\nlabel.opt input{accent-color:var(--accent)}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px}\n.credit{max-width:680px;margin:0 auto;padding:0 14px 24px;font-size:.78rem;color:var(--muted)}\n@media (max-width:520px){.mx th{font-size:.62rem}.mx td.c{width:34px}.dots label{width:28px;height:28px}.sd{grid-template-columns:1fr auto 1fr;gap:4px}.sd .w{font-size:.8rem}}\n\n.scale.s7{grid-template-columns:repeat(7,1fr)}.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:4px}\nmain{max-width:760px}.q{padding:10px 0}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Study: Zhao, J., Han, C., Wu, Y., Xu, C., Huang, X., Qi, X., Qi, Y., &amp; Gao, L. (2025). A deep learning-based study on visual quality assessment of commercial renovation of Chinese traditional building facades. <i>Environmental Impact Assessment Review, 113</i>, 107862. https://doi.org/10.1016/j.eiar.2025.107862. Images: Baidu Maps street view (© Baidu) of commercial streets in Beijing's old city; method replication, not the paper's photographs.</footer>\n<script>\n(function(){\n  var DIMS=[[\"atmosphere\", \"Historical and cultural atmosphere\", \"Historical and cultural atmosphere: how characteristic of traditional Chinese historical culture does this facade look?\", [\"Very uncharacteristic\", \"Uncharacteristic\", \"Slightly uncharacteristic\", \"Neutral\", \"Slightly characteristic\", \"Characteristic\", \"Very characteristic\"]], [\"preference\", \"Visual preference\", \"Visual preference: how much do you like how this facade looks?\", [\"Very dislike\", \"Dislike\", \"Slightly dislike\", \"Neutral\", \"Slightly like\", \"Like\", \"Very like\"]]];\n  var KEY='zhao2025facades:';var PER=40;\n  var app=document.getElementById('app'),answers={},st={},busy=false,PREVIEW=false,LIB=[],BYNAME={},ORDER=[],SCREENS=[],cur=null,MISSING=false;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function Q(n){return SPSite.getQuestion(n)||{choices:[],title:n};}\n  function stepLabel(id){var i=SCREENS.findIndex(function(s){return s.id===id;});return 'Step '+i+' of '+(SCREENS.length-2);}\n  function go(id,calls,btn){\n    busy=true;if(btn)btn.disabled=true;\n    Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];\n      if(e){if(btn)btn.disabled=false;return err(e.error);}\n      var delay=0;if(MISSING){var pv=document.getElementById('pv');if(pv)pv.textContent='Preview: unanswered questions are not checked.';delay=500;}\n      MISSING=false;var screenAt=cur;\n      setTimeout(function(){if(cur!==screenAt)return;st[id]=true;save();next();},delay);});\n  }\n  function prior(name,key){var a=answers[name];if(!a||!a.trials)return null;var t=a.trials.filter(function(t){return t&&t.key===key;})[0];return t?t.value:null;}\n  function recorded(name,key){return prior(name,key)!=null;}\n  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}\n  function street(i){\n    var name=ORDER[i],f=BYNAME[name],id='s_'+(i+1),n=ORDER.length;\n    var h='<div class=\"step\">'+stepLabel(id)+'</div><h1>Facade '+(i+1)+' of '+n+'</h1><div class=\"card\"><div class=\"photo\"><img src=\"'+esc(f.url)+'\" alt=\"Building facade '+(i+1)+'\"></div>';\n    DIMS.forEach(function(d){var pv=prior(d[0],name);\n      h+='<div class=\"q\" data-q=\"'+d[0]+'\"><b>'+esc(d[2])+'</b><div class=\"scale s7\" role=\"radiogroup\" aria-label=\"'+esc(d[1])+'\">';\n      for(var k=1;k<=7;k++)h+='<label><input class=\"vh\" type=\"radio\" name=\"'+d[0]+'\" value=\"'+k+'\"'+(String(pv)===String(k)?' checked':'')+'><b>'+k+'</b><span>'+esc(d[3][k-1])+'</span></label>';\n      h+='</div></div>';});\n    h+='<div class=\"row\">'+(i>0?'<button class=\"btn ghost\" id=\"back\">Previous facade</button>':'')+'<button class=\"btn\" id=\"go\" data-next>'+(i<n-1?'Next facade':'Continue')+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    app.innerHTML=h;\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var calls=[],miss=0,o={key:name,shown:[f.name]};\n      DIMS.forEach(function(d){var x=app.querySelector('input[name=\"'+d[0]+'\"]:checked');app.querySelector('[data-q=\"'+d[0]+'\"]').classList.toggle('miss',!x);\n        if(x){calls.push(SPSite.answer(d[0],Number(x.value),o));remember(d[0],name,Number(x.value));}else miss++;});\n      if(miss&&!PREVIEW)return err('Please answer both questions (marked in red).');\n      MISSING=miss>0;if(PREVIEW&&!calls.length)calls.push(SPSite.answer('atmosphere',4,o));\n      go(id,calls,this);\n    };\n    var bk=document.getElementById('back');if(bk)bk.onclick=function(){if(busy)return;show('s_'+i);};\n  }\n  function remember(name,key,val){var a=answers[name];if(!a||!a.trials){a=answers[name]={trials:[]};}a.trials=a.trials.filter(function(x){return !(x&&x.key===key);});a.trials.push({key:key,value:val});}\n  var ABOUT=['gender','age_group','design_experience'];\n  var VIEWS={\n    welcome:function(){\n      app.innerHTML='<h1>Renovated traditional shopfronts in Beijing</h1><div class=\"card\"><p>Many traditional buildings in Beijing\\'s historic districts have been renovated as shops, restaurants and cafés. In this survey you will see '+ORDER.length+' photos of such building facades (street views from Beijing\\'s old city) and rate each one for its historical and cultural atmosphere and for how much you like it. It takes about 10–15 minutes.</p><p>Taking part is voluntary and anonymous; you can stop at any time.</p><p style=\"color:var(--ink)\">'+esc(Q('consent').title)+'</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n      document.getElementById('yes').onclick=function(){if(busy)return;answers.consent=true;go('welcome',[SPSite.answer('consent',true)],this);};\n      document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){SPSite.showing('thanks');cur='thanks';app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};\n    },\n    about:function(){\n      var h='<div class=\"step\">'+stepLabel('about')+'</div><h1>About you</h1><div class=\"card\">';\n      ABOUT.forEach(function(n){var q=Q(n);h+='<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>'+(q.choices||[]).map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(String(answers[n])===String(c.value)?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';});\n      h+='<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n      app.innerHTML=h;\n      document.getElementById('go').onclick=function(){\n        if(busy)return;var calls=[],miss=0;\n        ABOUT.forEach(function(n){var x=app.querySelector('input[name=\"'+n+'\"]:checked');app.querySelector('[data-q=\"'+n+'\"]').classList.toggle('miss',!x);if(x){answers[n]=x.value;calls.push(SPSite.answer(n,x.value));}else miss++;});\n        if(miss&&!PREVIEW)return err('Please answer every question marked in red.');\n        MISSING=miss>0;go('about',calls,this);\n      };\n    },\n    how:function(){\n      app.innerHTML='<div class=\"step\">'+stepLabel('how')+'</div><h1>How to rate the facades</h1><div class=\"card\"><p>Each photo shows the facade of a traditional building that is now used for business. For each photo, choose a score from 1 to 7 for two questions:</p><p style=\"color:var(--ink)\"><b>Historical and cultural atmosphere</b>: how characteristic of traditional Chinese historical culture the facade looks (1 very uncharacteristic … 7 very characteristic).<br><b>Visual preference</b>: how much you like how it looks (1 very dislike … 7 very like).</p><p>You can go back to earlier photos and change your scores at any time before you finish. There are no right or wrong answers.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start with photo 1</button></div><div class=\"err\"></div></div>';\n      document.getElementById('go').onclick=function(){st.how=true;save();next();};\n    },\n    thanks:function(){app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>In the original study, 407 Chinese respondents rated 560 photos of renovated traditional facades in Beijing, and their scores trained a deep-learning model that predicts both ratings from a photo. Of nine traditional facade elements, the main structural ones (roofs, pillars and fang beams) went with the highest scores; plaques, stone carvings, doors and windows and lanterns also mattered, while sparrow braces and base platforms mattered little.</p><p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div>';}\n  };\n  function show(id){cur=id;SPSite.showing(id);window.scrollTo(0,0);busy=false;MISSING=false;\n    if(id.indexOf('s_')===0)street(Number(id.slice(2))-1);else VIEWS[id]();}\n  function firstOpen(){for(var i=0;i<SCREENS.length-1;i++){if(!st[SCREENS[i].id])return SCREENS[i].id;}return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      if(m.indexOf('consent')>=0)st.welcome=false;\n      if(ABOUT.some(function(x){return m.indexOf(x)>=0;}))st.about=false;\n      if(DIMS.some(function(d){return m.indexOf(d[0])>=0;}))ORDER.forEach(function(n,i){if(DIMS.some(function(d){return !recorded(d[0],n);}))st['s_'+(i+1)]=false;});\n      save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    LIB=SPSite.getMedia('facades')||[];LIB.forEach(function(f){BYNAME[f.name]=f;});\n    answers=JSON.parse(JSON.stringify((ctx&&ctx.answers)||SPSite.getAnswers()||{}));\n    st=load();\n    if(!LIB.length){app.innerHTML='<div class=\"card\"><p>This survey is not ready yet: there are no facade photos in the media folder \"facades\".</p></div>';return;}\n    var names=LIB.map(function(f){return f.name;});\n    var valid=st.order&&st.order.length===Math.min(PER,names.length)&&st.order.every(function(n){return !!BYNAME[n];});\n    if(!valid){var keep=st.welcome,keepA=st.about,keepH=st.how;st={order:shuffle(names).slice(0,PER),welcome:keep,about:keepA,how:keepH};}\n    ORDER=st.order;\n    SCREENS=[{id:'welcome',title:'Welcome and consent'},{id:'about',title:'About you'},{id:'how',title:'How to rate the facades'}];\n    ORDER.forEach(function(n,i){SCREENS.push({id:'s_'+(i+1),title:'Facade '+(i+1)+' of '+ORDER.length});});\n    SCREENS.push({id:'thanks',title:'Thank you'});\n    if(answers.consent===true||answers.consent==='true')st.welcome=true;\n    if(answers.design_experience!=null)st.about=true;\n    if(st.welcome&&st.about)st.how=true;\n    ORDER.forEach(function(n,i){if(DIMS.every(function(d){return recorded(d[0],n);}))st['s_'+(i+1)]=true;});\n    save();SPSite.screens(SCREENS,show);next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant rates 40 photos drawn at random (no repeats) from folder facades (here 64 Baidu street views of renovated traditional shopfronts in Beijing's old city), one per screen, in random order. With fewer than 40 files everyone rates all of them. Replace or add files to rate your own facades.",
+   "importedAt": "2026-12-21T12:35:15.239Z",
+   "exampleFiles": [
+    "facade_01.jpg",
+    "facade_02.jpg",
+    "facade_03.jpg",
+    "facade_04.jpg",
+    "facade_05.jpg",
+    "facade_06.jpg"
+   ],
+   "mediaFolders": [
+    "facades"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:35:15.239Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Zhao et al. (2025, Environmental Impact Assessment Review 113, 107862) built a dataset of 560 photos of traditional building facades that had been renovated for commercial use in Beijing's historic districts (Dashilanr, Zhengyang Gate, Shichahai, Drum Tower, Nanluoguxiang, Confucius Temple and Lama Temple). The photos were split at random into 14 online questionnaires of 40 photos; 420 Chinese respondents (30 per questionnaire, screened to match the national census on gender, age and design experience) rated every photo on two 7-point scales printed in the paper's Table 2: historical and cultural atmosphere (1 very uncharacteristic … 7 very characteristic) and visual preference (1 very dislike … 7 very like). Respondents could go back and change scores before submitting; 407 valid questionnaires remained after removing those that gave every photo the highest or the lowest score. The ratings trained a Swin Transformer model (Swin-HV). Images: 64 Baidu street views of traditional-style shopfronts, restaurants and cafés on commercial streets of Beijing's old city (Gulou East/West Street, Di'anmen Outer Street, Meishi Street near Dashilanr, Jiaodaokou South Street, Nanluoguxiang, Baochao Hutong, Guozijian Street, Yonghegong Street, Wudaoying Hutong, Houhai), looking at the building fronts, captured 2016–2023, chosen by hand (dark or backlit views left out). Each participant rates 40 photos drawn at random from the folder, in random order. Items reconstructed from the paper's description (not verbatim): the two question sentences (the paper gives the two dimensions and all seven labels of each scale) and the wording of the design-experience question. Differences from the original study: (1) The paper's 560 photographs are not published; these are Baidu street views from the same districts, taken from the road rather than by researchers on foot, so pedestrian-only streets (Qianmen Street, Dashilanr, most of Nanluoguxiang) are under-represented. (2) The paper used 14 fixed groups of 40; here each participant gets a random 40 (not balanced across participants). (3) The first recruitment survey and the census-based quota screening are not reproduced; gender, age group and design experience are asked at the start. (4) The facade-element annotation (9 elements) and the deep-learning model are not part of the questionnaire. (5) The study was run in Chinese on Wenjuanxing; this version is in English.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_01__5c90ca4b-45c6-4a52-b967-eeb8e8c2d021.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_01__5c90ca4b-45c6-4a52-b967-eeb8e8c2d021.jpg",
+   "name": "facade_01.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_01__5c90ca4b-45c6-4a52-b967-eeb8e8c2d021.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 123178,
+   "uploaded_bytes": 123178,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_02__fdf56f7c-78db-4cd8-867e-784d513de3d3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_02__fdf56f7c-78db-4cd8-867e-784d513de3d3.jpg",
+   "name": "facade_02.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_02__fdf56f7c-78db-4cd8-867e-784d513de3d3.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 112772,
+   "uploaded_bytes": 112772,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_03__97da03aa-97d1-4b1b-964a-2ad208ff8d7b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_03__97da03aa-97d1-4b1b-964a-2ad208ff8d7b.jpg",
+   "name": "facade_03.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_03__97da03aa-97d1-4b1b-964a-2ad208ff8d7b.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 108303,
+   "uploaded_bytes": 108303,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_04__688f0ad7-aeda-447a-803d-ddb152935d72.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_04__688f0ad7-aeda-447a-803d-ddb152935d72.jpg",
+   "name": "facade_04.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_04__688f0ad7-aeda-447a-803d-ddb152935d72.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 144524,
+   "uploaded_bytes": 144524,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_05__bf969d9d-3223-470a-8ef1-675e8970470b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_05__bf969d9d-3223-470a-8ef1-675e8970470b.jpg",
+   "name": "facade_05.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_05__bf969d9d-3223-470a-8ef1-675e8970470b.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 152414,
+   "uploaded_bytes": 152414,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_06__0360d05c-c381-40f6-9394-db9c838e83a0.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_06__0360d05c-c381-40f6-9394-db9c838e83a0.jpg",
+   "name": "facade_06.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_06__0360d05c-c381-40f6-9394-db9c838e83a0.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 210747,
+   "uploaded_bytes": 210747,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_07__d8a2c2a6-648f-4f4a-926e-a19ba81fa07b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_07__d8a2c2a6-648f-4f4a-926e-a19ba81fa07b.jpg",
+   "name": "facade_07.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_07__d8a2c2a6-648f-4f4a-926e-a19ba81fa07b.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 125136,
+   "uploaded_bytes": 125136,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_08__7dabcdae-f206-4142-992e-896877d72eab.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_08__7dabcdae-f206-4142-992e-896877d72eab.jpg",
+   "name": "facade_08.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_08__7dabcdae-f206-4142-992e-896877d72eab.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 108981,
+   "uploaded_bytes": 108981,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_09__9422db5e-2f7c-462c-b06f-bdd3ab0aa97a.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_09__9422db5e-2f7c-462c-b06f-bdd3ab0aa97a.jpg",
+   "name": "facade_09.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_09__9422db5e-2f7c-462c-b06f-bdd3ab0aa97a.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 111986,
+   "uploaded_bytes": 111986,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_10__ff960f52-8554-401e-8b94-5c4e598b266c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_10__ff960f52-8554-401e-8b94-5c4e598b266c.jpg",
+   "name": "facade_10.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_10__ff960f52-8554-401e-8b94-5c4e598b266c.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 194265,
+   "uploaded_bytes": 194265,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_11__c0c2de2a-2936-46d2-8e5f-ee7c2652e3d0.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_11__c0c2de2a-2936-46d2-8e5f-ee7c2652e3d0.jpg",
+   "name": "facade_11.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_11__c0c2de2a-2936-46d2-8e5f-ee7c2652e3d0.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 205091,
+   "uploaded_bytes": 205091,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_12__b03467e6-d74f-4e83-b6ca-8b4ab6fc88ac.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_12__b03467e6-d74f-4e83-b6ca-8b4ab6fc88ac.jpg",
+   "name": "facade_12.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_12__b03467e6-d74f-4e83-b6ca-8b4ab6fc88ac.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 201326,
+   "uploaded_bytes": 201326,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_13__27b4108c-5e31-49a2-aaa3-840f09910256.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_13__27b4108c-5e31-49a2-aaa3-840f09910256.jpg",
+   "name": "facade_13.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_13__27b4108c-5e31-49a2-aaa3-840f09910256.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 149552,
+   "uploaded_bytes": 149552,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_14__a17f5fb6-dfbd-4e14-a8c5-8705f42f78c0.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_14__a17f5fb6-dfbd-4e14-a8c5-8705f42f78c0.jpg",
+   "name": "facade_14.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_14__a17f5fb6-dfbd-4e14-a8c5-8705f42f78c0.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 182802,
+   "uploaded_bytes": 182802,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_15__70975c8c-d4a2-4956-a88a-4b03959e4608.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_15__70975c8c-d4a2-4956-a88a-4b03959e4608.jpg",
+   "name": "facade_15.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_15__70975c8c-d4a2-4956-a88a-4b03959e4608.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 92315,
+   "uploaded_bytes": 92315,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_16__64a042d2-5903-4820-b557-93eeb03b30d5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_16__64a042d2-5903-4820-b557-93eeb03b30d5.jpg",
+   "name": "facade_16.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_16__64a042d2-5903-4820-b557-93eeb03b30d5.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 119980,
+   "uploaded_bytes": 119980,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_17__c2b9f83e-a762-49a8-a2a9-725d56dcf569.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_17__c2b9f83e-a762-49a8-a2a9-725d56dcf569.jpg",
+   "name": "facade_17.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_17__c2b9f83e-a762-49a8-a2a9-725d56dcf569.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 147202,
+   "uploaded_bytes": 147202,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_18__e501f1c9-14c1-466e-a901-ed9eb6ffada2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_18__e501f1c9-14c1-466e-a901-ed9eb6ffada2.jpg",
+   "name": "facade_18.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_18__e501f1c9-14c1-466e-a901-ed9eb6ffada2.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 167918,
+   "uploaded_bytes": 167918,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_19__c50dab42-fe8a-4988-a7c4-263bb5349663.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_19__c50dab42-fe8a-4988-a7c4-263bb5349663.jpg",
+   "name": "facade_19.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_19__c50dab42-fe8a-4988-a7c4-263bb5349663.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 142720,
+   "uploaded_bytes": 142720,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_20__a3f917d9-62e4-48c0-8b9b-65fd79d4cf13.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_20__a3f917d9-62e4-48c0-8b9b-65fd79d4cf13.jpg",
+   "name": "facade_20.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_20__a3f917d9-62e4-48c0-8b9b-65fd79d4cf13.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 81216,
+   "uploaded_bytes": 81216,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_21__9e9d48be-8c41-47f3-af0e-69a61d9b1018.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_21__9e9d48be-8c41-47f3-af0e-69a61d9b1018.jpg",
+   "name": "facade_21.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_21__9e9d48be-8c41-47f3-af0e-69a61d9b1018.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 97452,
+   "uploaded_bytes": 97452,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_22__2451ea84-0a33-4b2f-9f55-a2596ac2dd2c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_22__2451ea84-0a33-4b2f-9f55-a2596ac2dd2c.jpg",
+   "name": "facade_22.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_22__2451ea84-0a33-4b2f-9f55-a2596ac2dd2c.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 100243,
+   "uploaded_bytes": 100243,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_23__a887c6e0-67fd-46db-af53-ebf47dab9925.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_23__a887c6e0-67fd-46db-af53-ebf47dab9925.jpg",
+   "name": "facade_23.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_23__a887c6e0-67fd-46db-af53-ebf47dab9925.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 164057,
+   "uploaded_bytes": 164057,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_24__0d2dab1e-3753-42a0-be9e-ba95e2441cfc.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_24__0d2dab1e-3753-42a0-be9e-ba95e2441cfc.jpg",
+   "name": "facade_24.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_24__0d2dab1e-3753-42a0-be9e-ba95e2441cfc.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 133504,
+   "uploaded_bytes": 133504,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_25__f2e64508-d8d4-4bd6-bb25-54643491ce4e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_25__f2e64508-d8d4-4bd6-bb25-54643491ce4e.jpg",
+   "name": "facade_25.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_25__f2e64508-d8d4-4bd6-bb25-54643491ce4e.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 195812,
+   "uploaded_bytes": 195812,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_26__a9f251cc-9f91-4507-bba4-8fcc12fd4c5e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_26__a9f251cc-9f91-4507-bba4-8fcc12fd4c5e.jpg",
+   "name": "facade_26.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_26__a9f251cc-9f91-4507-bba4-8fcc12fd4c5e.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 174218,
+   "uploaded_bytes": 174218,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_27__bb3295a2-93ec-4e44-abcf-257d530cdffb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_27__bb3295a2-93ec-4e44-abcf-257d530cdffb.jpg",
+   "name": "facade_27.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_27__bb3295a2-93ec-4e44-abcf-257d530cdffb.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 166821,
+   "uploaded_bytes": 166821,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_28__ab3e5705-8fe9-480b-9d73-33a521ac73ef.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_28__ab3e5705-8fe9-480b-9d73-33a521ac73ef.jpg",
+   "name": "facade_28.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_28__ab3e5705-8fe9-480b-9d73-33a521ac73ef.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 111704,
+   "uploaded_bytes": 111704,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_29__7333cabc-57eb-4ee9-bb0b-326750371b1e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_29__7333cabc-57eb-4ee9-bb0b-326750371b1e.jpg",
+   "name": "facade_29.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_29__7333cabc-57eb-4ee9-bb0b-326750371b1e.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 171283,
+   "uploaded_bytes": 171283,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_30__f7aab6f3-0358-43b2-b294-b5682cb61f0f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_30__f7aab6f3-0358-43b2-b294-b5682cb61f0f.jpg",
+   "name": "facade_30.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_30__f7aab6f3-0358-43b2-b294-b5682cb61f0f.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 159934,
+   "uploaded_bytes": 159934,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_31__c17e7cc5-2279-41c0-8d6f-1522386083d6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_31__c17e7cc5-2279-41c0-8d6f-1522386083d6.jpg",
+   "name": "facade_31.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_31__c17e7cc5-2279-41c0-8d6f-1522386083d6.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 149128,
+   "uploaded_bytes": 149128,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_32__4cd12b9f-984e-4b74-a444-bc0e7e51b1f8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_32__4cd12b9f-984e-4b74-a444-bc0e7e51b1f8.jpg",
+   "name": "facade_32.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_32__4cd12b9f-984e-4b74-a444-bc0e7e51b1f8.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 82037,
+   "uploaded_bytes": 82037,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_33__7fa395b7-99c4-4efb-9dc4-7da2d3cd7ea8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_33__7fa395b7-99c4-4efb-9dc4-7da2d3cd7ea8.jpg",
+   "name": "facade_33.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_33__7fa395b7-99c4-4efb-9dc4-7da2d3cd7ea8.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 184879,
+   "uploaded_bytes": 184879,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_34__50db6771-f7ec-4fe7-b76a-8bea906987f7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_34__50db6771-f7ec-4fe7-b76a-8bea906987f7.jpg",
+   "name": "facade_34.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_34__50db6771-f7ec-4fe7-b76a-8bea906987f7.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 105724,
+   "uploaded_bytes": 105724,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_35__732dfa47-73a9-47ba-ae68-dc8141f39a30.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_35__732dfa47-73a9-47ba-ae68-dc8141f39a30.jpg",
+   "name": "facade_35.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_35__732dfa47-73a9-47ba-ae68-dc8141f39a30.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 189529,
+   "uploaded_bytes": 189529,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_36__c31378dd-3a63-40d4-a0c3-3b0310bb7add.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_36__c31378dd-3a63-40d4-a0c3-3b0310bb7add.jpg",
+   "name": "facade_36.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_36__c31378dd-3a63-40d4-a0c3-3b0310bb7add.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 215180,
+   "uploaded_bytes": 215180,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_37__05da9ee6-15d2-411c-b152-bde5c80aaa62.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_37__05da9ee6-15d2-411c-b152-bde5c80aaa62.jpg",
+   "name": "facade_37.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_37__05da9ee6-15d2-411c-b152-bde5c80aaa62.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 129250,
+   "uploaded_bytes": 129250,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_38__923579c7-e26b-406b-8f38-de8716f9ff68.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_38__923579c7-e26b-406b-8f38-de8716f9ff68.jpg",
+   "name": "facade_38.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_38__923579c7-e26b-406b-8f38-de8716f9ff68.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 238171,
+   "uploaded_bytes": 238171,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_39__3b150bbf-095a-4b21-a99e-af19910190ba.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_39__3b150bbf-095a-4b21-a99e-af19910190ba.jpg",
+   "name": "facade_39.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_39__3b150bbf-095a-4b21-a99e-af19910190ba.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 205388,
+   "uploaded_bytes": 205388,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_40__505a0663-c766-4062-ba8f-b1c3c6249634.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_40__505a0663-c766-4062-ba8f-b1c3c6249634.jpg",
+   "name": "facade_40.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_40__505a0663-c766-4062-ba8f-b1c3c6249634.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 230172,
+   "uploaded_bytes": 230172,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_41__499a0d69-76be-4fd6-88b2-1cc66a73d6c3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_41__499a0d69-76be-4fd6-88b2-1cc66a73d6c3.jpg",
+   "name": "facade_41.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_41__499a0d69-76be-4fd6-88b2-1cc66a73d6c3.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 211201,
+   "uploaded_bytes": 211201,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_42__c5493d85-0354-43e4-9ff1-3ee0df78678c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_42__c5493d85-0354-43e4-9ff1-3ee0df78678c.jpg",
+   "name": "facade_42.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_42__c5493d85-0354-43e4-9ff1-3ee0df78678c.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 225329,
+   "uploaded_bytes": 225329,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_43__5e08c0f9-d74e-4ce1-b4f4-bc5f29e57ab4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_43__5e08c0f9-d74e-4ce1-b4f4-bc5f29e57ab4.jpg",
+   "name": "facade_43.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_43__5e08c0f9-d74e-4ce1-b4f4-bc5f29e57ab4.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 221297,
+   "uploaded_bytes": 221297,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_44__1abbfbab-2653-462a-b433-75da38baca82.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_44__1abbfbab-2653-462a-b433-75da38baca82.jpg",
+   "name": "facade_44.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_44__1abbfbab-2653-462a-b433-75da38baca82.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 200269,
+   "uploaded_bytes": 200269,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_45__2de89ca5-9acd-42e1-a7ea-fc665d1a07ff.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_45__2de89ca5-9acd-42e1-a7ea-fc665d1a07ff.jpg",
+   "name": "facade_45.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_45__2de89ca5-9acd-42e1-a7ea-fc665d1a07ff.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 103428,
+   "uploaded_bytes": 103428,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_46__2927df85-eeee-427b-88c9-0a0a91f20e50.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_46__2927df85-eeee-427b-88c9-0a0a91f20e50.jpg",
+   "name": "facade_46.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_46__2927df85-eeee-427b-88c9-0a0a91f20e50.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 133414,
+   "uploaded_bytes": 133414,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_47__cb1c1d79-0a90-472e-937a-c50b9c5ae511.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_47__cb1c1d79-0a90-472e-937a-c50b9c5ae511.jpg",
+   "name": "facade_47.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_47__cb1c1d79-0a90-472e-937a-c50b9c5ae511.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 107958,
+   "uploaded_bytes": 107958,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_48__2fd53bf6-040c-41e2-9a02-6c9e6d8326c8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_48__2fd53bf6-040c-41e2-9a02-6c9e6d8326c8.jpg",
+   "name": "facade_48.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_48__2fd53bf6-040c-41e2-9a02-6c9e6d8326c8.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 202253,
+   "uploaded_bytes": 202253,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_49__0ee8fd4e-ad43-4289-924c-d1166e7b11ab.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_49__0ee8fd4e-ad43-4289-924c-d1166e7b11ab.jpg",
+   "name": "facade_49.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_49__0ee8fd4e-ad43-4289-924c-d1166e7b11ab.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 116863,
+   "uploaded_bytes": 116863,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_50__93b4db38-2845-4d5c-8b29-13784b928ce6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_50__93b4db38-2845-4d5c-8b29-13784b928ce6.jpg",
+   "name": "facade_50.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_50__93b4db38-2845-4d5c-8b29-13784b928ce6.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 164034,
+   "uploaded_bytes": 164034,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_51__4bc4182a-ec9f-451c-9f7e-c0b0ecd1a9a3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_51__4bc4182a-ec9f-451c-9f7e-c0b0ecd1a9a3.jpg",
+   "name": "facade_51.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_51__4bc4182a-ec9f-451c-9f7e-c0b0ecd1a9a3.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 136216,
+   "uploaded_bytes": 136216,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_52__2bac1818-c6a8-4ebb-a8bd-6cd387f15fe1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_52__2bac1818-c6a8-4ebb-a8bd-6cd387f15fe1.jpg",
+   "name": "facade_52.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_52__2bac1818-c6a8-4ebb-a8bd-6cd387f15fe1.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 142622,
+   "uploaded_bytes": 142622,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_53__b7c49e63-e3b4-4824-aa9e-532b9be12593.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_53__b7c49e63-e3b4-4824-aa9e-532b9be12593.jpg",
+   "name": "facade_53.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_53__b7c49e63-e3b4-4824-aa9e-532b9be12593.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 127260,
+   "uploaded_bytes": 127260,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_54__9a43f334-ef82-41df-b171-31efdab5c046.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_54__9a43f334-ef82-41df-b171-31efdab5c046.jpg",
+   "name": "facade_54.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_54__9a43f334-ef82-41df-b171-31efdab5c046.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 135617,
+   "uploaded_bytes": 135617,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_55__d9bae976-80ee-42fa-9952-d53d3ed115d3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_55__d9bae976-80ee-42fa-9952-d53d3ed115d3.jpg",
+   "name": "facade_55.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_55__d9bae976-80ee-42fa-9952-d53d3ed115d3.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 122001,
+   "uploaded_bytes": 122001,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_56__13b74510-73b6-42f8-ae49-99da618f9a99.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_56__13b74510-73b6-42f8-ae49-99da618f9a99.jpg",
+   "name": "facade_56.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_56__13b74510-73b6-42f8-ae49-99da618f9a99.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 133952,
+   "uploaded_bytes": 133952,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_57__949ea264-31a2-452b-877f-a2d71a26a7c8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_57__949ea264-31a2-452b-877f-a2d71a26a7c8.jpg",
+   "name": "facade_57.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_57__949ea264-31a2-452b-877f-a2d71a26a7c8.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 80783,
+   "uploaded_bytes": 80783,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_58__feeb410a-13b6-4280-aeaf-1ed113652342.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_58__feeb410a-13b6-4280-aeaf-1ed113652342.jpg",
+   "name": "facade_58.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_58__feeb410a-13b6-4280-aeaf-1ed113652342.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 168385,
+   "uploaded_bytes": 168385,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_59__92850908-aa04-4da3-b7a3-54dcc3faf5e5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_59__92850908-aa04-4da3-b7a3-54dcc3faf5e5.jpg",
+   "name": "facade_59.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_59__92850908-aa04-4da3-b7a3-54dcc3faf5e5.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 196624,
+   "uploaded_bytes": 196624,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_60__e5dae0b3-9a8a-4788-af84-dfbc9f073244.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_60__e5dae0b3-9a8a-4788-af84-dfbc9f073244.jpg",
+   "name": "facade_60.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_60__e5dae0b3-9a8a-4788-af84-dfbc9f073244.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 153483,
+   "uploaded_bytes": 153483,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_61__c45feb6d-b73f-470d-809e-965086ba0ebd.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_61__c45feb6d-b73f-470d-809e-965086ba0ebd.jpg",
+   "name": "facade_61.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_61__c45feb6d-b73f-470d-809e-965086ba0ebd.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 197155,
+   "uploaded_bytes": 197155,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_62__d1f0ab79-5b1e-4688-a799-e187c43663fb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_62__d1f0ab79-5b1e-4688-a799-e187c43663fb.jpg",
+   "name": "facade_62.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_62__d1f0ab79-5b1e-4688-a799-e187c43663fb.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 179039,
+   "uploaded_bytes": 179039,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_63__315cd906-ed9f-492f-862a-af6c6c8b58a2.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_63__315cd906-ed9f-492f-862a-af6c6c8b58a2.jpg",
+   "name": "facade_63.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_63__315cd906-ed9f-492f-862a-af6c6c8b58a2.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 186481,
+   "uploaded_bytes": 186481,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-zhao-renovated/facades/facade_64__105e7905-1fae-4171-8db9-ca71876fc11b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-zhao-renovated/facades/facade_64__105e7905-1fae-4171-8db9-ca71876fc11b.jpg",
+   "name": "facade_64.jpg",
+   "type": "image",
+   "folder": "facades",
+   "media_id": "templates/2025-zhao-renovated/facades/facade_64__105e7905-1fae-4171-8db9-ca71876fc11b.jpg",
+   "logicalFolder": "facades",
+   "original_bytes": 145805,
+   "uploaded_bytes": 145805,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "A deep learning-based study on visual quality assessment of commercial renovation of Chinese traditional building facades",
+  "authors": [
+   "Zhao J.",
+   "Han C.",
+   "Wu Y.",
+   "Xu C.",
+   "Huang X.",
+   "Qi X.",
+   "Qi Y.",
+   "Gao L."
+  ],
+  "year": 2025,
+  "venue": "Environmental Impact Assessment Review",
+  "doi": "10.1016/j.eiar.2025.107862",
+  "url": "https://doi.org/10.1016/j.eiar.2025.107862"
+ }
+}

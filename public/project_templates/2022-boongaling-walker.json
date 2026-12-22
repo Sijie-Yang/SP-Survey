@@ -1,0 +1,606 @@
+{
+ "id": "2022-boongaling-walker",
+ "name": "Walker perception survey: walkability of your street (Boongaling et al. 2022)",
+ "description": "Walker perception survey of Boongaling, Luna & Samantela (2022, GeoJournal) in Los Baños, Laguna, Philippines: people who live or work on a street rate their perception of walking along that street on five-point bipolar scales for 13 walkability components grouped in six values (safety, imageability, complexity, human scale, enclosure, convenience), choose the five components they value most, and give street, respondent type, gender, age, education, monthly income and daily walking time. The four enclosure questions (component 11) are printed in the paper's Table 4 and are used word for word; age, education, income and walking-time categories follow Fig. 5; the street names follow Table 5. Items reconstructed from the paper's description (not verbatim): all questions for components 1-10, 12 and 13 (the paper names each component in Table 3 but prints only the enclosure questions), their end labels, and the short phrases for the five-priority question (the paper gives only 'continuous sidewalk' as an example). Differences from the original study: (1) the original asked several questions per component, but how many is not stated; this template uses one or two per component (four for enclosure); (2) the original survey was administered orally in person to 321 residents and workers on 11 street segments, selected by systematic random sampling; this is a self-completed online page; (3) the drone 3D photogrammetry measurement of 45 street-level indicators is not part of this page. People under 18 are screened out, as in the paper.",
+ "author": "Boongaling et al.",
+ "year": "2022",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "walkability",
+  "questionnaire",
+  "enclosure",
+  "source:paper",
+  "concept:walkability",
+  "concept:safety",
+  "concept:enclosure",
+  "concept:human_scale",
+  "concept:complexity",
+  "concept:imageability",
+  "scene:street",
+  "task:questionnaire",
+  "task:choose_from_set",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:300to500",
+  "country:Philippines",
+  "city:Los Baños"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1007/s10708-021-10441-2",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:23:19.454+00:00",
+ "updatedAt": "2026-12-21T12:23:22.697+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this survey and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "age",
+      "type": "radiogroup",
+      "title": "Age (participants must be 18 or older)",
+      "choices": [
+       {
+        "text": "Under 18",
+        "value": "under18"
+       },
+       {
+        "text": "18-20",
+        "value": "18_20"
+       },
+       {
+        "text": "21-29",
+        "value": "21_29"
+       },
+       {
+        "text": "30-39",
+        "value": "30_39"
+       },
+       {
+        "text": "40-49",
+        "value": "40_49"
+       },
+       {
+        "text": "50-59",
+        "value": "50_59"
+       },
+       {
+        "text": "60 and above",
+        "value": "60plus"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "your_street",
+    "elements": [
+     {
+      "name": "street",
+      "type": "radiogroup",
+      "title": "Which street do you live or work on? Please answer about that street.",
+      "choices": [
+       {
+        "text": "Halcon St.",
+        "value": "halcon"
+       },
+       {
+        "text": "Agila-Maya St.",
+        "value": "agila_maya"
+       },
+       {
+        "text": "Calara St.",
+        "value": "calara"
+       },
+       {
+        "text": "Victoria M. Ela St.",
+        "value": "victoria_m_ela"
+       },
+       {
+        "text": "Rizal St.",
+        "value": "rizal"
+       },
+       {
+        "text": "Jamboree Rd.",
+        "value": "jamboree"
+       },
+       {
+        "text": "National Highway",
+        "value": "national_highway"
+       },
+       {
+        "text": "Lopez Ave.",
+        "value": "lopez"
+       },
+       {
+        "text": "Another street",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "respondent_type",
+      "type": "radiogroup",
+      "title": "You are answering as",
+      "choices": [
+       {
+        "text": "A member of a household on the street",
+        "value": "household"
+       },
+       {
+        "text": "Someone working in a shop or business on the street",
+        "value": "commercial"
+       },
+       {
+        "text": "Someone working in an institution on the street (school, office)",
+        "value": "institution"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "perception",
+    "elements": [
+     {
+      "name": "traffic_volume",
+      "type": "rating",
+      "title": "Safety: How safe do you feel from the volume of vehicle traffic when walking along the street? (1 = Not safe, 5 = Very safe)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Not safe"
+     },
+     {
+      "name": "traffic_amount",
+      "type": "rating",
+      "title": "Safety: How heavy is the vehicle traffic along the street? (1 = Light, 5 = Heavy)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Heavy",
+      "minRateDescription": "Light"
+     },
+     {
+      "name": "traffic_speed",
+      "type": "rating",
+      "title": "Safety: How safe do you feel from the speed of passing vehicles when walking along the street? (1 = Not safe, 5 = Very safe)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Not safe"
+     },
+     {
+      "name": "vehicle_speed",
+      "type": "rating",
+      "title": "Safety: How fast do vehicles usually move along the street? (1 = Slow, 5 = Fast)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Fast",
+      "minRateDescription": "Slow"
+     },
+     {
+      "name": "sidewalk_safety",
+      "type": "rating",
+      "title": "Safety: How safe do you feel walking on the sidewalk (or street edge) because of its width and separation from vehicles? (1 = Not safe, 5 = Very safe)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Not safe"
+     },
+     {
+      "name": "crossing_safety",
+      "type": "rating",
+      "title": "Safety: How safe do you feel when crossing the street? (1 = Not safe, 5 = Very safe)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Not safe"
+     },
+     {
+      "name": "crime_security",
+      "type": "rating",
+      "title": "Safety: How secure do you feel from crime when walking along the street? (1 = Not secure, 5 = Very secure)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very secure",
+      "minRateDescription": "Not secure"
+     },
+     {
+      "name": "interest_people",
+      "type": "rating",
+      "title": "Imageability: How interesting is walking along the street because of the people you see there? (1 = Not interesting, 5 = Very interesting)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very interesting",
+      "minRateDescription": "Not interesting"
+     },
+     {
+      "name": "interest_buildings",
+      "type": "rating",
+      "title": "Imageability: How interesting are the houses and buildings along the street? (1 = Not interesting, 5 = Very interesting)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very interesting",
+      "minRateDescription": "Not interesting"
+     },
+     {
+      "name": "memorable",
+      "type": "rating",
+      "title": "Imageability: How memorable are the buildings and places along the street? (1 = Forgettable, 5 = Memorable)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Memorable",
+      "minRateDescription": "Forgettable"
+     },
+     {
+      "name": "interest_landuse",
+      "type": "rating",
+      "title": "Complexity: How interesting is the mix of shops, homes and other uses along the street? (1 = Not interesting, 5 = Very interesting)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very interesting",
+      "minRateDescription": "Not interesting"
+     },
+     {
+      "name": "interest_nature",
+      "type": "rating",
+      "title": "Complexity: How interesting are the trees, plants and other natural features along the street? (1 = Not interesting, 5 = Very interesting)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very interesting",
+      "minRateDescription": "Not interesting"
+     },
+     {
+      "name": "human_scale",
+      "type": "rating",
+      "title": "Human scale: How do you feel about the size of the buildings and spaces compared with you as a walker? (1 = Overwhelming, 5 = Comfortable)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Comfortable",
+      "minRateDescription": "Overwhelming"
+     },
+     {
+      "name": "building_height",
+      "type": "rating",
+      "title": "Human scale: How do you feel about the height of the buildings along the street? (1 = Too tall, 5 = Just right)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Just right",
+      "minRateDescription": "Too tall"
+     },
+     {
+      "name": "streetscape",
+      "type": "rating",
+      "title": "Enclosure: How do you feel about the streetscape? (1 = Enclosed, 5 = Expansive)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Expansive",
+      "minRateDescription": "Enclosed"
+     },
+     {
+      "name": "building_distance",
+      "type": "rating",
+      "title": "Enclosure: How do you feel about the distance of buildings to other buildings on the opposite side of street? (1 = Close, 5 = Far)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Far",
+      "minRateDescription": "Close"
+     },
+     {
+      "name": "sight_distance",
+      "type": "rating",
+      "title": "Enclosure: How near or far can you see through the distance without your line of sight being obstructed by buildings? (1 = Near, 5 = Far)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Far",
+      "minRateDescription": "Near"
+     },
+     {
+      "name": "sky_view",
+      "type": "rating",
+      "title": "Enclosure: How do you feel about your view of the sky when walking along the street? (1 = Little view, 5 = Wide view)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Wide view",
+      "minRateDescription": "Little view"
+     },
+     {
+      "name": "sidewalk_continuity",
+      "type": "rating",
+      "title": "Convenience: How continuous and free of obstructions is the sidewalk along the street? (1 = Broken / obstructed, 5 = Continuous / clear)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Continuous / clear",
+      "minRateDescription": "Broken / obstructed"
+     },
+     {
+      "name": "sidewalk_comfort",
+      "type": "rating",
+      "title": "Convenience: How comfortable is it to walk along the street given the number of people on the sidewalk? (1 = Uncomfortable, 5 = Comfortable)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Comfortable",
+      "minRateDescription": "Uncomfortable"
+     },
+     {
+      "name": "amenities",
+      "type": "rating",
+      "title": "Convenience: How comfortable do sidewalk amenities (shade, trees, benches, lighting) make walking along the street? (1 = Uncomfortable, 5 = Comfortable)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Comfortable",
+      "minRateDescription": "Uncomfortable"
+     },
+     {
+      "name": "nuisance",
+      "type": "rating",
+      "title": "Convenience: How free is the street of visual nuisances such as clutter, garbage and messy wires? (1 = Full of nuisances, 5 = Free of nuisances)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Free of nuisances",
+      "minRateDescription": "Full of nuisances"
+     }
+    ]
+   },
+   {
+    "name": "priorities",
+    "elements": [
+     {
+      "name": "top5",
+      "type": "checkbox",
+      "title": "Which five of these do you value most when walking along a street? Choose exactly five.",
+      "choices": [
+       {
+        "text": "Little traffic so I feel safe walking",
+        "value": "traffic_volume"
+       },
+       {
+        "text": "Slow vehicles so I feel safe walking",
+        "value": "traffic_speed"
+       },
+       {
+        "text": "A safe sidewalk to walk on",
+        "value": "sidewalk"
+       },
+       {
+        "text": "Safe places to cross the street",
+        "value": "crossing"
+       },
+       {
+        "text": "Feeling secure from crime",
+        "value": "crime"
+       },
+       {
+        "text": "Interesting people to see",
+        "value": "people"
+       },
+       {
+        "text": "Interesting houses and buildings",
+        "value": "buildings"
+       },
+       {
+        "text": "An interesting mix of shops, homes and other uses",
+        "value": "landuse"
+       },
+       {
+        "text": "Trees, plants and other natural features",
+        "value": "nature"
+       },
+       {
+        "text": "Buildings and spaces at a human scale",
+        "value": "human_scale"
+       },
+       {
+        "text": "A pleasant sense of enclosure (buildings, open sky, long views)",
+        "value": "enclosure"
+       },
+       {
+        "text": "A continuous, uncrowded sidewalk",
+        "value": "continuous"
+       },
+       {
+        "text": "Sidewalk amenities such as shade, benches and lighting",
+        "value": "amenities"
+       }
+      ],
+      "isRequired": true,
+      "maxSelectedChoices": 5,
+      "minSelectedChoices": 5
+     }
+    ]
+   },
+   {
+    "name": "about",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Female",
+        "value": "female"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "Highest educational attainment",
+      "choices": [
+       {
+        "text": "None",
+        "value": "none"
+       },
+       {
+        "text": "Elementary",
+        "value": "elementary"
+       },
+       {
+        "text": "Secondary",
+        "value": "secondary"
+       },
+       {
+        "text": "Vocational",
+        "value": "vocational"
+       },
+       {
+        "text": "Tertiary",
+        "value": "tertiary"
+       },
+       {
+        "text": "Post-graduate",
+        "value": "postgraduate"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "income",
+      "type": "radiogroup",
+      "title": "Monthly income (PHP)",
+      "choices": [
+       {
+        "text": "Less than 10,000",
+        "value": "lt10000"
+       },
+       {
+        "text": "10,001-20,000",
+        "value": "10001_20000"
+       },
+       {
+        "text": "20,001-30,000",
+        "value": "20001_30000"
+       },
+       {
+        "text": "30,001-40,000",
+        "value": "30001_40000"
+       },
+       {
+        "text": "40,001-50,000",
+        "value": "40001_50000"
+       },
+       {
+        "text": "More than 50,000",
+        "value": "gt50000"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "walking_time",
+      "type": "radiogroup",
+      "title": "How much time do you spend every day walking along this street?",
+      "choices": [
+       {
+        "text": "0-10 minutes",
+        "value": "0_10"
+       },
+       {
+        "text": "10-20 minutes",
+        "value": "10_20"
+       },
+       {
+        "text": "20-30 minutes",
+        "value": "20_30"
+       },
+       {
+        "text": "30 minutes to 1 hour",
+        "value": "30_60"
+       },
+       {
+        "text": "More than 1 hour",
+        "value": "gt60"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Walker perception survey: walkability of your street",
+  "locale": "en",
+  "spSite": {
+   "id": "site-45257f2025b82758",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Walkability of your street (Boongaling et al., 2022)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Walker perception survey: walkability of your street\",\n  \"description\": \"Walker perception survey of Boongaling, Luna & Samantela (2022, GeoJournal) in Los Baños, Laguna, Philippines: people who live or work on a street rate their perception of walking along that street on five-point bipolar scales for 13 walkability components grouped in six values (safety, imageability, complexity, human scale, enclosure, convenience), choose the five components they value most, and give street, respondent type, gender, age, education, monthly income and daily walking time. The four enclosure questions (component 11) are printed in the paper's Table 4 and are used word for word; age, education, income and walking-time categories follow Fig. 5; the street names follow Table 5. Items reconstructed from the paper's description (not verbatim): all questions for components 1-10, 12 and 13 (the paper names each component in Table 3 but prints only the enclosure questions), their end labels, and the short phrases for the five-priority question (the paper gives only 'continuous sidewalk' as an example). Differences from the original study: (1) the original asked several questions per component, but how many is not stated; this template uses one or two per component (four for enclosure); (2) the original survey was administered orally in person to 321 residents and workers on 11 street segments, selected by systematic random sampling; this is a self-completed online page; (3) the drone 3D photogrammetry measurement of 45 street-level indicators is not part of this page. People under 18 are screened out, as in the paper.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this survey and know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"age\",\n      \"title\": \"Age (participants must be 18 or older)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"under18\",\n        \"text\": \"Under 18\"\n       },\n       {\n        \"value\": \"18_20\",\n        \"text\": \"18-20\"\n       },\n       {\n        \"value\": \"21_29\",\n        \"text\": \"21-29\"\n       },\n       {\n        \"value\": \"30_39\",\n        \"text\": \"30-39\"\n       },\n       {\n        \"value\": \"40_49\",\n        \"text\": \"40-49\"\n       },\n       {\n        \"value\": \"50_59\",\n        \"text\": \"50-59\"\n       },\n       {\n        \"value\": \"60plus\",\n        \"text\": \"60 and above\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"your_street\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"street\",\n      \"title\": \"Which street do you live or work on? Please answer about that street.\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"halcon\",\n        \"text\": \"Halcon St.\"\n       },\n       {\n        \"value\": \"agila_maya\",\n        \"text\": \"Agila-Maya St.\"\n       },\n       {\n        \"value\": \"calara\",\n        \"text\": \"Calara St.\"\n       },\n       {\n        \"value\": \"victoria_m_ela\",\n        \"text\": \"Victoria M. Ela St.\"\n       },\n       {\n        \"value\": \"rizal\",\n        \"text\": \"Rizal St.\"\n       },\n       {\n        \"value\": \"jamboree\",\n        \"text\": \"Jamboree Rd.\"\n       },\n       {\n        \"value\": \"national_highway\",\n        \"text\": \"National Highway\"\n       },\n       {\n        \"value\": \"lopez\",\n        \"text\": \"Lopez Ave.\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Another street\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"respondent_type\",\n      \"title\": \"You are answering as\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"household\",\n        \"text\": \"A member of a household on the street\"\n       },\n       {\n        \"value\": \"commercial\",\n        \"text\": \"Someone working in a shop or business on the street\"\n       },\n       {\n        \"value\": \"institution\",\n        \"text\": \"Someone working in an institution on the street (school, office)\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"perception\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"traffic_volume\",\n      \"title\": \"Safety: How safe do you feel from the volume of vehicle traffic when walking along the street? (1 = Not safe, 5 = Very safe)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not safe\",\n      \"maxRateDescription\": \"Very safe\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"traffic_amount\",\n      \"title\": \"Safety: How heavy is the vehicle traffic along the street? (1 = Light, 5 = Heavy)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Light\",\n      \"maxRateDescription\": \"Heavy\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"traffic_speed\",\n      \"title\": \"Safety: How safe do you feel from the speed of passing vehicles when walking along the street? (1 = Not safe, 5 = Very safe)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not safe\",\n      \"maxRateDescription\": \"Very safe\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"vehicle_speed\",\n      \"title\": \"Safety: How fast do vehicles usually move along the street? (1 = Slow, 5 = Fast)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Slow\",\n      \"maxRateDescription\": \"Fast\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sidewalk_safety\",\n      \"title\": \"Safety: How safe do you feel walking on the sidewalk (or street edge) because of its width and separation from vehicles? (1 = Not safe, 5 = Very safe)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not safe\",\n      \"maxRateDescription\": \"Very safe\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"crossing_safety\",\n      \"title\": \"Safety: How safe do you feel when crossing the street? (1 = Not safe, 5 = Very safe)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not safe\",\n      \"maxRateDescription\": \"Very safe\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"crime_security\",\n      \"title\": \"Safety: How secure do you feel from crime when walking along the street? (1 = Not secure, 5 = Very secure)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not secure\",\n      \"maxRateDescription\": \"Very secure\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"interest_people\",\n      \"title\": \"Imageability: How interesting is walking along the street because of the people you see there? (1 = Not interesting, 5 = Very interesting)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not interesting\",\n      \"maxRateDescription\": \"Very interesting\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"interest_buildings\",\n      \"title\": \"Imageability: How interesting are the houses and buildings along the street? (1 = Not interesting, 5 = Very interesting)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not interesting\",\n      \"maxRateDescription\": \"Very interesting\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"memorable\",\n      \"title\": \"Imageability: How memorable are the buildings and places along the street? (1 = Forgettable, 5 = Memorable)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Forgettable\",\n      \"maxRateDescription\": \"Memorable\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"interest_landuse\",\n      \"title\": \"Complexity: How interesting is the mix of shops, homes and other uses along the street? (1 = Not interesting, 5 = Very interesting)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not interesting\",\n      \"maxRateDescription\": \"Very interesting\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"interest_nature\",\n      \"title\": \"Complexity: How interesting are the trees, plants and other natural features along the street? (1 = Not interesting, 5 = Very interesting)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Not interesting\",\n      \"maxRateDescription\": \"Very interesting\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"human_scale\",\n      \"title\": \"Human scale: How do you feel about the size of the buildings and spaces compared with you as a walker? (1 = Overwhelming, 5 = Comfortable)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Overwhelming\",\n      \"maxRateDescription\": \"Comfortable\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"building_height\",\n      \"title\": \"Human scale: How do you feel about the height of the buildings along the street? (1 = Too tall, 5 = Just right)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Too tall\",\n      \"maxRateDescription\": \"Just right\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"streetscape\",\n      \"title\": \"Enclosure: How do you feel about the streetscape? (1 = Enclosed, 5 = Expansive)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Enclosed\",\n      \"maxRateDescription\": \"Expansive\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"building_distance\",\n      \"title\": \"Enclosure: How do you feel about the distance of buildings to other buildings on the opposite side of street? (1 = Close, 5 = Far)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Close\",\n      \"maxRateDescription\": \"Far\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sight_distance\",\n      \"title\": \"Enclosure: How near or far can you see through the distance without your line of sight being obstructed by buildings? (1 = Near, 5 = Far)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Near\",\n      \"maxRateDescription\": \"Far\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sky_view\",\n      \"title\": \"Enclosure: How do you feel about your view of the sky when walking along the street? (1 = Little view, 5 = Wide view)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Little view\",\n      \"maxRateDescription\": \"Wide view\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sidewalk_continuity\",\n      \"title\": \"Convenience: How continuous and free of obstructions is the sidewalk along the street? (1 = Broken / obstructed, 5 = Continuous / clear)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Broken / obstructed\",\n      \"maxRateDescription\": \"Continuous / clear\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sidewalk_comfort\",\n      \"title\": \"Convenience: How comfortable is it to walk along the street given the number of people on the sidewalk? (1 = Uncomfortable, 5 = Comfortable)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Uncomfortable\",\n      \"maxRateDescription\": \"Comfortable\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"amenities\",\n      \"title\": \"Convenience: How comfortable do sidewalk amenities (shade, trees, benches, lighting) make walking along the street? (1 = Uncomfortable, 5 = Comfortable)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Uncomfortable\",\n      \"maxRateDescription\": \"Comfortable\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"nuisance\",\n      \"title\": \"Convenience: How free is the street of visual nuisances such as clutter, garbage and messy wires? (1 = Full of nuisances, 5 = Free of nuisances)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Full of nuisances\",\n      \"maxRateDescription\": \"Free of nuisances\"\n     }\n    ]\n   },\n   {\n    \"name\": \"priorities\",\n    \"elements\": [\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"top5\",\n      \"title\": \"Which five of these do you value most when walking along a street? Choose exactly five.\",\n      \"isRequired\": true,\n      \"minSelectedChoices\": 5,\n      \"maxSelectedChoices\": 5,\n      \"choices\": [\n       {\n        \"value\": \"traffic_volume\",\n        \"text\": \"Little traffic so I feel safe walking\"\n       },\n       {\n        \"value\": \"traffic_speed\",\n        \"text\": \"Slow vehicles so I feel safe walking\"\n       },\n       {\n        \"value\": \"sidewalk\",\n        \"text\": \"A safe sidewalk to walk on\"\n       },\n       {\n        \"value\": \"crossing\",\n        \"text\": \"Safe places to cross the street\"\n       },\n       {\n        \"value\": \"crime\",\n        \"text\": \"Feeling secure from crime\"\n       },\n       {\n        \"value\": \"people\",\n        \"text\": \"Interesting people to see\"\n       },\n       {\n        \"value\": \"buildings\",\n        \"text\": \"Interesting houses and buildings\"\n       },\n       {\n        \"value\": \"landuse\",\n        \"text\": \"An interesting mix of shops, homes and other uses\"\n       },\n       {\n        \"value\": \"nature\",\n        \"text\": \"Trees, plants and other natural features\"\n       },\n       {\n        \"value\": \"human_scale\",\n        \"text\": \"Buildings and spaces at a human scale\"\n       },\n       {\n        \"value\": \"enclosure\",\n        \"text\": \"A pleasant sense of enclosure (buildings, open sky, long views)\"\n       },\n       {\n        \"value\": \"continuous\",\n        \"text\": \"A continuous, uncrowded sidewalk\"\n       },\n       {\n        \"value\": \"amenities\",\n        \"text\": \"Sidewalk amenities such as shade, benches and lighting\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"about\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"education\",\n      \"title\": \"Highest educational attainment\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"none\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"elementary\",\n        \"text\": \"Elementary\"\n       },\n       {\n        \"value\": \"secondary\",\n        \"text\": \"Secondary\"\n       },\n       {\n        \"value\": \"vocational\",\n        \"text\": \"Vocational\"\n       },\n       {\n        \"value\": \"tertiary\",\n        \"text\": \"Tertiary\"\n       },\n       {\n        \"value\": \"postgraduate\",\n        \"text\": \"Post-graduate\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"income\",\n      \"title\": \"Monthly income (PHP)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"lt10000\",\n        \"text\": \"Less than 10,000\"\n       },\n       {\n        \"value\": \"10001_20000\",\n        \"text\": \"10,001-20,000\"\n       },\n       {\n        \"value\": \"20001_30000\",\n        \"text\": \"20,001-30,000\"\n       },\n       {\n        \"value\": \"30001_40000\",\n        \"text\": \"30,001-40,000\"\n       },\n       {\n        \"value\": \"40001_50000\",\n        \"text\": \"40,001-50,000\"\n       },\n       {\n        \"value\": \"gt50000\",\n        \"text\": \"More than 50,000\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"walking_time\",\n      \"title\": \"How much time do you spend every day walking along this street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0_10\",\n        \"text\": \"0-10 minutes\"\n       },\n       {\n        \"value\": \"10_20\",\n        \"text\": \"10-20 minutes\"\n       },\n       {\n        \"value\": \"20_30\",\n        \"text\": \"20-30 minutes\"\n       },\n       {\n        \"value\": \"30_60\",\n        \"text\": \"30 minutes to 1 hour\"\n       },\n       {\n        \"value\": \"gt60\",\n        \"text\": \"More than 1 hour\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f5f6f2;--card:#fff;--ink:#1c1f1a;--muted:#60665b;--line:#dfe2d8;--accent:#7a3e12;--warn:#b3261e}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:760px;margin:0 auto;padding:18px 16px 40px}\nh1{font-size:1.3rem;margin:6px 0 6px}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}\n.btn{appearance:none;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}\n.top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem}\n.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;max-width:260px}.bar>i{display:block;height:100%;background:var(--accent)}\n.hero{border-radius:12px;overflow:hidden;margin-top:10px}.hero img{width:100%;display:block}\n.cap{font-size:.8rem;color:var(--muted);margin-top:4px}\n.q{margin-top:18px}.q>b{display:block;margin-bottom:8px;font-weight:600}.q.miss>b{color:var(--warn)}\n.five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}\n.ends{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted);margin-top:4px}\n.five label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;border:1px solid var(--line);border-radius:10px;padding:8px 4px;cursor:pointer;text-align:center;font-size:.78rem;color:var(--muted);background:#fff;min-height:44px}\n.five label b{font-size:1.05rem;color:var(--ink)}\n.five input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}\n.five label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}.five label:has(input:checked) b{color:#fff}\n.five label:has(input:focus-visible){outline:3px solid #e0b48f;outline-offset:2px}\nlabel.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;background:var(--card)}\nlabel.opt:has(input:checked){border-color:var(--accent);background:#f7eee6}\ntextarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:84px}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:8px}\n.credit{max-width:760px;margin:0 auto;padding:0 16px 24px;font-size:.78rem;color:var(--muted)}\n@media (max-width:520px){.five label{font-size:.68rem;padding:6px 2px}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\" id=\"credit\"></footer>\n<script>\n(function(){\n  var SECTIONS=[[\"safety\", \"Safety\", [[\"traffic_volume\", \"How safe do you feel from the volume of vehicle traffic when walking along the street?\", \"Not safe\", \"Very safe\"], [\"traffic_amount\", \"How heavy is the vehicle traffic along the street?\", \"Light\", \"Heavy\"], [\"traffic_speed\", \"How safe do you feel from the speed of passing vehicles when walking along the street?\", \"Not safe\", \"Very safe\"], [\"vehicle_speed\", \"How fast do vehicles usually move along the street?\", \"Slow\", \"Fast\"], [\"sidewalk_safety\", \"How safe do you feel walking on the sidewalk (or street edge) because of its width and separation from vehicles?\", \"Not safe\", \"Very safe\"], [\"crossing_safety\", \"How safe do you feel when crossing the street?\", \"Not safe\", \"Very safe\"], [\"crime_security\", \"How secure do you feel from crime when walking along the street?\", \"Not secure\", \"Very secure\"]]], [\"imageability\", \"Imageability\", [[\"interest_people\", \"How interesting is walking along the street because of the people you see there?\", \"Not interesting\", \"Very interesting\"], [\"interest_buildings\", \"How interesting are the houses and buildings along the street?\", \"Not interesting\", \"Very interesting\"], [\"memorable\", \"How memorable are the buildings and places along the street?\", \"Forgettable\", \"Memorable\"]]], [\"complexity\", \"Complexity\", [[\"interest_landuse\", \"How interesting is the mix of shops, homes and other uses along the street?\", \"Not interesting\", \"Very interesting\"], [\"interest_nature\", \"How interesting are the trees, plants and other natural features along the street?\", \"Not interesting\", \"Very interesting\"]]], [\"human_scale\", \"Human scale\", [[\"human_scale\", \"How do you feel about the size of the buildings and spaces compared with you as a walker?\", \"Overwhelming\", \"Comfortable\"], [\"building_height\", \"How do you feel about the height of the buildings along the street?\", \"Too tall\", \"Just right\"]]], [\"enclosure\", \"Enclosure\", [[\"streetscape\", \"How do you feel about the streetscape?\", \"Enclosed\", \"Expansive\"], [\"building_distance\", \"How do you feel about the distance of buildings to other buildings on the opposite side of street?\", \"Close\", \"Far\"], [\"sight_distance\", \"How near or far can you see through the distance without your line of sight being obstructed by buildings?\", \"Near\", \"Far\"], [\"sky_view\", \"How do you feel about your view of the sky when walking along the street?\", \"Little view\", \"Wide view\"]]], [\"convenience\", \"Convenience\", [[\"sidewalk_continuity\", \"How continuous and free of obstructions is the sidewalk along the street?\", \"Broken / obstructed\", \"Continuous / clear\"], [\"sidewalk_comfort\", \"How comfortable is it to walk along the street given the number of people on the sidewalk?\", \"Uncomfortable\", \"Comfortable\"], [\"amenities\", \"How comfortable do sidewalk amenities (shade, trees, benches, lighting) make walking along the street?\", \"Uncomfortable\", \"Comfortable\"], [\"nuisance\", \"How free is the street of visual nuisances such as clutter, garbage and messy wires?\", \"Full of nuisances\", \"Free of nuisances\"]]]],ABOUT=[[\"gender\", \"Gender\", [[\"male\", \"Male\"], [\"female\", \"Female\"]]], [\"education\", \"Highest educational attainment\", [[\"none\", \"None\"], [\"elementary\", \"Elementary\"], [\"secondary\", \"Secondary\"], [\"vocational\", \"Vocational\"], [\"tertiary\", \"Tertiary\"], [\"postgraduate\", \"Post-graduate\"]]], [\"income\", \"Monthly income (PHP)\", [[\"lt10000\", \"Less than 10,000\"], [\"10001_20000\", \"10,001-20,000\"], [\"20001_30000\", \"20,001-30,000\"], [\"30001_40000\", \"30,001-40,000\"], [\"40001_50000\", \"40,001-50,000\"], [\"gt50000\", \"More than 50,000\"]]], [\"walking_time\", \"How much time do you spend every day walking along this street?\", [[\"0_10\", \"0-10 minutes\"], [\"10_20\", \"10-20 minutes\"], [\"20_30\", \"20-30 minutes\"], [\"30_60\", \"30 minutes to 1 hour\"], [\"gt60\", \"More than 1 hour\"]]]],PRE=[[\"street\", \"Which street do you live or work on? Please answer about that street.\", [[\"halcon\", \"Halcon St.\"], [\"agila_maya\", \"Agila-Maya St.\"], [\"calara\", \"Calara St.\"], [\"victoria_m_ela\", \"Victoria M. Ela St.\"], [\"rizal\", \"Rizal St.\"], [\"jamboree\", \"Jamboree Rd.\"], [\"national_highway\", \"National Highway\"], [\"lopez\", \"Lopez Ave.\"], [\"other\", \"Another street\"]]], [\"respondent_type\", \"You are answering as\", [[\"household\", \"A member of a household on the street\"], [\"commercial\", \"Someone working in a shop or business on the street\"], [\"institution\", \"Someone working in an institution on the street (school, office)\"]]]],PRI=[[\"traffic_volume\", \"Little traffic so I feel safe walking\"], [\"traffic_speed\", \"Slow vehicles so I feel safe walking\"], [\"sidewalk\", \"A safe sidewalk to walk on\"], [\"crossing\", \"Safe places to cross the street\"], [\"crime\", \"Feeling secure from crime\"], [\"people\", \"Interesting people to see\"], [\"buildings\", \"Interesting houses and buildings\"], [\"landuse\", \"An interesting mix of shops, homes and other uses\"], [\"nature\", \"Trees, plants and other natural features\"], [\"human_scale\", \"Buildings and spaces at a human scale\"], [\"enclosure\", \"A pleasant sense of enclosure (buildings, open sky, long views)\"], [\"continuous\", \"A continuous, uncrowded sidewalk\"], [\"amenities\", \"Sidewalk amenities such as shade, benches and lighting\"]],AGES=[[\"under18\", \"Under 18\"], [\"18_20\", \"18-20\"], [\"21_29\", \"21-29\"], [\"30_39\", \"30-39\"], [\"40_49\", \"40-49\"], [\"50_59\", \"50-59\"], [\"60plus\", \"60 and above\"]];\n  var KEY='boongaling2022walk:';\n  var CREDIT='Source: Boongaling, C. G. K., Luna, D. A., & Samantela, S. S. (2022). Developing a street level walkability index in the Philippines using 3D photogrammetry modeling from drone surveys. GeoJournal, 87, 3341\\u20133364. https://doi.org/10.1007/s10708-021-10441-2. The four enclosure questions are from the paper\\u2019s Table 4; the other questions are reconstructed from its description.';\n  var NPART=SECTIONS.length+3;\n  var nav=0;function later(fn,ms){var t=nav;setTimeout(function(){if(t===nav)fn();},ms);}\n  var app=document.getElementById('app'),st={},answers={},busy=false,PREVIEW=false;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function picked(name){var x=app.querySelector('input[name=\"'+name+'\"]:checked');return x?x.value:null;}\n  function radios(name,choices,val){return choices.map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+name+'\" value=\"'+c[0]+'\"'+(String(val)===c[0]?' checked':'')+'> <span>'+esc(c[1])+'</span></label>';}).join('');}\n  function credit(){document.getElementById('credit').textContent=CREDIT;}\n  function top(k){return '<div class=\"top\"><span>Part '+k+' of '+NPART+'</span><div class=\"bar\"><i style=\"width:'+Math.round((k-1)/NPART*100)+'%\"></i></div></div>';}\n  function stop(msg){SPSite.showing('thanks');app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>'+msg+'</p></div>';SPSite.complete({screenedOut:true});}\n  function welcome(){\n    SPSite.showing('welcome');credit();\n    app.innerHTML='<h1>Walking along your street</h1>'+\n      '<div class=\"card\"><p>This survey is for people who live or work on a street in Los Ba\\u00f1os, Laguna. It asks how you perceive walking along that street: safety, how interesting and varied it is, the size of buildings, the sense of enclosure and comfort. Each question has a scale from 1 to 5 between two opposite words. Then you choose the five things you value most when walking. It takes about 10 minutes.</p>'+\n      '<p>Only people aged 18 or older can take part.</p>'+\n      '<div class=\"q\" data-q=\"age\"><b>Your age</b>'+radios('age',AGES,answers.age)+'</div>'+\n      '<p style=\"color:var(--ink);margin-top:14px\">I agree to take part in this survey and know I can stop at any time.</p>'+\n      '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('yes').onclick=function(){\n      if(busy)return;var age=picked('age');app.querySelector('[data-q=\"age\"]').classList.toggle('miss',!age);\n      if(!age&&!PREVIEW)return err('Please choose your age.');\n      busy=true;var b=this;b.disabled=true;\n      var calls=[SPSite.answer('consent',true)];if(age)calls.push(SPSite.answer('age',age));\n      Promise.all(calls).then(function(rs){busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){b.disabled=false;return err(bad.error);}\n        if(age==='under18'&&!PREVIEW)return stop('This survey is only for people aged 18 or older, so we will not ask you any more questions. Thank you for your interest.');\n        st.started=true;save();if(!age)app.querySelector('.note').textContent='Preview: not checked';later(next,age?0:600);});\n    };\n    document.getElementById('no').onclick=function(){\n      if(busy)return;busy=true;this.disabled=true;\n      SPSite.answer('consent',false).then(function(){stop('You chose not to take part, so no answers were recorded.');});\n    };\n  }\n  function radioPage(id,k,title,list,flag,btn){\n    SPSite.showing(id);credit();\n    app.innerHTML=top(k)+'<h1>'+esc(title)+'</h1><div class=\"card\">'+\n      list.map(function(a){return '<div class=\"q\" data-q=\"'+a[0]+'\"><b>'+esc(a[1])+'</b>'+radios(a[0],a[2],answers[a[0]])+'</div>';}).join('')+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>'+btn+'</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var calls=[],miss=false;\n      list.forEach(function(a){var v=picked(a[0]);app.querySelector('[data-q=\"'+a[0]+'\"]').classList.toggle('miss',!v);if(!v)miss=true;else calls.push(SPSite.answer(a[0],v));});\n      if(miss&&!PREVIEW)return err('Please answer every question.');\n      busy=true;var b=this;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){b.disabled=false;return err(bad.error);}\n        if(miss)app.querySelector('.note').textContent='Preview: not checked';st[flag]=true;save();later(next,miss?600:0);});\n    };\n  }\n  function section(k){\n    var s=SECTIONS[k];SPSite.showing(s[0]);credit();\n    app.innerHTML=top(k+2)+'<h1>'+esc(s[1])+'</h1><div class=\"card\"><p>Think of walking along the street you chose. Pick the number between the two words that best matches how you feel.</p>'+\n      s[2].map(function(it){var prev=answers[it[0]];return '<div class=\"q\" data-q=\"'+it[0]+'\"><b>'+esc(it[1])+'</b><div class=\"five\">'+[1,2,3,4,5].map(function(v){return '<label><input type=\"radio\" name=\"'+it[0]+'\" value=\"'+v+'\" aria-label=\"'+v+'\"'+(Number(prev)===v?' checked':'')+'><b>'+v+'</b></label>';}).join('')+'</div><div class=\"ends\"><span>1 = '+esc(it[2])+'</span><span style=\"text-align:right\">5 = '+esc(it[3])+'</span></div></div>';}).join('')+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Next</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var calls=[],miss=false;\n      s[2].forEach(function(it){var v=picked(it[0]);app.querySelector('[data-q=\"'+it[0]+'\"]').classList.toggle('miss',!v);if(!v)miss=true;else calls.push(SPSite.answer(it[0],Number(v)));});\n      if(miss&&!PREVIEW)return err('Please answer every question on this page.');\n      busy=true;var b=this;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){b.disabled=false;return err(bad.error);}\n        st.sec=st.sec||{};st.sec[s[0]]=true;save();if(miss)app.querySelector('.note').textContent='Preview: not checked';later(next,miss?600:0);});\n    };\n  }\n  function priorities(){\n    SPSite.showing('priorities');credit();\n    var prev=answers.top5||[];\n    app.innerHTML=top(SECTIONS.length+2)+'<h1>What matters most to you</h1><div class=\"card\"><div class=\"q\" data-q=\"top5\" style=\"margin-top:0\"><b>Which five of these do you value most when walking along a street? Choose exactly five.</b>'+\n      PRI.map(function(c){return '<label class=\"opt\"><input type=\"checkbox\" name=\"top5\" value=\"'+c[0]+'\"'+(prev.indexOf(c[0])>=0?' checked':'')+'> <span>'+esc(c[1])+'</span></label>';}).join('')+\n      '</div><p id=\"cnt\" style=\"margin-top:10px\"></p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Next</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    function vals(){return [].slice.call(app.querySelectorAll('input[name=\"top5\"]:checked')).map(function(x){return x.value;});}\n    function upd(){var n=vals().length;document.getElementById('cnt').textContent=n+' of 5 chosen';[].slice.call(app.querySelectorAll('input[name=\"top5\"]')).forEach(function(x){x.disabled=!x.checked&&n>=5;});}\n    app.querySelectorAll('input[name=\"top5\"]').forEach(function(x){x.onchange=upd;});upd();\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var v=vals(),miss=v.length!==5;app.querySelector('[data-q=\"top5\"]').classList.toggle('miss',miss);\n      if(miss&&!PREVIEW)return err('Please choose exactly five.');\n      busy=true;var b=this;b.disabled=true;\n      if(miss){v=v.slice(0,5);PRI.forEach(function(c){if(v.length<5&&v.indexOf(c[0])<0)v.push(c[0]);});}\n      SPSite.answer('top5',v).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}\n        st.pri=true;save();if(miss)app.querySelector('.note').textContent='Preview: not checked (filled to five in list order)';later(next,miss?600:0);});\n    };\n  }\n  function thanks(submitNow){\n    SPSite.showing('thanks');credit();\n    app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>In the original study, 321 residents and workers on 11 street segments in Los Ba\\u00f1os answered this survey, and their scores were compared with street features measured from drone-based 3D models. The safety components received the highest weights in the resulting walkability index, while complexity and imageability ranked lowest. Wider streets with more traffic lanes felt less walkable, while buffer zones, vertical protection and wider sidewalks made walking feel safer.</p><p style=\"color:var(--ink)\">'+(submitNow?'Submitting your answers…':'Your answers have been saved.')+'</p><div class=\"err\"></div></div>';\n    if(!submitNow)return;\n    SPSite.complete().then(function(r){if(!ok(r)){err(r.error||'Some answers are missing.');var m=r.missing||[];later(function(){\n      if(m.indexOf('consent')>=0||m.indexOf('age')>=0)st.started=false;\n      if(PRE.some(function(a){return m.indexOf(a[0])>=0;}))st.pre=false;\n      SECTIONS.forEach(function(s){if(s[2].some(function(it){return m.indexOf(it[0])>=0;})&&st.sec)delete st.sec[s[0]];});\n      if(m.indexOf('top5')>=0)st.pri=false;\n      if(ABOUT.some(function(a){return m.indexOf(a[0])>=0;}))st.about=false;save();next();},1800);}});\n  }\n  function secDone(s){return (st.sec&&st.sec[s[0]])||s[2].every(function(it){return answers[it[0]]!=null;});}\n  function pre(){radioPage('your_street',1,'Your street',PRE,'pre','Next');}\n  function about(){radioPage('about',NPART,'About you',ABOUT,'about','Finish');}\n  function next(){\n    nav++;window.scrollTo(0,0);\n    if(!st.started)return welcome();\n    if(!st.pre)return pre();\n    for(var k=0;k<SECTIONS.length;k++)if(!secDone(SECTIONS[k]))return section(k);\n    if(!st.pri)return priorities();\n    if(!st.about)return about();\n    thanks(true);\n  }\n  function show(id){\n    nav++;window.scrollTo(0,0);\n    if(id==='welcome')return welcome();\n    if(id==='your_street')return pre();\n    for(var k=0;k<SECTIONS.length;k++)if(SECTIONS[k][0]===id)return section(k);\n    if(id==='priorities')return priorities();\n    if(id==='about')return about();\n    return thanks(false);\n  }\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!((ctx&&ctx.preview)||(SPSite.isPreview&&SPSite.isPreview()));\n    answers=(ctx&&ctx.answers)||SPSite.getAnswers()||{};\n    st=load();\n    if(answers.consent===true&&answers.age!=null&&String(answers.age)!=='under18')st.started=true;\n    if(PRE.every(function(a){return answers[a[0]]!=null;}))st.pre=true;\n    if(answers.top5&&answers.top5.length===5)st.pri=true;\n    if(ABOUT.every(function(a){return answers[a[0]]!=null;}))st.about=true;\n    save();\n    var sc=[{id:'welcome',title:'Welcome, age check and consent'},{id:'your_street',title:'Your street'}];\n    SECTIONS.forEach(function(s){sc.push({id:s[0],title:s[1]+' ('+s[2].length+' questions, 1\\u20135)'});});\n    sc.push({id:'priorities',title:'Choose the five you value most'},{id:'about',title:'About you'},{id:'thanks',title:'Thank you'});\n    SPSite.screens(sc,show);\n    next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T12:22:26.338Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:22:26.338Z"
+  },
+  "description": "Walker perception survey of Boongaling, Luna & Samantela (2022, GeoJournal) in Los Baños, Laguna, Philippines: people who live or work on a street rate their perception of walking along that street on five-point bipolar scales for 13 walkability components grouped in six values (safety, imageability, complexity, human scale, enclosure, convenience), choose the five components they value most, and give street, respondent type, gender, age, education, monthly income and daily walking time. The four enclosure questions (component 11) are printed in the paper's Table 4 and are used word for word; age, education, income and walking-time categories follow Fig. 5; the street names follow Table 5. Items reconstructed from the paper's description (not verbatim): all questions for components 1-10, 12 and 13 (the paper names each component in Table 3 but prints only the enclosure questions), their end labels, and the short phrases for the five-priority question (the paper gives only 'continuous sidewalk' as an example). Differences from the original study: (1) the original asked several questions per component, but how many is not stated; this template uses one or two per component (four for enclosure); (2) the original survey was administered orally in person to 321 residents and workers on 11 street segments, selected by systematic random sampling; this is a self-completed online page; (3) the drone 3D photogrammetry measurement of 45 street-level indicators is not part of this page. People under 18 are screened out, as in the paper.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Developing a street level walkability index in the Philippines using 3D photogrammetry modeling from drone surveys",
+  "authors": [
+   "Boongaling C.G.K.",
+   "Luna D.A.",
+   "Samantela S.S."
+  ],
+  "year": 2022,
+  "venue": "GeoJournal",
+  "doi": "10.1007/s10708-021-10441-2",
+  "url": "https://doi.org/10.1007/s10708-021-10441-2"
+ }
+}

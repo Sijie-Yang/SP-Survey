@@ -1,0 +1,222 @@
+{
+ "id": "2025-dragan-draw",
+ "name": "Draw Your City: Mental Map Task",
+ "description": "Faithful replication of the mental-map task in Dragan, Crețan & Triponescu (2025), GeoJournal 90:64 (559 respondents in Timișoara, Romania). Respondents draw the city as they have it in their mind on a blank sheet, with no instructions about technique or which elements to show and with their own choice of colours, and give their age group, gender, occupation and relationship to the city (the categories of the paper's Table 1). The page offers an on-screen sheet (finger, mouse or pen; seven colours, fine/thick, eraser, undo) or, for those who prefer paper, a photo upload of a drawing made on paper. The drawing is kept as a PNG file on the platform and its strokes (positions as shares of the sheet, colour, order, time) are recorded with it, so maps can be coded element by element as in the paper. Change the city name at the top of the page script to use it for another city. Differences from the original study: (1) drawn on screen (or photographed) instead of handed in on paper; (2) online instead of in person; (3) English wording (original in Romanian); (4) the youngest age band is written as \"14 or younger\" (the paper prints \"< 14\").",
+ "author": "Dragan et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "mental-map",
+  "drawing",
+  "urban-image",
+  "source:paper",
+  "concept:imageability",
+  "concept:sense_of_place",
+  "scene:public_space",
+  "task:annotation",
+  "participants:locals",
+  "sample:500to1000",
+  "country:Romania",
+  "city:Timisoara"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1007/s10708-025-11308-6",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:47:05.111+00:00",
+ "updatedAt": "2026-12-21T08:47:07.98+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "age_group",
+      "type": "radiogroup",
+      "title": "Age group",
+      "choices": [
+       {
+        "text": "14 or younger",
+        "value": "under_15"
+       },
+       {
+        "text": "15–19",
+        "value": "15_19"
+       },
+       {
+        "text": "20–24",
+        "value": "20_24"
+       },
+       {
+        "text": "25–34",
+        "value": "25_34"
+       },
+       {
+        "text": "35–44",
+        "value": "35_44"
+       },
+       {
+        "text": "45–54",
+        "value": "45_54"
+       },
+       {
+        "text": "55–64",
+        "value": "55_64"
+       },
+       {
+        "text": "65 and over",
+        "value": "65_plus"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "occupation",
+      "type": "radiogroup",
+      "title": "Occupation",
+      "choices": [
+       {
+        "text": "Student",
+        "value": "student"
+       },
+       {
+        "text": "Unskilled worker",
+        "value": "unskilled_worker"
+       },
+       {
+        "text": "Skilled worker",
+        "value": "skilled_worker"
+       },
+       {
+        "text": "Highly skilled worker",
+        "value": "highly_skilled_worker"
+       },
+       {
+        "text": "Pensioner",
+        "value": "pensioner"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "relationship_to_city",
+      "type": "radiogroup",
+      "title": "What is your relationship to Timișoara?",
+      "choices": [
+       {
+        "text": "I was born in Timișoara and live here",
+        "value": "resident_city"
+       },
+       {
+        "text": "I live in Timiș county",
+        "value": "resident_county"
+       },
+       {
+        "text": "I moved to Timișoara from elsewhere",
+        "value": "immigrant"
+       },
+       {
+        "text": "I was born in Timișoara but left the city",
+        "value": "emigrant"
+       },
+       {
+        "text": "I am from outside Timișoara (no residence or origin here)",
+        "value": "outside"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "mental_map",
+    "elements": [
+     {
+      "name": "mental_map",
+      "type": "custom",
+      "title": "Mental map of Timișoara: { method: 'screen' | 'paper_photo', file_id (the drawing or photo kept on the platform), width_px, height_px, strokes: [{ color, size, eraser, points: [[x, y] as shares 0–1 of the drawing area], ms_from_start }], stroke_count, colors_used, strokes_cut (true when the stroke list was too long to keep), drawing_seconds }",
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Draw Your City: Mental Map of Timișoara",
+  "locale": "en",
+  "spSite": {
+   "id": "site-567caf4dcb7df719",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Draw Your City: Mental Map of Timișoara</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Draw Your City: Mental Map of Timișoara\",\n    \"description\": \"Faithful replication of the mental-map task in Dragan, Crețan & Triponescu (2025), GeoJournal 90:64. Respondents draw Timișoara as they have it in their mind, with no instructions about technique or about which elements to show, choosing their own pen colours, and give their age group, gender, occupation and relationship to the city (the categories of the paper's Table 1). The drawing is kept as a PNG file on the platform, and the strokes (positions as shares of the drawing area, colour, order and time) are recorded with it, so elements can later be coded as in the paper (one row per map, 1 = element present). Differences from the original study: (1) the map is drawn on screen with a finger, mouse or pen, instead of on a blank sheet of paper with a pencil, pen or crayons; a participant who prefers paper may draw on paper and upload a photo of it; (2) online instead of in person; (3) wording is in English (original in Romanian).\",\n    \"locale\": \"en\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study and know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"about_you\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"age_group\", \"title\": \"Age group\", \"isRequired\": true, \"choices\": [ { \"value\": \"under_15\", \"text\": \"14 or younger\" }, { \"value\": \"15_19\", \"text\": \"15–19\" }, { \"value\": \"20_24\", \"text\": \"20–24\" }, { \"value\": \"25_34\", \"text\": \"25–34\" }, { \"value\": \"35_44\", \"text\": \"35–44\" }, { \"value\": \"45_54\", \"text\": \"45–54\" }, { \"value\": \"55_64\", \"text\": \"55–64\" }, { \"value\": \"65_plus\", \"text\": \"65 and over\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"isRequired\": true, \"choices\": [ { \"value\": \"female\", \"text\": \"Female\" }, { \"value\": \"male\", \"text\": \"Male\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"occupation\", \"title\": \"Occupation\", \"isRequired\": true, \"choices\": [ { \"value\": \"student\", \"text\": \"Student\" }, { \"value\": \"unskilled_worker\", \"text\": \"Unskilled worker\" }, { \"value\": \"skilled_worker\", \"text\": \"Skilled worker\" }, { \"value\": \"highly_skilled_worker\", \"text\": \"Highly skilled worker\" }, { \"value\": \"pensioner\", \"text\": \"Pensioner\" }, { \"value\": \"other\", \"text\": \"Other\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"relationship_to_city\", \"title\": \"What is your relationship to Timișoara?\", \"isRequired\": true, \"choices\": [ { \"value\": \"resident_city\", \"text\": \"I was born in Timișoara and live here\" }, { \"value\": \"resident_county\", \"text\": \"I live in Timiș county\" }, { \"value\": \"immigrant\", \"text\": \"I moved to Timișoara from elsewhere\" }, { \"value\": \"emigrant\", \"text\": \"I was born in Timișoara but left the city\" }, { \"value\": \"outside\", \"text\": \"I am from outside Timișoara (no residence or origin here)\" } ] }\n      ] },\n      { \"name\": \"mental_map\", \"elements\": [\n        { \"type\": \"custom\", \"name\": \"mental_map\", \"title\": \"Mental map of Timișoara: { method: 'screen' | 'paper_photo', file_id (the drawing or photo kept on the platform), width_px, height_px, strokes: [{ color, size, eraser, points: [[x, y] as shares 0–1 of the drawing area], ms_from_start }], stroke_count, colors_used, strokes_cut (true when the stroke list was too long to keep), drawing_seconds }\", \"isRequired\": true }\n      ] }\n    ]\n  }\n}\n</script>\n\n<style>\n  :root { --bg:#f4f1ea; --paper:#fffdf8; --ink:#22201c; --muted:#666056; --line:#d8d1c3; --accent:#7b2d26; --warn:#a1261b; }\n  * { box-sizing:border-box; }\n  html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Georgia,\"Iowan Old Style\",\"Times New Roman\",serif; }\n  main { max-width:900px; margin:0 auto; padding:20px 16px 40px; }\n  h1 { font-size:1.5rem; margin:0 0 10px; line-height:1.25; }\n  p { margin:0 0 10px; } .muted { color:var(--muted); }\n  .sans { font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif; }\n  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-top:14px; font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif; }\n  .btn { appearance:none; border:0; border-radius:10px; padding:12px 22px; font:600 1rem system-ui,sans-serif; cursor:pointer; background:var(--accent); color:#fff; }\n  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--line); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center; }\n  .q { margin-top:16px; } .q:first-child { margin-top:0; } .q > b { display:block; margin-bottom:6px; } .q.miss > b { color:var(--warn); }\n  .opts { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:6px; }\n  label.opt { display:flex; gap:8px; align-items:center; padding:8px 10px; border:1px solid var(--line); border-radius:9px; cursor:pointer; font-size:.95rem; }\n  label.opt:has(input:checked) { border-color:var(--accent); background:#f6e8e5; }\n  .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px 12px 0 0; font-family:system-ui,sans-serif; font-size:.85rem; }\n  .sw { width:30px; height:30px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; padding:0; }\n  .sw.on { box-shadow:0 0 0 2px var(--ink); }\n  .tool { appearance:none; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; }\n  .tool.on { background:var(--ink); color:#fff; border-color:var(--ink); }\n  .sep { width:1px; height:26px; background:var(--line); }\n  .sheet { position:relative; border:1px solid var(--line); border-top:0; border-radius:0 0 12px 12px; background:var(--paper); overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.06); }\n  canvas { display:block; width:100%; height:min(66vh,620px); touch-action:none; cursor:crosshair; }\n  .hint { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#b8b0a1; pointer-events:none; font-style:italic; font-size:1.1rem; text-align:center; padding:20px; }\n  .paper { margin-top:12px; font-family:system-ui,sans-serif; font-size:.9rem; }\n  .paper summary { cursor:pointer; color:var(--accent); }\n  .paper img { max-width:100%; max-height:420px; display:block; margin-top:10px; border-radius:8px; border:1px solid var(--line); }\n  .err { color:var(--warn); min-height:1.3em; margin-top:8px; font-family:system-ui,sans-serif; } .note { color:var(--accent); font-size:.85rem; font-family:system-ui,sans-serif; }\n  footer { max-width:900px; margin:0 auto; padding:0 16px 24px; font:.75rem/1.45 system-ui,sans-serif; color:var(--muted); }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<footer>Task: Dragan, A., Crețan, R., &amp; Triponescu, A. (2025). Mental maps, generational insights and symbols of urban spaces in a Romanian context. <i>GeoJournal, 90</i>, 64. https://doi.org/10.1007/s10708-025-11308-6</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var CITY = 'Timișoara';\n  var app = document.getElementById('app');\n  var answers = ctx.answers || {};\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var busy = false;\n  var COLORS = ['#1f1f1f', '#2f5fb3', '#c0392b', '#2e8b57', '#e67e22', '#8e44ad', '#8b5a2b'];\n  var ABOUT = ['age_group', 'gender', 'occupation', 'relationship_to_city'];\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function fail(r) { return r && r.ok === false; }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    app.innerHTML = '<h1>How do you see ' + CITY + '?</h1><div class=\"card\">'\n      + '<p>We are studying how people picture their city. You will be asked to <b>draw ' + CITY + ' as you have it in your mind</b>, on a blank sheet, in any way you like, and to answer four short questions about yourself.</p>'\n      + '<p class=\"muted\">There is no right or wrong map and drawing skill does not matter. About 10 minutes. No names or addresses are collected; your answers are used for research only.</p>'\n      + '<p><b>' + esc(SPSite.getQuestion('consent').title) + '</b></p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return; busy = true; var b = this; b.disabled = true;\n      SPSite.answer('consent', true).then(function (r) { busy = false; if (fail(r)) { b.disabled = false; app.querySelector('.err').textContent = r.error; return; } answers.consent = true; route(); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { app.innerHTML = '<div class=\"card\" data-end><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); });\n    };\n  }\n\n  function aboutYou() {\n    SPSite.showing('about_you'); window.scrollTo(0, 0);\n    app.innerHTML = '<h1>About you</h1><div class=\"card\">' + ABOUT.map(function (n) {\n      var q = SPSite.getQuestion(n);\n      return '<div class=\"q\" data-q=\"' + n + '\"><b>' + esc(q.title) + '</b><div class=\"opts\">' + q.choices.map(function (c) { return '<label class=\"opt\"><input type=\"radio\" name=\"' + n + '\" value=\"' + c.value + '\"' + (String(answers[n]) === c.value ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div></div>';\n    }).join('') + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue to the drawing</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var b = this, vals = {}, miss = false;\n      ABOUT.forEach(function (n) { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); vals[n] = x ? x.value : null; app.querySelector('[data-q=\"' + n + '\"]').classList.toggle('miss', !x); if (!x) miss = true; });\n      if (miss && !PREVIEW) { app.querySelector('.err').textContent = 'Please answer the questions marked in red.'; return; }\n      busy = true; b.disabled = true;\n      Promise.all(ABOUT.filter(function (n) { return vals[n]; }).map(function (n) { answers[n] = vals[n]; return SPSite.answer(n, vals[n]); })).then(function (rs) {\n        busy = false; var bad = rs.filter(fail)[0];\n        if (bad) { b.disabled = false; app.querySelector('.err').textContent = bad.error; return; }\n        if (miss) app.querySelector('.note').textContent = 'Preview: not checked';\n        setTimeout(draw, miss ? 500 : 0);\n      });\n    };\n  }\n\n  function draw() {\n    SPSite.showing('draw'); window.scrollTo(0, 0);\n    var color = COLORS[0], size = 3, eraser = false, strokes = [], started = null, photo = null;\n    app.innerHTML = '<h1>Draw ' + CITY + ' as you have it in your mind</h1>'\n      + '<p class=\"muted sans\">Draw whatever comes to mind, in any way you like. Use as many colours as you wish. When you are done, press “My map is finished”.</p>'\n      + '<div class=\"tools\" role=\"toolbar\" aria-label=\"Drawing tools\">' + COLORS.map(function (c, i) { return '<button type=\"button\" class=\"sw' + (i === 0 ? ' on' : '') + '\" data-c=\"' + c + '\" style=\"background:' + c + '\" aria-label=\"Colour ' + (i + 1) + '\"></button>'; }).join('')\n      + '<span class=\"sep\"></span><button type=\"button\" class=\"tool on\" data-s=\"3\">Fine</button><button type=\"button\" class=\"tool\" data-s=\"8\">Thick</button>'\n      + '<span class=\"sep\"></span><button type=\"button\" class=\"tool\" id=\"eraser\">Eraser</button><button type=\"button\" class=\"tool\" id=\"undo\">Undo</button><button type=\"button\" class=\"tool\" id=\"clear\">Clear</button></div>'\n      + '<div class=\"sheet\"><canvas id=\"cv\" aria-label=\"Blank sheet for your map\"></canvas><div class=\"hint\" id=\"hint\">Blank sheet: start drawing here</div></div>'\n      + '<details class=\"paper\"><summary>I would rather draw on paper</summary><p>Draw on a blank sheet of paper, then take a clear photo of the whole sheet and add it here. You do not need to draw on screen then.</p><input type=\"file\" id=\"ph\" accept=\"image/*\" capture=\"environment\"><div id=\"phv\"></div></details>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>My map is finished</button></div><div class=\"err\"></div><div class=\"note\"></div>';\n    var cv = document.getElementById('cv'), g = cv.getContext('2d'), hint = document.getElementById('hint');\n    function fit() {\n      var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);\n      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); redraw();\n    }\n    function paint(s) {\n      var r = cv.getBoundingClientRect();\n      g.save(); g.globalCompositeOperation = s.eraser ? 'destination-out' : 'source-over'; g.strokeStyle = s.color; g.lineWidth = s.eraser ? 22 : s.size; g.lineCap = 'round'; g.lineJoin = 'round';\n      g.beginPath(); s.points.forEach(function (p, i) { var x = p[0] * r.width, y = p[1] * r.height; if (i) g.lineTo(x, y); else { g.moveTo(x, y); g.lineTo(x + .01, y); } }); g.stroke(); g.restore();\n    }\n    function redraw() { var r = cv.getBoundingClientRect(); g.clearRect(0, 0, r.width, r.height); strokes.forEach(paint); hint.style.display = strokes.length ? 'none' : ''; }\n    var cur = null;\n    function pos(e) { var r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; }\n    cv.addEventListener('pointerdown', function (e) { cv.setPointerCapture(e.pointerId); if (!started) started = Date.now(); cur = { color: color, size: size, eraser: eraser, points: [pos(e)], ms: Date.now() - started }; strokes.push(cur); redraw(); });\n    cv.addEventListener('pointermove', function (e) { if (!cur) return; var p = pos(e), l = cur.points[cur.points.length - 1]; if (Math.abs(p[0] - l[0]) + Math.abs(p[1] - l[1]) < 0.002) return; cur.points.push(p); paint({ color: cur.color, size: cur.size, eraser: cur.eraser, points: [l, p] }); });\n    function up() { cur = null; }\n    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);\n    Array.prototype.forEach.call(app.querySelectorAll('.sw'), function (b) { b.onclick = function () { color = b.getAttribute('data-c'); eraser = false; app.querySelectorAll('.sw').forEach(function (x) { x.classList.toggle('on', x === b); }); document.getElementById('eraser').classList.remove('on'); }; });\n    Array.prototype.forEach.call(app.querySelectorAll('[data-s]'), function (b) { b.onclick = function () { size = Number(b.getAttribute('data-s')); app.querySelectorAll('[data-s]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });\n    document.getElementById('eraser').onclick = function () { eraser = !eraser; this.classList.toggle('on', eraser); };\n    document.getElementById('undo').onclick = function () { strokes.pop(); redraw(); };\n    document.getElementById('clear').onclick = function () { if (strokes.length) { strokes = []; redraw(); } };\n    document.getElementById('ph').onchange = function () {\n      var f = this.files && this.files[0]; photo = f || null;\n      document.getElementById('phv').innerHTML = f ? '<img alt=\"Photo of your paper map\" src=\"' + URL.createObjectURL(f) + '\">' : '';\n    };\n    window.addEventListener('resize', fit); fit();\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var b = this, err = app.querySelector('.err'), inked = strokes.some(function (s) { return !s.eraser; });\n      if (!inked && !photo && !PREVIEW) { err.textContent = 'Please draw your map on the sheet (or add a photo of a paper drawing).'; return; }\n      busy = true; b.disabled = true; err.textContent = ''; app.querySelector('.note').textContent = 'Saving your map…';\n      var r = cv.getBoundingClientRect();\n      var getFile = photo ? Promise.resolve(photo) : new Promise(function (res) {\n        // a white sheet behind the strokes, so the saved PNG looks like the paper\n        var out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height; var o = out.getContext('2d'); o.fillStyle = '#ffffff'; o.fillRect(0, 0, out.width, out.height); o.drawImage(cv, 0, 0);\n        out.toBlob(function (blob) { res(blob ? new File([blob], 'mental_map.png', { type: 'image/png' }) : null); }, 'image/png');\n      });\n      getFile.then(function (file) { return (file && (inked || photo)) ? SPSite.saveFile(file, { label: photo ? 'mental_map_paper_photo' : 'mental_map' }) : { ok: true, file: null }; })\n        .then(function (saved) {\n          if (fail(saved)) throw new Error('Your map did not upload. Please try again.');\n          var list = strokes.map(function (s) { return { color: s.eraser ? null : s.color, size: s.size, eraser: s.eraser, ms_from_start: s.ms, points: s.points.map(function (p) { return [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 1000) / 1000]; }) }; });\n          var value = { method: photo ? 'paper_photo' : 'screen', file_id: saved.file ? saved.file.id : null, width_px: Math.round(r.width), height_px: Math.round(r.height),\n            stroke_count: strokes.length, colors_used: strokes.filter(function (s) { return !s.eraser; }).map(function (s) { return s.color; }).filter(function (c, i, a) { return a.indexOf(c) === i; }),\n            drawing_seconds: started ? Math.round((Date.now() - started) / 1000) : 0, strokes: photo ? [] : list, strokes_cut: false };\n          if (JSON.stringify(value).length > 30000) { value.strokes = []; value.strokes_cut = true; }\n          return SPSite.answer('mental_map', value);\n        })\n        .then(function (res) {\n          busy = false;\n          if (fail(res)) throw new Error(res.error);\n          answers.mental_map = true;\n          if (!inked && !photo) { app.querySelector('.note').textContent = 'Preview: not checked'; setTimeout(finish, 500); } else finish();\n        })\n        .catch(function (e) { busy = false; b.disabled = false; app.querySelector('.note').textContent = ''; err.textContent = e.message; });\n    };\n  }\n\n  function thanks(sending) {\n    SPSite.showing('thanks'); window.scrollTo(0, 0);\n    app.innerHTML = '<div class=\"card\" data-end><h1>Thank you!</h1><p>In the original study 559 people drew Timișoara. Children and older people mostly drew the smaller area of their daily lives, while adults drew a broader picture of the city; young adults recalled clubs and restaurants more often, older adults sports grounds and cultural places.</p><p class=\"muted\">' + (sending ? 'Submitting your answers…' : '') + '</p><div class=\"err\"></div></div>';\n  }\n  function finish() {\n    thanks(true);\n    SPSite.complete().then(function (r) { if (fail(r)) { app.querySelector('.err').textContent = 'Something is missing. Taking you back…'; setTimeout(route, 1500); } });\n  }\n  function route() {\n    if (answers.consent !== true) return welcome();\n    if (ABOUT.some(function (n) { return answers[n] == null; })) return aboutYou();\n    if (answers.mental_map == null) return draw();\n    finish();\n  }\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'about_you', title: 'About you (age group, gender, occupation, relationship to the city)' },\n    { id: 'draw', title: 'Draw the city as you have it in mind' },\n    { id: 'thanks', title: 'Thank you' }\n  ], function (id) {\n    if (id === 'welcome') return welcome();\n    if (id === 'about_you') return aboutYou();\n    if (id === 'draw') return draw();\n    thanks(false);\n  });\n  route();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T08:46:10.415Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T08:46:10.415Z"
+  },
+  "description": "Faithful replication of the mental-map task in Dragan, Crețan & Triponescu (2025), GeoJournal 90:64. Respondents draw Timișoara as they have it in their mind, with no instructions about technique or about which elements to show, choosing their own pen colours, and give their age group, gender, occupation and relationship to the city (the categories of the paper's Table 1). The drawing is kept as a PNG file on the platform, and the strokes (positions as shares of the drawing area, colour, order and time) are recorded with it, so elements can later be coded as in the paper (one row per map, 1 = element present). Differences from the original study: (1) the map is drawn on screen with a finger, mouse or pen, instead of on a blank sheet of paper with a pencil, pen or crayons; a participant who prefers paper may draw on paper and upload a photo of it; (2) online instead of in person; (3) wording is in English (original in Romanian).",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Mental maps, generational insights and symbols of urban spaces in a Romanian context",
+  "authors": [
+   "Dragan A.",
+   "Crețan R.",
+   "Triponescu A."
+  ],
+  "year": 2025,
+  "venue": "GeoJournal ",
+  "doi": "10.1007/s10708-025-11308-6",
+  "url": "https://doi.org/10.1007/s10708-025-11308-6"
+ }
+}

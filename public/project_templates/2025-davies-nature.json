@@ -1,0 +1,1380 @@
+{
+ "id": "2025-davies-nature",
+ "name": "Nature vs urban scenes: multi-arrangement of liking, fascination and visual discomfort (92 images)",
+ "description": "",
+ "author": "Davies et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "multi-arrangement",
+  "nature",
+  "urban",
+  "liking",
+  "fascination",
+  "visual discomfort",
+  "RSA",
+  "source:paper",
+  "concept:preference",
+  "concept:restoration",
+  "concept:comfort",
+  "concept:naturalness",
+  "scene:nature",
+  "scene:street",
+  "scene:public_space",
+  "scene:building",
+  "modality:scene_photo",
+  "task:choose_from_set",
+  "setting:lab",
+  "participants:students",
+  "sample:lt100",
+  "country:UK",
+  "city:Bristol"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.jenvp.2024.102507",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:12:25.224+00:00",
+ "updatedAt": "2026-12-21T12:12:28.505+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this anonymous study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "task_order",
+      "type": "radiogroup",
+      "title": "Order of the three arrangement tasks (counterbalancing group, drawn at random)",
+      "choices": [
+       {
+        "text": "Group 1: Liking → Visual discomfort → Fascination",
+        "value": "liking-vd-fascination"
+       },
+       {
+        "text": "Group 2: Liking → Fascination → Visual discomfort",
+        "value": "liking-fascination-vd"
+       },
+       {
+        "text": "Group 3: Fascination → Visual discomfort → Liking",
+        "value": "fascination-vd-liking"
+       },
+       {
+        "text": "Group 4: Fascination → Liking → Visual discomfort",
+        "value": "fascination-liking-vd"
+       },
+       {
+        "text": "Group 5: Visual discomfort → Fascination → Liking",
+        "value": "vd-fascination-liking"
+       },
+       {
+        "text": "Group 6: Visual discomfort → Liking → Fascination",
+        "value": "vd-liking-fascination"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "max": 100,
+      "min": 16,
+      "name": "age",
+      "type": "text",
+      "title": "Age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Other / prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "visual_acuity",
+      "type": "radiogroup",
+      "title": "Your visual acuity (with glasses or contact lenses if you wear them)",
+      "choices": [
+       {
+        "text": "Better than 100%",
+        "value": "gt100"
+       },
+       {
+        "text": "100% (can read small print)",
+        "value": "100"
+       },
+       {
+        "text": "Less than 100%",
+        "value": "lt100"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "normal_colour_vision",
+      "type": "radiogroup",
+      "title": "Do you have normal colour vision?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "corrected_vision",
+      "type": "radiogroup",
+      "title": "Do you wear glasses or contact lenses?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "grew_up_place",
+      "type": "radiogroup",
+      "title": "Where did you grow up?",
+      "choices": [
+       {
+        "text": "City (more than 100,000 inhabitants)",
+        "value": "city"
+       },
+       {
+        "text": "Town (fewer than 100,000 inhabitants)",
+        "value": "town"
+       },
+       {
+        "text": "Countryside",
+        "value": "countryside"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "grew_up_country",
+      "type": "text",
+      "title": "In which country did you grow up?",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "arrangements",
+    "elements": [
+     {
+      "name": "arrange_liking",
+      "type": "custom",
+      "title": "Multi-arrangement by liking: one record per arrangement",
+      "isRequired": true,
+      "description": "Up to 8 arrangements of up to 24 images. Each record: items = [{file, x, y}] with the arena centre at 0,0, radius 1 and y pointing up (top = liked more); seconds = time taken. Distance between two images = their dissimilarity in liking."
+     },
+     {
+      "name": "arrange_fascination",
+      "type": "custom",
+      "title": "Multi-arrangement by fascination: one record per arrangement",
+      "isRequired": true,
+      "description": "Same format; top = more fascinating."
+     },
+     {
+      "name": "arrange_visual_discomfort",
+      "type": "custom",
+      "title": "Multi-arrangement by visual (dis)comfort: one record per arrangement",
+      "isRequired": true,
+      "description": "Same format; top = more comfortable to look at, bottom = more visually uncomfortable."
+     }
+    ]
+   }
+  ],
+  "title": "Nature and Urban Scenes: Multi-Arrangement of Liking, Fascination and Visual Discomfort",
+  "locale": "en",
+  "spSite": {
+   "id": "site-141550b4d2f827fe",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Nature and Urban Scenes: Multi-Arrangement of Liking, Fascination and Visual Discomfort</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Nature and Urban Scenes: Multi-Arrangement of Liking, Fascination and Visual Discomfort\",\n  \"description\": \"Faithful replication of the multi-arrangement experiment of Davies, Stevanov & Leonards (2025), Journal of Environmental Psychology 101, 102507: 18 participants at the University of Bristol arranged 92 images (46 nature, 46 urban, matched pairwise for likeability) inside a circular 'arena' by how much they liked them, how fascinating they found them and how visually comfortable/uncomfortable they found them (multi-arrangement method of Kriegeskorte & Mur, 2012: at most 24 images per arrangement, adaptive 'lift-the-weakest' choice of the next set, evidence weight 0.8). Distances in the arena give a representational dissimilarity matrix for each criterion. Procedure as in the paper and the authors' instructions: information and consent, short background questionnaire (age, gender, visual acuity, colour vision, corrected vision, grew up in city/town/countryside and which country), task explanation, practice, all 92 images shown one after another for 2.5 s, then the three tasks in one of the 6 counterbalanced orders used by the authors (drawn at random for each participant). Images: the 92 stimulus icons exactly as used in the arena (145 × 95 px), extracted from the authors' open data (MDS figure, data.bris doi 10.5523/bris.37mvvchhk11y02ghhbibfbniwp); the scenes come from Burtan, Burn & Leonards (2021), who drew them from the Places database. Items reconstructed from the paper's description (not verbatim): the arranging instructions for fascination and visual discomfort (the authors' instruction sheet gives the wording only for liking: 'Please arrange these items according to how much you like them'; the visual-discomfort definition is the paper's own), and the wording of the background questions (categories from the authors' Demographics file). Differences from the original study: (1) The three tasks were done on three separate days in the lab (each up to 60 min, about 40 arrangements per task until all pairs reached the evidence threshold); here all three are done in one online session with at most 8 arrangements of 24 images per task (raise MAX_TRIALS in the page for full coverage), so not every image pair is compared. (2) The 'lift-the-weakest' choice of the next set is a simplified version written for this page (evidence of a pair = sum of squared distances relative to the largest distance in each arrangement; next set = the images with the least evidence), not the authors' MATLAB code, which was available only on request. (3) The original practice used a separate set of 12 images that is not available; the practice here uses 8 of the study images and is not recorded. (4) The familiarisation slides show the same small icons enlarged, whereas the lab showed the images in high resolution on a 23-inch monitor. (5) The separate general-similarity and naturalness arrangement groups (7 participants each) are not included.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\n   \"scenes\"\n  ],\n  \"imageNote\": \"Every participant uses all 92 images of folder scenes (46 nature_NN.png and 46 urban_NN.png): first all of them one after another in random order (2.5 s each), then in each of the three tasks up to 8 arrangements of 24 images, chosen by the page so that pairs compared least so far come next. The practice uses 8 random images of the same folder and is not recorded.\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this anonymous study and know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"task_order\",\n      \"title\": \"Order of the three arrangement tasks (counterbalancing group, drawn at random)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"liking-vd-fascination\",\n        \"text\": \"Group 1: Liking → Visual discomfort → Fascination\"\n       },\n       {\n        \"value\": \"liking-fascination-vd\",\n        \"text\": \"Group 2: Liking → Fascination → Visual discomfort\"\n       },\n       {\n        \"value\": \"fascination-vd-liking\",\n        \"text\": \"Group 3: Fascination → Visual discomfort → Liking\"\n       },\n       {\n        \"value\": \"fascination-liking-vd\",\n        \"text\": \"Group 4: Fascination → Liking → Visual discomfort\"\n       },\n       {\n        \"value\": \"vd-fascination-liking\",\n        \"text\": \"Group 5: Visual discomfort → Fascination → Liking\"\n       },\n       {\n        \"value\": \"vd-liking-fascination\",\n        \"text\": \"Group 6: Visual discomfort → Liking → Fascination\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"about_you\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"Age (years)\",\n      \"isRequired\": true,\n      \"min\": 16,\n      \"max\": 100\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other / prefer not to say\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"visual_acuity\",\n      \"title\": \"Your visual acuity (with glasses or contact lenses if you wear them)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"gt100\",\n        \"text\": \"Better than 100%\"\n       },\n       {\n        \"value\": \"100\",\n        \"text\": \"100% (can read small print)\"\n       },\n       {\n        \"value\": \"lt100\",\n        \"text\": \"Less than 100%\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"normal_colour_vision\",\n      \"title\": \"Do you have normal colour vision?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"corrected_vision\",\n      \"title\": \"Do you wear glasses or contact lenses?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"grew_up_place\",\n      \"title\": \"Where did you grow up?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"city\",\n        \"text\": \"City (more than 100,000 inhabitants)\"\n       },\n       {\n        \"value\": \"town\",\n        \"text\": \"Town (fewer than 100,000 inhabitants)\"\n       },\n       {\n        \"value\": \"countryside\",\n        \"text\": \"Countryside\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"grew_up_country\",\n      \"title\": \"In which country did you grow up?\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"arrangements\",\n    \"elements\": [\n     {\n      \"type\": \"custom\",\n      \"name\": \"arrange_liking\",\n      \"title\": \"Multi-arrangement by liking: one record per arrangement\",\n      \"description\": \"Up to 8 arrangements of up to 24 images. Each record: items = [{file, x, y}] with the arena centre at 0,0, radius 1 and y pointing up (top = liked more); seconds = time taken. Distance between two images = their dissimilarity in liking.\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"custom\",\n      \"name\": \"arrange_fascination\",\n      \"title\": \"Multi-arrangement by fascination: one record per arrangement\",\n      \"description\": \"Same format; top = more fascinating.\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"custom\",\n      \"name\": \"arrange_visual_discomfort\",\n      \"title\": \"Multi-arrangement by visual (dis)comfort: one record per arrangement\",\n      \"description\": \"Same format; top = more comfortable to look at, bottom = more visually uncomfortable.\",\n      \"isRequired\": true\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f4f6;--card:#fff;--ink:#1c2230;--muted:#5b6475;--line:#dcdfe6;--accent:#2f5d8a;--soft:#e4edf6;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:760px;margin:0 auto;padding:14px 12px 24px}\n.step{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}\nh1{font-size:1.28rem;margin:4px 0 8px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.4;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}\n.prompt{font-weight:700;font-size:1.05rem;text-align:center;margin:4px 0 6px;color:var(--ink)}\n.hint{font-size:.82rem;text-align:center;margin:0 0 6px}\n.board{position:relative;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}\n.arena{position:absolute;border-radius:50%;background:#fff;border:2px solid #9aa6b8;box-shadow:inset 0 0 0 1px #eef1f5}\n.ico{position:absolute;cursor:grab;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.35);touch-action:none;background:#ccc}\n.ico.drag{cursor:grabbing;box-shadow:0 4px 14px rgba(0,0,0,.45);z-index:50;outline:2px solid var(--accent)}\n.ico.out{outline:2px solid #e0a33a}\n.ax{position:absolute;font-size:.75rem;color:var(--muted);left:0;right:0;text-align:center;pointer-events:none}\n.count{font-size:.85rem;color:var(--muted)}\n.slide{display:flex;flex-direction:column;align-items:center;gap:8px}\n.slide img{width:100%;max-width:520px;aspect-ratio:145/95;border-radius:6px;background:#222}\n.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;width:100%;max-width:520px}.bar i{display:block;height:100%;background:var(--accent)}\n.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}\n.q>b{display:block;font-weight:600;margin-bottom:6px}.q.miss>b{color:var(--warn)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin-top:6px;cursor:pointer}\nlabel.opt input{accent-color:var(--accent)}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\ninput[type=number],input[type=text]{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:240px}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px}\nul.ex{margin:0 0 12px;padding-left:20px;color:var(--muted)}\n.credit{max-width:760px;margin:0 auto;padding:0 12px 24px;font-size:.78rem;color:var(--muted)}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Study: Davies, J. L., Stevanov, J., &amp; Leonards, U. (2025). Rethinking the nature vs. urban environment dichotomy: Aligning research classifications with human visual perception. <i>Journal of Environmental Psychology, 101</i>, 102507. https://doi.org/10.1016/j.jenvp.2024.102507. Images: the 92 scene icons of the study (46 nature, 46 urban; from Burtan, Burn &amp; Leonards, 2021, drawn from the Places database, Zhou et al., 2017), taken from the authors' open data, University of Bristol data.bris, https://doi.org/10.5523/bris.37mvvchhk11y02ghhbibfbniwp. Method: multi-arrangement, Kriegeskorte &amp; Mur (2012), Frontiers in Psychology 3, 245.</footer>\n<script>\n(function(){\n  var MAX_TRIALS=8, PER_TRIAL=24, EVIDENCE=0.8, SLIDE_MS=2500;\n  var TASKS={\n    liking:{q:'arrange_liking',label:'Liking',prompt:'Please arrange these images according to how much you like them',top:'liked more',bottom:'liked less',\n      help:'Images you like about equally go close together; the more two images differ in how much you like them, the further apart they go. Put images you like more higher up in the arena and images you like less lower down.'},\n    fascination:{q:'arrange_fascination',label:'Fascination',prompt:'Please arrange these images according to how fascinating you find them',top:'more fascinating',bottom:'less fascinating',\n      help:'Fascinating means how much a scene draws your interest and makes you want to look at it and explore it. Images you find about equally fascinating go close together; the more they differ, the further apart they go. Put more fascinating images higher up and less fascinating images lower down.'},\n    vd:{q:'arrange_visual_discomfort',label:'Visual discomfort',prompt:'Please arrange these images according to how visually comfortable or uncomfortable you find them',top:'more comfortable to look at',bottom:'more uncomfortable to look at',\n      help:'Visual discomfort is how much an image causes symptoms of visual stress, such as difficulty focusing, eye strain, or sensations that might lead to headaches. Focus on visual discomfort, not on emotional discomfort. Images that are about equally comfortable go close together; the more they differ, the further apart they go. Put more comfortable images higher up and more uncomfortable images lower down.'}\n  };\n  var GROUPS=[['liking','vd','fascination'],['liking','fascination','vd'],['fascination','vd','liking'],['fascination','liking','vd'],['vd','fascination','liking'],['vd','liking','fascination']];\n  var KEY='davies2025ma:';\n  var app=document.getElementById('app'),answers={},st={},busy=false,PREVIEW=false,FILES=[],ORDER=null,cur=null,EV={},trialStart=0;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function Q(n){return SPSite.getQuestion(n)||{choices:[],title:n};}\n  function screensList(){\n    var L=[{id:'welcome',title:'Welcome and consent'},{id:'about',title:'About you'},{id:'how',title:'How the arranging works'},{id:'practice',title:'Practice arrangement (not recorded)'},{id:'slides',title:'Look through all 92 scenes (2.5 s each)'}];\n    ORDER.forEach(function(t,k){L.push({id:'intro_'+t,title:'Task '+(k+1)+' of 3: '+TASKS[t].label});for(var i=1;i<=MAX_TRIALS;i++)L.push({id:'arr_'+t+'_'+i,title:TASKS[t].label+', arrangement '+i+' of '+MAX_TRIALS});});\n    L.push({id:'thanks',title:'Thank you'});return L;}\n  var SCREENS=[];\n  function stepLabel(id){var i=SCREENS.findIndex(function(s){return s.id===id;});return 'Step '+i+' of '+(SCREENS.length-2);}\n  // ---------- evidence (lift-the-weakest, after Kriegeskorte & Mur 2012) ----------\n  function pk(a,b){return a<b?a+'|'+b:b+'|'+a;}\n  function addEvidence(t,items){\n    var E=EV[t],maxd=0,i,j;\n    for(i=0;i<items.length;i++)for(j=i+1;j<items.length;j++){var dx=items[i].x-items[j].x,dy=items[i].y-items[j].y;maxd=Math.max(maxd,Math.sqrt(dx*dx+dy*dy));}\n    if(!maxd)maxd=1;\n    for(i=0;i<items.length;i++)for(j=i+1;j<items.length;j++){var ex=items[i].x-items[j].x,ey=items[i].y-items[j].y,d=Math.sqrt(ex*ex+ey*ey)/maxd,k=pk(items[i].file,items[j].file);E[k]=(E[k]||0)+d*d;}\n  }\n  function deficit(t,a,b){var w=EV[t][pk(a,b)]||0;return Math.max(0,EVIDENCE-w);}\n  function chooseSubset(t,trial){\n    var names=FILES.map(function(f){return f.name;});\n    var base=SPSite.shuffle(names.slice()); // tie-break order, same after a refresh\n    var tot={};base.forEach(function(a){var s=0;base.forEach(function(b){if(a!==b)s+=deficit(t,a,b);});tot[a]=s;});\n    var pool=base.filter(function(a){return tot[a]>0;});\n    if(pool.length<2)pool=base.slice();\n    pool.sort(function(a,b){return tot[b]-tot[a];});\n    var chosen=[pool[0]],rest=pool.slice(1);\n    while(chosen.length<Math.min(PER_TRIAL,pool.length)){\n      var best=-1,bi=0;for(var i=0;i<rest.length;i++){var s=0;for(var j=0;j<chosen.length;j++)s+=deficit(t,rest[i],chosen[j]);if(s>best){best=s;bi=i;}}\n      chosen.push(rest.splice(bi,1)[0]);}\n    return chosen;\n  }\n  function trialsOf(t){var a=answers[TASKS[t].q];return (a&&a.trials)?a.trials.filter(function(x){return x&&x.value&&x.value.items;}):[];}\n  function rebuild(){Object.keys(TASKS).forEach(function(t){EV[t]={};trialsOf(t).forEach(function(x){addEvidence(t,x.value.items);});});}\n  function fileByName(n){for(var i=0;i<FILES.length;i++)if(FILES[i].name===n)return FILES[i];return null;}\n  // ---------- arena ----------\n  function arena(opts){\n    // opts: {files:[{name,url}], prompt, top, bottom, hint, btn, onDone(items,secs)}\n    var W=Math.min(app.clientWidth||700,720),R=W*0.34,cx=W/2,cy=W/2,iw=Math.min(84,Math.max(40,W*0.11)),ih=iw*95/145;\n    var h='<p class=\"prompt\">'+esc(opts.prompt)+'</p><p class=\"hint\">'+esc(opts.hint||'Drag every image into the white circle.')+'</p>';\n    h+='<div class=\"board\" id=\"board\" style=\"width:'+W+'px;height:'+W+'px\"><div class=\"arena\" style=\"left:'+(cx-R)+'px;top:'+(cy-R)+'px;width:'+(2*R)+'px;height:'+(2*R)+'px\"></div>';\n    if(opts.top)h+='<div class=\"ax\" style=\"top:'+(cy-R+4)+'px\">▲ '+esc(opts.top)+'</div><div class=\"ax\" style=\"top:'+(cy+R-20)+'px\">▼ '+esc(opts.bottom)+'</div>';\n    h+='</div><div class=\"row\" style=\"justify-content:center\"><span class=\"count\" id=\"cnt\"></span><button class=\"btn\" id=\"done\" data-next disabled>'+esc(opts.btn||'Done')+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div>';\n    return {html:h,mount:function(){\n      var board=document.getElementById('board'),n=opts.files.length,els=[],ring=R+iw*0.62+6;\n      opts.files.forEach(function(f,i){var a=-Math.PI/2+2*Math.PI*i/n,x=cx+ring*Math.cos(a)-iw/2,y=cy+ring*Math.sin(a)-ih/2;\n        x=Math.max(0,Math.min(W-iw,x));y=Math.max(0,Math.min(W-ih,y));\n        var im=document.createElement('img');im.src=f.url;im.alt='';im.draggable=false;im.className='ico out';im.dataset.file=f.name;im.style.cssText='left:'+x+'px;top:'+y+'px;width:'+iw+'px;height:'+ih+'px';board.appendChild(im);els.push(im);});\n      function inside(el){var x=parseFloat(el.style.left)+iw/2-cx,y=parseFloat(el.style.top)+ih/2-cy;return Math.sqrt(x*x+y*y)<=R;}\n      function upd(){var k=els.filter(inside).length;els.forEach(function(e){e.classList.toggle('out',!inside(e));});document.getElementById('cnt').textContent=k+' of '+n+' images in the circle';document.getElementById('done').disabled=!(k===n||PREVIEW);}\n      var drag=null;\n      board.addEventListener('pointerdown',function(e){var el=e.target.closest('.ico');if(!el)return;e.preventDefault();var r=board.getBoundingClientRect();drag={el:el,dx:e.clientX-r.left-parseFloat(el.style.left),dy:e.clientY-r.top-parseFloat(el.style.top)};el.classList.add('drag');board.appendChild(el);try{board.setPointerCapture(e.pointerId);}catch(x){}});\n      board.addEventListener('pointermove',function(e){if(!drag)return;var r=board.getBoundingClientRect(),x=e.clientX-r.left-drag.dx,y=e.clientY-r.top-drag.dy;drag.el.style.left=Math.max(0,Math.min(W-iw,x))+'px';drag.el.style.top=Math.max(0,Math.min(W-ih,y))+'px';});\n      function end(){if(!drag)return;drag.el.classList.remove('drag');drag=null;upd();}\n      board.addEventListener('pointerup',end);board.addEventListener('pointercancel',end);\n      upd();\n      document.getElementById('done').onclick=function(){\n        if(busy)return;var all=els.every(inside);\n        if(!all&&!PREVIEW)return err('Please drag every image into the white circle first.');\n        var items=els.map(function(el){var x=parseFloat(el.style.left)+iw/2-cx,y=parseFloat(el.style.top)+ih/2-cy;\n          if(!inside(el)){var a=Math.atan2(y,x);x=Math.cos(a)*R*0.9;y=Math.sin(a)*R*0.9;}\n          return {file:el.dataset.file,x:Math.round(x/R*1000)/1000,y:Math.round(-y/R*1000)/1000};});\n        opts.onDone(items,Math.round((Date.now()-trialStart)/1000),!all,this);\n      };\n    }};\n  }\n  function finishTo(id,calls,btn,previewNote){\n    busy=true;if(btn)btn.disabled=true;var at=cur;\n    Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];\n      if(e){if(btn)btn.disabled=false;return err(e.error);}\n      if(previewNote){var pv=document.getElementById('pv');if(pv)pv.textContent='Preview: images outside the circle were placed at its edge.';}\n      setTimeout(function(){if(cur!==at)return;st[id]=true;save();next();},previewNote?500:0);});\n  }\n  function arrangeScreen(t,i){\n    var id='arr_'+t+'_'+i,T=TASKS[t],done=trialsOf(t);\n    var prev=done.filter(function(x){return x.key==='trial_'+i;})[0];\n    var subset=prev?prev.value.items.map(function(it){return it.file;}):chooseSubset(t,i);\n    var files=subset.map(fileByName).filter(Boolean);\n    var a=arena({files:files,prompt:T.prompt,top:T.top,bottom:T.bottom,hint:'Arrangement '+i+' of '+MAX_TRIALS+' · drag every image into the circle; close together = similar, far apart = different.',btn:i<MAX_TRIALS?'Done, next arrangement':'Done with this task',\n      onDone:function(items,secs,partial,btn){\n        var val={task:t,arrangement:i,coordinates:'arena centre = 0,0; radius = 1; y up = '+T.top,items:items,seconds:secs};\n        finishTo(id,[SPSite.answer(T.q,val,{key:'trial_'+i,shown:items.map(function(x){return x.file;})}).then(function(r){if(ok(r)&&!prev)addEvidence(t,items);return r;})],btn,partial);}});\n    app.innerHTML='<div class=\"step\">'+stepLabel(id)+' · '+esc(T.label)+'</div><div class=\"card\" style=\"padding:10px\">'+a.html+'</div>';\n    trialStart=Date.now();a.mount();\n  }\n  function practiceScreen(){\n    var pick=SPSite.shuffle(FILES.slice()).slice(0,8);\n    var a=arena({files:pick,prompt:'Practice: please arrange these images according to how much you like them',top:'liked more',bottom:'liked less',hint:'This practice is not recorded. Drag each image into the circle; put images you like about equally close together.',btn:'Practice done',\n      onDone:function(items,secs,partial,btn){finishTo('practice',[],btn,partial);}});\n    app.innerHTML='<div class=\"step\">'+stepLabel('practice')+'</div><div class=\"card\" style=\"padding:10px\">'+a.html+'</div>';a.mount();\n  }\n  function slidesScreen(){\n    var list=SPSite.shuffle(FILES.slice()),k=0,timer=null,at=cur;\n    app.innerHTML='<div class=\"step\">'+stepLabel('slides')+'</div><h1>First, look through all the scenes</h1><p>All 92 scenes are shown one after another, 2.5 seconds each (about 4 minutes), so that you know them before arranging. Just watch.</p><div class=\"card\"><div class=\"slide\"><img id=\"sl\" alt=\"\"><div class=\"bar\"><i id=\"br\" style=\"width:0\"></i></div><span class=\"count\" id=\"sc\"></span></div><div class=\"row\" id=\"rw\"><button class=\"btn\" id=\"go\" data-next disabled>Continue</button>'+(PREVIEW?'<button class=\"btn ghost\" id=\"skip\" data-next>Skip (preview only)</button>':'')+'</div><div class=\"err\"></div></div>';\n    var img=document.getElementById('sl');\n    function tick(){if(cur!==at){clearInterval(timer);return;}if(k>=list.length){clearInterval(timer);document.getElementById('go').disabled=false;document.getElementById('sc').textContent='All 92 scenes shown.';return;}\n      img.src=list[k].url;k++;document.getElementById('br').style.width=(k/list.length*100)+'%';document.getElementById('sc').textContent='Scene '+k+' of '+list.length;}\n    tick();timer=setInterval(tick,SLIDE_MS);\n    document.getElementById('go').onclick=function(){clearInterval(timer);st.slides=true;save();next();};\n    if(PREVIEW)document.getElementById('skip').onclick=function(){clearInterval(timer);st.slides=true;save();next();};\n  }\n  var ABOUT=['age','gender','visual_acuity','normal_colour_vision','corrected_vision','grew_up_place','grew_up_country'];\n  function aboutScreen(){\n    var h='<div class=\"step\">'+stepLabel('about')+'</div><h1>About you</h1><div class=\"card\">';\n    ABOUT.forEach(function(n){var q=Q(n),v=answers[n];h+='<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>';\n      if(q.kind==='choice')h+=(q.choices||[]).map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(String(v)===String(c.value)?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('');\n      else if(q.kind==='number')h+='<input type=\"number\" name=\"'+n+'\" min=\"'+q.min+'\" max=\"'+q.max+'\" value=\"'+(v!=null?esc(v):'')+'\">';\n      else h+='<input type=\"text\" name=\"'+n+'\" value=\"'+esc(v||'')+'\">';h+='</div>';});\n    h+='<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div></div>';app.innerHTML=h;\n    document.getElementById('go').onclick=function(){if(busy)return;var calls=[],miss=0;\n      ABOUT.forEach(function(n){var q=Q(n),v=null,box=app.querySelector('[data-q=\"'+n+'\"]');\n        if(q.kind==='choice'){var x=app.querySelector('input[name=\"'+n+'\"]:checked');v=x?x.value:null;}\n        else{var t=app.querySelector('input[name=\"'+n+'\"]').value.trim();v=t===''?null:(q.kind==='number'?Number(t):t);if(q.kind==='number'&&v!=null&&(!isFinite(v)||v<q.min||v>q.max))v=null;}\n        box.classList.toggle('miss',v==null&&q.required);if(v==null){if(q.required)miss++;return;}answers[n]=v;calls.push(SPSite.answer(n,v));});\n      if(miss&&!PREVIEW)return err('Please answer every question marked in red.');\n      finishTo('about',calls,this,false);};\n  }\n  var VIEWS={\n    welcome:function(){\n      app.innerHTML='<h1>How do nature and urban scenes compare?</h1><div class=\"card\"><p>In this study you will see 92 photographs of nature and urban scenes and arrange them on the screen three times: by how much you like them, by how fascinating you find them, and by how visually comfortable or uncomfortable they are. Each task consists of several arrangements of up to 24 images. The whole study takes about 40–50 minutes; please use a computer or tablet with a mouse or touch screen.</p><p>Taking part is voluntary and anonymous; you can stop at any time.</p><p style=\"color:var(--ink)\">'+esc(Q('consent').title)+'</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n      document.getElementById('yes').onclick=function(){if(busy)return;answers.consent=true;finishTo('welcome',[SPSite.answer('consent',true),SPSite.answer('task_order',ORDER.join('-'))],this,false);};\n      document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){SPSite.showing('thanks');cur='thanks';app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};\n    },\n    about:aboutScreen,\n    how:function(){\n      app.innerHTML='<div class=\"step\">'+stepLabel('how')+'</div><h1>How the arranging works</h1><div class=\"card\"><p>You will see a white circle, the “arena”, surrounded by images. Above the arena is the rule to arrange the images by, for example:</p><p class=\"prompt\">Please arrange these items according to how much you like them</p><ul class=\"ex\"><li>Drag and drop every image into the arena.</li><li>Images placed together in a pile have about the same rating; the more two images differ, the further apart they go.</li><li>Images near the top of the arena are rated higher (for example liked more); images lower down are rated lower (liked less).</li><li>Images that are rated about the same but for different reasons can sit at a similar height but apart from each other.</li><li>Use the entire arena.</li></ul><p>After the first arrangement you will arrange smaller sets of the images again, so that every pair of images is compared well enough. First you will do one short practice, then you will look through all 92 scenes once.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start the practice</button></div></div>';\n      document.getElementById('go').onclick=function(){st.how=true;save();next();};\n    },\n    practice:practiceScreen,\n    slides:slidesScreen,\n    thanks:function(){app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>In the original study (18 participants at the University of Bristol), images were not simply grouped into “nature” and “urban”: people’s arrangements were explained better by a finer, empirically derived similarity between scenes than by the nature–urban split, and liking, fascination and visual discomfort were related to each other in different ways.</p><p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div>';}\n  };\n  function introScreen(t,k){\n    var T=TASKS[t],id='intro_'+t;\n    app.innerHTML='<div class=\"step\">'+stepLabel(id)+'</div><h1>Task '+(k+1)+' of 3: '+esc(T.label)+'</h1><div class=\"card\"><p class=\"prompt\">'+esc(T.prompt)+'</p><p>'+esc(T.help)+'</p><p>You will do up to '+MAX_TRIALS+' arrangements in this task.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start</button></div></div>';\n    document.getElementById('go').onclick=function(){st[id]=true;save();next();};\n  }\n  function show(id){cur=id;SPSite.showing(id);window.scrollTo(0,0);busy=false;\n    var m=/^arr_(\\w+?)_(\\d+)$/.exec(id);if(m)return arrangeScreen(m[1],Number(m[2]));\n    var n=/^intro_(\\w+)$/.exec(id);if(n)return introScreen(n[1],ORDER.indexOf(n[1]));\n    VIEWS[id]();}\n  function firstOpen(){for(var i=0;i<SCREENS.length-1;i++){if(!st[SCREENS[i].id])return SCREENS[i].id;}return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      if(m.indexOf('consent')>=0||m.indexOf('task_order')>=0)st.welcome=false;if(ABOUT.some(function(x){return m.indexOf(x)>=0;}))st.about=false;\n      Object.keys(TASKS).forEach(function(t){if(m.indexOf(TASKS[t].q)>=0){var have=trialsOf(t).map(function(x){return x.key;});for(var i=1;i<=MAX_TRIALS;i++)if(have.indexOf('trial_'+i)<0)st['arr_'+t+'_'+i]=false;}});\n      save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    FILES=(SPSite.getMedia('scenes')||[]).filter(function(f){return f.type!=='video'&&f.type!=='audio';});\n    answers=JSON.parse(JSON.stringify((ctx&&ctx.answers)||SPSite.getAnswers()||{}));\n    var g=answers.task_order?String(answers.task_order).split('-'):null;\n    ORDER=(g&&g.length===3)?g:GROUPS[SPSite.shuffle([0,1,2,3,4,5])[0]];\n    SCREENS=screensList();\n    if(FILES.length<PER_TRIAL){SPSite.screens(SCREENS,function(){});SPSite.showing('welcome');app.innerHTML='<div class=\"card\"><p>This survey is not ready yet: folder “scenes” needs the 92 scene images.</p></div>';return;}\n    st=load();rebuild();\n    if(answers.consent===true||answers.consent==='true')st.welcome=true;\n    if(answers.grew_up_country!=null){st.about=true;st.how=true;st.practice=true;st.slides=true;}\n    Object.keys(TASKS).forEach(function(t){trialsOf(t).forEach(function(x){st['arr_'+t+'_'+String(x.key).replace('trial_','')]=true;st['intro_'+t]=true;});});\n    save();SPSite.screens(SCREENS,show);next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Every participant uses all 92 images of folder scenes (46 nature_NN.png and 46 urban_NN.png): first all of them one after another in random order (2.5 s each), then in each of the three tasks up to 8 arrangements of 24 images, chosen by the page so that pairs compared least so far come next. The practice uses 8 random images of the same folder and is not recorded.",
+   "importedAt": "2026-12-21T12:06:55.586Z",
+   "mediaFolders": [
+    "scenes"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:06:55.586Z"
+  },
+  "description": "Faithful replication of the multi-arrangement experiment of Davies, Stevanov & Leonards (2025), Journal of Environmental Psychology 101, 102507: 18 participants at the University of Bristol arranged 92 images (46 nature, 46 urban, matched pairwise for likeability) inside a circular 'arena' by how much they liked them, how fascinating they found them and how visually comfortable/uncomfortable they found them (multi-arrangement method of Kriegeskorte & Mur, 2012: at most 24 images per arrangement, adaptive 'lift-the-weakest' choice of the next set, evidence weight 0.8). Distances in the arena give a representational dissimilarity matrix for each criterion. Procedure as in the paper and the authors' instructions: information and consent, short background questionnaire (age, gender, visual acuity, colour vision, corrected vision, grew up in city/town/countryside and which country), task explanation, practice, all 92 images shown one after another for 2.5 s, then the three tasks in one of the 6 counterbalanced orders used by the authors (drawn at random for each participant). Images: the 92 stimulus icons exactly as used in the arena (145 × 95 px), extracted from the authors' open data (MDS figure, data.bris doi 10.5523/bris.37mvvchhk11y02ghhbibfbniwp); the scenes come from Burtan, Burn & Leonards (2021), who drew them from the Places database. Items reconstructed from the paper's description (not verbatim): the arranging instructions for fascination and visual discomfort (the authors' instruction sheet gives the wording only for liking: 'Please arrange these items according to how much you like them'; the visual-discomfort definition is the paper's own), and the wording of the background questions (categories from the authors' Demographics file). Differences from the original study: (1) The three tasks were done on three separate days in the lab (each up to 60 min, about 40 arrangements per task until all pairs reached the evidence threshold); here all three are done in one online session with at most 8 arrangements of 24 images per task (raise MAX_TRIALS in the page for full coverage), so not every image pair is compared. (2) The 'lift-the-weakest' choice of the next set is a simplified version written for this page (evidence of a pair = sum of squared distances relative to the largest distance in each arrangement; next set = the images with the least evidence), not the authors' MATLAB code, which was available only on request. (3) The original practice used a separate set of 12 images that is not available; the practice here uses 8 of the study images and is not recorded. (4) The familiarisation slides show the same small icons enlarged, whereas the lab showed the images in high resolution on a 23-inch monitor. (5) The separate general-similarity and naturalness arrangement groups (7 participants each) are not included.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_01__ece8c43a-41b2-4919-a9f8-fa4ea3470226.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_01__ece8c43a-41b2-4919-a9f8-fa4ea3470226.png",
+   "name": "nature_01.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_01__ece8c43a-41b2-4919-a9f8-fa4ea3470226.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 21483,
+   "uploaded_bytes": 21483,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_02__99fcc91c-54e8-4a7e-84db-f76f01cd32d1.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_02__99fcc91c-54e8-4a7e-84db-f76f01cd32d1.png",
+   "name": "nature_02.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_02__99fcc91c-54e8-4a7e-84db-f76f01cd32d1.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 21352,
+   "uploaded_bytes": 21352,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_03__f147d99b-7f46-4f29-8be5-b7809d44a3d9.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_03__f147d99b-7f46-4f29-8be5-b7809d44a3d9.png",
+   "name": "nature_03.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_03__f147d99b-7f46-4f29-8be5-b7809d44a3d9.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24668,
+   "uploaded_bytes": 24668,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_04__a429ca10-6e35-4323-987e-50bc28675df7.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_04__a429ca10-6e35-4323-987e-50bc28675df7.png",
+   "name": "nature_04.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_04__a429ca10-6e35-4323-987e-50bc28675df7.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 25767,
+   "uploaded_bytes": 25767,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_05__06454e62-3b37-4137-842d-136a1c689399.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_05__06454e62-3b37-4137-842d-136a1c689399.png",
+   "name": "nature_05.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_05__06454e62-3b37-4137-842d-136a1c689399.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 33241,
+   "uploaded_bytes": 33241,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_06__ebed322f-7fba-4963-87d3-f75cd8a6ab7d.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_06__ebed322f-7fba-4963-87d3-f75cd8a6ab7d.png",
+   "name": "nature_06.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_06__ebed322f-7fba-4963-87d3-f75cd8a6ab7d.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 26694,
+   "uploaded_bytes": 26694,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_07__b2e3917f-e193-4c47-9bd0-f5f570a08862.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_07__b2e3917f-e193-4c47-9bd0-f5f570a08862.png",
+   "name": "nature_07.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_07__b2e3917f-e193-4c47-9bd0-f5f570a08862.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 20213,
+   "uploaded_bytes": 20213,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_08__b30c8486-c19f-4467-8419-4dd40a5f72a8.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_08__b30c8486-c19f-4467-8419-4dd40a5f72a8.png",
+   "name": "nature_08.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_08__b30c8486-c19f-4467-8419-4dd40a5f72a8.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 21789,
+   "uploaded_bytes": 21789,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_09__3d58845a-831b-447b-97e4-9c56f93287bd.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_09__3d58845a-831b-447b-97e4-9c56f93287bd.png",
+   "name": "nature_09.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_09__3d58845a-831b-447b-97e4-9c56f93287bd.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 10793,
+   "uploaded_bytes": 10793,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_10__085d0784-7c77-4409-988a-56436dc483fb.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_10__085d0784-7c77-4409-988a-56436dc483fb.png",
+   "name": "nature_10.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_10__085d0784-7c77-4409-988a-56436dc483fb.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 17521,
+   "uploaded_bytes": 17521,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_11__0711aafc-78c6-4bc4-8f88-5fca1ffea8a1.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_11__0711aafc-78c6-4bc4-8f88-5fca1ffea8a1.png",
+   "name": "nature_11.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_11__0711aafc-78c6-4bc4-8f88-5fca1ffea8a1.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 23119,
+   "uploaded_bytes": 23119,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_12__aac55da7-c7c4-437d-8e9e-867652596cad.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_12__aac55da7-c7c4-437d-8e9e-867652596cad.png",
+   "name": "nature_12.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_12__aac55da7-c7c4-437d-8e9e-867652596cad.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22211,
+   "uploaded_bytes": 22211,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_13__b508ec44-0526-4d46-9c50-d050684c342f.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_13__b508ec44-0526-4d46-9c50-d050684c342f.png",
+   "name": "nature_13.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_13__b508ec44-0526-4d46-9c50-d050684c342f.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 15915,
+   "uploaded_bytes": 15915,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_14__dbe63796-823c-4474-a495-56d4a79b4930.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_14__dbe63796-823c-4474-a495-56d4a79b4930.png",
+   "name": "nature_14.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_14__dbe63796-823c-4474-a495-56d4a79b4930.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 23917,
+   "uploaded_bytes": 23917,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_15__636f53c5-90d8-4dd9-8d74-6d8ba2b2cb62.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_15__636f53c5-90d8-4dd9-8d74-6d8ba2b2cb62.png",
+   "name": "nature_15.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_15__636f53c5-90d8-4dd9-8d74-6d8ba2b2cb62.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 20983,
+   "uploaded_bytes": 20983,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_16__8d9f3ac2-90ad-4cd7-83ae-08e7fb1d6c70.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_16__8d9f3ac2-90ad-4cd7-83ae-08e7fb1d6c70.png",
+   "name": "nature_16.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_16__8d9f3ac2-90ad-4cd7-83ae-08e7fb1d6c70.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29019,
+   "uploaded_bytes": 29019,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_17__173832f1-1d05-49c9-a798-e013b78b05c8.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_17__173832f1-1d05-49c9-a798-e013b78b05c8.png",
+   "name": "nature_17.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_17__173832f1-1d05-49c9-a798-e013b78b05c8.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 18079,
+   "uploaded_bytes": 18079,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_18__ff15f1cc-289f-4997-a984-b386ef4f2fbd.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_18__ff15f1cc-289f-4997-a984-b386ef4f2fbd.png",
+   "name": "nature_18.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_18__ff15f1cc-289f-4997-a984-b386ef4f2fbd.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 20561,
+   "uploaded_bytes": 20561,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_19__cdcb92c5-b166-468c-9c4b-86770c5844b1.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_19__cdcb92c5-b166-468c-9c4b-86770c5844b1.png",
+   "name": "nature_19.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_19__cdcb92c5-b166-468c-9c4b-86770c5844b1.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 17882,
+   "uploaded_bytes": 17882,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_20__c863e774-1168-4136-8c85-a339ed6d1250.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_20__c863e774-1168-4136-8c85-a339ed6d1250.png",
+   "name": "nature_20.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_20__c863e774-1168-4136-8c85-a339ed6d1250.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 25774,
+   "uploaded_bytes": 25774,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_21__a14f2e3a-61bf-40b5-b4bf-00c3d1c7ecf5.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_21__a14f2e3a-61bf-40b5-b4bf-00c3d1c7ecf5.png",
+   "name": "nature_21.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_21__a14f2e3a-61bf-40b5-b4bf-00c3d1c7ecf5.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24105,
+   "uploaded_bytes": 24105,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_22__711cf167-3ded-4f4b-83c2-e24bc4e99e33.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_22__711cf167-3ded-4f4b-83c2-e24bc4e99e33.png",
+   "name": "nature_22.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_22__711cf167-3ded-4f4b-83c2-e24bc4e99e33.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 19396,
+   "uploaded_bytes": 19396,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_23__8fc4dc8a-0cc4-4133-b174-9ee9ec5fa600.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_23__8fc4dc8a-0cc4-4133-b174-9ee9ec5fa600.png",
+   "name": "nature_23.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_23__8fc4dc8a-0cc4-4133-b174-9ee9ec5fa600.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29556,
+   "uploaded_bytes": 29556,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_24__5047928f-2879-4f9c-9511-176e8b540442.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_24__5047928f-2879-4f9c-9511-176e8b540442.png",
+   "name": "nature_24.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_24__5047928f-2879-4f9c-9511-176e8b540442.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 15850,
+   "uploaded_bytes": 15850,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_25__3ef46bd7-b909-4b75-af08-414bc1765a29.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_25__3ef46bd7-b909-4b75-af08-414bc1765a29.png",
+   "name": "nature_25.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_25__3ef46bd7-b909-4b75-af08-414bc1765a29.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 33671,
+   "uploaded_bytes": 33671,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_26__e111c135-95e6-4a97-8812-0e86e04212fd.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_26__e111c135-95e6-4a97-8812-0e86e04212fd.png",
+   "name": "nature_26.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_26__e111c135-95e6-4a97-8812-0e86e04212fd.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22724,
+   "uploaded_bytes": 22724,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_27__2aa5dd80-d155-4019-9e4e-65e00c37ceff.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_27__2aa5dd80-d155-4019-9e4e-65e00c37ceff.png",
+   "name": "nature_27.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_27__2aa5dd80-d155-4019-9e4e-65e00c37ceff.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 18163,
+   "uploaded_bytes": 18163,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_28__1a9e9966-cda1-478f-b8ff-641b4866ac01.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_28__1a9e9966-cda1-478f-b8ff-641b4866ac01.png",
+   "name": "nature_28.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_28__1a9e9966-cda1-478f-b8ff-641b4866ac01.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22535,
+   "uploaded_bytes": 22535,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_29__1bbeb496-94ff-49e7-9a33-3abab1be300b.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_29__1bbeb496-94ff-49e7-9a33-3abab1be300b.png",
+   "name": "nature_29.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_29__1bbeb496-94ff-49e7-9a33-3abab1be300b.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 23937,
+   "uploaded_bytes": 23937,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_30__bb0eb13f-ebc4-44c8-b469-63c13abdf848.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_30__bb0eb13f-ebc4-44c8-b469-63c13abdf848.png",
+   "name": "nature_30.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_30__bb0eb13f-ebc4-44c8-b469-63c13abdf848.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 20783,
+   "uploaded_bytes": 20783,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_31__4ff047ef-c38e-400d-83ab-5d778f058ee1.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_31__4ff047ef-c38e-400d-83ab-5d778f058ee1.png",
+   "name": "nature_31.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_31__4ff047ef-c38e-400d-83ab-5d778f058ee1.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 27083,
+   "uploaded_bytes": 27083,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_32__c84e8428-bd82-471b-a025-fe9f55a383dd.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_32__c84e8428-bd82-471b-a025-fe9f55a383dd.png",
+   "name": "nature_32.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_32__c84e8428-bd82-471b-a025-fe9f55a383dd.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 21525,
+   "uploaded_bytes": 21525,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_33__050f5233-9797-46d1-a972-2cb604b96802.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_33__050f5233-9797-46d1-a972-2cb604b96802.png",
+   "name": "nature_33.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_33__050f5233-9797-46d1-a972-2cb604b96802.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 21035,
+   "uploaded_bytes": 21035,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_34__2c79b45f-d4e5-4c9c-8173-e34009ec127e.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_34__2c79b45f-d4e5-4c9c-8173-e34009ec127e.png",
+   "name": "nature_34.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_34__2c79b45f-d4e5-4c9c-8173-e34009ec127e.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 31422,
+   "uploaded_bytes": 31422,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_35__8141d433-b543-4cb0-879b-1f1edb6c9e77.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_35__8141d433-b543-4cb0-879b-1f1edb6c9e77.png",
+   "name": "nature_35.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_35__8141d433-b543-4cb0-879b-1f1edb6c9e77.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 28861,
+   "uploaded_bytes": 28861,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_36__b5595f7d-5bf3-409e-8dfa-502a9e6dfe6c.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_36__b5595f7d-5bf3-409e-8dfa-502a9e6dfe6c.png",
+   "name": "nature_36.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_36__b5595f7d-5bf3-409e-8dfa-502a9e6dfe6c.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 32517,
+   "uploaded_bytes": 32517,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_37__247d14df-2e54-43a6-85f2-47cdb8482d85.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_37__247d14df-2e54-43a6-85f2-47cdb8482d85.png",
+   "name": "nature_37.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_37__247d14df-2e54-43a6-85f2-47cdb8482d85.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 33536,
+   "uploaded_bytes": 33536,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_38__b223c99a-4dd7-46b3-ba86-1730d1c4f1e7.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_38__b223c99a-4dd7-46b3-ba86-1730d1c4f1e7.png",
+   "name": "nature_38.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_38__b223c99a-4dd7-46b3-ba86-1730d1c4f1e7.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 33358,
+   "uploaded_bytes": 33358,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_39__ac34cedb-dfc2-4ccc-ab06-5d54d7b39acf.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_39__ac34cedb-dfc2-4ccc-ab06-5d54d7b39acf.png",
+   "name": "nature_39.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_39__ac34cedb-dfc2-4ccc-ab06-5d54d7b39acf.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 30886,
+   "uploaded_bytes": 30886,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_40__bafdc970-abd3-4994-ab0f-5a7a9c06df0a.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_40__bafdc970-abd3-4994-ab0f-5a7a9c06df0a.png",
+   "name": "nature_40.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_40__bafdc970-abd3-4994-ab0f-5a7a9c06df0a.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 23767,
+   "uploaded_bytes": 23767,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_41__612cdf0e-4958-4f10-83ad-c12a55500f32.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_41__612cdf0e-4958-4f10-83ad-c12a55500f32.png",
+   "name": "nature_41.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_41__612cdf0e-4958-4f10-83ad-c12a55500f32.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 32096,
+   "uploaded_bytes": 32096,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_42__fd3d5945-ccc1-4021-bc6f-31fcba9b99b5.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_42__fd3d5945-ccc1-4021-bc6f-31fcba9b99b5.png",
+   "name": "nature_42.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_42__fd3d5945-ccc1-4021-bc6f-31fcba9b99b5.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 26306,
+   "uploaded_bytes": 26306,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_43__015ab485-5ac2-46da-93c6-d1b99fb033e4.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_43__015ab485-5ac2-46da-93c6-d1b99fb033e4.png",
+   "name": "nature_43.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_43__015ab485-5ac2-46da-93c6-d1b99fb033e4.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 28019,
+   "uploaded_bytes": 28019,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_44__c87d61f2-4d3f-486d-90a9-eb4a1a04e430.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_44__c87d61f2-4d3f-486d-90a9-eb4a1a04e430.png",
+   "name": "nature_44.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_44__c87d61f2-4d3f-486d-90a9-eb4a1a04e430.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 31187,
+   "uploaded_bytes": 31187,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_45__f3f5ffb0-323f-48a7-8196-58d65d24fe52.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_45__f3f5ffb0-323f-48a7-8196-58d65d24fe52.png",
+   "name": "nature_45.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_45__f3f5ffb0-323f-48a7-8196-58d65d24fe52.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29757,
+   "uploaded_bytes": 29757,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/nature_46__699838e6-cf66-45cd-a186-14ff18ba47dd.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/nature_46__699838e6-cf66-45cd-a186-14ff18ba47dd.png",
+   "name": "nature_46.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/nature_46__699838e6-cf66-45cd-a186-14ff18ba47dd.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 13183,
+   "uploaded_bytes": 13183,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_01__4bd1b004-e4ec-42c5-89b0-3648de48378b.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_01__4bd1b004-e4ec-42c5-89b0-3648de48378b.png",
+   "name": "urban_01.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_01__4bd1b004-e4ec-42c5-89b0-3648de48378b.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 25150,
+   "uploaded_bytes": 25150,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_02__c1def0e2-daad-4326-bef5-88c359b2f2d9.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_02__c1def0e2-daad-4326-bef5-88c359b2f2d9.png",
+   "name": "urban_02.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_02__c1def0e2-daad-4326-bef5-88c359b2f2d9.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24451,
+   "uploaded_bytes": 24451,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_03__c5282c18-017e-4424-bc7f-59f35c1ccd0c.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_03__c5282c18-017e-4424-bc7f-59f35c1ccd0c.png",
+   "name": "urban_03.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_03__c5282c18-017e-4424-bc7f-59f35c1ccd0c.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 28346,
+   "uploaded_bytes": 28346,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_04__fb0500be-dc3c-4dce-a9a6-75976abba798.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_04__fb0500be-dc3c-4dce-a9a6-75976abba798.png",
+   "name": "urban_04.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_04__fb0500be-dc3c-4dce-a9a6-75976abba798.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 17410,
+   "uploaded_bytes": 17410,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_05__1d1cf926-a15e-44ab-b378-9e18ec0e6fa3.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_05__1d1cf926-a15e-44ab-b378-9e18ec0e6fa3.png",
+   "name": "urban_05.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_05__1d1cf926-a15e-44ab-b378-9e18ec0e6fa3.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24141,
+   "uploaded_bytes": 24141,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_06__0ec031da-df2e-4731-be64-12dbbcb48e9f.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_06__0ec031da-df2e-4731-be64-12dbbcb48e9f.png",
+   "name": "urban_06.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_06__0ec031da-df2e-4731-be64-12dbbcb48e9f.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 17109,
+   "uploaded_bytes": 17109,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_07__9dcbeb96-101a-4993-a3a5-e60acde7ba11.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_07__9dcbeb96-101a-4993-a3a5-e60acde7ba11.png",
+   "name": "urban_07.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_07__9dcbeb96-101a-4993-a3a5-e60acde7ba11.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22604,
+   "uploaded_bytes": 22604,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_08__49f17a57-560b-44ba-ab74-bf5d2ea254d3.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_08__49f17a57-560b-44ba-ab74-bf5d2ea254d3.png",
+   "name": "urban_08.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_08__49f17a57-560b-44ba-ab74-bf5d2ea254d3.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24674,
+   "uploaded_bytes": 24674,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_09__ca1c737f-b37a-4a19-bac6-c89a1418a582.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_09__ca1c737f-b37a-4a19-bac6-c89a1418a582.png",
+   "name": "urban_09.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_09__ca1c737f-b37a-4a19-bac6-c89a1418a582.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22919,
+   "uploaded_bytes": 22919,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_10__04bad61e-7903-4a4b-8168-fe0ff5409d8c.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_10__04bad61e-7903-4a4b-8168-fe0ff5409d8c.png",
+   "name": "urban_10.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_10__04bad61e-7903-4a4b-8168-fe0ff5409d8c.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 34598,
+   "uploaded_bytes": 34598,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_11__08212eeb-0d55-4d57-8fbc-97454050b3be.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_11__08212eeb-0d55-4d57-8fbc-97454050b3be.png",
+   "name": "urban_11.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_11__08212eeb-0d55-4d57-8fbc-97454050b3be.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29974,
+   "uploaded_bytes": 29974,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_12__93bcc9b7-a3a1-4430-bb8f-31ffe5f84817.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_12__93bcc9b7-a3a1-4430-bb8f-31ffe5f84817.png",
+   "name": "urban_12.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_12__93bcc9b7-a3a1-4430-bb8f-31ffe5f84817.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24507,
+   "uploaded_bytes": 24507,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_13__5244ffd1-fd33-4187-bc87-bdfd5937924a.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_13__5244ffd1-fd33-4187-bc87-bdfd5937924a.png",
+   "name": "urban_13.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_13__5244ffd1-fd33-4187-bc87-bdfd5937924a.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24761,
+   "uploaded_bytes": 24761,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_14__9d51c6e7-38f3-4f8e-8357-1194388b5bb9.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_14__9d51c6e7-38f3-4f8e-8357-1194388b5bb9.png",
+   "name": "urban_14.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_14__9d51c6e7-38f3-4f8e-8357-1194388b5bb9.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29821,
+   "uploaded_bytes": 29821,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_15__dd62dbb0-590e-4e8f-a152-d522203a804a.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_15__dd62dbb0-590e-4e8f-a152-d522203a804a.png",
+   "name": "urban_15.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_15__dd62dbb0-590e-4e8f-a152-d522203a804a.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22090,
+   "uploaded_bytes": 22090,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_16__05d121ce-126c-43b6-805a-981553c83a78.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_16__05d121ce-126c-43b6-805a-981553c83a78.png",
+   "name": "urban_16.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_16__05d121ce-126c-43b6-805a-981553c83a78.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24489,
+   "uploaded_bytes": 24489,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_17__6f18b1f0-2a17-49d6-98d4-e2042128a3e0.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_17__6f18b1f0-2a17-49d6-98d4-e2042128a3e0.png",
+   "name": "urban_17.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_17__6f18b1f0-2a17-49d6-98d4-e2042128a3e0.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22290,
+   "uploaded_bytes": 22290,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_18__e8f680c5-a61c-4ddc-9871-ee63aa9aba2a.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_18__e8f680c5-a61c-4ddc-9871-ee63aa9aba2a.png",
+   "name": "urban_18.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_18__e8f680c5-a61c-4ddc-9871-ee63aa9aba2a.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 31316,
+   "uploaded_bytes": 31316,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_19__d62ce499-a008-4a07-8827-4a90c6e04d0e.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_19__d62ce499-a008-4a07-8827-4a90c6e04d0e.png",
+   "name": "urban_19.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_19__d62ce499-a008-4a07-8827-4a90c6e04d0e.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 20921,
+   "uploaded_bytes": 20921,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_20__9f871fa6-b5fa-4a85-b8d1-2e3e4c85ba88.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_20__9f871fa6-b5fa-4a85-b8d1-2e3e4c85ba88.png",
+   "name": "urban_20.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_20__9f871fa6-b5fa-4a85-b8d1-2e3e4c85ba88.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24076,
+   "uploaded_bytes": 24076,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_21__52faf933-958d-441c-9f60-135f90cdb90d.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_21__52faf933-958d-441c-9f60-135f90cdb90d.png",
+   "name": "urban_21.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_21__52faf933-958d-441c-9f60-135f90cdb90d.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24701,
+   "uploaded_bytes": 24701,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_22__6d75b9e2-7e6b-4064-8325-f81b01728389.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_22__6d75b9e2-7e6b-4064-8325-f81b01728389.png",
+   "name": "urban_22.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_22__6d75b9e2-7e6b-4064-8325-f81b01728389.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 13702,
+   "uploaded_bytes": 13702,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_23__fd9a3ee7-1504-4301-a861-3f9d512e2528.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_23__fd9a3ee7-1504-4301-a861-3f9d512e2528.png",
+   "name": "urban_23.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_23__fd9a3ee7-1504-4301-a861-3f9d512e2528.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 20326,
+   "uploaded_bytes": 20326,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_24__d93be348-9ac7-422f-821c-27b300be3e98.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_24__d93be348-9ac7-422f-821c-27b300be3e98.png",
+   "name": "urban_24.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_24__d93be348-9ac7-422f-821c-27b300be3e98.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 25523,
+   "uploaded_bytes": 25523,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_25__e8664540-e1db-4711-89f1-fc732b956336.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_25__e8664540-e1db-4711-89f1-fc732b956336.png",
+   "name": "urban_25.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_25__e8664540-e1db-4711-89f1-fc732b956336.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22756,
+   "uploaded_bytes": 22756,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_26__291a7274-9274-40af-b7e8-f523f25b9cd6.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_26__291a7274-9274-40af-b7e8-f523f25b9cd6.png",
+   "name": "urban_26.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_26__291a7274-9274-40af-b7e8-f523f25b9cd6.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 28066,
+   "uploaded_bytes": 28066,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_27__df56909d-d9b5-4a44-9e15-fb66c589e703.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_27__df56909d-d9b5-4a44-9e15-fb66c589e703.png",
+   "name": "urban_27.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_27__df56909d-d9b5-4a44-9e15-fb66c589e703.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 28724,
+   "uploaded_bytes": 28724,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_28__7fead2d1-d05d-45a0-9bf0-a5d2817c6f5d.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_28__7fead2d1-d05d-45a0-9bf0-a5d2817c6f5d.png",
+   "name": "urban_28.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_28__7fead2d1-d05d-45a0-9bf0-a5d2817c6f5d.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 30871,
+   "uploaded_bytes": 30871,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_29__98db1360-449c-4f58-ae4e-83a352bf6230.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_29__98db1360-449c-4f58-ae4e-83a352bf6230.png",
+   "name": "urban_29.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_29__98db1360-449c-4f58-ae4e-83a352bf6230.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22109,
+   "uploaded_bytes": 22109,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_30__6660ebea-3bd8-46b7-8d60-3f157ca416d9.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_30__6660ebea-3bd8-46b7-8d60-3f157ca416d9.png",
+   "name": "urban_30.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_30__6660ebea-3bd8-46b7-8d60-3f157ca416d9.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 15103,
+   "uploaded_bytes": 15103,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_31__0a50b3ab-692c-48f6-a00e-bb2ae9a53459.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_31__0a50b3ab-692c-48f6-a00e-bb2ae9a53459.png",
+   "name": "urban_31.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_31__0a50b3ab-692c-48f6-a00e-bb2ae9a53459.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24160,
+   "uploaded_bytes": 24160,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_32__30b7bb45-7379-4a87-a5f5-3f4b78a46fb6.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_32__30b7bb45-7379-4a87-a5f5-3f4b78a46fb6.png",
+   "name": "urban_32.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_32__30b7bb45-7379-4a87-a5f5-3f4b78a46fb6.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 22679,
+   "uploaded_bytes": 22679,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_33__a9872e5e-c51a-41b6-9d97-bd3a3d3c3adb.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_33__a9872e5e-c51a-41b6-9d97-bd3a3d3c3adb.png",
+   "name": "urban_33.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_33__a9872e5e-c51a-41b6-9d97-bd3a3d3c3adb.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24920,
+   "uploaded_bytes": 24920,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_34__f540f549-0b87-4004-b8ae-251d894963ad.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_34__f540f549-0b87-4004-b8ae-251d894963ad.png",
+   "name": "urban_34.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_34__f540f549-0b87-4004-b8ae-251d894963ad.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 28843,
+   "uploaded_bytes": 28843,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_35__c3bfd3e0-d9fc-4a76-86ef-421286470666.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_35__c3bfd3e0-d9fc-4a76-86ef-421286470666.png",
+   "name": "urban_35.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_35__c3bfd3e0-d9fc-4a76-86ef-421286470666.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29560,
+   "uploaded_bytes": 29560,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_36__8a63d0c3-3a7f-455f-9111-b65ba4ef4220.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_36__8a63d0c3-3a7f-455f-9111-b65ba4ef4220.png",
+   "name": "urban_36.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_36__8a63d0c3-3a7f-455f-9111-b65ba4ef4220.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 23295,
+   "uploaded_bytes": 23295,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_37__c68f396d-9612-4ea0-8aee-371f58d1d0f4.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_37__c68f396d-9612-4ea0-8aee-371f58d1d0f4.png",
+   "name": "urban_37.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_37__c68f396d-9612-4ea0-8aee-371f58d1d0f4.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 21203,
+   "uploaded_bytes": 21203,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_38__0d73572d-46dd-404f-851f-b8d5274d5862.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_38__0d73572d-46dd-404f-851f-b8d5274d5862.png",
+   "name": "urban_38.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_38__0d73572d-46dd-404f-851f-b8d5274d5862.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 20734,
+   "uploaded_bytes": 20734,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_39__f04a951a-16ae-45b8-8090-855ed31ccd90.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_39__f04a951a-16ae-45b8-8090-855ed31ccd90.png",
+   "name": "urban_39.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_39__f04a951a-16ae-45b8-8090-855ed31ccd90.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 26739,
+   "uploaded_bytes": 26739,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_40__fca71264-c25d-4b40-b958-3356929dbc2a.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_40__fca71264-c25d-4b40-b958-3356929dbc2a.png",
+   "name": "urban_40.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_40__fca71264-c25d-4b40-b958-3356929dbc2a.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29768,
+   "uploaded_bytes": 29768,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_41__b23440e6-d68d-479e-b0ff-de2ddd26ec01.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_41__b23440e6-d68d-479e-b0ff-de2ddd26ec01.png",
+   "name": "urban_41.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_41__b23440e6-d68d-479e-b0ff-de2ddd26ec01.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 24630,
+   "uploaded_bytes": 24630,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_42__cfaaeca3-0f64-42dd-8356-757f6c42d7ee.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_42__cfaaeca3-0f64-42dd-8356-757f6c42d7ee.png",
+   "name": "urban_42.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_42__cfaaeca3-0f64-42dd-8356-757f6c42d7ee.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 25186,
+   "uploaded_bytes": 25186,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_43__83e51b65-d2cf-4e48-9868-0960e429423c.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_43__83e51b65-d2cf-4e48-9868-0960e429423c.png",
+   "name": "urban_43.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_43__83e51b65-d2cf-4e48-9868-0960e429423c.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29412,
+   "uploaded_bytes": 29412,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_44__573a42a5-6c73-4dad-a235-a1698e02adaf.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_44__573a42a5-6c73-4dad-a235-a1698e02adaf.png",
+   "name": "urban_44.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_44__573a42a5-6c73-4dad-a235-a1698e02adaf.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 26054,
+   "uploaded_bytes": 26054,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_45__13e99475-70ff-463e-a9c1-83d585bb69c5.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_45__13e99475-70ff-463e-a9c1-83d585bb69c5.png",
+   "name": "urban_45.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_45__13e99475-70ff-463e-a9c1-83d585bb69c5.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 27355,
+   "uploaded_bytes": 27355,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-davies-nature/scenes/urban_46__ba59aa1f-c86b-42ec-95d0-30754e34fe7d.png",
+   "url": "https://media.sp-survey.org/templates/2025-davies-nature/scenes/urban_46__ba59aa1f-c86b-42ec-95d0-30754e34fe7d.png",
+   "name": "urban_46.png",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-davies-nature/scenes/urban_46__ba59aa1f-c86b-42ec-95d0-30754e34fe7d.png",
+   "logicalFolder": "scenes",
+   "original_bytes": 29467,
+   "uploaded_bytes": 29467,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Rethinking the nature vs. urban environment dichotomy: Aligning research classifications with human visual perception",
+  "authors": [
+   "Davies J.L.",
+   "Stevanov J.",
+   "Leonards U."
+  ],
+  "year": 2025,
+  "venue": "Journal of Environmental Psychology",
+  "doi": "10.1016/j.jenvp.2024.102507",
+  "url": "https://doi.org/10.1016/j.jenvp.2024.102507"
+ }
+}

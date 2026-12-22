@@ -1,0 +1,607 @@
+{
+ "id": "2024-liu-thermal",
+ "name": "Thermal Comfort Along a Walk",
+ "description": "On-site walking survey from Liu, Yu, Song, Yu, Zhang & Song (2024), \"Psychological influence of sky view factor and green view index on daytime thermal comfort of pedestrians in Shanghai\", Urban Climate 56:102014 (87 residents, 500 m route). Participants walk a marked route with three test points (A, B, C) differing in sky view and greenery and return to the first point. Gender, age and clothing (the paper's 10 garment options) at the start; at each of four stops the point, the time, thermal sensation (TSeV, −3 cold … +3 hot) and thermal satisfaction (TSaV, −2 … +2); at the end the general sensation and satisfaction for the whole walk. Wording from the paper's Appendix A and Table 2; English and Simplified Chinese (translated for this template). Eligibility as in the paper (lived in the city ≥1 year, stayed the last 30 days). Differences: time is prefilled from the phone and the phone clock is also recorded (the paper used the experimenter's Kestrel meter); microclimate measurements and SVF/GVI photos are collected by the researcher, not in the survey.",
+ "author": "Liu et al.",
+ "year": "2024",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "thermal comfort",
+  "walking",
+  "in situ",
+  "greenery",
+  "sky view factor",
+  "source:paper",
+  "concept:thermal_comfort",
+  "concept:greenery",
+  "concept:openness",
+  "scene:street",
+  "scene:public_space",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:lt100",
+  "country:China",
+  "city:Shanghai"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.uclim.2024.102014",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:06:33.516+00:00",
+ "updatedAt": "2026-12-21T09:06:36.531+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "language",
+      "type": "radiogroup",
+      "title": "Language used",
+      "choices": [
+       "en",
+       "zh"
+      ]
+     },
+     {
+      "name": "resident_1yr",
+      "type": "radiogroup",
+      "title": "Have you lived in this city for at least one year?",
+      "choices": [
+       "yes",
+       "no"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "stayed_30d",
+      "type": "radiogroup",
+      "title": "Have you stayed in this city continuously for the last 30 days or more?",
+      "choices": [
+       "yes",
+       "no"
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "basic",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "What is your gender?",
+      "choices": [
+       "Male",
+       "Female"
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 100,
+      "min": 16,
+      "name": "age",
+      "type": "text",
+      "title": "What is your age?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "clothing",
+      "type": "checkbox",
+      "title": "You are currently dressed in:",
+      "choices": [
+       "top_short",
+       "top_long",
+       "bottom_shorts",
+       "bottom_pants",
+       "bottom_autumn",
+       "full_dress",
+       "full_coat",
+       "shoes_sandals",
+       "shoes_closed",
+       "shoes_boots"
+      ],
+      "isRequired": true,
+      "description": "Converted to clothing insulation (clo) with ISO 7730 in the paper."
+     }
+    ]
+   },
+   {
+    "name": "site1",
+    "elements": [
+     {
+      "name": "point_1",
+      "type": "radiogroup",
+      "title": "The location of the experiment is? (Site 1)",
+      "choices": [
+       "A",
+       "B",
+       "C"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "time_1",
+      "type": "text",
+      "title": "Current time (HH:MM, 24-hour) at Site 1",
+      "isRequired": true
+     },
+     {
+      "name": "tsev_1",
+      "type": "radiogroup",
+      "title": "How do you find the thermal sensation at this point now? (Site 1, TSeV)",
+      "choices": [
+       {
+        "text": "Cold",
+        "value": -3
+       },
+       {
+        "text": "Cool",
+        "value": -2
+       },
+       {
+        "text": "Slightly cool",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly warm",
+        "value": 1
+       },
+       {
+        "text": "Warm",
+        "value": 2
+       },
+       {
+        "text": "Hot",
+        "value": 3
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "tsav_1",
+      "type": "radiogroup",
+      "title": "How satisfied are you with the thermal environment around this test point? (Site 1, TSaV)",
+      "choices": [
+       {
+        "text": "Dissatisfied",
+        "value": -2
+       },
+       {
+        "text": "Slightly dissatisfied",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly satisfied",
+        "value": 1
+       },
+       {
+        "text": "Satisfied",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "device_time_1",
+      "type": "text",
+      "title": "Device clock when Site 1 was answered (ISO time, recorded automatically)",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "site2",
+    "elements": [
+     {
+      "name": "point_2",
+      "type": "radiogroup",
+      "title": "The location of the experiment is? (Site 2)",
+      "choices": [
+       "A",
+       "B",
+       "C"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "time_2",
+      "type": "text",
+      "title": "Current time (HH:MM, 24-hour) at Site 2",
+      "isRequired": true
+     },
+     {
+      "name": "tsev_2",
+      "type": "radiogroup",
+      "title": "How do you find the thermal sensation at this point now? (Site 2, TSeV)",
+      "choices": [
+       {
+        "text": "Cold",
+        "value": -3
+       },
+       {
+        "text": "Cool",
+        "value": -2
+       },
+       {
+        "text": "Slightly cool",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly warm",
+        "value": 1
+       },
+       {
+        "text": "Warm",
+        "value": 2
+       },
+       {
+        "text": "Hot",
+        "value": 3
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "tsav_2",
+      "type": "radiogroup",
+      "title": "How satisfied are you with the thermal environment around this test point? (Site 2, TSaV)",
+      "choices": [
+       {
+        "text": "Dissatisfied",
+        "value": -2
+       },
+       {
+        "text": "Slightly dissatisfied",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly satisfied",
+        "value": 1
+       },
+       {
+        "text": "Satisfied",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "device_time_2",
+      "type": "text",
+      "title": "Device clock when Site 2 was answered (ISO time, recorded automatically)",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "site3",
+    "elements": [
+     {
+      "name": "point_3",
+      "type": "radiogroup",
+      "title": "The location of the experiment is? (Site 3)",
+      "choices": [
+       "A",
+       "B",
+       "C"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "time_3",
+      "type": "text",
+      "title": "Current time (HH:MM, 24-hour) at Site 3",
+      "isRequired": true
+     },
+     {
+      "name": "tsev_3",
+      "type": "radiogroup",
+      "title": "How do you find the thermal sensation at this point now? (Site 3, TSeV)",
+      "choices": [
+       {
+        "text": "Cold",
+        "value": -3
+       },
+       {
+        "text": "Cool",
+        "value": -2
+       },
+       {
+        "text": "Slightly cool",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly warm",
+        "value": 1
+       },
+       {
+        "text": "Warm",
+        "value": 2
+       },
+       {
+        "text": "Hot",
+        "value": 3
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "tsav_3",
+      "type": "radiogroup",
+      "title": "How satisfied are you with the thermal environment around this test point? (Site 3, TSaV)",
+      "choices": [
+       {
+        "text": "Dissatisfied",
+        "value": -2
+       },
+       {
+        "text": "Slightly dissatisfied",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly satisfied",
+        "value": 1
+       },
+       {
+        "text": "Satisfied",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "device_time_3",
+      "type": "text",
+      "title": "Device clock when Site 3 was answered (ISO time, recorded automatically)",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "site4",
+    "elements": [
+     {
+      "name": "point_4",
+      "type": "radiogroup",
+      "title": "The location of the experiment is? (Site 4)",
+      "choices": [
+       "A",
+       "B",
+       "C"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "time_4",
+      "type": "text",
+      "title": "Current time (HH:MM, 24-hour) at Site 4",
+      "isRequired": true
+     },
+     {
+      "name": "tsev_4",
+      "type": "radiogroup",
+      "title": "How do you find the thermal sensation at this point now? (Site 4, TSeV)",
+      "choices": [
+       {
+        "text": "Cold",
+        "value": -3
+       },
+       {
+        "text": "Cool",
+        "value": -2
+       },
+       {
+        "text": "Slightly cool",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly warm",
+        "value": 1
+       },
+       {
+        "text": "Warm",
+        "value": 2
+       },
+       {
+        "text": "Hot",
+        "value": 3
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "tsav_4",
+      "type": "radiogroup",
+      "title": "How satisfied are you with the thermal environment around this test point? (Site 4, TSaV)",
+      "choices": [
+       {
+        "text": "Dissatisfied",
+        "value": -2
+       },
+       {
+        "text": "Slightly dissatisfied",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly satisfied",
+        "value": 1
+       },
+       {
+        "text": "Satisfied",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "device_time_4",
+      "type": "text",
+      "title": "Device clock when Site 4 was answered (ISO time, recorded automatically)",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "general",
+    "elements": [
+     {
+      "name": "tsev_g",
+      "type": "radiogroup",
+      "title": "How do you find the thermal sensation along the journey overall? (TSeV-g)",
+      "choices": [
+       {
+        "text": "Cold",
+        "value": -3
+       },
+       {
+        "text": "Cool",
+        "value": -2
+       },
+       {
+        "text": "Slightly cool",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly warm",
+        "value": 1
+       },
+       {
+        "text": "Warm",
+        "value": 2
+       },
+       {
+        "text": "Hot",
+        "value": 3
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "tsav_g",
+      "type": "radiogroup",
+      "title": "Your general thermal satisfaction is: (TSaV-g)",
+      "choices": [
+       {
+        "text": "Dissatisfied",
+        "value": -2
+       },
+       {
+        "text": "Slightly dissatisfied",
+        "value": -1
+       },
+       {
+        "text": "Neutral",
+        "value": 0
+       },
+       {
+        "text": "Slightly satisfied",
+        "value": 1
+       },
+       {
+        "text": "Satisfied",
+        "value": 2
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Thermal Comfort Along a Walk",
+  "locale": "en",
+  "spSite": {
+   "id": "site-7227eafe0c7f8a6e",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Thermal Comfort Along a Walk</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Thermal Comfort Along a Walk\",\n  \"description\": \"On-site walking thermal comfort survey from Liu, Yu, Song, Yu, Zhang & Song (2024), Urban Climate 56:102014, which tested how sky view factor and green view index change pedestrians' thermal comfort in Shanghai (87 residents, one cloudy October day, 500 m route, 5–6 minutes). Participants open the survey on their phone and walk a marked route with three test points (A, B, C) that differ in sky view and greenery, returning to the first point as the fourth stop. Basic information (gender, age, clothing ticked from the paper's 10 garment options) at the start; at each of the four stops: the point (A/B/C), the current time, thermal sensation (TSeV, −3 cold … +3 hot) and thermal satisfaction (TSaV, −2 dissatisfied … +2 satisfied); at the end the general thermal sensation and satisfaction for the whole walk. Wording from the paper's Appendix A questionnaire and Table 2; English and Simplified Chinese (the original was in Chinese; the Chinese here is translated back for this template). Eligibility as in the paper: lived in the city for at least a year and stayed there the last 30 days (others are screened out). Differences from the original study: (1) the point and time were filled in with the experimenter (time read from the Kestrel weather meter); here the time is prefilled from the phone and can be corrected, and the phone clock is also recorded; (2) microclimate measurements (air and globe temperature, humidity, wind; for MRT and PET) and the SVF/GVI photos of each point are not part of the survey and must be collected by the researcher; (3) the paper's text swaps the 5- and 7-point scales; the template follows Table 2 and Appendix A (TSeV 7 points, TSaV 5 points).\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"language\",\n      \"title\": \"Language used\",\n      \"choices\": [\n       \"en\",\n       \"zh\"\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"resident_1yr\",\n      \"title\": \"Have you lived in this city for at least one year?\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"yes\",\n       \"no\"\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"stayed_30d\",\n      \"title\": \"Have you stayed in this city continuously for the last 30 days or more?\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"yes\",\n       \"no\"\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"basic\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"What is your gender?\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"Male\",\n       \"Female\"\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"What is your age?\",\n      \"isRequired\": true,\n      \"min\": 16,\n      \"max\": 100\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"clothing\",\n      \"title\": \"You are currently dressed in:\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"top_short\",\n       \"top_long\",\n       \"bottom_shorts\",\n       \"bottom_pants\",\n       \"bottom_autumn\",\n       \"full_dress\",\n       \"full_coat\",\n       \"shoes_sandals\",\n       \"shoes_closed\",\n       \"shoes_boots\"\n      ],\n      \"description\": \"Converted to clothing insulation (clo) with ISO 7730 in the paper.\"\n     }\n    ]\n   },\n   {\n    \"name\": \"site1\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"point_1\",\n      \"title\": \"The location of the experiment is? (Site 1)\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"A\",\n       \"B\",\n       \"C\"\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"time_1\",\n      \"title\": \"Current time (HH:MM, 24-hour) at Site 1\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsev_1\",\n      \"title\": \"How do you find the thermal sensation at this point now? (Site 1, TSeV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -3,\n        \"text\": \"Cold\"\n       },\n       {\n        \"value\": -2,\n        \"text\": \"Cool\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly cool\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly warm\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Warm\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Hot\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsav_1\",\n      \"title\": \"How satisfied are you with the thermal environment around this test point? (Site 1, TSaV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -2,\n        \"text\": \"Dissatisfied\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly dissatisfied\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly satisfied\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Satisfied\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"device_time_1\",\n      \"title\": \"Device clock when Site 1 was answered (ISO time, recorded automatically)\",\n      \"isRequired\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"site2\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"point_2\",\n      \"title\": \"The location of the experiment is? (Site 2)\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"A\",\n       \"B\",\n       \"C\"\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"time_2\",\n      \"title\": \"Current time (HH:MM, 24-hour) at Site 2\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsev_2\",\n      \"title\": \"How do you find the thermal sensation at this point now? (Site 2, TSeV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -3,\n        \"text\": \"Cold\"\n       },\n       {\n        \"value\": -2,\n        \"text\": \"Cool\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly cool\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly warm\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Warm\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Hot\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsav_2\",\n      \"title\": \"How satisfied are you with the thermal environment around this test point? (Site 2, TSaV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -2,\n        \"text\": \"Dissatisfied\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly dissatisfied\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly satisfied\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Satisfied\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"device_time_2\",\n      \"title\": \"Device clock when Site 2 was answered (ISO time, recorded automatically)\",\n      \"isRequired\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"site3\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"point_3\",\n      \"title\": \"The location of the experiment is? (Site 3)\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"A\",\n       \"B\",\n       \"C\"\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"time_3\",\n      \"title\": \"Current time (HH:MM, 24-hour) at Site 3\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsev_3\",\n      \"title\": \"How do you find the thermal sensation at this point now? (Site 3, TSeV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -3,\n        \"text\": \"Cold\"\n       },\n       {\n        \"value\": -2,\n        \"text\": \"Cool\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly cool\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly warm\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Warm\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Hot\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsav_3\",\n      \"title\": \"How satisfied are you with the thermal environment around this test point? (Site 3, TSaV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -2,\n        \"text\": \"Dissatisfied\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly dissatisfied\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly satisfied\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Satisfied\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"device_time_3\",\n      \"title\": \"Device clock when Site 3 was answered (ISO time, recorded automatically)\",\n      \"isRequired\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"site4\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"point_4\",\n      \"title\": \"The location of the experiment is? (Site 4)\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"A\",\n       \"B\",\n       \"C\"\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"time_4\",\n      \"title\": \"Current time (HH:MM, 24-hour) at Site 4\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsev_4\",\n      \"title\": \"How do you find the thermal sensation at this point now? (Site 4, TSeV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -3,\n        \"text\": \"Cold\"\n       },\n       {\n        \"value\": -2,\n        \"text\": \"Cool\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly cool\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly warm\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Warm\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Hot\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsav_4\",\n      \"title\": \"How satisfied are you with the thermal environment around this test point? (Site 4, TSaV)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -2,\n        \"text\": \"Dissatisfied\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly dissatisfied\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly satisfied\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Satisfied\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"device_time_4\",\n      \"title\": \"Device clock when Site 4 was answered (ISO time, recorded automatically)\",\n      \"isRequired\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"general\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsev_g\",\n      \"title\": \"How do you find the thermal sensation along the journey overall? (TSeV-g)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -3,\n        \"text\": \"Cold\"\n       },\n       {\n        \"value\": -2,\n        \"text\": \"Cool\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly cool\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly warm\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Warm\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Hot\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tsav_g\",\n      \"title\": \"Your general thermal satisfaction is: (TSaV-g)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": -2,\n        \"text\": \"Dissatisfied\"\n       },\n       {\n        \"value\": -1,\n        \"text\": \"Slightly dissatisfied\"\n       },\n       {\n        \"value\": 0,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Slightly satisfied\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Satisfied\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n\n<style>\n:root{--bg:#f6f5f2;--card:#fff;--ink:#1f1b16;--muted:#6a6259;--line:#e2ddd5;--accent:#b4541e;--soft:#f6e9e0;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",Roboto,sans-serif}\nmain{max-width:680px;margin:0 auto;padding:18px 16px 40px}\nh1{font-size:1.35rem;margin:6px 0 8px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}\n.btn{appearance:none;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}\n.lang{display:flex;justify-content:flex-end;gap:6px}\n.lang button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--muted)}\n.lang button[aria-pressed=\"true\"]{background:var(--accent);color:#fff;border-color:var(--accent)}\n.top{color:var(--muted);font-size:.9rem}\n.q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0;margin-top:0}.q>b{display:block;margin-bottom:8px;font-weight:600}\n.q.miss>b{color:var(--warn)}\n.sub{font-size:.85rem;color:var(--muted);margin:-4px 0 8px}\n.opts{display:grid;gap:6px}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card)}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.opt .v{font-variant-numeric:tabular-nums;color:var(--muted);min-width:2.2em}\n.abc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}\n.abc label.opt{justify-content:center;font-weight:700}\n.time{display:flex;gap:8px;align-items:center}\ninput.num{width:90px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit}\n.walk{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--ink);font-weight:600;margin-top:16px}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:8px}\n.credit{max-width:680px;margin:0 auto;padding:0 16px 24px;font-size:.78rem;color:var(--muted)}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\" id=\"credit\"></footer>\n<script>\n(function(){\n  var TSEV=[[-3,'Cold','冷'],[-2,'Cool','凉'],[-1,'Slightly cool','稍凉'],[0,'Neutral','适中'],[1,'Slightly warm','稍暖'],[2,'Warm','暖'],[3,'Hot','热']];\n  var TSAV=[[-2,'Dissatisfied','不满意'],[-1,'Slightly dissatisfied','稍不满意'],[0,'Neutral','一般'],[1,'Slightly satisfied','稍满意'],[2,'Satisfied','满意']];\n  var CLOTH=[['top_short','Tops: Short-sleeved thin shirts','上衣：短袖薄衬衫'],['top_long','Tops: Long-sleeved thin shirts','上衣：长袖薄衬衫'],['bottom_shorts','Bottoms: Shorts/skirts (knee-length)','下装：短裤 / 及膝裙'],['bottom_pants','Bottoms: pants / long skirts','下装：长裤 / 长裙'],\n    ['bottom_autumn','Bottoms: Autumn pants/long socks','下装：秋裤 / 长袜'],['full_dress','Full body category: Dresses','连体类：连衣裙'],['full_coat','Full body category: Coat/jacket','连体类：外套 / 夹克'],['shoes_sandals','Footwear: sandals (expose instep or toes)','鞋：凉鞋（露脚背或脚趾）'],\n    ['shoes_closed','Footwear: sports shoes / casual shoes (do not expose instep)','鞋：运动鞋 / 休闲鞋（不露脚背）'],['shoes_boots','Footwear: Long boots','鞋：长靴']];\n  var SITES=[1,2,3,4];\n  var T={\n    en:{title:'How does the heat feel along your walk?',intro:'This is an on-site survey. You will walk a short marked route (about 500 m, 5–6 minutes) and stop at four test points; the last point is the same place as the first. At each point you answer how warm or cold it feels and how satisfied you are with the thermal environment there. Please walk at a normal pace. Your answers are anonymous and used for research only.',\n      elig:'Before you start',res:'Have you lived in this city for at least one year?',stay:'Have you stayed in this city continuously for the last 30 days or more?',yesA:'Yes',noA:'No',\n      agree:'I agree to take part in this study and know I can stop at any time.',start:'I agree, start',no:'I do not agree',declined:'You chose not to take part, so no answers were recorded.',notElig:'Thank you. This study is for people who have lived in the city for at least a year and have been here for the last 30 days, so no further answers are needed.',\n      basic:'Basic personal information',gender:'What is your gender?',male:'Male',female:'Female',age:'What is your age? (Please fill in the Arabic numbers)',cloth:'You are currently dressed in:',clothSub:'Tick everything you are wearing.',\n      site:function(i){return i===4?'Site 4 (same place as Site 1)':'Site '+i;},stop:function(i){return 'Stop '+i+' of 4';},loc:'The location of the experiment is? (Please fill in after asking the experimenter)',\n      time:'Current time is: (please fill in after asking the lab technician)',hours:'Hours (24-hour system)',minutes:'Minutes',\n      tsev:function(i){return 'How do you find the thermal sensation at this point now? (currently located at the '+['first','second','third','4th'][i-1]+' experimental site)';},\n      tsav:function(i){return 'How satisfied are you with the thermal environment around this test point? (currently located at the '+['first','second','third','4th'][i-1]+' experimental site)';},\n      walkOn:function(i){return i<3?'Please proceed to the next experimental site at a normal pace':'Please return to the first experimental site at a normal pace';},\n      general:'General thermal vote',tsevG:'How do you find the thermal sensation along the journey overall?',tsavG:'Your general thermal satisfaction is:',\n      next:'Next',arrived:'I have arrived, next',finish:'Finish',miss:'Please answer every question.',prev:'Preview: not checked',\n      thanks:'Thank you!',done:'In the original study, 87 Shanghai residents walked a 500 m campus route past three spots that differed in sky view and greenery on one cloudy October day. With similar weather at the spots, the view itself changed how warm people felt: more greenery felt cooler, and a large change in greenery along the way shifted thermal sensation even when the air hardly changed.',\n      sending:'Submitting your answers…',saved:'Your answers have been saved.',missing:'Some answers are missing.',\n      credit:'Questionnaire: Liu, Y., Yu, Z., Song, Y., Yu, X., Zhang, J., & Song, D. (2024). Psychological influence of sky view factor and green view index on daytime thermal comfort of pedestrians in Shanghai. Urban Climate, 56, 102014. doi:10.1016/j.uclim.2024.102014. Wording from the paper’s Appendix A (English) and Table 2; Chinese wording translated for this template.'},\n    zh:{title:'沿途步行，您感觉有多热？',intro:'这是一项现场调查。您将沿一条标记好的短路线步行（约 500 米，5–6 分钟），在四个测试点停下作答；最后一个点与第一个点在同一位置。每个点请回答您此刻感觉冷热如何，以及对该处热环境是否满意。请以正常速度步行。问卷匿名，仅用于研究。',\n      elig:'开始之前',res:'您在本市居住是否已满一年？',stay:'最近 30 天以上您是否一直在本市？',yesA:'是',noA:'否',\n      agree:'我同意参加本研究，并知道可以随时退出。',start:'同意，开始',no:'不同意',declined:'您选择不参加，未记录任何回答。',notElig:'谢谢。本研究面向在本市居住满一年且最近 30 天一直在本市的人，您无需继续作答。',\n      basic:'基本信息',gender:'您的性别是？',male:'男',female:'女',age:'您的年龄是？（请填写阿拉伯数字）',cloth:'您目前的穿着：',clothSub:'请勾选您身上穿着的所有衣物。',\n      site:function(i){return i===4?'测试点 4（与测试点 1 同一位置）':'测试点 '+i;},stop:function(i){return '第 '+i+' 站，共 4 站';},loc:'本次实验所在位置是？（请询问实验人员后填写）',\n      time:'当前时间是：（请询问实验人员后填写）',hours:'时（24 小时制）',minutes:'分',\n      tsev:function(i){return '您此刻在这个测试点的冷热感觉如何？（当前位于第 '+i+' 个实验点）';},\n      tsav:function(i){return '您对这个测试点周围的热环境满意吗？（当前位于第 '+i+' 个实验点）';},\n      walkOn:function(i){return i<3?'请以正常速度前往下一个实验点':'请以正常速度返回第一个实验点';},\n      general:'总体热感受',tsevG:'整个行程中，您总体的冷热感觉如何？',tsavG:'您对整个行程热环境的总体满意度：',\n      next:'下一页',arrived:'我已到达，下一页',finish:'完成',miss:'请回答所有问题。',prev:'Preview: not checked',\n      thanks:'谢谢！',done:'原研究中，87 位上海居民在一个阴天沿 500 米校园路线步行，经过天空开阔度和绿视率不同的三个地点。在各点气象条件相近时，看到的景象本身就改变了冷热感：绿化越多感觉越凉爽，沿途绿视率的大幅变化即使空气几乎不变也会改变热感觉。',\n      sending:'正在提交…',saved:'您的回答已保存。',missing:'部分问题未回答。',\n      credit:'问卷来源：Liu, Y., Yu, Z., Song, Y., Yu, X., Zhang, J., & Song, D. (2024). Psychological influence of sky view factor and green view index on daytime thermal comfort of pedestrians in Shanghai. Urban Climate, 56, 102014. doi:10.1016/j.uclim.2024.102014。英文措辞取自论文附录 A 与表 2，中文为本模板翻译。'}};\n  var KEY='liu2024walk:';\n  var app=document.getElementById('app'),st={},answers={},cur='welcome',busy=false,PREVIEW=false,L='en';\n  function t(k){return T[L][k];}\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function langBar(){return '<div class=\"lang\"><button type=\"button\" data-l=\"en\" aria-pressed=\"'+(L==='en')+'\">English</button><button type=\"button\" data-l=\"zh\" aria-pressed=\"'+(L==='zh')+'\">中文</button></div>';}\n  function setLang(){document.documentElement.lang=L==='zh'?'zh-CN':'en';document.getElementById('credit').textContent=t('credit');}\n  function bindLang(){Array.prototype.forEach.call(app.querySelectorAll('.lang button'),function(b){b.onclick=function(){L=b.getAttribute('data-l');st.lang=L;save();setLang();if(st.started)SPSite.answer('language',L);show(cur);};});}\n  function frame(h){app.innerHTML=langBar()+h;bindLang();window.scrollTo(0,0);}\n  function picked(n){var x=app.querySelector('input[name=\"'+n+'\"]:checked');return x?x.value:null;}\n  function radios(n,opts,cls){var v=answers[n];return '<div class=\"'+(cls||'opts')+'\">'+opts.map(function(o){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(o[0])+'\"'+(String(v)===String(o[0])?' checked':'')+'>'+(cls?'':'<span class=\"v\">'+(o[0]>0?'+'+o[0]:o[0])+'</span>')+' '+esc(L==='zh'?o[2]:o[1])+'</label>';}).join('')+'</div>';}\n  function q(n,title,body,sub){return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(title)+'</b>'+(sub?'<div class=\"sub\">'+esc(sub)+'</div>':'')+body+'</div>';}\n  function mark(n,bad){var b=app.querySelector('[data-q=\"'+n+'\"]');if(b)b.classList.toggle('miss',bad);}\n  /* items: [name, getter() -> value or null] ; sends all answered, blocks if any missing (lets preview through) */\n  function submit(btn,items,after){\n    if(busy)return;var calls=[],miss=false,vals={};\n    items.forEach(function(it){var v=it[1]();mark(it[0],v==null);if(v==null)miss=true;else{vals[it[0]]=v;calls.push(SPSite.answer(it[0],v));}});\n    if(miss&&!PREVIEW)return err(t('miss'));\n    busy=true;btn.disabled=true;Promise.all(calls).then(function(rs){busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){btn.disabled=false;return err(bad.error);}\n      Object.keys(vals).forEach(function(k){answers[k]=vals[k];});if(miss){var e=document.getElementById('pv');if(e)e.textContent=t('prev');}setTimeout(after,miss?600:0);});\n  }\n  function radioGet(n,num){return function(){var v=picked(n);return v==null?null:(num?Number(v):v);};}\n  function welcome(){\n    cur='welcome';SPSite.showing('welcome');\n    var yn=[['yes',t('yesA'),t('yesA')],['no',t('noA'),t('noA')]];\n    frame('<h1>'+esc(t('title'))+'</h1><div class=\"card\"><p>'+esc(t('intro'))+'</p><div class=\"sec\"><b>'+esc(t('elig'))+'</b></div>'+\n      q('resident_1yr',t('res'),radios('resident_1yr',yn,'abc'))+q('stayed_30d',t('stay'),radios('stayed_30d',yn,'abc'))+\n      '<p style=\"color:var(--ink);margin-top:14px\">'+esc(t('agree'))+'</p><div class=\"row\"><button class=\"btn\" id=\"yes\">'+esc(t('start'))+'</button><button class=\"btn ghost\" id=\"no\">'+esc(t('no'))+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('yes').onclick=function(){\n      submit(this,[['consent',function(){return true;}],['language',function(){return L;}],['resident_1yr',radioGet('resident_1yr')],['stayed_30d',radioGet('stayed_30d')]],function(){\n        st.started=true;save();\n        if(!PREVIEW&&(answers.resident_1yr==='no'||answers.stayed_30d==='no')){cur='thanks';SPSite.showing('thanks');frame('<h1>'+esc(t('thanks'))+'</h1><div class=\"card\"><p>'+esc(t('notElig'))+'</p></div>');SPSite.complete({screenedOut:true});return;}\n        go();});};\n    document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){cur='thanks';SPSite.showing('thanks');frame('<h1>'+esc(t('thanks'))+'</h1><div class=\"card\"><p>'+esc(t('declined'))+'</p></div>');SPSite.complete({screenedOut:true});});};\n  }\n  function basic(){\n    cur='basic';SPSite.showing('basic');\n    var cv=answers.clothing||[];\n    var cl='<div class=\"opts\">'+CLOTH.map(function(c){return '<label class=\"opt\"><input type=\"checkbox\" name=\"clothing\" value=\"'+c[0]+'\"'+(cv.indexOf(c[0])>=0?' checked':'')+'> '+esc(L==='zh'?c[2]:c[1])+'</label>';}).join('')+'</div>';\n    frame('<div class=\"top\">'+esc(t('site')(1))+'</div><h1>'+esc(t('basic'))+'</h1><div class=\"card\">'+\n      q('gender',t('gender'),radios('gender',[['Male',t('male'),t('male')],['Female',t('female'),t('female')]],'abc'))+\n      q('age',t('age'),'<input class=\"num\" id=\"age\" type=\"number\" inputmode=\"numeric\" min=\"16\" max=\"100\" value=\"'+(answers.age!=null?esc(answers.age):'')+'\">')+\n      q('clothing',t('cloth'),cl,t('clothSub'))+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">'+esc(t('next'))+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('go').onclick=function(){\n      submit(this,[['gender',radioGet('gender')],['age',function(){var v=document.getElementById('age').value;return v===''||Number(v)<16||Number(v)>100?null:Number(v);}],\n        ['clothing',function(){var a=[].map.call(app.querySelectorAll('input[name=\"clothing\"]:checked'),function(x){return x.value;});return a.length?a:null;}]],function(){st.basic=true;save();go();});};\n  }\n  function pad(n){return (n<10?'0':'')+n;}\n  function site(i){\n    cur='site'+i;SPSite.showing('site'+i);\n    var now=new Date(),hv=answers['hour_'+i]!=null?answers['hour_'+i]:now.getHours(),mv=answers['minute_'+i]!=null?answers['minute_'+i]:now.getMinutes();\n    frame('<div class=\"top\">'+esc(t('stop')(i))+'</div><h1>'+esc(t('site')(i))+'</h1><div class=\"card\">'+\n      q('point_'+i,t('loc'),radios('point_'+i,[['A','A','A'],['B','B','B'],['C','C','C']],'abc'))+\n      q('time_'+i,t('time'),'<div class=\"time\"><input class=\"num\" id=\"hh\" type=\"number\" min=\"0\" max=\"23\" value=\"'+hv+'\" aria-label=\"'+esc(t('hours'))+'\"> : <input class=\"num\" id=\"mm\" type=\"number\" min=\"0\" max=\"59\" value=\"'+pad(mv)+'\" aria-label=\"'+esc(t('minutes'))+'\"></div><div class=\"sub\" style=\"margin-top:6px\">'+esc(t('hours'))+' : '+esc(t('minutes'))+'</div>')+\n      q('tsev_'+i,t('tsev')(i),radios('tsev_'+i,TSEV))+q('tsav_'+i,t('tsav')(i),radios('tsav_'+i,TSAV))+\n      (i<4?'<div class=\"walk\">'+esc(t('walkOn')(i))+'</div>':'')+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">'+esc(i<4?t('arrived'):t('next'))+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('go').onclick=function(){\n      var hh=document.getElementById('hh').value,mm=document.getElementById('mm').value;\n      var tv=(hh===''||mm===''||Number(hh)>23||Number(mm)>59)?null:pad(Number(hh))+':'+pad(Number(mm));\n      submit(this,[['point_'+i,radioGet('point_'+i)],['time_'+i,function(){return tv;}],['tsev_'+i,radioGet('tsev_'+i,true)],['tsav_'+i,radioGet('tsav_'+i,true)]],function(){\n        SPSite.answer('device_time_'+i,new Date().toISOString());st.sites=st.sites||{};st.sites[i]=true;save();go();});};\n  }\n  function general(){\n    cur='general';SPSite.showing('general');\n    frame('<div class=\"top\">'+esc(t('site')(4))+'</div><h1>'+esc(t('general'))+'</h1><div class=\"card\">'+q('tsev_g',t('tsevG'),radios('tsev_g',TSEV))+q('tsav_g',t('tsavG'),radios('tsav_g',TSAV))+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">'+esc(t('finish'))+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('go').onclick=function(){submit(this,[['tsev_g',radioGet('tsev_g',true)],['tsav_g',radioGet('tsav_g',true)]],function(){st.general=true;save();thanks(true);});};\n  }\n  function thanks(send){\n    cur='thanks';SPSite.showing('thanks');\n    frame('<h1>'+esc(t('thanks'))+'</h1><div class=\"card\"><p>'+esc(t('done'))+'</p><p style=\"color:var(--ink)\">'+esc(send?t('sending'):t('saved'))+'</p><div class=\"err\"></div></div>');\n    if(!send)return;\n    SPSite.complete().then(function(r){if(ok(r))return;err(r.error||t('missing'));var m=r.missing||[];setTimeout(function(){\n      if(['consent','resident_1yr','stayed_30d'].some(function(n){return m.indexOf(n)>=0;}))st.started=false;\n      if(['gender','age','clothing'].some(function(n){return m.indexOf(n)>=0;}))st.basic=false;\n      SITES.forEach(function(i){if(['point_','time_','tsev_','tsav_'].some(function(p){return m.indexOf(p+i)>=0;})&&st.sites)delete st.sites[i];});\n      if(m.indexOf('tsev_g')>=0||m.indexOf('tsav_g')>=0)st.general=false;save();go();},1800);});\n  }\n  function has(n){return answers[n]!=null;}\n  function go(){\n    if(!st.started)return welcome();\n    if(!st.basic&&!(has('gender')&&has('age')&&has('clothing')))return basic();\n    for(var k=0;k<SITES.length;k++){var i=SITES[k];if(!(st.sites&&st.sites[i])&&!['point_','time_','tsev_','tsav_'].every(function(p){return has(p+i);}))return site(i);}\n    if(!st.general&&!(has('tsev_g')&&has('tsav_g')))return general();\n    thanks(true);\n  }\n  function show(id){\n    if(id==='welcome')return welcome();\n    if(id==='basic')return basic();\n    if(/^site\\d$/.test(id))return site(Number(id.slice(4)));\n    if(id==='general')return general();\n    return thanks(false);\n  }\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!((ctx&&ctx.preview)||(SPSite.isPreview&&SPSite.isPreview()));\n    answers=(ctx&&ctx.answers)||SPSite.getAnswers()||{};st=load();\n    L=st.lang||(answers.language==='zh'?'zh':((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'));\n    if(answers.consent===true)st.started=true;save();setLang();\n    SPSite.screens([{id:'welcome',title:'Welcome, eligibility and consent'},{id:'basic',title:'Site 1 · Basic personal information (gender, age, clothing)'},\n      {id:'site1',title:'Site 1 · location, time, thermal sensation and satisfaction'},{id:'site2',title:'Site 2 · same four questions'},{id:'site3',title:'Site 3 · same four questions'},{id:'site4',title:'Site 4 (back at Site 1) · same four questions'},\n      {id:'general',title:'General thermal vote for the whole walk'},{id:'thanks',title:'Thank you'}],show);\n    go();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T09:05:52.061Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:05:52.061Z"
+  },
+  "description": "On-site walking thermal comfort survey from Liu, Yu, Song, Yu, Zhang & Song (2024), Urban Climate 56:102014, which tested how sky view factor and green view index change pedestrians' thermal comfort in Shanghai (87 residents, one cloudy October day, 500 m route, 5–6 minutes). Participants open the survey on their phone and walk a marked route with three test points (A, B, C) that differ in sky view and greenery, returning to the first point as the fourth stop. Basic information (gender, age, clothing ticked from the paper's 10 garment options) at the start; at each of the four stops: the point (A/B/C), the current time, thermal sensation (TSeV, −3 cold … +3 hot) and thermal satisfaction (TSaV, −2 dissatisfied … +2 satisfied); at the end the general thermal sensation and satisfaction for the whole walk. Wording from the paper's Appendix A questionnaire and Table 2; English and Simplified Chinese (the original was in Chinese; the Chinese here is translated back for this template). Eligibility as in the paper: lived in the city for at least a year and stayed there the last 30 days (others are screened out). Differences from the original study: (1) the point and time were filled in with the experimenter (time read from the Kestrel weather meter); here the time is prefilled from the phone and can be corrected, and the phone clock is also recorded; (2) microclimate measurements (air and globe temperature, humidity, wind; for MRT and PET) and the SVF/GVI photos of each point are not part of the survey and must be collected by the researcher; (3) the paper's text swaps the 5- and 7-point scales; the template follows Table 2 and Appendix A (TSeV 7 points, TSaV 5 points).",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Psychological influence of sky view factor and green view index on daytime thermal comfort of pedestrians in Shanghai",
+  "authors": [
+   "Liu Y.",
+   "Yu Z.",
+   "Song Y.",
+   "Yu X.",
+   "Zhang J.",
+   "Song D."
+  ],
+  "year": 2024,
+  "venue": "Urban Climate",
+  "doi": "10.1016/j.uclim.2024.102014",
+  "url": "https://doi.org/10.1016/j.uclim.2024.102014"
+ }
+}

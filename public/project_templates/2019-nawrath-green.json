@@ -1,0 +1,856 @@
+{
+ "id": "2019-nawrath-green",
+ "name": "Green streets and cycling: liking street scenes for cycling",
+ "description": "Faithful replication of the online survey of Nawrath, Kowarik & Fischer (2019), Landscape and Urban Planning 190, 103598. The paper's own nine photo collages (Fig. 1) show the same Berlin street from a cyclist's eye height with three types of cycling infrastructure (none, advisory bike lane, protected bike lane) × three green levels (no green, moderate green with street trees, high green with planted tree pits and building greenery). As in the study, each respondent sees two of the three infrastructure groups, chosen at random, reads the scenario (\"Imagine a regular day in your city: The weather is pleasant, there is no wind and it is not raining. The distance to your destination is 10 min. The traffic volume is low. You are feeling well today.\"), and rates each of the six pictures for cycling on 1–5 (not at all, a little, moderately, quite a bit, very); then answers the route-choice question and the background questions on sociocultural background, use and valuation of greenspaces, and mobility, all worded as printed in Table A1. Differences from the original study: (1) the pictures are cropped from the published figure, so smaller than the survey's images; (2) English only (the survey was in German, English and Turkish); (3) the two groups are shown in a random order and the three green levels of a group in the figure's order (a, b, c), which the paper does not specify; (4) the age question is not printed in the paper and is asked as a number; \"other, specifically\" answers are kept only for country of birth.",
+ "author": "Nawrath et al.",
+ "year": "2019",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "source:paper",
+  "concept:preference",
+  "concept:bikeability",
+  "concept:greenery",
+  "scene:street",
+  "modality:rendered",
+  "task:rating",
+  "task:questionnaire",
+  "setting:online",
+  "participants:public",
+  "sample:gt1000",
+  "country:Germany",
+  "city:Berlin"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.landurbplan.2019.103598",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T23:58:42.325+00:00",
+ "updatedAt": "2026-12-21T23:58:46.176+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this survey.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "street_scenes",
+    "elements": [
+     {
+      "name": "scene_liking",
+      "type": "rating",
+      "title": "How do you like each of these three variations of street scenes for cycling? (one record per picture)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "5 Very",
+      "minRateDescription": "1 Not at all"
+     },
+     {
+      "name": "route_choice",
+      "type": "radiogroup",
+      "title": "How does urban green influence your choice of route for cycling?",
+      "choices": [
+       {
+        "text": "Green street corridors have no influence on my choice of route",
+        "value": "noinfl"
+       },
+       {
+        "text": "I would prefer to use green street corridors, but would not change my route to do so",
+        "value": "nochange"
+       },
+       {
+        "text": "I would change my route to use green street corridors",
+        "value": "change"
+       },
+       {
+        "text": "I would be prepared to use a noticeably longer route to use green street corridors",
+        "value": "longer"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "background",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Your gender:",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 99,
+      "min": 18,
+      "name": "age",
+      "type": "text",
+      "title": "Your age (years):",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "birth_country",
+      "type": "radiogroup",
+      "title": "Your country of birth:",
+      "choices": [
+       {
+        "text": "Germany",
+        "value": "germany"
+       },
+       {
+        "text": "Other country",
+        "value": "other"
+       },
+       {
+        "text": "I don't know",
+        "value": "dont_know"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "birth_country_other",
+      "type": "text",
+      "title": "If another country: which one?"
+     },
+     {
+      "name": "family_migration",
+      "type": "radiogroup",
+      "title": "Is at least one of your parents (mother or/and father) or grandparents born in another country than Germany?",
+      "choices": [
+       {
+        "text": "No",
+        "value": "no"
+       },
+       {
+        "text": "I don't know",
+        "value": "dont_know"
+       },
+       {
+        "text": "Yes",
+        "value": "yes"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "home_language",
+      "type": "checkbox",
+      "title": "What language or languages do you mostly speak at home?",
+      "choices": [
+       {
+        "text": "German",
+        "value": "german"
+       },
+       {
+        "text": "English",
+        "value": "english"
+       },
+       {
+        "text": "Turkish",
+        "value": "turkish"
+       },
+       {
+        "text": "Arabic",
+        "value": "arabic"
+       },
+       {
+        "text": "Polish",
+        "value": "polish"
+       },
+       {
+        "text": "Russian",
+        "value": "russian"
+       },
+       {
+        "text": "Italian",
+        "value": "italian"
+       },
+       {
+        "text": "French",
+        "value": "french"
+       },
+       {
+        "text": "Spanish",
+        "value": "spanish"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "What is the highest degree or level of school you have completed?",
+      "choices": [
+       {
+        "text": "No formal schooling",
+        "value": "1"
+       },
+       {
+        "text": "Primary school completed",
+        "value": "2"
+       },
+       {
+        "text": "Secondary school completed",
+        "value": "3"
+       },
+       {
+        "text": "Vocational education completed",
+        "value": "4"
+       },
+       {
+        "text": "University education completed",
+        "value": "5"
+       },
+       {
+        "text": "Other",
+        "value": "9"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "employment",
+      "type": "radiogroup",
+      "title": "What is your current employment status?",
+      "choices": [
+       {
+        "text": "Working full time (> 30 h a week)",
+        "value": "full_time"
+       },
+       {
+        "text": "Working part time (< 30 h a week)",
+        "value": "part_time"
+       },
+       {
+        "text": "School / apprenticeship / university / internship",
+        "value": "education"
+       },
+       {
+        "text": "Retired",
+        "value": "retired"
+       },
+       {
+        "text": "Unemployed",
+        "value": "unemployed"
+       },
+       {
+        "text": "Homework, looking after family or others",
+        "value": "homework"
+       },
+       {
+        "text": "Volunteer work",
+        "value": "volunteer"
+       },
+       {
+        "text": "I prefer not to answer",
+        "value": "no_answer"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "income",
+      "type": "radiogroup",
+      "title": "What is your average monthly household income?",
+      "choices": [
+       {
+        "text": "< 1000 €",
+        "value": "1"
+       },
+       {
+        "text": "1000–2000 €",
+        "value": "2"
+       },
+       {
+        "text": "2000–3000 €",
+        "value": "3"
+       },
+       {
+        "text": "> 3000 €",
+        "value": "4"
+       },
+       {
+        "text": "I prefer not to answer",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "postal_code",
+      "type": "text",
+      "title": "What is your postal code?",
+      "isRequired": true
+     },
+     {
+      "name": "living_environment",
+      "type": "radiogroup",
+      "title": "Which of the following best describes the area you are living in?",
+      "choices": [
+       {
+        "text": "Urban (densely built-up)",
+        "value": "1"
+       },
+       {
+        "text": "Suburban (low-density residential or mixed used area)",
+        "value": "2"
+       },
+       {
+        "text": "Rural",
+        "value": "3"
+       },
+       {
+        "text": "I don't know",
+        "value": "4"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "health",
+      "type": "radiogroup",
+      "title": "How is your health in general?",
+      "choices": [
+       {
+        "text": "Very bad",
+        "value": "1"
+       },
+       {
+        "text": "Bad",
+        "value": "2"
+       },
+       {
+        "text": "Fair",
+        "value": "3"
+       },
+       {
+        "text": "Good",
+        "value": "4"
+       },
+       {
+        "text": "Very good",
+        "value": "5"
+       },
+       {
+        "text": "I don't know",
+        "value": "6"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "impaired_health",
+      "type": "checkbox",
+      "title": "Do you suffer from one or more of the following diseases or complaints?",
+      "choices": [
+       {
+        "text": "Hay fever (pollen allergy)",
+        "value": "hay_fever"
+       },
+       {
+        "text": "Physical disability",
+        "value": "disability"
+       },
+       {
+        "text": "Chronic physical illness",
+        "value": "chronic_illness"
+       },
+       {
+        "text": "Other complaints (for example, sleep disorders, chronic pain)",
+        "value": "other"
+       },
+       {
+        "text": "None of these",
+        "value": "none"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "greenspaces",
+    "elements": [
+     {
+      "name": "greenspace_use",
+      "type": "radiogroup",
+      "title": "During the last four weeks, how often did you visit a public green space? (for example, park, playground, cemetery, area by the water, amongst others)",
+      "choices": [
+       {
+        "text": "Several times a week",
+        "value": "1"
+       },
+       {
+        "text": "Once a week",
+        "value": "2"
+       },
+       {
+        "text": "Less than once a week",
+        "value": "3"
+       },
+       {
+        "text": "Never",
+        "value": "4"
+       },
+       {
+        "text": "I don't know",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "greening_importance",
+      "rows": [
+       {
+        "text": "I find putting more green (e.g., street trees, facade greening) in urban streets important",
+        "value": "street_green"
+       },
+       {
+        "text": "I find putting more green spaces (e.g., parks) in the city important",
+        "value": "green_spaces"
+       },
+       {
+        "text": "I find it important to protect nature in the city",
+        "value": "protect_nature"
+       }
+      ],
+      "type": "matrix",
+      "title": "To what degree do following statements apply to you?",
+      "columns": [
+       {
+        "text": "Does not apply at all",
+        "value": "1"
+       },
+       {
+        "text": "Hardly applies",
+        "value": "2"
+       },
+       {
+        "text": "Partly applies",
+        "value": "3"
+       },
+       {
+        "text": "Pretty much applies",
+        "value": "4"
+       },
+       {
+        "text": "Completely applies",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "gardening",
+      "type": "radiogroup",
+      "title": "Do you garden (for example, in a garden, on the balcony, in a community garden)?",
+      "choices": [
+       {
+        "text": "No",
+        "value": "no"
+       },
+       {
+        "text": "Yes",
+        "value": "yes"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "mobility",
+    "elements": [
+     {
+      "name": "mode_use",
+      "rows": [
+       {
+        "text": "Car",
+        "value": "car"
+       },
+       {
+        "text": "Public transport (e.g., bus, train, underground, tram)",
+        "value": "public_transport"
+       },
+       {
+        "text": "Bicycle (your own / borrowed bicycle)",
+        "value": "bicycle"
+       },
+       {
+        "text": "Walking",
+        "value": "walking"
+       }
+      ],
+      "type": "matrix",
+      "title": "How often have you used the following modes of transport in the last month?",
+      "columns": [
+       {
+        "text": "Several times a week",
+        "value": "1"
+       },
+       {
+        "text": "Once a week",
+        "value": "2"
+       },
+       {
+        "text": "Less than once a week",
+        "value": "3"
+       },
+       {
+        "text": "Never",
+        "value": "4"
+       },
+       {
+        "text": "I don't know",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "bicycle_use",
+      "rows": [
+       {
+        "text": "Commuting to/from work",
+        "value": "commute_work"
+       },
+       {
+        "text": "Commuting to/from school/university",
+        "value": "commute_school"
+       },
+       {
+        "text": "To get to leisure activities (i.e. meeting friends, going to cinema)",
+        "value": "leisure_activities"
+       },
+       {
+        "text": "Everyday travel (i.e. running errands)",
+        "value": "everyday"
+       },
+       {
+        "text": "For exercise/leisure (i.e. cycling as sports or cycling around a park)",
+        "value": "exercise"
+       }
+      ],
+      "type": "matrix",
+      "title": "If you ride a bike, how often do you travel for the following reasons?",
+      "columns": [
+       {
+        "text": "Several times a week",
+        "value": "1"
+       },
+       {
+        "text": "Once a week",
+        "value": "2"
+       },
+       {
+        "text": "Less than once a week",
+        "value": "3"
+       },
+       {
+        "text": "Never",
+        "value": "4"
+       },
+       {
+        "text": "I don't know",
+        "value": "8"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "cycling_since",
+      "type": "radiogroup",
+      "title": "How long have you been cycling regularly?",
+      "choices": [
+       {
+        "text": "I just recently started",
+        "value": "1"
+       },
+       {
+        "text": "Since I moved to this city",
+        "value": "2"
+       },
+       {
+        "text": "Since childhood",
+        "value": "3"
+       },
+       {
+        "text": "Since being an adult",
+        "value": "4"
+       },
+       {
+        "text": "I don't cycle regularly",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "cycling_confidence",
+      "type": "radiogroup",
+      "title": "How would you describe yourself as a cyclist?",
+      "choices": [
+       {
+        "text": "Confident to cycle on all roads",
+        "value": "1"
+       },
+       {
+        "text": "Confident to cycle on quiet roads, but less confident on busy roads",
+        "value": "2"
+       },
+       {
+        "text": "Not confident cycling on any road",
+        "value": "3"
+       },
+       {
+        "text": "I never cycle",
+        "value": "4"
+       },
+       {
+        "text": "I don't know",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "bicycle_model",
+      "type": "checkbox",
+      "title": "What bicycle model do you primarily use?",
+      "choices": [
+       {
+        "text": "City bike / Trekking bike",
+        "value": "city"
+       },
+       {
+        "text": "Mountainbike",
+        "value": "mtb"
+       },
+       {
+        "text": "Roadbike",
+        "value": "road"
+       },
+       {
+        "text": "Pedelec (up to 25 km/h)",
+        "value": "pedelec"
+       },
+       {
+        "text": "S-Pedelec / E-Bike",
+        "value": "s_pedelec"
+       },
+       {
+        "text": "I don't use a bicycle",
+        "value": "none"
+       },
+       {
+        "text": "I don't know",
+        "value": "dont_know"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Green streets and cycling: how do you like these street scenes?",
+  "locale": "en",
+  "spSite": {
+   "id": "site-936f7a4f268d32af",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Green streets and cycling: how do you like these street scenes?</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Green streets and cycling: how do you like these street scenes?\",\n  \"description\": \"Faithful replication of the online survey of Nawrath, Kowarik & Fischer (2019), Landscape and Urban Planning 190, 103598. The paper's own nine photo collages (Fig. 1) show the same Berlin street from a cyclist's eye height with three types of cycling infrastructure (none, advisory bike lane, protected bike lane) × three green levels (no green, moderate green with street trees, high green with planted tree pits and building greenery). As in the study, each respondent sees two of the three infrastructure groups, chosen at random, reads the scenario (\\\"Imagine a regular day in your city: The weather is pleasant, there is no wind and it is not raining. The distance to your destination is 10 min. The traffic volume is low. You are feeling well today.\\\"), and rates each of the six pictures for cycling on 1–5 (not at all, a little, moderately, quite a bit, very); then answers the route-choice question and the background questions on sociocultural background, use and valuation of greenspaces, and mobility, all worded as printed in Table A1. Differences from the original study: (1) the pictures are cropped from the published figure, so smaller than the survey's images; (2) English only (the survey was in German, English and Turkish); (3) the two groups are shown in a random order and the three green levels of a group in the figure's order (a, b, c), which the paper does not specify; (4) the age question is not printed in the paper and is asked as a number; \\\"other, specifically\\\" answers are kept only for country of birth.\",\n  \"locale\": \"en\",\n  \"imageNote\": \"The page uses the 9 photo collages of folder scenes (the paper's Fig. 1). Each participant gets two of the three cycling-infrastructure groups, chosen at random and shown in a random order; a group shows its three green levels (a no green, b moderate green, c high green) together, and each picture is rated once. Files are found by name: the first character is the infrastructure group (1 none, 2 advisory lane, 3 protected lane) and the second the green level (a, b, c), for example 2b_advisory_lane_moderate_green.jpg.\",\n  \"mediaFolders\": [\n   \"scenes\"\n  ],\n  \"exampleFiles\": [\n   \"1a_no_infrastructure_no_green.jpg\",\n   \"1b_no_infrastructure_moderate_green.jpg\",\n   \"1c_no_infrastructure_high_green.jpg\",\n   \"2a_advisory_lane_no_green.jpg\",\n   \"2b_advisory_lane_moderate_green.jpg\",\n   \"2c_advisory_lane_high_green.jpg\"\n  ],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this survey.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"street_scenes\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"scene_liking\",\n      \"title\": \"How do you like each of these three variations of street scenes for cycling? (one record per picture)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"1 Not at all\",\n      \"maxRateDescription\": \"5 Very\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"route_choice\",\n      \"title\": \"How does urban green influence your choice of route for cycling?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"noinfl\",\n        \"text\": \"Green street corridors have no influence on my choice of route\"\n       },\n       {\n        \"value\": \"nochange\",\n        \"text\": \"I would prefer to use green street corridors, but would not change my route to do so\"\n       },\n       {\n        \"value\": \"change\",\n        \"text\": \"I would change my route to use green street corridors\"\n       },\n       {\n        \"value\": \"longer\",\n        \"text\": \"I would be prepared to use a noticeably longer route to use green street corridors\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"background\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Your gender:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"Your age (years):\",\n      \"isRequired\": true,\n      \"min\": 18,\n      \"max\": 99\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"birth_country\",\n      \"title\": \"Your country of birth:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"germany\",\n        \"text\": \"Germany\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other country\"\n       },\n       {\n        \"value\": \"dont_know\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"birth_country_other\",\n      \"title\": \"If another country: which one?\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"family_migration\",\n      \"title\": \"Is at least one of your parents (mother or/and father) or grandparents born in another country than Germany?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       },\n       {\n        \"value\": \"dont_know\",\n        \"text\": \"I don't know\"\n       },\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       }\n      ]\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"home_language\",\n      \"title\": \"What language or languages do you mostly speak at home?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"german\",\n        \"text\": \"German\"\n       },\n       {\n        \"value\": \"english\",\n        \"text\": \"English\"\n       },\n       {\n        \"value\": \"turkish\",\n        \"text\": \"Turkish\"\n       },\n       {\n        \"value\": \"arabic\",\n        \"text\": \"Arabic\"\n       },\n       {\n        \"value\": \"polish\",\n        \"text\": \"Polish\"\n       },\n       {\n        \"value\": \"russian\",\n        \"text\": \"Russian\"\n       },\n       {\n        \"value\": \"italian\",\n        \"text\": \"Italian\"\n       },\n       {\n        \"value\": \"french\",\n        \"text\": \"French\"\n       },\n       {\n        \"value\": \"spanish\",\n        \"text\": \"Spanish\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"education\",\n      \"title\": \"What is the highest degree or level of school you have completed?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"No formal schooling\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Primary school completed\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Secondary school completed\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Vocational education completed\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"University education completed\"\n       },\n       {\n        \"value\": \"9\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"employment\",\n      \"title\": \"What is your current employment status?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"full_time\",\n        \"text\": \"Working full time (> 30 h a week)\"\n       },\n       {\n        \"value\": \"part_time\",\n        \"text\": \"Working part time (< 30 h a week)\"\n       },\n       {\n        \"value\": \"education\",\n        \"text\": \"School / apprenticeship / university / internship\"\n       },\n       {\n        \"value\": \"retired\",\n        \"text\": \"Retired\"\n       },\n       {\n        \"value\": \"unemployed\",\n        \"text\": \"Unemployed\"\n       },\n       {\n        \"value\": \"homework\",\n        \"text\": \"Homework, looking after family or others\"\n       },\n       {\n        \"value\": \"volunteer\",\n        \"text\": \"Volunteer work\"\n       },\n       {\n        \"value\": \"no_answer\",\n        \"text\": \"I prefer not to answer\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"income\",\n      \"title\": \"What is your average monthly household income?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"< 1000 €\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"1000–2000 €\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"2000–3000 €\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"> 3000 €\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"I prefer not to answer\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"postal_code\",\n      \"title\": \"What is your postal code?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"living_environment\",\n      \"title\": \"Which of the following best describes the area you are living in?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Urban (densely built-up)\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Suburban (low-density residential or mixed used area)\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Rural\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"health\",\n      \"title\": \"How is your health in general?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Very bad\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Bad\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Fair\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Good\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Very good\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"impaired_health\",\n      \"title\": \"Do you suffer from one or more of the following diseases or complaints?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"hay_fever\",\n        \"text\": \"Hay fever (pollen allergy)\"\n       },\n       {\n        \"value\": \"disability\",\n        \"text\": \"Physical disability\"\n       },\n       {\n        \"value\": \"chronic_illness\",\n        \"text\": \"Chronic physical illness\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other complaints (for example, sleep disorders, chronic pain)\"\n       },\n       {\n        \"value\": \"none\",\n        \"text\": \"None of these\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"greenspaces\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"greenspace_use\",\n      \"title\": \"During the last four weeks, how often did you visit a public green space? (for example, park, playground, cemetery, area by the water, amongst others)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Several times a week\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Once a week\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Less than once a week\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     },\n     {\n      \"type\": \"matrix\",\n      \"name\": \"greening_importance\",\n      \"title\": \"To what degree do following statements apply to you?\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"street_green\",\n        \"text\": \"I find putting more green (e.g., street trees, facade greening) in urban streets important\"\n       },\n       {\n        \"value\": \"green_spaces\",\n        \"text\": \"I find putting more green spaces (e.g., parks) in the city important\"\n       },\n       {\n        \"value\": \"protect_nature\",\n        \"text\": \"I find it important to protect nature in the city\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Does not apply at all\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Hardly applies\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Partly applies\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Pretty much applies\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Completely applies\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gardening\",\n      \"title\": \"Do you garden (for example, in a garden, on the balcony, in a community garden)?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       },\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"mobility\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"mode_use\",\n      \"title\": \"How often have you used the following modes of transport in the last month?\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"car\",\n        \"text\": \"Car\"\n       },\n       {\n        \"value\": \"public_transport\",\n        \"text\": \"Public transport (e.g., bus, train, underground, tram)\"\n       },\n       {\n        \"value\": \"bicycle\",\n        \"text\": \"Bicycle (your own / borrowed bicycle)\"\n       },\n       {\n        \"value\": \"walking\",\n        \"text\": \"Walking\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Several times a week\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Once a week\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Less than once a week\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     },\n     {\n      \"type\": \"matrix\",\n      \"name\": \"bicycle_use\",\n      \"title\": \"If you ride a bike, how often do you travel for the following reasons?\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"commute_work\",\n        \"text\": \"Commuting to/from work\"\n       },\n       {\n        \"value\": \"commute_school\",\n        \"text\": \"Commuting to/from school/university\"\n       },\n       {\n        \"value\": \"leisure_activities\",\n        \"text\": \"To get to leisure activities (i.e. meeting friends, going to cinema)\"\n       },\n       {\n        \"value\": \"everyday\",\n        \"text\": \"Everyday travel (i.e. running errands)\"\n       },\n       {\n        \"value\": \"exercise\",\n        \"text\": \"For exercise/leisure (i.e. cycling as sports or cycling around a park)\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Several times a week\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Once a week\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Less than once a week\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"8\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"cycling_since\",\n      \"title\": \"How long have you been cycling regularly?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"I just recently started\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Since I moved to this city\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Since childhood\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Since being an adult\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"I don't cycle regularly\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"cycling_confidence\",\n      \"title\": \"How would you describe yourself as a cyclist?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Confident to cycle on all roads\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Confident to cycle on quiet roads, but less confident on busy roads\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Not confident cycling on any road\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"I never cycle\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"bicycle_model\",\n      \"title\": \"What bicycle model do you primarily use?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"city\",\n        \"text\": \"City bike / Trekking bike\"\n       },\n       {\n        \"value\": \"mtb\",\n        \"text\": \"Mountainbike\"\n       },\n       {\n        \"value\": \"road\",\n        \"text\": \"Roadbike\"\n       },\n       {\n        \"value\": \"pedelec\",\n        \"text\": \"Pedelec (up to 25 km/h)\"\n       },\n       {\n        \"value\": \"s_pedelec\",\n        \"text\": \"S-Pedelec / E-Bike\"\n       },\n       {\n        \"value\": \"none\",\n        \"text\": \"I don't use a bicycle\"\n       },\n       {\n        \"value\": \"dont_know\",\n        \"text\": \"I don't know\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f1f4ef;--card:#fff;--ink:#1c241d;--muted:#5b675d;--line:#d4dbd2;--accent:#2e6b3a;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:960px;margin:0 auto;padding:14px 14px 24px}\nh1{font-size:1.35rem;margin:6px 0 10px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:22px;padding:11px 28px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}\n.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent)}\n.meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin:5px 0 8px}\n.scenario{background:#e6efe4;border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;color:var(--ink);font-style:italic}\n.pic{margin-top:14px}.pic img{display:block;width:100%;border-radius:8px}\n.pic .lab{font-weight:600;margin:6px 0 4px}\n.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}\n.scale label{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.85rem;text-align:center}\n.scale label:has(input:checked){border-color:var(--accent);background:#e3efe3}\nfieldset{border:0;margin:0 0 16px;padding:0}\nlegend{font-weight:600;margin-bottom:6px;color:var(--ink)}\n.opts label{display:block;padding:4px 0;cursor:pointer}\ninput.t{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;width:min(260px,100%)}\ntable.mx{border-collapse:collapse;width:100%;font-size:.88rem}\ntable.mx th,table.mx td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center;vertical-align:middle}\ntable.mx th:first-child,table.mx td:first-child{text-align:left;width:34%}\n.mxwrap{overflow-x:auto}\n.err{color:var(--warn);margin-top:8px;min-height:1.2em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px}\n.credit{max-width:960px;margin:0 auto;padding:0 14px 24px;font-size:.76rem;color:var(--muted)}\n@media (max-width:620px){table.mx{font-size:.76rem}table.mx th:first-child,table.mx td:first-child{width:30%}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Study: Nawrath, M., Kowarik, I., &amp; Fischer, L. K. (2019). The influence of green streets on cycling behavior in European cities. <i>Landscape and Urban Planning, 190</i>, 103598. https://doi.org/10.1016/j.landurbplan.2019.103598. Pictures: the paper's nine photo collages (Fig. 1; Berlin street photographs, summer 2016, people from skalgubbar.se), cropped from the published figure. Questions as printed in the paper's Table A1.</footer>\n<script>\n(function(){\n  var D={\"bg1\": [{\"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Your gender:\", \"choices\": [[\"female\", \"Female\"], [\"male\", \"Male\"], [\"other\", \"Other\"]]}, {\"type\": \"number\", \"name\": \"age\", \"title\": \"Your age (years):\", \"min\": 18, \"max\": 99}, {\"type\": \"radiogroup\", \"name\": \"birth_country\", \"title\": \"Your country of birth:\", \"choices\": [[\"germany\", \"Germany\"], [\"other\", \"Other country\"], [\"dont_know\", \"I don't know\"]]}, {\"type\": \"text\", \"name\": \"birth_country_other\", \"title\": \"If another country: which one?\", \"optional\": true}, {\"type\": \"radiogroup\", \"name\": \"family_migration\", \"title\": \"Is at least one of your parents (mother or/and father) or grandparents born in another country than Germany?\", \"choices\": [[\"no\", \"No\"], [\"dont_know\", \"I don't know\"], [\"yes\", \"Yes\"]]}, {\"type\": \"checkbox\", \"name\": \"home_language\", \"title\": \"What language or languages do you mostly speak at home?\", \"choices\": [[\"german\", \"German\"], [\"english\", \"English\"], [\"turkish\", \"Turkish\"], [\"arabic\", \"Arabic\"], [\"polish\", \"Polish\"], [\"russian\", \"Russian\"], [\"italian\", \"Italian\"], [\"french\", \"French\"], [\"spanish\", \"Spanish\"], [\"other\", \"Other\"]]}, {\"type\": \"radiogroup\", \"name\": \"education\", \"title\": \"What is the highest degree or level of school you have completed?\", \"choices\": [[\"1\", \"No formal schooling\"], [\"2\", \"Primary school completed\"], [\"3\", \"Secondary school completed\"], [\"4\", \"Vocational education completed\"], [\"5\", \"University education completed\"], [\"9\", \"Other\"]]}, {\"type\": \"radiogroup\", \"name\": \"employment\", \"title\": \"What is your current employment status?\", \"choices\": [[\"full_time\", \"Working full time (> 30 h a week)\"], [\"part_time\", \"Working part time (< 30 h a week)\"], [\"education\", \"School / apprenticeship / university / internship\"], [\"retired\", \"Retired\"], [\"unemployed\", \"Unemployed\"], [\"homework\", \"Homework, looking after family or others\"], [\"volunteer\", \"Volunteer work\"], [\"no_answer\", \"I prefer not to answer\"], [\"other\", \"Other\"]]}, {\"type\": \"radiogroup\", \"name\": \"income\", \"title\": \"What is your average monthly household income?\", \"choices\": [[\"1\", \"< 1000 €\"], [\"2\", \"1000–2000 €\"], [\"3\", \"2000–3000 €\"], [\"4\", \"> 3000 €\"], [\"7\", \"I prefer not to answer\"]]}, {\"type\": \"text\", \"name\": \"postal_code\", \"title\": \"What is your postal code?\"}, {\"type\": \"radiogroup\", \"name\": \"living_environment\", \"title\": \"Which of the following best describes the area you are living in?\", \"choices\": [[\"1\", \"Urban (densely built-up)\"], [\"2\", \"Suburban (low-density residential or mixed used area)\"], [\"3\", \"Rural\"], [\"4\", \"I don't know\"]]}, {\"type\": \"radiogroup\", \"name\": \"health\", \"title\": \"How is your health in general?\", \"choices\": [[\"1\", \"Very bad\"], [\"2\", \"Bad\"], [\"3\", \"Fair\"], [\"4\", \"Good\"], [\"5\", \"Very good\"], [\"6\", \"I don't know\"]]}, {\"type\": \"checkbox\", \"name\": \"impaired_health\", \"title\": \"Do you suffer from one or more of the following diseases or complaints?\", \"choices\": [[\"hay_fever\", \"Hay fever (pollen allergy)\"], [\"disability\", \"Physical disability\"], [\"chronic_illness\", \"Chronic physical illness\"], [\"other\", \"Other complaints (for example, sleep disorders, chronic pain)\"], [\"none\", \"None of these\"]]}], \"bg2\": [{\"type\": \"radiogroup\", \"name\": \"greenspace_use\", \"title\": \"During the last four weeks, how often did you visit a public green space? (for example, park, playground, cemetery, area by the water, amongst others)\", \"choices\": [[\"1\", \"Several times a week\"], [\"2\", \"Once a week\"], [\"3\", \"Less than once a week\"], [\"4\", \"Never\"], [\"5\", \"I don't know\"]]}, {\"type\": \"matrix\", \"name\": \"greening_importance\", \"title\": \"To what degree do following statements apply to you?\", \"rows\": [[\"street_green\", \"I find putting more green (e.g., street trees, facade greening) in urban streets important\"], [\"green_spaces\", \"I find putting more green spaces (e.g., parks) in the city important\"], [\"protect_nature\", \"I find it important to protect nature in the city\"]], \"columns\": [[\"1\", \"Does not apply at all\"], [\"2\", \"Hardly applies\"], [\"3\", \"Partly applies\"], [\"4\", \"Pretty much applies\"], [\"5\", \"Completely applies\"]]}, {\"type\": \"radiogroup\", \"name\": \"gardening\", \"title\": \"Do you garden (for example, in a garden, on the balcony, in a community garden)?\", \"choices\": [[\"no\", \"No\"], [\"yes\", \"Yes\"]]}], \"bg3\": [{\"type\": \"matrix\", \"name\": \"mode_use\", \"title\": \"How often have you used the following modes of transport in the last month?\", \"rows\": [[\"car\", \"Car\"], [\"public_transport\", \"Public transport (e.g., bus, train, underground, tram)\"], [\"bicycle\", \"Bicycle (your own / borrowed bicycle)\"], [\"walking\", \"Walking\"]], \"columns\": [[\"1\", \"Several times a week\"], [\"2\", \"Once a week\"], [\"3\", \"Less than once a week\"], [\"4\", \"Never\"], [\"5\", \"I don't know\"]]}, {\"type\": \"matrix\", \"name\": \"bicycle_use\", \"title\": \"If you ride a bike, how often do you travel for the following reasons?\", \"rows\": [[\"commute_work\", \"Commuting to/from work\"], [\"commute_school\", \"Commuting to/from school/university\"], [\"leisure_activities\", \"To get to leisure activities (i.e. meeting friends, going to cinema)\"], [\"everyday\", \"Everyday travel (i.e. running errands)\"], [\"exercise\", \"For exercise/leisure (i.e. cycling as sports or cycling around a park)\"]], \"columns\": [[\"1\", \"Several times a week\"], [\"2\", \"Once a week\"], [\"3\", \"Less than once a week\"], [\"4\", \"Never\"], [\"8\", \"I don't know\"]]}, {\"type\": \"radiogroup\", \"name\": \"cycling_since\", \"title\": \"How long have you been cycling regularly?\", \"choices\": [[\"1\", \"I just recently started\"], [\"2\", \"Since I moved to this city\"], [\"3\", \"Since childhood\"], [\"4\", \"Since being an adult\"], [\"7\", \"I don't cycle regularly\"]]}, {\"type\": \"radiogroup\", \"name\": \"cycling_confidence\", \"title\": \"How would you describe yourself as a cyclist?\", \"choices\": [[\"1\", \"Confident to cycle on all roads\"], [\"2\", \"Confident to cycle on quiet roads, but less confident on busy roads\"], [\"3\", \"Not confident cycling on any road\"], [\"4\", \"I never cycle\"], [\"5\", \"I don't know\"]]}, {\"type\": \"checkbox\", \"name\": \"bicycle_model\", \"title\": \"What bicycle model do you primarily use?\", \"choices\": [[\"city\", \"City bike / Trekking bike\"], [\"mtb\", \"Mountainbike\"], [\"road\", \"Roadbike\"], [\"pedelec\", \"Pedelec (up to 25 km/h)\"], [\"s_pedelec\", \"S-Pedelec / E-Bike\"], [\"none\", \"I don't use a bicycle\"], [\"dont_know\", \"I don't know\"]]}], \"route\": [[\"noinfl\", \"Green street corridors have no influence on my choice of route\"], [\"nochange\", \"I would prefer to use green street corridors, but would not change my route to do so\"], [\"change\", \"I would change my route to use green street corridors\"], [\"longer\", \"I would be prepared to use a noticeably longer route to use green street corridors\"]], \"like\": [[1, \"Not at all\"], [2, \"A little\"], [3, \"Moderately\"], [4, \"Quite a bit\"], [5, \"Very\"]]},FOLDER='scenes',KEY='nawrath2019:';\n  var GROUPS={'1':'No dedicated cycling infrastructure','2':'Advisory bike lane','3':'Protected bike lane'};\n  var LEVEL={a:'No green',b:'Moderate green',c:'High green'};\n  var SCENARIO='Imagine a regular day in your city: The weather is pleasant, there is no wind and it is not raining. The distance to your destination is 10 min. The traffic volume is low. You are feeling well today.';\n  var SCREENS=[{id:'welcome',title:'Welcome and consent'},{id:'scenario',title:'Scenario'},{id:'group_1',title:'Street scenes, group 1 of 2'},{id:'group_2',title:'Street scenes, group 2 of 2'},{id:'route',title:'Route choice'},\n    {id:'bg1',title:'About you'},{id:'bg2',title:'Greenspaces'},{id:'bg3',title:'Mobility'},{id:'thanks',title:'Thank you'}];\n  var app=document.getElementById('app'),st={},busy=false,PREVIEW=false,FILES=[];\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function stem(n){return n.replace(/\\.[^.]+$/,'');}\n  function groupFiles(g){return FILES.filter(function(f){return f.name.charAt(0)===g&&/[abc]/.test(f.name.charAt(1));}).sort(function(a,b){return a.name<b.name?-1:1;});}\n  function ensureGroups(){\n    var have=['1','2','3'].filter(function(g){return groupFiles(g).length;});\n    if(st.groups&&st.groups.length===2&&st.groups.every(function(g){return groupFiles(g).length;}))return true;\n    if(!have.length)return false;\n    var pick=SPSite.shuffle(have).slice(0,2);while(pick.length<2)pick.push(pick[0]);st.groups=pick;save();return true;}\n  function saveAll(list,done){var i=0;(function step(){if(i>=list.length)return done(null);var it=list[i++];\n    SPSite.answer(it[0],it[1],it[2]).then(function(r){if(!ok(r))return done(r.error||'Could not save.');step();});})();}\n  function guard(missing,go){if(!missing)return go();if(PREVIEW){var n=app.querySelector('.note');if(n)n.textContent='Preview: not checked.';setTimeout(go,400);return;}err(missing);}\n  function qHtml(q,v){\n    var h='<fieldset><legend>'+esc(q.title)+(q.optional?' <span style=\"font-weight:400;color:var(--muted)\">(optional)</span>':'')+'</legend>';\n    if(q.type==='radiogroup')h+='<div class=\"opts\">'+q.choices.map(function(c){return '<label><input type=\"radio\" name=\"'+q.name+'\" value=\"'+esc(c[0])+'\"'+(v===c[0]?' checked':'')+'> '+esc(c[1])+'</label>';}).join('')+'</div>';\n    else if(q.type==='checkbox')h+='<div class=\"opts\">'+q.choices.map(function(c){return '<label><input type=\"checkbox\" name=\"'+q.name+'\" value=\"'+esc(c[0])+'\"'+(v&&v.indexOf(c[0])>=0?' checked':'')+'> '+esc(c[1])+'</label>';}).join('')+'</div>';\n    else if(q.type==='number')h+='<input class=\"t\" type=\"number\" inputmode=\"numeric\" name=\"'+q.name+'\" min=\"'+q.min+'\" max=\"'+q.max+'\" value=\"'+(v==null?'':esc(v))+'\">';\n    else if(q.type==='text')h+='<input class=\"t\" type=\"text\" name=\"'+q.name+'\" value=\"'+(v==null?'':esc(v))+'\">';\n    else if(q.type==='matrix')h+='<div class=\"mxwrap\"><table class=\"mx\"><tr><th></th>'+q.columns.map(function(c){return '<th>'+esc(c[1])+'</th>';}).join('')+'</tr>'+q.rows.map(function(r){var rv=v&&v[r[0]];return '<tr><td>'+esc(r[1])+'</td>'+q.columns.map(function(c){return '<td><input type=\"radio\" aria-label=\"'+esc(r[1]+': '+c[1])+'\" name=\"'+q.name+'__'+r[0]+'\" value=\"'+esc(c[0])+'\"'+(rv===c[0]?' checked':'')+'></td>';}).join('')+'</tr>';}).join('')+'</table></div>';\n    return h+'</fieldset>';}\n  function qVal(q){\n    if(q.type==='radiogroup'){var x=app.querySelector('input[name=\"'+q.name+'\"]:checked');return x?x.value:null;}\n    if(q.type==='checkbox'){var a=[].map.call(app.querySelectorAll('input[name=\"'+q.name+'\"]:checked'),function(i){return i.value;});return a.length?a:null;}\n    if(q.type==='number'){var n=app.querySelector('input[name=\"'+q.name+'\"]').value;if(n==='')return null;n=+n;return (isNaN(n)||n<q.min||n>q.max)?'bad':n;}\n    if(q.type==='text'){var t=app.querySelector('input[name=\"'+q.name+'\"]').value.trim();return t||null;}\n    if(q.type==='matrix'){var o={},all=true;q.rows.forEach(function(r){var x=app.querySelector('input[name=\"'+q.name+'__'+r[0]+'\"]:checked');if(x)o[r[0]]=x.value;else all=false;});return all?o:null;}}\n  function formScreen(id,title,qs){var a=st[id+'_v']||{};\n    app.innerHTML='<h1>'+esc(title)+'</h1><div class=\"card\">'+qs.map(function(q){return qHtml(q,a[q.name]);}).join('')+'<div class=\"row\"><button class=\"btn\" data-next id=\"go\">Next</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick=function(){if(busy)return;var vals={},miss=null;\n      qs.forEach(function(q){var v=qVal(q);if(v==='bad'){miss=miss||'Please enter a number from '+q.min+' to '+q.max+'.';v=null;}if(v==null&&!q.optional)miss=miss||'Please answer every question.';vals[q.name]=v;});\n      guard(miss,function(){var list=[];qs.forEach(function(q){if(vals[q.name]!=null)list.push([q.name,vals[q.name]]);});\n        busy=true;saveAll(list,function(e){busy=false;if(e)return err(e);st[id+'_v']=vals;st[id]=true;save();next();});});};}\n  function groupScreen(k){\n    if(!ensureGroups()){app.innerHTML='<div class=\"card\"><p>This survey is not ready yet: its street pictures have not been uploaded.</p></div>';return;}\n    var g=st.groups[k-1],fs=groupFiles(g),prev=st.r||{};\n    app.innerHTML='<div class=\"prog\"><i style=\"width:'+(k===1?20:50)+'%\"></i></div><div class=\"meta\"><span>Group '+k+' of 2</span><span>'+esc(GROUPS[g]||'')+'</span></div>'+\n      '<div class=\"card\"><p class=\"scenario\">'+esc(SCENARIO)+'</p><p style=\"color:var(--ink);font-weight:600\">How do you like each of these three variations of street scenes for cycling?</p>'+\n      fs.map(function(f,i){var s=stem(f.name),v=prev[s];return '<div class=\"pic\"><div class=\"lab\">'+String.fromCharCode(97+i)+')</div><img alt=\"Street scene for cycling: '+esc(GROUPS[g]+', '+(LEVEL[f.name.charAt(1)]||'').toLowerCase())+'\" src=\"'+esc(f.url)+'\"><div class=\"scale\" role=\"radiogroup\">'+\n        D.like.map(function(c){return '<label><input type=\"radio\" name=\"r_'+esc(s)+'\" value=\"'+c[0]+'\"'+(v===c[0]?' checked':'')+'>'+c[0]+'<span>'+esc(c[1])+'</span></label>';}).join('')+'</div></div>';}).join('')+\n      '<div class=\"row\"><button class=\"btn\" data-next id=\"go\">Next</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick=function(){if(busy)return;var vals={},miss=false;\n      fs.forEach(function(f){var x=app.querySelector('input[name=\"r_'+stem(f.name)+'\"]:checked');vals[stem(f.name)]=x?+x.value:null;if(!x)miss=true;});\n      guard(miss?'Please rate all three pictures.':null,function(){var list=[];fs.forEach(function(f){var s=stem(f.name);if(vals[s]!=null)list.push(['scene_liking',vals[s],{key:s,shown:[f.name]}]);});\n        busy=true;saveAll(list,function(e){busy=false;if(e)return err(e);st.r=st.r||{};for(var s in vals)if(vals[s]!=null)st.r[s]=vals[s];st['group_'+k]=true;save();next();});});};}\n  var VIEWS={\n    welcome:function(){\n      app.innerHTML='<h1>Which streets do you like for cycling?</h1><div class=\"card\"><p>This survey is about how street design and urban green relate to cycling. You will see six pictures of the same city street with different cycling infrastructure and different amounts of green, and say how you like each one for cycling. Then we ask about your route choice, yourself, green spaces and how you get around. It takes about 10 minutes.</p><p>Your answers are anonymous and used for research only. You can stop at any time. You must be 18 or older.</p><p style=\"color:var(--ink)\">I agree to take part in this survey.</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n      document.getElementById('yes').onclick=function(){if(busy)return;busy=true;SPSite.answer('consent',true).then(function(r){busy=false;if(!ok(r))return err(r.error);st.welcome=true;save();next();});};\n      document.getElementById('no').onclick=function(){if(busy)return;busy=true;SPSite.answer('consent',false).then(function(){SPSite.showing('thanks');app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};},\n    scenario:function(){app.innerHTML='<h1>Imagine this</h1><div class=\"card\"><p class=\"scenario\">'+esc(SCENARIO)+'</p><p>On the next two pages you will see three variations of a street scene each. Please indicate how you like each of them for cycling, from <b>1</b> (not at all) to <b>5</b> (very).</p><div class=\"row\"><button class=\"btn\" data-next id=\"go\">Start</button></div></div>';\n      document.getElementById('go').onclick=function(){st.scenario=true;save();next();};},\n    group_1:function(){groupScreen(1);},group_2:function(){groupScreen(2);},\n    route:function(){formScreen('route','Your route choice',[{type:'radiogroup',name:'route_choice',title:'How does urban green influence your choice of route for cycling?',choices:D.route}]);},\n    bg1:function(){formScreen('bg1','About you',D.bg1);},\n    bg2:function(){formScreen('bg2','Evaluation and use of green spaces',D.bg2);},\n    bg3:function(){formScreen('bg3','How you get around',D.bg3);},\n    thanks:function(){app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>In the original survey, 1,404 respondents (most of them in Berlin) consistently liked the high green level best and the scene without green least, whatever the cycling infrastructure; protected bike lanes were liked most and streets without cycling infrastructure least. About half said they would change their route, or even ride a longer one, to cycle through green streets.</p><p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div>';}\n  };\n  function show(id){SPSite.showing(id);window.scrollTo(0,0);VIEWS[id]();}\n  function firstOpen(){for(var i=0;i<SCREENS.length-1;i++){if(!st[SCREENS[i].id])return SCREENS[i].id;}return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      if(m.indexOf('consent')>=0)st.welcome=false;if(m.indexOf('scene_liking')>=0){st.group_1=false;st.group_2=false;}if(m.indexOf('route_choice')>=0)st.route=false;\n      ['bg1','bg2','bg3'].forEach(function(b){D[b].forEach(function(q){if(m.indexOf(q.name)>=0)st[b]=false;});});save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    FILES=SPSite.getMedia(FOLDER)||[];\n    st=load();var a=(ctx&&ctx.answers)||{};if(a.consent===true)st.welcome=true;\n    SPSite.screens(SCREENS,show);next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "The page uses the 9 photo collages of folder scenes (the paper's Fig. 1). Each participant gets two of the three cycling-infrastructure groups, chosen at random and shown in a random order; a group shows its three green levels (a no green, b moderate green, c high green) together, and each picture is rated once. Files are found by name: the first character is the infrastructure group (1 none, 2 advisory lane, 3 protected lane) and the second the green level (a, b, c), for example 2b_advisory_lane_moderate_green.jpg.",
+   "importedAt": "2026-12-21T23:57:45.840Z",
+   "exampleFiles": [
+    "1a_no_infrastructure_no_green.jpg",
+    "1b_no_infrastructure_moderate_green.jpg",
+    "1c_no_infrastructure_high_green.jpg",
+    "2a_advisory_lane_no_green.jpg",
+    "2b_advisory_lane_moderate_green.jpg",
+    "2c_advisory_lane_high_green.jpg"
+   ],
+   "mediaFolders": [
+    "scenes"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T23:57:45.840Z"
+  },
+  "description": "Faithful replication of the online survey of Nawrath, Kowarik & Fischer (2019), Landscape and Urban Planning 190, 103598. The paper's own nine photo collages (Fig. 1) show the same Berlin street from a cyclist's eye height with three types of cycling infrastructure (none, advisory bike lane, protected bike lane) × three green levels (no green, moderate green with street trees, high green with planted tree pits and building greenery). As in the study, each respondent sees two of the three infrastructure groups, chosen at random, reads the scenario (\"Imagine a regular day in your city: The weather is pleasant, there is no wind and it is not raining. The distance to your destination is 10 min. The traffic volume is low. You are feeling well today.\"), and rates each of the six pictures for cycling on 1–5 (not at all, a little, moderately, quite a bit, very); then answers the route-choice question and the background questions on sociocultural background, use and valuation of greenspaces, and mobility, all worded as printed in Table A1. Differences from the original study: (1) the pictures are cropped from the published figure, so smaller than the survey's images; (2) English only (the survey was in German, English and Turkish); (3) the two groups are shown in a random order and the three green levels of a group in the figure's order (a, b, c), which the paper does not specify; (4) the age question is not printed in the paper and is asked as a number; \"other, specifically\" answers are kept only for country of birth.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2019-nawrath-green/scenes/1a_no_infrastructure_no_green__39a2435f-e5f4-4575-af37-9a5ccd8bd8c2.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/1a_no_infrastructure_no_green__39a2435f-e5f4-4575-af37-9a5ccd8bd8c2.jpg",
+   "name": "1a_no_infrastructure_no_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/1a_no_infrastructure_no_green__39a2435f-e5f4-4575-af37-9a5ccd8bd8c2.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 61449,
+   "uploaded_bytes": 61449,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/1b_no_infrastructure_moderate_green__f0a19e24-8951-441f-8183-7fcf311526ed.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/1b_no_infrastructure_moderate_green__f0a19e24-8951-441f-8183-7fcf311526ed.jpg",
+   "name": "1b_no_infrastructure_moderate_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/1b_no_infrastructure_moderate_green__f0a19e24-8951-441f-8183-7fcf311526ed.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 64714,
+   "uploaded_bytes": 64714,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/1c_no_infrastructure_high_green__35cf4a1a-7981-438d-bd17-db1ffbc074a6.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/1c_no_infrastructure_high_green__35cf4a1a-7981-438d-bd17-db1ffbc074a6.jpg",
+   "name": "1c_no_infrastructure_high_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/1c_no_infrastructure_high_green__35cf4a1a-7981-438d-bd17-db1ffbc074a6.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 60746,
+   "uploaded_bytes": 60746,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/2a_advisory_lane_no_green__14fa4fe4-0df5-4808-8bb1-4419086d9aa1.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/2a_advisory_lane_no_green__14fa4fe4-0df5-4808-8bb1-4419086d9aa1.jpg",
+   "name": "2a_advisory_lane_no_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/2a_advisory_lane_no_green__14fa4fe4-0df5-4808-8bb1-4419086d9aa1.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 67201,
+   "uploaded_bytes": 67201,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/2b_advisory_lane_moderate_green__ea5a0a12-4513-49bd-a025-3599e7dcb7ce.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/2b_advisory_lane_moderate_green__ea5a0a12-4513-49bd-a025-3599e7dcb7ce.jpg",
+   "name": "2b_advisory_lane_moderate_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/2b_advisory_lane_moderate_green__ea5a0a12-4513-49bd-a025-3599e7dcb7ce.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 68327,
+   "uploaded_bytes": 68327,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/2c_advisory_lane_high_green__ecf30c83-08cc-467c-9841-8945c91990ab.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/2c_advisory_lane_high_green__ecf30c83-08cc-467c-9841-8945c91990ab.jpg",
+   "name": "2c_advisory_lane_high_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/2c_advisory_lane_high_green__ecf30c83-08cc-467c-9841-8945c91990ab.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 71924,
+   "uploaded_bytes": 71924,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/3a_protected_lane_no_green__8e087777-0e0e-4a31-b149-ea871895e936.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/3a_protected_lane_no_green__8e087777-0e0e-4a31-b149-ea871895e936.jpg",
+   "name": "3a_protected_lane_no_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/3a_protected_lane_no_green__8e087777-0e0e-4a31-b149-ea871895e936.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 62546,
+   "uploaded_bytes": 62546,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/3b_protected_lane_moderate_green__9c34e753-e867-431e-967d-41c54246ea2d.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/3b_protected_lane_moderate_green__9c34e753-e867-431e-967d-41c54246ea2d.jpg",
+   "name": "3b_protected_lane_moderate_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/3b_protected_lane_moderate_green__9c34e753-e867-431e-967d-41c54246ea2d.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 69195,
+   "uploaded_bytes": 69195,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-nawrath-green/scenes/3c_protected_lane_high_green__6830abdd-7dbe-4046-b495-4f2f7d43d0fc.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-nawrath-green/scenes/3c_protected_lane_high_green__6830abdd-7dbe-4046-b495-4f2f7d43d0fc.jpg",
+   "name": "3c_protected_lane_high_green.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2019-nawrath-green/scenes/3c_protected_lane_high_green__6830abdd-7dbe-4046-b495-4f2f7d43d0fc.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 71158,
+   "uploaded_bytes": 71158,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "The influence of green streets on cycling behavior in European cities",
+  "authors": [
+   "Nawrath M.",
+   "Kowarik I.",
+   "Fischer L.K."
+  ],
+  "year": 2019,
+  "venue": "Landscape and Urban Planning",
+  "doi": "10.1016/j.landurbplan.2019.103598",
+  "url": "https://doi.org/10.1016/j.landurbplan.2019.103598"
+ }
+}

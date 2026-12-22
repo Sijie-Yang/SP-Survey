@@ -1,0 +1,772 @@
+{
+ "id": "2019-grassini-grassini",
+ "name": "Grassini 2019 – Natural vs urban scenery: relaxation ratings and digit span",
+ "description": "Replication of the behavioural part of Grassini, Revonsuo, Castellotti, Petrizzo, Benedetti & Koivisto (2019), Journal of Environmental Psychology 62, 1–11. In the lab, 32 students in Turku watched four blocks of photos (two blocks of natural scenery, two of urban scenery; block order AABB or BBAA counterbalanced) while EEG was recorded. Each trial: black fixation dot on grey for 600–800 ms, photo for 1200 ms, grey screen for 500 ms; 20 photos per block were followed by the question \"How relaxing did you find the last image that was shown\", answered 1–9 (in nature blocks 5 per sub-category: desert, forest, snow, water). A computerised Digit Span Backward task (lists start at 2 digits, one digit longer after two correct lists in a row, stop after two failures in a row at one length; score = longest list reversed correctly) was done twice for practice and after every block. Natural scenery was rated more relaxing; ERPs and spectra showed lower attentional and cognitive load for nature.\n\nHere participants do the same sequence online: consent, age, gender and handedness, two practice runs of the digit task, then four blocks in counterbalanced order (random per participant), each followed by the digit task. Each block shows every photo of its category once in a new random order with the original timing, and asks the relaxing question after 8 of them (nature blocks: 2 per sub-category, read from the file-name prefix dr/fo/sn/wa).\n\nImages: 44 photos (22 natural: 6 desert, 6 forest, 5 snow, 5 water; 22 urban) from the same research group, posted on OSF (autmz) with the materials of Koivisto & Grassini (2022); their file names and categories match the 2019 pool, but the exact 830-photo set of the 2019 study is not public. Items reconstructed from the paper's description (not verbatim): the end labels of the 1–9 scale (\"not at all relaxing\" / \"very relaxing\") and the digit-task instructions.\n\nDifferences from the original study: (1) EEG is not recorded (ERPs and spectral analysis are not included); (2) 44 photos instead of 830, each shown once per block (22 per block instead of 380), with 8 instead of 20 ratings per block; (3) digit display timing (1 s per digit) and an upper limit of 4 lists per length are not given in the paper and were chosen here; (4) online on the participant's own screen instead of a 19-inch monitor at 800 × 600; (5) the original participants were right-handed university students; here anyone can take part and handedness is recorded.",
+ "author": "Grassini et al.",
+ "year": "2019",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "nature",
+  "urban",
+  "restoration",
+  "attention",
+  "relaxation",
+  "digit-span",
+  "source:paper",
+  "concept:restoration",
+  "concept:naturalness",
+  "scene:nature",
+  "scene:street",
+  "modality:scene_photo",
+  "task:rating",
+  "task:measures",
+  "setting:lab",
+  "participants:students",
+  "sample:lt100",
+  "country:Finland",
+  "city:Turku"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.jenvp.2019.01.007",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-22T00:12:54.165+00:00",
+ "updatedAt": "2026-12-22T00:13:03.945+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I have read the information above and agree to take part.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "max": 100,
+      "min": 16,
+      "name": "age",
+      "type": "text",
+      "title": "How old are you?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "What is your gender?",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       },
+       {
+        "text": "Prefer not to say",
+        "value": "no_answer"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "handedness",
+      "type": "radiogroup",
+      "title": "Which hand do you write with?",
+      "choices": [
+       {
+        "text": "Right hand",
+        "value": "right"
+       },
+       {
+        "text": "Left hand",
+        "value": "left"
+       },
+       {
+        "text": "Both equally",
+        "value": "both"
+       }
+      ],
+      "isRequired": true,
+      "description": "The original participants self-assessed their handedness and were all right-handed."
+     },
+     {
+      "name": "design",
+      "type": "custom",
+      "title": "Block order",
+      "isRequired": true,
+      "description": "{ block_order: 'nature_first' (nature, nature, urban, urban) | 'urban_first' (urban, urban, nature, nature) }, random per participant, as the counterbalanced AABB / BBAA orders of the original."
+     }
+    ]
+   },
+   {
+    "name": "viewing",
+    "elements": [
+     {
+      "name": "relax",
+      "type": "imagerating",
+      "title": "How relaxing did you find the last image that was shown?",
+      "choices": [],
+      "rateMax": 9,
+      "rateMin": 1,
+      "imageCount": 1,
+      "isRequired": true,
+      "description": "1 = not at all relaxing … 9 = very relaxing. Asked after 8 photos per block, right after the photo and the grey screen. key = 'b<block>:<photo>' (photo names: dr/fo/sn/wa = nature sub-categories, ur = urban); shown = that photo. Compare nature vs urban photos (paired by participant), as in the paper.",
+      "imageSelectionMode": "huggingface_random",
+      "maxRateDescription": "Very relaxing",
+      "minRateDescription": "Not at all relaxing",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": true
+     },
+     {
+      "name": "block_log",
+      "type": "custom",
+      "title": "Photos shown in each block",
+      "isRequired": true,
+      "description": "key = 'b1'…'b4': { block, category ('nature' | 'urban'), images_in_order, rated (the photos that were followed by the question), image_ms_mean / image_ms_min / image_ms_max (measured photo duration in the browser) }."
+     }
+    ]
+   },
+   {
+    "name": "digit_span",
+    "elements": [
+     {
+      "max": 12,
+      "min": 0,
+      "name": "dsb_nature_1",
+      "type": "text",
+      "title": "Digit span backward score after the first nature block",
+      "inputType": "number",
+      "isRequired": true,
+      "description": "Longest list reversed correctly (0 = none)."
+     },
+     {
+      "max": 12,
+      "min": 0,
+      "name": "dsb_nature_2",
+      "type": "text",
+      "title": "Digit span backward score after the second nature block",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 12,
+      "min": 0,
+      "name": "dsb_urban_1",
+      "type": "text",
+      "title": "Digit span backward score after the first urban block",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 12,
+      "min": 0,
+      "name": "dsb_urban_2",
+      "type": "text",
+      "title": "Digit span backward score after the second urban block",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "dsb_trials",
+      "type": "custom",
+      "title": "Digit span backward: every list",
+      "isRequired": true,
+      "description": "key = 'practice1', 'practice2', 'b1'…'b4': { task ('practice' | 'after_block'), block, category_before, score, lists: [{ length, digits (as shown), response (as typed), correct }] }. The paper compares the scores after nature blocks with those after urban blocks (paired t-test)."
+     }
+    ]
+   }
+  ],
+  "title": "Natural vs urban scenery: relaxation ratings and digit span backward",
+  "locale": "en",
+  "spSite": {
+   "id": "site-9f960c4c7f36082e",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Natural vs urban scenery: relaxation ratings and digit span backward</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Natural vs urban scenery: relaxation ratings and digit span backward\",\n  \"description\": \"Replication of the behavioural part of Grassini, Revonsuo, Castellotti, Petrizzo, Benedetti & Koivisto (2019), Journal of Environmental Psychology 62, 1–11. In the lab, 32 students in Turku watched four blocks of photos (two blocks of natural scenery, two of urban scenery; block order AABB or BBAA counterbalanced) while EEG was recorded. Each trial: black fixation dot on grey for 600–800 ms, photo for 1200 ms, grey screen for 500 ms; 20 photos per block were followed by the question \\\"How relaxing did you find the last image that was shown\\\", answered 1–9 on the keyboard (in nature blocks 5 per sub-category: desert, forest, snow, water). A computerised Digit Span Backward task (lists start at 2 digits, one digit longer after two correct lists in a row, stop after two failures in a row at one length; score = longest list reversed correctly) was done twice for practice and after every block. Main results: natural scenery was rated more relaxing; ERPs and spectra showed lower attentional and cognitive load for nature.\\n\\nHere participants do the same sequence online: consent, age, gender and handedness, two practice runs of the digit task, then four blocks in counterbalanced order (random per participant), each followed by the digit task. Each block shows every photo of its category once in a new random order with the original timing, and asks the relaxing question after 8 of them (nature blocks: 2 per sub-category, read from the file-name prefix dr/fo/sn/wa). Recorded: relax (1–9 per rated photo, key = block:photo), dsb_nature_1/2 and dsb_urban_1/2 (digit-span score after each block), dsb_trials (every list shown and typed), block_log (photo order and measured photo duration) and design (block order).\\n\\nImages: 44 photos (22 natural: 6 desert, 6 forest, 5 snow, 5 water; 22 urban) from the same research group, posted on OSF (autmz) with the materials of Koivisto & Grassini (2022); their file names and categories match the 2019 pool, but the exact 830-photo set of the 2019 study is not public. Items reconstructed from the paper's description (not verbatim): the end labels of the 1–9 scale (\\\"not at all relaxing\\\" / \\\"very relaxing\\\") and the digit-task instructions. Differences from the original study: (1) EEG is not recorded (ERPs and spectral analysis are not included); (2) 44 photos instead of 830, each shown once per block (22 per block instead of 380), with 8 instead of 20 ratings per block; (3) digit display timing (1 s per digit) and an upper limit of 4 lists per length are not given in the paper and were chosen here; (4) online on the participant's own screen instead of a 19-inch monitor at 800 × 600; (5) the original participants were right-handed university students; here anyone can take part and handedness is recorded.\",\n  \"locale\": \"en\",\n  \"imageNote\": \"Each participant sees every photo of folder nature in two blocks and every photo of folder urban in two blocks, in a new random order each block; nature-first or urban-first is random per participant. In each block 8 photos are followed by the relaxing question (in nature blocks 2 of each sub-category, taken from the file-name start dr = desert, fo = forest, sn = snow, wa = water). Upload at least 8 photos to each folder; nature photos named dr…, fo…, sn…, wa… keep the sub-category balance.\",\n  \"mediaFolders\": [\n   \"nature\",\n   \"urban\"\n  ],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I have read the information above and agree to take part.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"How old are you?\",\n      \"min\": 16,\n      \"max\": 100,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"What is your gender?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       },\n       {\n        \"value\": \"no_answer\",\n        \"text\": \"Prefer not to say\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"handedness\",\n      \"title\": \"Which hand do you write with?\",\n      \"description\": \"The original participants self-assessed their handedness and were all right-handed.\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"right\",\n        \"text\": \"Right hand\"\n       },\n       {\n        \"value\": \"left\",\n        \"text\": \"Left hand\"\n       },\n       {\n        \"value\": \"both\",\n        \"text\": \"Both equally\"\n       }\n      ]\n     },\n     {\n      \"type\": \"custom\",\n      \"name\": \"design\",\n      \"title\": \"Block order\",\n      \"description\": \"{ block_order: 'nature_first' (nature, nature, urban, urban) | 'urban_first' (urban, urban, nature, nature) }, random per participant, as the counterbalanced AABB / BBAA orders of the original.\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"viewing\",\n    \"elements\": [\n     {\n      \"type\": \"imagerating\",\n      \"name\": \"relax\",\n      \"title\": \"How relaxing did you find the last image that was shown?\",\n      \"description\": \"1 = not at all relaxing … 9 = very relaxing. Asked after 8 photos per block, right after the photo and the grey screen. key = 'b<block>:<photo>' (photo names: dr/fo/sn/wa = nature sub-categories, ur = urban); shown = that photo. Compare nature vs urban photos (paired by participant), as in the paper.\",\n      \"imageCount\": 1,\n      \"rateMin\": 1,\n      \"rateMax\": 9,\n      \"minRateDescription\": \"Not at all relaxing\",\n      \"maxRateDescription\": \"Very relaxing\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"custom\",\n      \"name\": \"block_log\",\n      \"title\": \"Photos shown in each block\",\n      \"description\": \"key = 'b1'…'b4': { block, category ('nature' | 'urban'), images_in_order, rated (the photos that were followed by the question), image_ms_mean / image_ms_min / image_ms_max (measured photo duration in the browser) }.\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"digit_span\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"dsb_nature_1\",\n      \"title\": \"Digit span backward score after the first nature block\",\n      \"description\": \"Longest list reversed correctly (0 = none).\",\n      \"min\": 0,\n      \"max\": 12,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"dsb_nature_2\",\n      \"title\": \"Digit span backward score after the second nature block\",\n      \"min\": 0,\n      \"max\": 12,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"dsb_urban_1\",\n      \"title\": \"Digit span backward score after the first urban block\",\n      \"min\": 0,\n      \"max\": 12,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"dsb_urban_2\",\n      \"title\": \"Digit span backward score after the second urban block\",\n      \"min\": 0,\n      \"max\": 12,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"custom\",\n      \"name\": \"dsb_trials\",\n      \"title\": \"Digit span backward: every list\",\n      \"description\": \"key = 'practice1', 'practice2', 'b1'…'b4': { task ('practice' | 'after_block'), block, category_before, score, lists: [{ length, digits (as shown), response (as typed), correct }] }. The paper compares the scores after nature blocks with those after urban blocks (paired t-test).\",\n      \"isRequired\": true\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f2f3ef;--card:#fff;--ink:#17222b;--muted:#5a6672;--line:#d4dbe1;--accent:#2f5d4a;--soft:#e4efe8;--warn:#a1261b;--grey:#808080}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:860px;margin:0 auto;padding:16px 14px 28px}\nh1{font-size:1.3rem;line-height:1.3;margin:6px 0 10px}\np{margin:0 0 12px;color:var(--muted)}p b{color:var(--ink)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}\n.step{font-size:.8rem;color:var(--muted)}\n.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:2px 0 10px}.bar i{display:block;height:100%;background:var(--accent)}\n.btn{appearance:none;border:0;border-radius:10px;padding:13px 24px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}\n.q{margin-top:18px}.q:first-child{margin-top:2px}.q>b{display:block;margin-bottom:6px}\n.op label{position:relative;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}\n.op input{position:absolute;opacity:0;pointer-events:none}\n.op label::before{content:\"\";width:16px;height:16px;border:2px solid var(--line);flex:none;border-radius:50%}\n.op label:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.op label:has(input:checked)::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px #fff}\ninput.tx{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}input.num{max-width:160px}\nlabel.chk{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em}\n.credit{max-width:860px;margin:0 auto;padding:0 14px 24px;font-size:.78rem;color:var(--muted)}\n.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh}\n.run{background:var(--grey);margin:-16px -14px;padding:16px 14px;min-height:92vh}\n.frame{width:100%;max-width:800px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--grey);border-radius:4px;overflow:hidden}\n.frame img{width:100%;height:100%;object-fit:cover;display:block}\n.dot{width:10px;height:10px;border-radius:50%;background:#000}\n.rq{max-width:640px;width:100%}.q2{font-weight:600;font-size:1.1rem;color:var(--ink);margin:0 0 14px}\n.nine{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}\n.nine button,.pad button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 0;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;color:var(--ink)}\n.nine button:hover,.pad button:hover{border-color:var(--accent);background:var(--soft)}\n.ends{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted);margin-top:6px}\n.digit{font-size:5rem;font-weight:700;text-align:center;min-height:7rem;line-height:7rem;color:var(--ink)}\n.stage .card{width:100%;max-width:640px}\n.typed{font-size:2rem;font-weight:700;letter-spacing:.1em;text-align:center;min-height:3rem;border-bottom:2px solid var(--line);margin-bottom:12px}\n.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:420px;margin:0 auto}.pad .del{color:var(--warn)}\n@media(max-width:560px){.nine{grid-template-columns:repeat(5,1fr)}}\n\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Replication of: Grassini, S., Revonsuo, A., Castellotti, S., Petrizzo, I., Benedetti, V., &amp; Koivisto, M. (2019). Processing of natural scenery is associated with lower attentional and cognitive load compared with urban ones. Journal of Environmental Psychology, 62, 1–11. https://doi.org/10.1016/j.jenvp.2019.01.007. Photos: nature and urban photos from the same research group, OSF project autmz (materials of Koivisto, M., &amp; Grassini, S. (2022). Journal of Environmental Psychology, 82, 101840. https://doi.org/10.1016/j.jenvp.2022.101840); used with credit to the authors.</footer>\n<script>\n(function(){\n  var NAT_SUB={dr:'desert',fo:'forest',sn:'snow',wa:'water'};\n  var N_RATE=8, FIX_MIN=600, FIX_MAX=800, IMG_MS=1200, GAP_MS=500, DIGIT_MS=1000, DIGIT_GAP=250;\n  var app=document.getElementById('app'),PREVIEW=false,showOnly=false,SEQ=0;\n  var st={consent:null,about:false,design:null,plan:null,dsbDone:{},blockDone:{},rated:{}};\n  var files={nature:[],urban:[]};\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(t){var e=app.querySelector('.err');if(e)e.textContent=t||'';}\n  function save(){try{localStorage.setItem('grassini2019',JSON.stringify({design:st.design,plan:st.plan}));}catch(e){}}\n  function load(){try{return JSON.parse(localStorage.getItem('grassini2019')||'null');}catch(e){return null;}}\n  function stem(n){return String(n).replace(/\\.[a-z0-9]+$/i,'');}\n  function sub(name){var p=String(name).slice(0,2).toLowerCase();return NAT_SUB[p]||null;}\n  function blocks(){return st.design&&st.design.block_order==='urban_first'?['urban','urban','nature','nature']:['nature','nature','urban','urban'];}\n  function catName(c){return c==='nature'?'natural scenery':'urban scenery';}\n  var SCREENS=[{id:'welcome',title:'Welcome and consent'},{id:'about',title:'About you'},{id:'dsb_intro',title:'Digit span task: instructions'},\n    {id:'dsb:practice1',title:'Digit span practice 1'},{id:'dsb:practice2',title:'Digit span practice 2'},{id:'view_intro',title:'Viewing blocks: instructions'}];\n  [1,2,3,4].forEach(function(k){SCREENS.push({id:'blk:'+k,title:'Block '+k+' of 4: watch the photos (nature and urban blocks in counterbalanced order)'},{id:'dsb:b'+k,title:'Digit span after block '+k});});\n  SCREENS.push({id:'end',title:'Thank you'});\n  function idx(id){for(var i=0;i<SCREENS.length;i++)if(SCREENS[i].id===id)return i;return 0;}\n  function head(id){var i=idx(id);return '<div class=\"step\">'+(i+1)+' / '+SCREENS.length+'</div><div class=\"bar\" aria-hidden=\"true\"><i style=\"width:'+Math.round(100*i/(SCREENS.length-1))+'%\"></i></div>';}\n  function makePlan(){\n    var p={};\n    blocks().forEach(function(c,k){\n      var list=SPSite.shuffle(files[c].map(function(f){return f.name;}));\n      var rate=[];\n      if(c==='nature'){\n        var by={};list.forEach(function(n){var s=sub(n);if(s)(by[s]=by[s]||[]).push(n);});\n        var subs=Object.keys(by);\n        if(subs.length===4){subs.forEach(function(s){rate=rate.concat(SPSite.shuffle(by[s]).slice(0,N_RATE/4));});}\n      }\n      if(!rate.length)rate=SPSite.shuffle(list).slice(0,Math.min(N_RATE,list.length));\n      p['b'+(k+1)]={category:c,order:list,rate:rate};\n    });\n    return p;\n  }\n  function next(){\n    if(st.consent!==true)return show('welcome');\n    if(!st.about)return show('about');\n    for(var i=0;i<SCREENS.length;i++){var id=SCREENS[i].id;\n      if(id.indexOf('dsb:')===0&&!st.dsbDone[id.slice(4)])return show(id==='dsb:practice1'?'dsb_intro':id);\n      if(id.indexOf('blk:')===0&&!st.blockDone['b'+id.slice(4)])return show(id==='blk:1'?'view_intro':id);\n    }\n    show('end');\n  }\n  function show(id){SEQ++;SPSite.showing(id);window.scrollTo(0,0);\n    if(id==='welcome')return welcome();if(id==='about')return about();if(id==='dsb_intro')return dsbIntro();\n    if(id==='view_intro')return viewIntro();if(id==='end')return end();\n    if(id.indexOf('dsb:')===0)return dsb(id.slice(4));\n    if(id.indexOf('blk:')===0)return block(+id.slice(4));\n  }\n  function welcome(){\n    app.innerHTML=head('welcome')+'<h1>Natural and urban scenery</h1><p>In this study you will watch series of photographs of natural scenery (deserts, forests, snow, water) and of urban scenery, shown one after another for a little over a second each. Now and then you will be asked how relaxing you found the last photo. Before the photos, and after each of the four blocks of photos, you will do a short memory task in which you repeat digits in reverse order.</p><p>The study takes about 20 minutes. Please use a computer or tablet in a quiet place and keep your eyes on the screen while the photos are shown. Your answers are anonymous and you may stop at any time.</p><div class=\"card\"><label class=\"chk\"><input type=\"checkbox\" id=\"ok\"'+(st.consent===true?' checked':'')+'><span>I have read the information above and agree to take part.</span></label><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\" role=\"alert\"></div></div>';\n    document.getElementById('go').onclick=function(){\n      if(showOnly)return;\n      var c=document.getElementById('ok').checked;\n      if(!c&&!PREVIEW)return err('Please tick the box to agree, or choose \"I do not agree\".');\n      if(!c){st.consent=true;return next();}\n      SPSite.answer('consent',true).then(function(r){if(!ok(r))return err(r.error);st.consent=true;next();});\n    };\n    document.getElementById('no').onclick=function(){if(showOnly)return;SPSite.answer('consent',false).then(function(){st.consent=false;app.innerHTML='<h1>Thank you</h1><p>You chose not to take part. Nothing else will be asked.</p>';SPSite.complete({screenedOut:true});});};\n  }\n  function radios(name,opts){return '<div class=\"op\">'+opts.map(function(o){return '<label><input type=\"radio\" name=\"'+name+'\" value=\"'+esc(o[0])+'\"><span>'+esc(o[1])+'</span></label>';}).join('')+'</div>';}\n  function about(){\n    var G=SPSite.getQuestion('gender').choices.map(function(c){return [c.value,c.text];}),H=SPSite.getQuestion('handedness').choices.map(function(c){return [c.value,c.text];});\n    app.innerHTML=head('about')+'<h1>About you</h1><div class=\"card\"><div class=\"q\" data-q=\"age\"><b>How old are you?</b><input class=\"tx num\" type=\"number\" id=\"age\" min=\"16\" max=\"100\" inputmode=\"numeric\"></div><div class=\"q\" data-q=\"gender\"><b>What is your gender?</b>'+radios('gender',G)+'</div><div class=\"q\" data-q=\"handedness\"><b>Which hand do you write with?</b>'+radios('handedness',H)+'</div><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\" role=\"alert\"></div></div>';\n    document.getElementById('go').onclick=function(){\n      if(showOnly)return;\n      var age=document.getElementById('age').value,g=app.querySelector('input[name=gender]:checked'),h=app.querySelector('input[name=handedness]:checked');\n      if(PREVIEW&&(!age||!g||!h)){st.about=true;return next();}\n      if(!age||!g||!h)return err('Please answer all three questions.');\n      var b=this;b.disabled=true;\n      Promise.all([SPSite.answer('age',Number(age)),SPSite.answer('gender',g.value),SPSite.answer('handedness',h.value)]).then(function(rs){var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){b.disabled=false;return err(bad.error);}st.about=true;next();});\n    };\n  }\n  function dsbIntro(){\n    app.innerHTML=head('dsb_intro')+'<h1>Memory task: digits backwards</h1><div class=\"card\"><p>Digits (1 to 9) will appear in the middle of the screen one after another. When they have all been shown, type them <b>in reverse order</b>, the last one first. For example, if you see <b>3, 4, 5</b>, type <b>5 4 3</b>.</p><p>The lists start with 2 digits. When you get a list right twice in a row, the next lists are one digit longer. The task ends when you get two lists of the same length wrong in a row.</p><p>You will do this task twice now for practice, and once again after each block of photos.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start practice</button></div></div>';\n    document.getElementById('go').onclick=function(){if(showOnly)return;show('dsb:practice1');};\n  }\n  function digits(len){var out=[],last=0;while(out.length<len){var d=1+Math.floor(Math.random()*9);if(d!==last&&(len>9||out.indexOf(d)<0)){out.push(d);last=d;}}return out;}\n  function dsbLabel(key){if(key==='practice1')return 'Practice 1 of 2';if(key==='practice2')return 'Practice 2 of 2';return 'After block '+key.slice(1)+' of 4';}\n  function dsbNumberName(key){if(key.indexOf('practice')===0)return null;var k=+key.slice(1),bs=blocks(),c=bs[k-1],n=0;for(var i=0;i<k;i++)if(bs[i]===c)n++;return 'dsb_'+c+'_'+n;}\n  function dsb(key){\n    var id='dsb:'+key,mySeq=SEQ;\n    var title='<h1>Digits backwards · '+esc(dsbLabel(key))+'</h1>';\n    if(showOnly){app.innerHTML=head(id)+title+'<div class=\"card\"><div class=\"digit\">7</div><p>Digits appear here one by one; then the participant types them in reverse order. Lists start at 2 digits and grow by one after two correct lists in a row.</p></div>';return;}\n    var len=2,succ=0,fail=0,tries=0,best=0,log=[];\n    function ready(){\n      app.innerHTML=head(id)+title+'<div class=\"card\"><p>Next list: <b>'+len+' digits</b>. Watch the middle of the screen.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Show the digits</button>'+'</div></div>';\n      document.getElementById('go').onclick=present;\n      var sk=document.getElementById('skip');if(sk)sk.onclick=function(){finish(true);};\n    }\n    function present(){\n      var ds=digits(len),i=0;\n      app.innerHTML=head(id)+title+'<div class=\"card stage\"><div class=\"digit\" id=\"dg\"></div></div>';\n      var dg=document.getElementById('dg');\n      (function step(){if(mySeq!==SEQ)return;\n        if(i>=ds.length)return answer(ds);\n        dg.textContent=ds[i];setTimeout(function(){if(mySeq!==SEQ)return;dg.textContent='';i++;setTimeout(step,DIGIT_GAP);},DIGIT_MS);\n      })();\n    }\n    function answer(ds){\n      app.innerHTML=head(id)+title+'<div class=\"card\"><p>Type the digits <b>in reverse order</b>.</p><div class=\"typed\" id=\"ty\" aria-live=\"polite\"></div><div class=\"pad\">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button type=\"button\" data-d=\"'+n+'\">'+n+'</button>';}).join('')+'<button type=\"button\" data-d=\"del\" class=\"del\">⌫</button></div><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Enter</button></div><div class=\"err\" role=\"alert\"></div></div>';\n      var typed=[],ty=document.getElementById('ty');\n      function draw(){ty.textContent=typed.join(' ')||'\\u00a0';}\n      draw();\n      function key(d){if(d==='del')typed.pop();else if(typed.length<14)typed.push(+d);draw();err('');}\n      [].forEach.call(app.querySelectorAll('[data-d]'),function(b){b.onclick=function(){key(b.getAttribute('data-d'));};});\n      document.onkeydown=function(e){if(mySeq!==SEQ||!document.getElementById('ty'))return;if(/^[1-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter')document.getElementById('go').click();};\n      document.getElementById('go').onclick=function(){\n        if(!typed.length&&!PREVIEW)return err('Please type the digits you remember (or your best guess).');\n        document.onkeydown=null;\n        var target=ds.slice().reverse(),right=typed.join('')===target.join('');\n        log.push({length:len,digits:ds.join(''),response:typed.join(''),correct:right});\n        tries++;\n        if(right){succ++;fail=0;if(len>best)best=len;}else{fail++;succ=0;}\n        if(succ>=2){len++;succ=0;fail=0;tries=0;}\n        if(fail>=2||tries>=4||len>12)return finish(false);\n        ready();\n      };\n    }\n    function finish(skipped){\n      if(skipped&&PREVIEW){st.dsbDone[key]=true;return next();}\n      var nn=dsbNumberName(key),rec={task:key.indexOf('practice')===0?'practice':'after_block',block:key.indexOf('b')===0?+key.slice(1):null,category_before:key.indexOf('b')===0?blocks()[+key.slice(1)-1]:null,score:best,lists:log};\n      var calls=[SPSite.answer('dsb_trials',rec,{key:key})];\n      if(nn)calls.push(SPSite.answer(nn,best));\n      app.innerHTML=head(id)+title+'<div class=\"card\"><p>Saving…</p><div class=\"err\" role=\"alert\"></div></div>';\n      Promise.all(calls).then(function(rs){var bad=rs.filter(function(r){return !ok(r);})[0];if(bad)return err(bad.error);st.dsbDone[key]=true;\n        app.innerHTML=head(id)+title+'<div class=\"card\"><p>Done. Longest list you reversed correctly: <b>'+best+'</b> digits.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div></div>';\n        document.getElementById('go').onclick=next;});\n    }\n    ready();\n  }\n  function viewIntro(){\n    app.innerHTML=head('view_intro')+'<h1>Watching the photos</h1><div class=\"card\"><p>There are four blocks of photos. Two blocks show natural scenery and two show urban scenery.</p><p>Each photo starts with a black dot in the middle of a grey screen: look at the dot. The photo then fills the frame for 1.2 seconds, followed by a short grey screen. Just look at each photo; you do not need to press anything.</p><p>Sometimes the series stops and asks: <b>“How relaxing did you find the last image that was shown?”</b> Answer from 1 (not at all relaxing) to 9 (very relaxing) by clicking a number or pressing a number key. Then the series goes on.</p><p>After each block you do the digits-backwards task again.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div></div>';\n    document.getElementById('go').onclick=function(){if(showOnly)return;show('blk:1');};\n  }\n  function fileOf(c,name){var l=files[c];for(var i=0;i<l.length;i++)if(l[i].name===name)return l[i];return null;}\n  function block(k){\n    var id='blk:'+k,bk='b'+k,P=st.plan&&st.plan[bk],c=P?P.category:blocks()[k-1],mySeq=SEQ;\n    var title='<h1>Block '+k+' of 4</h1>';\n    if(!P||!P.order.length){app.innerHTML=head(id)+title+'<div class=\"card\"><p>This survey is not ready yet: no photos have been uploaded for this block.</p></div>';return;}\n    if(showOnly){var f0=fileOf(c,P.order[0]);app.innerHTML=head(id)+title+'<p>This block shows '+P.order.length+' photos of '+catName(c)+' (in a participant\\'s run: natural or urban, by the counterbalanced order) and asks the relaxing question after '+P.rate.length+' of them.</p><div class=\"stage\"><div class=\"frame\">'+(f0?'<img src=\"'+esc(f0.url)+'\" alt=\"\">':'')+'</div></div>';return;}\n    app.innerHTML=head(id)+title+'<div class=\"card\"><p>Get ready. Keep your eyes on the black dot in the middle of the grey screen, then on each photo.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start block '+k+'</button></div><div class=\"err\" role=\"alert\"></div></div>';\n    var imgs={};P.order.forEach(function(n){var f=fileOf(c,n);if(f){var im=new Image();im.src=f.url;imgs[n]=im;}});\n    document.getElementById('go').onclick=function(){run(0);};\n    var timing=[],t0=0;\n    function run(i){\n      if(mySeq!==SEQ)return;\n      if(i>=P.order.length)return done();\n      var n=P.order[i],f=fileOf(c,n);if(!f)return run(i+1);\n      app.innerHTML='<div class=\"stage run\"><div class=\"frame grey\" id=\"fr\"><span class=\"dot\"></span></div>'+'</div>';\n      var sk=document.getElementById('skip');if(sk)sk.onclick=function(){SEQ++;st.blockDone[bk]=true;next();};\n      var fr=document.getElementById('fr'),fix=FIX_MIN+Math.random()*(FIX_MAX-FIX_MIN);\n      setTimeout(function(){if(mySeq!==SEQ)return;\n        fr.innerHTML='';fr.appendChild(imgs[n]||(function(){var im=new Image();im.src=f.url;return im;})());\n        requestAnimationFrame(function(){t0=performance.now();});\n        setTimeout(function(){if(mySeq!==SEQ)return;fr.innerHTML='';timing.push(Math.round(performance.now()-t0));\n          setTimeout(function(){if(mySeq!==SEQ)return;\n            if(P.rate.indexOf(n)>=0)return rate(n,f,function(){run(i+1);});\n            run(i+1);},GAP_MS);\n        },IMG_MS);\n      },fix);\n    }\n    function rate(n,f,cont){\n      app.innerHTML='<div class=\"stage\"><div class=\"card rq\"><p class=\"q2\">How relaxing did you find the last image that was shown?</p><div class=\"nine\">'+[1,2,3,4,5,6,7,8,9].map(function(v){return '<button type=\"button\" data-pick=\"1\" data-v=\"'+v+'\">'+v+'</button>';}).join('')+'</div><div class=\"ends\"><span>1 = not at all relaxing</span><span>9 = very relaxing</span></div><div class=\"err\" role=\"alert\"></div>'+'</div></div>';\n      var busy=false;\n      function pick(v){if(busy)return;busy=true;document.onkeydown=null;\n        SPSite.answer('relax',v,{key:bk+':'+stem(n),shown:[f.name]}).then(function(r){if(!ok(r)){busy=false;bindKeys();return err(r.error);}st.rated[bk+':'+stem(n)]=v;cont();});}\n      [].forEach.call(app.querySelectorAll('[data-v]'),function(b){b.onclick=function(){pick(+b.getAttribute('data-v'));};});\n      function bindKeys(){document.onkeydown=function(e){if(mySeq!==SEQ)return;if(/^[1-9]$/.test(e.key))pick(+e.key);};}\n      bindKeys();\n      var pv=document.getElementById('pvskip');if(pv)pv.onclick=function(){document.onkeydown=null;cont();};\n    }\n    function done(){\n      var mean=timing.length?Math.round(timing.reduce(function(a,b){return a+b;},0)/timing.length):null;\n      SPSite.answer('block_log',{block:k,category:c,images_in_order:P.order,rated:P.rate,image_ms_mean:mean,image_ms_min:timing.length?Math.min.apply(null,timing):null,image_ms_max:timing.length?Math.max.apply(null,timing):null},{key:bk,shown:P.order.slice()}).then(function(r){\n        if(!ok(r))return app.innerHTML='<div class=\"card\"><p class=\"err\">'+esc(r.error)+'</p></div>';\n        st.blockDone[bk]=true;\n        app.innerHTML=head(id)+title+'<div class=\"card\"><p>Block '+k+' is finished. Next: the digits-backwards task.</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div></div>';\n        document.getElementById('go').onclick=next;\n      });\n    }\n  }\n  function end(){\n    app.innerHTML=head('end')+'<h1>Thank you!</h1><p>'+(showOnly?'Last screen: the answers are sent when a participant reaches it.':'Submitting your answers…')+'</p><div class=\"err\" role=\"alert\"></div>';\n    if(showOnly)return;\n    SPSite.complete().then(function(r){if(!ok(r)){err('Some answers are missing. Taking you back…');var m=r.missing||[];setTimeout(function(){if(m.indexOf('consent')>=0)st.consent=null;if(m.some(function(x){return ['age','gender','handedness'].indexOf(x)>=0;}))st.about=false;if(m.indexOf('relax')>=0||m.indexOf('block_log')>=0)st.blockDone={};if(m.some(function(x){return x.indexOf('dsb')===0;}))st.dsbDone={};next();},1500);}});\n  }\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(ctx.preview||(SPSite.isPreview&&SPSite.isPreview()));\n    files.nature=SPSite.getMedia('nature')||[];files.urban=SPSite.getMedia('urban')||[];\n    var a=ctx.answers||{},L=load();\n    var d=(a.design&&a.design.block_order)?a.design:(L&&L.design);\n    if(!d||['nature_first','urban_first'].indexOf(d.block_order)<0)d={block_order:Math.random()<.5?'nature_first':'urban_first'};\n    st.design={block_order:d.block_order};\n    st.plan=(L&&L.plan&&L.design&&L.design.block_order===d.block_order)?L.plan:makePlan();save();\n    if(!a.design||a.design.block_order!==d.block_order)SPSite.answer('design',st.design);\n    st.consent=a.consent===true?true:(a.consent===false?false:null);\n    st.about=a.age!=null&&a.gender!=null&&a.handedness!=null;\n    function keys(q){var p=a[q],o={};(p&&Array.isArray(p.trials)?p.trials:[]).forEach(function(x){if(x&&x.key!=null&&x.value!=null)o[String(x.key)]=x.value;});return o;}\n    var dk=keys('dsb_trials');Object.keys(dk).forEach(function(k){st.dsbDone[k]=true;});\n    var bk=keys('block_log');Object.keys(bk).forEach(function(k){st.blockDone[k]=true;});\n    SPSite.screens(SCREENS,function(id){showOnly=true;try{show(id);}finally{showOnly=false;}});\n    next();\n  });\n})();\n\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant sees every photo of folder nature in two blocks and every photo of folder urban in two blocks, in a new random order each block; nature-first or urban-first is random per participant. In each block 8 photos are followed by the relaxing question (in nature blocks 2 of each sub-category, taken from the file-name start dr = desert, fo = forest, sn = snow, wa = water). Upload at least 8 photos to each folder; nature photos named dr…, fo…, sn…, wa… keep the sub-category balance.",
+   "importedAt": "2026-12-21T23:59:46.696Z",
+   "mediaFolders": [
+    "nature",
+    "urban"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T23:59:46.696Z"
+  },
+  "description": "Replication of the behavioural part of Grassini, Revonsuo, Castellotti, Petrizzo, Benedetti & Koivisto (2019), Journal of Environmental Psychology 62, 1–11. In the lab, 32 students in Turku watched four blocks of photos (two blocks of natural scenery, two of urban scenery; block order AABB or BBAA counterbalanced) while EEG was recorded. Each trial: black fixation dot on grey for 600–800 ms, photo for 1200 ms, grey screen for 500 ms; 20 photos per block were followed by the question \"How relaxing did you find the last image that was shown\", answered 1–9 on the keyboard (in nature blocks 5 per sub-category: desert, forest, snow, water). A computerised Digit Span Backward task (lists start at 2 digits, one digit longer after two correct lists in a row, stop after two failures in a row at one length; score = longest list reversed correctly) was done twice for practice and after every block. Main results: natural scenery was rated more relaxing; ERPs and spectra showed lower attentional and cognitive load for nature.\n\nHere participants do the same sequence online: consent, age, gender and handedness, two practice runs of the digit task, then four blocks in counterbalanced order (random per participant), each followed by the digit task. Each block shows every photo of its category once in a new random order with the original timing, and asks the relaxing question after 8 of them (nature blocks: 2 per sub-category, read from the file-name prefix dr/fo/sn/wa). Recorded: relax (1–9 per rated photo, key = block:photo), dsb_nature_1/2 and dsb_urban_1/2 (digit-span score after each block), dsb_trials (every list shown and typed), block_log (photo order and measured photo duration) and design (block order).\n\nImages: 44 photos (22 natural: 6 desert, 6 forest, 5 snow, 5 water; 22 urban) from the same research group, posted on OSF (autmz) with the materials of Koivisto & Grassini (2022); their file names and categories match the 2019 pool, but the exact 830-photo set of the 2019 study is not public. Items reconstructed from the paper's description (not verbatim): the end labels of the 1–9 scale (\"not at all relaxing\" / \"very relaxing\") and the digit-task instructions. Differences from the original study: (1) EEG is not recorded (ERPs and spectral analysis are not included); (2) 44 photos instead of 830, each shown once per block (22 per block instead of 380), with 8 instead of 20 ratings per block; (3) digit display timing (1 s per digit) and an upper limit of 4 lists per length are not given in the paper and were chosen here; (4) online on the participant's own screen instead of a 19-inch monitor at 800 × 600; (5) the original participants were right-handed university students; here anyone can take part and handedness is recorded.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2019-grassini-grassini/nature/dr12__ca6b9d2c-4188-4bd6-9bf8-a9607ac52fe8.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/dr12__ca6b9d2c-4188-4bd6-9bf8-a9607ac52fe8.jpg",
+   "name": "dr12.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/dr12__ca6b9d2c-4188-4bd6-9bf8-a9607ac52fe8.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 93171,
+   "uploaded_bytes": 93171,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/dr15__240f20c8-363e-4828-a245-acfaff57c734.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/dr15__240f20c8-363e-4828-a245-acfaff57c734.jpg",
+   "name": "dr15.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/dr15__240f20c8-363e-4828-a245-acfaff57c734.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 92667,
+   "uploaded_bytes": 92667,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/dr2__b994ee5a-c70e-4914-8af6-4f03e751603a.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/dr2__b994ee5a-c70e-4914-8af6-4f03e751603a.jpg",
+   "name": "dr2.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/dr2__b994ee5a-c70e-4914-8af6-4f03e751603a.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 84476,
+   "uploaded_bytes": 84476,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/dr49__7b555dd8-6b47-43d0-9652-86cc193019b4.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/dr49__7b555dd8-6b47-43d0-9652-86cc193019b4.jpg",
+   "name": "dr49.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/dr49__7b555dd8-6b47-43d0-9652-86cc193019b4.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 70831,
+   "uploaded_bytes": 70831,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/dr66__1af041a0-9d04-47e2-bf1b-c6a1fab26b5c.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/dr66__1af041a0-9d04-47e2-bf1b-c6a1fab26b5c.jpg",
+   "name": "dr66.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/dr66__1af041a0-9d04-47e2-bf1b-c6a1fab26b5c.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 85856,
+   "uploaded_bytes": 85856,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/dr9__c36954c8-c790-4587-81cc-a2736d731d41.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/dr9__c36954c8-c790-4587-81cc-a2736d731d41.jpg",
+   "name": "dr9.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/dr9__c36954c8-c790-4587-81cc-a2736d731d41.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 67001,
+   "uploaded_bytes": 67001,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/fo175__30c5c2ec-47f2-4b0f-acaf-0c7d53dbdca9.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/fo175__30c5c2ec-47f2-4b0f-acaf-0c7d53dbdca9.jpg",
+   "name": "fo175.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/fo175__30c5c2ec-47f2-4b0f-acaf-0c7d53dbdca9.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 115053,
+   "uploaded_bytes": 115053,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/fo206__4b5e2406-8340-4745-bd4f-e34fe91c250d.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/fo206__4b5e2406-8340-4745-bd4f-e34fe91c250d.jpg",
+   "name": "fo206.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/fo206__4b5e2406-8340-4745-bd4f-e34fe91c250d.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 99095,
+   "uploaded_bytes": 99095,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/fo271__0f6b00c4-a239-4df2-b773-a2e2eebeddc3.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/fo271__0f6b00c4-a239-4df2-b773-a2e2eebeddc3.jpg",
+   "name": "fo271.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/fo271__0f6b00c4-a239-4df2-b773-a2e2eebeddc3.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 103739,
+   "uploaded_bytes": 103739,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/fo297__ecb7fbbf-5462-4874-a7f5-7b9a40fb4b53.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/fo297__ecb7fbbf-5462-4874-a7f5-7b9a40fb4b53.jpg",
+   "name": "fo297.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/fo297__ecb7fbbf-5462-4874-a7f5-7b9a40fb4b53.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 125173,
+   "uploaded_bytes": 125173,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/fo307__2318199c-76f2-4220-8b51-0c23016314e6.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/fo307__2318199c-76f2-4220-8b51-0c23016314e6.jpg",
+   "name": "fo307.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/fo307__2318199c-76f2-4220-8b51-0c23016314e6.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 160981,
+   "uploaded_bytes": 160981,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/fo325__a059c9f2-65e0-4130-8e22-e5b2da57edfe.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/fo325__a059c9f2-65e0-4130-8e22-e5b2da57edfe.jpg",
+   "name": "fo325.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/fo325__a059c9f2-65e0-4130-8e22-e5b2da57edfe.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 76550,
+   "uploaded_bytes": 76550,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/sn52__cfa8ef5e-c2cd-4dad-a738-1213e1a8164e.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/sn52__cfa8ef5e-c2cd-4dad-a738-1213e1a8164e.jpg",
+   "name": "sn52.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/sn52__cfa8ef5e-c2cd-4dad-a738-1213e1a8164e.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 96563,
+   "uploaded_bytes": 96563,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/sn53__7abd1a3b-d74d-482c-89dc-6a3ee134f9c1.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/sn53__7abd1a3b-d74d-482c-89dc-6a3ee134f9c1.jpg",
+   "name": "sn53.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/sn53__7abd1a3b-d74d-482c-89dc-6a3ee134f9c1.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 88652,
+   "uploaded_bytes": 88652,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/sn69__06880876-aed6-4790-a26f-9008c853b65a.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/sn69__06880876-aed6-4790-a26f-9008c853b65a.jpg",
+   "name": "sn69.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/sn69__06880876-aed6-4790-a26f-9008c853b65a.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 83166,
+   "uploaded_bytes": 83166,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/sn70__5e1bdc4c-71ff-4224-8ef5-849aa1ec9c82.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/sn70__5e1bdc4c-71ff-4224-8ef5-849aa1ec9c82.jpg",
+   "name": "sn70.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/sn70__5e1bdc4c-71ff-4224-8ef5-849aa1ec9c82.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 136829,
+   "uploaded_bytes": 136829,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/sn73__8d696d20-7170-4c5e-94af-b5a81f274635.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/sn73__8d696d20-7170-4c5e-94af-b5a81f274635.jpg",
+   "name": "sn73.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/sn73__8d696d20-7170-4c5e-94af-b5a81f274635.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 154603,
+   "uploaded_bytes": 154603,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/wa288__e6abd0a8-cf2b-4433-a968-468a92d9f6d0.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/wa288__e6abd0a8-cf2b-4433-a968-468a92d9f6d0.jpg",
+   "name": "wa288.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/wa288__e6abd0a8-cf2b-4433-a968-468a92d9f6d0.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 70262,
+   "uploaded_bytes": 70262,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/wa300__a5161ced-478b-479b-abcf-d6dd3d896ded.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/wa300__a5161ced-478b-479b-abcf-d6dd3d896ded.jpg",
+   "name": "wa300.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/wa300__a5161ced-478b-479b-abcf-d6dd3d896ded.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 77608,
+   "uploaded_bytes": 77608,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/wa321__c491ecf0-6722-4b2c-87cb-2473bf285685.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/wa321__c491ecf0-6722-4b2c-87cb-2473bf285685.jpg",
+   "name": "wa321.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/wa321__c491ecf0-6722-4b2c-87cb-2473bf285685.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 86072,
+   "uploaded_bytes": 86072,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/wa332__fc30a1df-9067-4501-8647-ce3a99c6587b.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/wa332__fc30a1df-9067-4501-8647-ce3a99c6587b.jpg",
+   "name": "wa332.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/wa332__fc30a1df-9067-4501-8647-ce3a99c6587b.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 116070,
+   "uploaded_bytes": 116070,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/nature/wa337__aa3457b2-38a1-46b9-a6a9-d0314c58b06b.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/nature/wa337__aa3457b2-38a1-46b9-a6a9-d0314c58b06b.jpg",
+   "name": "wa337.jpg",
+   "type": "image",
+   "folder": "nature",
+   "media_id": "templates/2019-grassini-grassini/nature/wa337__aa3457b2-38a1-46b9-a6a9-d0314c58b06b.jpg",
+   "logicalFolder": "nature",
+   "original_bytes": 95728,
+   "uploaded_bytes": 95728,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur175__6a1373f7-6505-4b98-af2d-c4afc560ca39.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur175__6a1373f7-6505-4b98-af2d-c4afc560ca39.jpg",
+   "name": "ur175.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur175__6a1373f7-6505-4b98-af2d-c4afc560ca39.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 55688,
+   "uploaded_bytes": 55688,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur23__657a9d27-67f7-4f30-8af4-b4c66f7c0262.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur23__657a9d27-67f7-4f30-8af4-b4c66f7c0262.jpg",
+   "name": "ur23.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur23__657a9d27-67f7-4f30-8af4-b4c66f7c0262.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 64426,
+   "uploaded_bytes": 64426,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur25__ed79d71c-b935-4f0f-8472-a216a461644d.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur25__ed79d71c-b935-4f0f-8472-a216a461644d.jpg",
+   "name": "ur25.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur25__ed79d71c-b935-4f0f-8472-a216a461644d.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 75030,
+   "uploaded_bytes": 75030,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur3__5ab030c6-930e-4c55-b1bd-3104eb715ffc.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur3__5ab030c6-930e-4c55-b1bd-3104eb715ffc.jpg",
+   "name": "ur3.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur3__5ab030c6-930e-4c55-b1bd-3104eb715ffc.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 82669,
+   "uploaded_bytes": 82669,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur352__a68c5634-81a8-4922-806c-24e09e556632.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur352__a68c5634-81a8-4922-806c-24e09e556632.jpg",
+   "name": "ur352.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur352__a68c5634-81a8-4922-806c-24e09e556632.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 83753,
+   "uploaded_bytes": 83753,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur367__35576040-debe-4d3c-a81a-4ffc2dfd8ca9.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur367__35576040-debe-4d3c-a81a-4ffc2dfd8ca9.jpg",
+   "name": "ur367.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur367__35576040-debe-4d3c-a81a-4ffc2dfd8ca9.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 72871,
+   "uploaded_bytes": 72871,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur370__55769c99-0168-4923-8f77-b72233f202cd.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur370__55769c99-0168-4923-8f77-b72233f202cd.jpg",
+   "name": "ur370.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur370__55769c99-0168-4923-8f77-b72233f202cd.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 77962,
+   "uploaded_bytes": 77962,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur374__46c3063d-7f47-49d8-8e92-215553baa183.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur374__46c3063d-7f47-49d8-8e92-215553baa183.jpg",
+   "name": "ur374.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur374__46c3063d-7f47-49d8-8e92-215553baa183.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 84628,
+   "uploaded_bytes": 84628,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur381__c459b868-bdb3-4245-8791-5b9a42987eaf.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur381__c459b868-bdb3-4245-8791-5b9a42987eaf.jpg",
+   "name": "ur381.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur381__c459b868-bdb3-4245-8791-5b9a42987eaf.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 75666,
+   "uploaded_bytes": 75666,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur383__deb1d7e4-9a7b-49b4-b967-e3e60d151261.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur383__deb1d7e4-9a7b-49b4-b967-e3e60d151261.jpg",
+   "name": "ur383.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur383__deb1d7e4-9a7b-49b4-b967-e3e60d151261.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 51552,
+   "uploaded_bytes": 51552,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur395__a90ef5ec-fddb-42d3-9fa9-a1d7b3e96f7c.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur395__a90ef5ec-fddb-42d3-9fa9-a1d7b3e96f7c.jpg",
+   "name": "ur395.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur395__a90ef5ec-fddb-42d3-9fa9-a1d7b3e96f7c.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 58939,
+   "uploaded_bytes": 58939,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur489__8a7485ab-739d-48b5-913a-cd2f053f24a3.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur489__8a7485ab-739d-48b5-913a-cd2f053f24a3.jpg",
+   "name": "ur489.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur489__8a7485ab-739d-48b5-913a-cd2f053f24a3.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 76619,
+   "uploaded_bytes": 76619,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur490__db38b21f-4257-421a-9aa4-ebddda52a94c.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur490__db38b21f-4257-421a-9aa4-ebddda52a94c.jpg",
+   "name": "ur490.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur490__db38b21f-4257-421a-9aa4-ebddda52a94c.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 81315,
+   "uploaded_bytes": 81315,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur540__edb30f40-0f64-4b92-9a00-baf59283854b.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur540__edb30f40-0f64-4b92-9a00-baf59283854b.jpg",
+   "name": "ur540.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur540__edb30f40-0f64-4b92-9a00-baf59283854b.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 86739,
+   "uploaded_bytes": 86739,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur545__f9411cef-eebf-4ee3-9982-e8909832a848.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur545__f9411cef-eebf-4ee3-9982-e8909832a848.jpg",
+   "name": "ur545.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur545__f9411cef-eebf-4ee3-9982-e8909832a848.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 75794,
+   "uploaded_bytes": 75794,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur565__4499649d-1919-4c7b-84cc-f460ede4a79b.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur565__4499649d-1919-4c7b-84cc-f460ede4a79b.jpg",
+   "name": "ur565.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur565__4499649d-1919-4c7b-84cc-f460ede4a79b.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 80291,
+   "uploaded_bytes": 80291,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur647__cdb4a24e-1430-41de-9a45-c28dfb3a53e4.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur647__cdb4a24e-1430-41de-9a45-c28dfb3a53e4.jpg",
+   "name": "ur647.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur647__cdb4a24e-1430-41de-9a45-c28dfb3a53e4.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 88427,
+   "uploaded_bytes": 88427,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur671__cca2704f-887b-4312-a67a-340d0db28d02.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur671__cca2704f-887b-4312-a67a-340d0db28d02.jpg",
+   "name": "ur671.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur671__cca2704f-887b-4312-a67a-340d0db28d02.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 56886,
+   "uploaded_bytes": 56886,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur695__da67ba95-dd44-4e8e-8605-1e46d370f4cb.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur695__da67ba95-dd44-4e8e-8605-1e46d370f4cb.jpg",
+   "name": "ur695.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur695__da67ba95-dd44-4e8e-8605-1e46d370f4cb.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 78622,
+   "uploaded_bytes": 78622,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur811__de7ddb0d-7e82-4082-bb5f-3c29567b1b0e.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur811__de7ddb0d-7e82-4082-bb5f-3c29567b1b0e.jpg",
+   "name": "ur811.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur811__de7ddb0d-7e82-4082-bb5f-3c29567b1b0e.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 62078,
+   "uploaded_bytes": 62078,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur821__1c511e4e-fd61-45b1-b08d-0af90190091b.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur821__1c511e4e-fd61-45b1-b08d-0af90190091b.jpg",
+   "name": "ur821.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur821__1c511e4e-fd61-45b1-b08d-0af90190091b.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 82341,
+   "uploaded_bytes": 82341,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-grassini-grassini/urban/ur91__29318905-70ac-4ffd-9996-697f4ca21475.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-grassini-grassini/urban/ur91__29318905-70ac-4ffd-9996-697f4ca21475.jpg",
+   "name": "ur91.jpg",
+   "type": "image",
+   "folder": "urban",
+   "media_id": "templates/2019-grassini-grassini/urban/ur91__29318905-70ac-4ffd-9996-697f4ca21475.jpg",
+   "logicalFolder": "urban",
+   "original_bytes": 69989,
+   "uploaded_bytes": 69989,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Processing of natural scenery is associated with lower attentional and cognitive load compared with urban ones",
+  "authors": [
+   "Grassini S.",
+   "Revonsuo A.",
+   "Castellotti S.",
+   "Petrizzo I.",
+   "Benedetti V.",
+   "Koivisto M."
+  ],
+  "year": 2019,
+  "venue": "Journal of Environmental Psychology",
+  "doi": "10.1016/j.jenvp.2019.01.007",
+  "url": "https://doi.org/10.1016/j.jenvp.2019.01.007"
+ }
+}

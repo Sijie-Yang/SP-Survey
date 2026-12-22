@@ -1,0 +1,585 @@
+{
+ "id": "2018-ausserer-street",
+ "name": "Street with vs without greenery: attractiveness and pedestrian safety in Vienna (Ausserer & Risser, 2018)",
+ "description": "Method replication: images are not the paper's stimuli. Ausserer & Risser (2018, Transactions on Transport Sciences) interviewed 100 people in each of two Vienna streets: Lerchenfelder Straße (trees on one side) and Neustiftgasse (no greenery). Here each participant is put at random on one street, sees 6 Google Street View photos of it (August 2017), rates how attractive it is (very attractive … very unattractive) and five statements on a 5-step agree scale (like walking, sit on a bench, feel safe as pedestrian, let school children walk alone, car traffic too fast), then answers the paper's greenery opinions (Table 1, 8 statements) and everyday walking experiences (Table 2, 3 items). Differences from the original study: (1) online photos instead of road-side interviews in the street itself; (2) one answer sheet combines the street comparison and the questions of the separate 414-person survey; (3) photos are from 2017, not July 2016; (4) \"do you know this street\" asked as yes/no.",
+ "author": "Ausserer et al.",
+ "year": "2018",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "greenery",
+  "street",
+  "safety",
+  "walkability",
+  "street view",
+  "source:paper",
+  "concept:beauty",
+  "concept:safety",
+  "concept:greenery",
+  "concept:walkability",
+  "concept:traffic",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:100to300",
+  "country:Austria",
+  "city:Vienna"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.5507/tots.2018.002",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:05:19.796+00:00",
+ "updatedAt": "2026-12-21T09:05:23.924+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this short survey. My answers are anonymous.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "max": 99,
+      "min": 13,
+      "name": "age",
+      "type": "text",
+      "title": "Your age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Your gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Another gender / prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "regular_mode",
+      "type": "radiogroup",
+      "title": "Which way of travelling do you use most regularly (at least three times a week)?",
+      "choices": [
+       {
+        "text": "Walking",
+        "value": "walk"
+       },
+       {
+        "text": "Public transport",
+        "value": "public_transport"
+       },
+       {
+        "text": "Cycling",
+        "value": "cycle"
+       },
+       {
+        "text": "Driving a car",
+        "value": "car"
+       },
+       {
+        "text": "None of these at least three times a week",
+        "value": "none"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "lives_in_city",
+      "type": "radiogroup",
+      "title": "Do you live in Vienna?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "the_street",
+    "elements": [
+     {
+      "name": "street",
+      "type": "radiogroup",
+      "title": "Street shown (set by the page at random)",
+      "choices": [
+       {
+        "text": "Street with greenery (Lerchenfelder Straße)",
+        "value": "street_green"
+       },
+       {
+        "text": "Street without greenery (Neustiftgasse)",
+        "value": "street_nogreen"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 3600,
+      "min": 0,
+      "name": "street_view_seconds",
+      "type": "text",
+      "title": "Seconds spent looking at the street photos",
+      "inputType": "number",
+      "isRequired": true,
+      "description": "One record per participant, key = the street folder; shown = the photos in the order they were shown."
+     },
+     {
+      "name": "familiar",
+      "type": "radiogroup",
+      "title": "Do you know this street?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "street_rating",
+    "elements": [
+     {
+      "name": "attractive",
+      "type": "radiogroup",
+      "title": "How attractive is this street?",
+      "choices": [
+       {
+        "text": "Very attractive",
+        "value": 5
+       },
+       {
+        "text": "Rather attractive",
+        "value": 4
+       },
+       {
+        "text": "Average",
+        "value": 3
+       },
+       {
+        "text": "Rather unattractive",
+        "value": 2
+       },
+       {
+        "text": "Very unattractive",
+        "value": 1
+       }
+      ],
+      "isRequired": true,
+      "description": "5 = very attractive … 1 = very unattractive"
+     },
+     {
+      "name": "street_statements",
+      "rows": [
+       {
+        "text": "I like walking in this street",
+        "value": "like_walking"
+       },
+       {
+        "text": "I would like to sit down on a bench in this street",
+        "value": "sit_bench"
+       },
+       {
+        "text": "I feel safe as pedestrian in this street",
+        "value": "feel_safe"
+       },
+       {
+        "text": "I would let school children walk on their own",
+        "value": "children_alone"
+       },
+       {
+        "text": "Car traffic is too fast in this street",
+        "value": "traffic_too_fast"
+       }
+      ],
+      "type": "matrix",
+      "title": "How much do you agree with these statements about this street?",
+      "columns": [
+       {
+        "text": "Totally agree",
+        "value": "5"
+       },
+       {
+        "text": "Rather agree",
+        "value": "4"
+       },
+       {
+        "text": "Neither nor",
+        "value": "3"
+       },
+       {
+        "text": "Rather disagree",
+        "value": "2"
+       },
+       {
+        "text": "Totally disagree",
+        "value": "1"
+       }
+      ],
+      "isRequired": true,
+      "description": "5 = totally agree … 1 = totally disagree. like_walking and sit_bench measure attractiveness; feel_safe, children_alone and traffic_too_fast measure subjective safety."
+     },
+     {
+      "name": "street_comment",
+      "type": "text",
+      "title": "What do you like or dislike about this street? (optional)",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "greenery_opinions",
+    "elements": [
+     {
+      "name": "greenery_opinions",
+      "rows": [
+       {
+        "text": "For me greenery is important on all my ways in my everyday mobility",
+        "value": "greenery_important"
+       },
+       {
+        "text": "There should be more trees in Vienna",
+        "value": "more_trees"
+       },
+       {
+        "text": "Additional greenery is more important than car parks",
+        "value": "greenery_over_parking"
+       },
+       {
+        "text": "I will walk more often, if the city is greener",
+        "value": "walk_more_if_green"
+       },
+       {
+        "text": "I will cycle more often, if the city is greener",
+        "value": "cycle_more_if_green"
+       },
+       {
+        "text": "On my everyday routes I choose mainly green routes",
+        "value": "choose_green_routes"
+       },
+       {
+        "text": "On my everyday routes I walk mainly in traffic calmed areas",
+        "value": "walk_traffic_calmed"
+       },
+       {
+        "text": "On my everyday routes I choose green routes even if it means to make a detour",
+        "value": "green_detour"
+       }
+      ],
+      "type": "matrix",
+      "title": "How much do you agree to the following statements?",
+      "columns": [
+       {
+        "text": "Agree",
+        "value": "5"
+       },
+       {
+        "text": "Agree mostly",
+        "value": "4"
+       },
+       {
+        "text": "Neither nor",
+        "value": "3"
+       },
+       {
+        "text": "Do not agree mostly",
+        "value": "2"
+       },
+       {
+        "text": "Do not agree",
+        "value": "1"
+       }
+      ],
+      "isRequired": true,
+      "description": "Table 1 of the paper. 5 = agree … 1 = do not agree."
+     }
+    ]
+   },
+   {
+    "name": "experiences",
+    "elements": [
+     {
+      "name": "experiences",
+      "rows": [
+       {
+        "text": "Roads with heavy car traffic",
+        "value": "heavy_traffic"
+       },
+       {
+        "text": "Roads without green, but with many parked cars",
+        "value": "no_green_parked_cars"
+       },
+       {
+        "text": "Roads where there are no seats/benches to rest on",
+        "value": "no_benches"
+       }
+      ],
+      "type": "matrix",
+      "title": "How often do you experience the following situations on your everyday walks?",
+      "columns": [
+       {
+        "text": "Very often",
+        "value": "5"
+       },
+       {
+        "text": "Often",
+        "value": "4"
+       },
+       {
+        "text": "Sometimes",
+        "value": "3"
+       },
+       {
+        "text": "Rarely",
+        "value": "2"
+       },
+       {
+        "text": "Never",
+        "value": "1"
+       }
+      ],
+      "isRequired": true,
+      "description": "Table 2 of the paper. 5 = very often … 1 = never."
+     }
+    ]
+   }
+  ],
+  "title": "How do you find this street?",
+  "locale": "en",
+  "spSite": {
+   "id": "site-b6dde49fbb5c8801",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Street with vs without greenery: attractiveness and pedestrian safety (Ausserer &amp; Risser, 2018)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"How do you find this street?\",\n    \"description\": \"You look at one street in Vienna, say how attractive and how safe it feels for walking, and answer a few questions about greenery and your everyday walks. About 6 minutes.\",\n    \"locale\": \"en\",\n    \"mediaFolders\": [\"street_green\", \"street_nogreen\"],\n    \"imageNote\": \"Each participant is put at random on ONE street and sees only that street (between-subjects, as in the paper, where 100 people were interviewed in each street). Folder \\\"street_green\\\" holds views of the street with greenery (here Lerchenfelder Straße, Vienna 7th district, trees on one side) and folder \\\"street_nogreen\\\" views of the comparable street without greenery (here Neustiftgasse). The page shows all photos of the chosen folder (up to 6) in random order, one under the other. To compare your own two streets, replace the photos in both folders (4–6 views each) and change the two street names at the top of the page script.\",\n    \"exampleFiles\": [\"lerchenfelder_01.jpg\", \"lerchenfelder_02.jpg\", \"neustift_01.jpg\", \"neustift_02.jpg\"],\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this short survey. My answers are anonymous.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"about_you\", \"elements\": [\n        { \"type\": \"number\", \"name\": \"age\", \"title\": \"Your age (years)\", \"min\": 13, \"max\": 99, \"isRequired\": true },\n        { \"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Your gender\", \"isRequired\": true, \"choices\": [\n          { \"value\": \"female\", \"text\": \"Female\" }, { \"value\": \"male\", \"text\": \"Male\" }, { \"value\": \"other\", \"text\": \"Another gender / prefer not to say\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"regular_mode\", \"title\": \"Which way of travelling do you use most regularly (at least three times a week)?\", \"isRequired\": true, \"choices\": [\n          { \"value\": \"walk\", \"text\": \"Walking\" }, { \"value\": \"public_transport\", \"text\": \"Public transport\" }, { \"value\": \"cycle\", \"text\": \"Cycling\" }, { \"value\": \"car\", \"text\": \"Driving a car\" }, { \"value\": \"none\", \"text\": \"None of these at least three times a week\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"lives_in_city\", \"title\": \"Do you live in Vienna?\", \"isRequired\": true, \"choices\": [ { \"value\": \"yes\", \"text\": \"Yes\" }, { \"value\": \"no\", \"text\": \"No\" } ] }\n      ] },\n      { \"name\": \"the_street\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"street\", \"title\": \"Street shown (set by the page at random)\", \"isRequired\": true, \"choices\": [ { \"value\": \"street_green\", \"text\": \"Street with greenery (Lerchenfelder Straße)\" }, { \"value\": \"street_nogreen\", \"text\": \"Street without greenery (Neustiftgasse)\" } ] },\n        { \"type\": \"number\", \"name\": \"street_view_seconds\", \"title\": \"Seconds spent looking at the street photos\", \"description\": \"One record per participant, key = the street folder; shown = the photos in the order they were shown.\", \"min\": 0, \"max\": 3600, \"isRequired\": true },\n        { \"type\": \"radiogroup\", \"name\": \"familiar\", \"title\": \"Do you know this street?\", \"isRequired\": true, \"choices\": [ { \"value\": \"yes\", \"text\": \"Yes\" }, { \"value\": \"no\", \"text\": \"No\" } ] }\n      ] },\n      { \"name\": \"street_rating\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"attractive\", \"title\": \"How attractive is this street?\", \"description\": \"5 = very attractive … 1 = very unattractive\", \"isRequired\": true, \"choices\": [\n          { \"value\": 5, \"text\": \"Very attractive\" }, { \"value\": 4, \"text\": \"Rather attractive\" }, { \"value\": 3, \"text\": \"Average\" }, { \"value\": 2, \"text\": \"Rather unattractive\" }, { \"value\": 1, \"text\": \"Very unattractive\" } ] },\n        { \"type\": \"matrix\", \"name\": \"street_statements\", \"title\": \"How much do you agree with these statements about this street?\", \"description\": \"5 = totally agree … 1 = totally disagree. like_walking and sit_bench measure attractiveness; feel_safe, children_alone and traffic_too_fast measure subjective safety.\", \"isRequired\": true,\n          \"rows\": [\n            { \"value\": \"like_walking\", \"text\": \"I like walking in this street\" },\n            { \"value\": \"sit_bench\", \"text\": \"I would like to sit down on a bench in this street\" },\n            { \"value\": \"feel_safe\", \"text\": \"I feel safe as pedestrian in this street\" },\n            { \"value\": \"children_alone\", \"text\": \"I would let school children walk on their own\" },\n            { \"value\": \"traffic_too_fast\", \"text\": \"Car traffic is too fast in this street\" } ],\n          \"columns\": [ { \"value\": \"5\", \"text\": \"Totally agree\" }, { \"value\": \"4\", \"text\": \"Rather agree\" }, { \"value\": \"3\", \"text\": \"Neither nor\" }, { \"value\": \"2\", \"text\": \"Rather disagree\" }, { \"value\": \"1\", \"text\": \"Totally disagree\" } ] },\n        { \"type\": \"text\", \"name\": \"street_comment\", \"title\": \"What do you like or dislike about this street? (optional)\", \"isRequired\": false }\n      ] },\n      { \"name\": \"greenery_opinions\", \"elements\": [\n        { \"type\": \"matrix\", \"name\": \"greenery_opinions\", \"title\": \"How much do you agree to the following statements?\", \"description\": \"Table 1 of the paper. 5 = agree … 1 = do not agree.\", \"isRequired\": true,\n          \"rows\": [\n            { \"value\": \"greenery_important\", \"text\": \"For me greenery is important on all my ways in my everyday mobility\" },\n            { \"value\": \"more_trees\", \"text\": \"There should be more trees in Vienna\" },\n            { \"value\": \"greenery_over_parking\", \"text\": \"Additional greenery is more important than car parks\" },\n            { \"value\": \"walk_more_if_green\", \"text\": \"I will walk more often, if the city is greener\" },\n            { \"value\": \"cycle_more_if_green\", \"text\": \"I will cycle more often, if the city is greener\" },\n            { \"value\": \"choose_green_routes\", \"text\": \"On my everyday routes I choose mainly green routes\" },\n            { \"value\": \"walk_traffic_calmed\", \"text\": \"On my everyday routes I walk mainly in traffic calmed areas\" },\n            { \"value\": \"green_detour\", \"text\": \"On my everyday routes I choose green routes even if it means to make a detour\" } ],\n          \"columns\": [ { \"value\": \"5\", \"text\": \"Agree\" }, { \"value\": \"4\", \"text\": \"Agree mostly\" }, { \"value\": \"3\", \"text\": \"Neither nor\" }, { \"value\": \"2\", \"text\": \"Do not agree mostly\" }, { \"value\": \"1\", \"text\": \"Do not agree\" } ] }\n      ] },\n      { \"name\": \"experiences\", \"elements\": [\n        { \"type\": \"matrix\", \"name\": \"experiences\", \"title\": \"How often do you experience the following situations on your everyday walks?\", \"description\": \"Table 2 of the paper. 5 = very often … 1 = never.\", \"isRequired\": true,\n          \"rows\": [\n            { \"value\": \"heavy_traffic\", \"text\": \"Roads with heavy car traffic\" },\n            { \"value\": \"no_green_parked_cars\", \"text\": \"Roads without green, but with many parked cars\" },\n            { \"value\": \"no_benches\", \"text\": \"Roads where there are no seats/benches to rest on\" } ],\n          \"columns\": [ { \"value\": \"5\", \"text\": \"Very often\" }, { \"value\": \"4\", \"text\": \"Often\" }, { \"value\": \"3\", \"text\": \"Sometimes\" }, { \"value\": \"2\", \"text\": \"Rarely\" }, { \"value\": \"1\", \"text\": \"Never\" } ] }\n      ] }\n    ]\n  }\n}\n</script>\n\n\n<style>\n  :root { --ink: #1d2530; --muted: #5b6573; --line: #dde2e8; --accent: #2f6b4f; --bg: #f4f6f4; }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }\n  main { max-width: 820px; margin: 0 auto; padding: 26px 16px 60px; }\n  h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 10px; }\n  h2 { font-size: 1.02rem; margin: 20px 0 6px; }\n  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 14px 0; }\n  .muted { color: var(--muted); font-size: .92rem; }\n  .btn { display: inline-block; margin-top: 16px; padding: 12px 26px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }\n  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }\n  .btn:disabled { opacity: .45; cursor: not-allowed; }\n  .error { color: #a4231b; min-height: 1.3em; margin: 8px 0 0; font-size: .95rem; }\n  label.opt { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin: 6px 0; cursor: pointer; background: #fff; }\n  input[type=number] { font: inherit; padding: 8px 10px; width: 130px; border: 1px solid var(--line); border-radius: 8px; }\n  textarea { font: inherit; width: 100%; min-height: 80px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }\n  .item { padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 6px; }\n  .item:first-of-type { border-top: 0; }\n  .item.missing { background: #fff3f1; }\n  .item .q { font-weight: 600; margin-bottom: 6px; }\n  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }\n  .five label { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: .78rem; line-height: 1.2; color: var(--muted); cursor: pointer; padding: 4px 2px; }\n  .five input { width: 22px; height: 22px; accent-color: var(--accent); margin: 0 0 4px; }\n  .views img { display: block; width: 100%; border-radius: 10px; margin: 0 0 12px; background: #ddd; }\n  .street-name { font-size: 1.15rem; font-weight: 700; }\n  .cite { margin-top: 26px; font-size: .78rem; color: var(--muted); }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<script>\nSPSite.onReady(function (ctx) {\n  // Street names shown to participants, one per photo folder. Change them when you use your own streets.\n  var STREET_NAME = { street_green: 'Lerchenfelder Straße, Vienna', street_nogreen: 'Neustiftgasse, Vienna' };\n  var MAX_VIEWS = 6;\n  var app = document.getElementById('app');\n  var preview = SPSite.isPreview();\n  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };\n  var answers = ctx.answers || {};\n  var CITE = 'Method replication of Ausserer, K., &amp; Risser, R. (2018). Assessing the influence of greenery on the behaviour of road users. <i>Transactions on Transport Sciences, 9</i>(2), 67–75. https://doi.org/10.5507/tots.2018.002. Photos: Google Street View, August 2017 (Lerchenfelder Straße and Neustiftgasse, Vienna); not the paper\\'s photos.';\n\n  // The street and its photos: decided once, kept after a refresh.\n  var plan = null;\n  try { plan = JSON.parse(localStorage.getItem('ausserer_plan') || 'null'); } catch (e) { plan = null; }\n  if (!plan || !plan.street) {\n    var st = answers.street ? String(answers.street) : SPSite.shuffle(['street_green', 'street_nogreen'])[0];\n    var all = SPSite.getMedia(st) || [];\n    plan = { street: st, photos: SPSite.draw(st, Math.min(MAX_VIEWS, all.length)).map(function (f) { return f.name; }) };\n    localStorage.setItem('ausserer_plan', JSON.stringify(plan));\n  }\n  var files = {};\n  (SPSite.getMedia(plan.street) || []).forEach(function (f) { files[f.name] = f; });\n  var photos = plan.photos.filter(function (n) { return files[n]; }).map(function (n) { return files[n]; });\n  var streetName = STREET_NAME[plan.street] || 'this street';\n\n  function lock(btn) { btn.disabled = true; return function () { btn.disabled = false; }; }\n  function show(id) {\n    SPSite.showing(id); window.scrollTo(0, 0);\n    ({ welcome: welcome, about: about, street: street, rating: rating, greenery: function () { matrixScreen('greenery_opinions', 'experiences', 'Greenery and your everyday mobility', null); }, experiences: function () { matrixScreen('experiences', 'done', 'Your everyday walks', null); }, done: finish })[id]();\n  }\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'about', title: 'About you (age, gender, travel mode, Vienna)' },\n    { id: 'street', title: 'The street (photos) + do you know it?' },\n    { id: 'rating', title: 'How attractive and safe is this street?' },\n    { id: 'greenery', title: 'Opinions about greenery (Table 1)' },\n    { id: 'experiences', title: 'Experiences on everyday walks (Table 2)' },\n    { id: 'done', title: 'Finish and submit' }\n  ], show);\n\n  function radios(name, cur) {\n    return SPSite.getQuestion(name).choices.map(function (c) {\n      return '<label class=\"opt\"><input type=\"radio\" name=\"' + name + '\" value=\"' + esc(c.value) + '\"' + (cur != null && String(cur) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>';\n    }).join('');\n  }\n  function picked(name) { var el = app.querySelector('input[name=\"' + name + '\"]:checked'); return el ? el.value : null; }\n  function save(list) {\n    return Promise.all(list.map(function (a) { return SPSite.answer(a[0], a[1], a[2]); })).then(function (rs) {\n      var bad = rs.filter(function (r) { return !r.ok; })[0];\n      answers = SPSite.getAnswers();\n      return bad ? bad.error : null;\n    });\n  }\n\n  function welcome() {\n    app.innerHTML = '<h1>' + esc(ctx.survey.title) + '</h1><div class=\"card\">'\n      + '<p>We would like to know how you experience a street in Vienna as a pedestrian. You will see photos of one street and answer a few short questions about it, about greenery in the city and about your everyday walks.</p>'\n      + '<p>It takes about 6 minutes. There are no right or wrong answers.</p>'\n      + '<p class=\"muted\">Taking part is voluntary and anonymous; you can stop at any time.</p>'\n      + '<label class=\"opt\"><input type=\"checkbox\" id=\"agree\"> ' + esc(SPSite.getQuestion('consent').title) + '</label>'\n      + '<button class=\"btn\" id=\"go\">Start</button> <button class=\"btn ghost\" id=\"no\">I do not want to take part</button><p class=\"error\" id=\"err\"></p></div>'\n      + '<p class=\"cite\">' + CITE + '</p>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), agreed = document.getElementById('agree').checked;\n      if (!agreed && !preview) { err.textContent = 'Please tick the box to agree, or choose “I do not want to take part”.'; return; }\n      var undo = lock(this);\n      if (!agreed) { err.textContent = 'Preview: not checked'; show('about'); return; }\n      save([['consent', true]]).then(function (e) { if (e) { undo(); err.textContent = e; return; } show('about'); });\n    };\n    document.getElementById('no').onclick = function () {\n      var undo = lock(this);\n      SPSite.answer('consent', false).then(function () { return SPSite.complete({ screenedOut: true }); }).then(function (r) {\n        if (r && r.ok) app.innerHTML = '<div class=\"card\"><p>Thank you. You chose not to take part.</p></div>'; else undo();\n      });\n    };\n  }\n\n  function about() {\n    app.innerHTML = '<h1>About you</h1><div class=\"card\">'\n      + '<h2>' + esc(SPSite.getQuestion('age').title) + '</h2><input type=\"number\" id=\"age\" min=\"13\" max=\"99\" inputmode=\"numeric\" value=\"' + esc(answers.age != null ? answers.age : '') + '\">'\n      + '<h2>' + esc(SPSite.getQuestion('gender').title) + '</h2>' + radios('gender', answers.gender)\n      + '<h2>' + esc(SPSite.getQuestion('regular_mode').title) + '</h2>' + radios('regular_mode', answers.regular_mode)\n      + '<h2>' + esc(SPSite.getQuestion('lives_in_city').title) + '</h2>' + radios('lives_in_city', answers.lives_in_city)\n      + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), raw = document.getElementById('age').value, age = Number(raw);\n      var okAge = raw !== '' && age >= 13 && age <= 99, g = picked('gender'), m = picked('regular_mode'), v = picked('lives_in_city');\n      var problem = !okAge ? 'Please enter your age (13–99).' : !g ? 'Please choose your gender.' : !m ? 'Please choose how you travel most regularly.' : !v ? 'Please say whether you live in Vienna.' : '';\n      if (problem) { if (!preview) { err.textContent = problem; return; } err.textContent = 'Preview: not checked'; }\n      var list = [];\n      if (okAge) list.push(['age', age]); if (g) list.push(['gender', g]); if (m) list.push(['regular_mode', m]); if (v) list.push(['lives_in_city', v]);\n      var undo = lock(this);\n      save(list).then(function (e) { if (e) { undo(); err.textContent = e; return; } show('street'); });\n    };\n  }\n\n  var t0 = 0;\n  function street() {\n    if (!photos.length) { app.innerHTML = '<div class=\"card\"><p>This survey is not ready yet: the photo folder “' + esc(plan.street) + '” is empty.</p></div>'; return; }\n    t0 = Date.now();\n    app.innerHTML = '<h1>The street</h1><p class=\"muted\">Please look at all ' + photos.length + ' photos. Imagine you are walking along this street.</p>'\n      + '<p class=\"street-name\">' + esc(streetName) + '</p>'\n      + '<div class=\"views\">' + photos.map(function (f, i) { return '<img alt=\"View ' + (i + 1) + ' of ' + esc(streetName) + '\" src=\"' + f.url + '\">'; }).join('') + '</div>'\n      + '<div class=\"card\"><h2>' + esc(SPSite.getQuestion('familiar').title) + '</h2>' + radios('familiar', answers.familiar)\n      + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), f = picked('familiar');\n      if (!f) { if (!preview) { err.textContent = 'Please say whether you know this street.'; return; } err.textContent = 'Preview: not checked'; }\n      var secs = Math.min(3600, Math.round((Date.now() - t0) / 1000));\n      var list = [['street', plan.street], ['street_view_seconds', secs, { key: plan.street, shown: photos.map(function (p) { return p.url; }) }]];\n      if (f) list.push(['familiar', f]);\n      var undo = lock(this);\n      save(list).then(function (e) { if (e) { undo(); err.textContent = e; return; } show('rating'); });\n    };\n  }\n\n  function grid(name, vals) {\n    var q = SPSite.getQuestion(name);\n    return q.rows.map(function (r) {\n      return '<div class=\"item\" data-id=\"' + esc(r.value) + '\"><div class=\"q\">' + esc(r.text) + '</div><div class=\"five\">'\n        + q.columns.map(function (c) { return '<label><input type=\"radio\" name=\"' + esc(name + '__' + r.value) + '\" value=\"' + esc(c.value) + '\"' + (vals[r.value] === String(c.value) ? ' checked' : '') + '>' + esc(c.text) + '</label>'; }).join('')\n        + '</div></div>';\n    }).join('');\n  }\n  function readGrid(name) {\n    var q = SPSite.getQuestion(name), out = {}, miss = [];\n    q.rows.forEach(function (r) {\n      var el = app.querySelector('input[name=\"' + name + '__' + r.value + '\"]:checked'), item = app.querySelector('.item[data-id=\"' + r.value + '\"]');\n      if (el) { out[r.value] = el.value; item.classList.remove('missing'); } else { miss.push(r.value); item.classList.add('missing'); }\n    });\n    return { vals: out, miss: miss };\n  }\n  function prior(name) { var p = answers[name] && typeof answers[name] === 'object' ? answers[name] : {}, o = {}; Object.keys(p).forEach(function (k) { o[k] = String(p[k]); }); return o; }\n\n  function rating() {\n    var at = SPSite.getQuestion('attractive');\n    app.innerHTML = '<h1>' + esc(streetName) + '</h1>'\n      + (photos[0] ? '<div class=\"views\"><img alt=\"' + esc(streetName) + '\" src=\"' + photos[0].url + '\"></div>' : '')\n      + '<div class=\"card\"><h2>' + esc(at.title) + '</h2>' + radios('attractive', answers.attractive)\n      + '<h2>' + esc(SPSite.getQuestion('street_statements').title) + '</h2>' + grid('street_statements', prior('street_statements'))\n      + '<h2>' + esc(SPSite.getQuestion('street_comment').title) + '</h2><textarea id=\"cm\" maxlength=\"1000\">' + esc(answers.street_comment || '') + '</textarea>'\n      + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), a = picked('attractive'), g = readGrid('street_statements'), cm = document.getElementById('cm').value.trim();\n      var problem = !a ? 'Please say how attractive this street is.' : g.miss.length ? 'Please answer every statement (' + g.miss.length + ' left).' : '';\n      if (problem) { if (!preview) { err.textContent = problem; return; } err.textContent = 'Preview: not checked'; }\n      var list = [];\n      if (a) list.push(['attractive', Number(a)]);\n      if (!g.miss.length) list.push(['street_statements', g.vals]);\n      if (cm) list.push(['street_comment', cm]);\n      var undo = lock(this);\n      save(list).then(function (e) { if (e) { undo(); err.textContent = e; return; } show('greenery'); });\n    };\n  }\n\n  function matrixScreen(name, nextId, heading) {\n    var q = SPSite.getQuestion(name);\n    app.innerHTML = '<h1>' + esc(heading) + '</h1><p class=\"muted\">These questions are about your everyday life, not about the street you saw.</p>'\n      + '<div class=\"card\"><h2>' + esc(q.title) + '</h2>' + grid(name, prior(name)) + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), g = readGrid(name), btn = this;\n      if (g.miss.length) { if (!preview) { err.textContent = 'Please answer every statement (' + g.miss.length + ' left).'; return; } lock(btn); err.textContent = 'Preview: not checked'; show(nextId); return; }\n      var undo = lock(btn);\n      save([[name, g.vals]]).then(function (e) { if (e) { undo(); err.textContent = e; return; } show(nextId); });\n    };\n  }\n\n  function finish() {\n    app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>That was the last question. Press the button to send your answers.</p><button class=\"btn\" id=\"go\">Submit</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var undo = lock(this), err = document.getElementById('err');\n      SPSite.complete().then(function (r) { if (!r.ok) { undo(); err.textContent = r.error || 'Some answers are missing.'; return; } app.innerHTML = '<div class=\"card\"><p>Submitting…</p></div>'; });\n    };\n  }\n\n  function start() {\n    if (answers.consent !== true) return show('welcome');\n    if (answers.age == null || answers.gender == null || answers.regular_mode == null || answers.lives_in_city == null) return show('about');\n    if (answers.familiar == null || answers.street_view_seconds == null) return show('street');\n    if (answers.attractive == null || answers.street_statements == null) return show('rating');\n    if (answers.greenery_opinions == null) return show('greenery');\n    if (answers.experiences == null) return show('experiences');\n    show('done');\n  }\n  start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant is put at random on ONE street and sees only that street (between-subjects, as in the paper, where 100 people were interviewed in each street). Folder \"street_green\" holds views of the street with greenery (here Lerchenfelder Straße, Vienna 7th district, trees on one side) and folder \"street_nogreen\" views of the comparable street without greenery (here Neustiftgasse). The page shows all photos of the chosen folder (up to 6) in random order, one under the other. To compare your own two streets, replace the photos in both folders (4–6 views each) and change the two street names at the top of the page script.",
+   "importedAt": "2026-12-21T09:04:44.673Z",
+   "exampleFiles": [
+    "lerchenfelder_01.jpg",
+    "lerchenfelder_02.jpg",
+    "neustift_01.jpg",
+    "neustift_02.jpg"
+   ],
+   "mediaFolders": [
+    "street_green",
+    "street_nogreen"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:04:44.673Z"
+  },
+  "description": "You look at one street in Vienna, say how attractive and how safe it feels for walking, and answer a few questions about greenery and your everyday walks. About 6 minutes.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2018-ausserer-street/street_green/lerchenfelder_01__a9c23657-cfe9-42a4-9d87-b3ef8c40c1df.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_green/lerchenfelder_01__a9c23657-cfe9-42a4-9d87-b3ef8c40c1df.jpg",
+   "name": "lerchenfelder_01.jpg",
+   "type": "image",
+   "folder": "street_green",
+   "media_id": "templates/2018-ausserer-street/street_green/lerchenfelder_01__a9c23657-cfe9-42a4-9d87-b3ef8c40c1df.jpg",
+   "logicalFolder": "street_green",
+   "original_bytes": 235535,
+   "uploaded_bytes": 235535,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_green/lerchenfelder_02__ac68e420-9e45-4d53-888e-357b0441336f.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_green/lerchenfelder_02__ac68e420-9e45-4d53-888e-357b0441336f.jpg",
+   "name": "lerchenfelder_02.jpg",
+   "type": "image",
+   "folder": "street_green",
+   "media_id": "templates/2018-ausserer-street/street_green/lerchenfelder_02__ac68e420-9e45-4d53-888e-357b0441336f.jpg",
+   "logicalFolder": "street_green",
+   "original_bytes": 272422,
+   "uploaded_bytes": 272422,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_green/lerchenfelder_03__06c126d1-9d53-416c-9f31-ece93f4f9d30.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_green/lerchenfelder_03__06c126d1-9d53-416c-9f31-ece93f4f9d30.jpg",
+   "name": "lerchenfelder_03.jpg",
+   "type": "image",
+   "folder": "street_green",
+   "media_id": "templates/2018-ausserer-street/street_green/lerchenfelder_03__06c126d1-9d53-416c-9f31-ece93f4f9d30.jpg",
+   "logicalFolder": "street_green",
+   "original_bytes": 267502,
+   "uploaded_bytes": 267502,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_green/lerchenfelder_04__60914c4e-e67f-4e1a-8f74-f94af9fab215.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_green/lerchenfelder_04__60914c4e-e67f-4e1a-8f74-f94af9fab215.jpg",
+   "name": "lerchenfelder_04.jpg",
+   "type": "image",
+   "folder": "street_green",
+   "media_id": "templates/2018-ausserer-street/street_green/lerchenfelder_04__60914c4e-e67f-4e1a-8f74-f94af9fab215.jpg",
+   "logicalFolder": "street_green",
+   "original_bytes": 278879,
+   "uploaded_bytes": 278879,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_green/lerchenfelder_05__3e4b27d7-fd00-443d-bdfc-ef986ee6044f.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_green/lerchenfelder_05__3e4b27d7-fd00-443d-bdfc-ef986ee6044f.jpg",
+   "name": "lerchenfelder_05.jpg",
+   "type": "image",
+   "folder": "street_green",
+   "media_id": "templates/2018-ausserer-street/street_green/lerchenfelder_05__3e4b27d7-fd00-443d-bdfc-ef986ee6044f.jpg",
+   "logicalFolder": "street_green",
+   "original_bytes": 231123,
+   "uploaded_bytes": 231123,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_green/lerchenfelder_06__8d0d97ea-1d2d-428a-b1ce-8584ac862fce.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_green/lerchenfelder_06__8d0d97ea-1d2d-428a-b1ce-8584ac862fce.jpg",
+   "name": "lerchenfelder_06.jpg",
+   "type": "image",
+   "folder": "street_green",
+   "media_id": "templates/2018-ausserer-street/street_green/lerchenfelder_06__8d0d97ea-1d2d-428a-b1ce-8584ac862fce.jpg",
+   "logicalFolder": "street_green",
+   "original_bytes": 258048,
+   "uploaded_bytes": 258048,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_nogreen/neustift_01__b91dc0ff-fbe3-4a53-af3d-6adf55e94da2.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_nogreen/neustift_01__b91dc0ff-fbe3-4a53-af3d-6adf55e94da2.jpg",
+   "name": "neustift_01.jpg",
+   "type": "image",
+   "folder": "street_nogreen",
+   "media_id": "templates/2018-ausserer-street/street_nogreen/neustift_01__b91dc0ff-fbe3-4a53-af3d-6adf55e94da2.jpg",
+   "logicalFolder": "street_nogreen",
+   "original_bytes": 213076,
+   "uploaded_bytes": 213076,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_nogreen/neustift_02__6e4ed936-975e-4098-abc3-649139301c0b.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_nogreen/neustift_02__6e4ed936-975e-4098-abc3-649139301c0b.jpg",
+   "name": "neustift_02.jpg",
+   "type": "image",
+   "folder": "street_nogreen",
+   "media_id": "templates/2018-ausserer-street/street_nogreen/neustift_02__6e4ed936-975e-4098-abc3-649139301c0b.jpg",
+   "logicalFolder": "street_nogreen",
+   "original_bytes": 203580,
+   "uploaded_bytes": 203580,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_nogreen/neustift_03__b356eb25-376b-4642-aafe-ae8fddbf48f5.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_nogreen/neustift_03__b356eb25-376b-4642-aafe-ae8fddbf48f5.jpg",
+   "name": "neustift_03.jpg",
+   "type": "image",
+   "folder": "street_nogreen",
+   "media_id": "templates/2018-ausserer-street/street_nogreen/neustift_03__b356eb25-376b-4642-aafe-ae8fddbf48f5.jpg",
+   "logicalFolder": "street_nogreen",
+   "original_bytes": 217706,
+   "uploaded_bytes": 217706,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_nogreen/neustift_05__a8f4a238-6f41-49b2-85c9-13a51aa42888.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_nogreen/neustift_05__a8f4a238-6f41-49b2-85c9-13a51aa42888.jpg",
+   "name": "neustift_05.jpg",
+   "type": "image",
+   "folder": "street_nogreen",
+   "media_id": "templates/2018-ausserer-street/street_nogreen/neustift_05__a8f4a238-6f41-49b2-85c9-13a51aa42888.jpg",
+   "logicalFolder": "street_nogreen",
+   "original_bytes": 212338,
+   "uploaded_bytes": 212338,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_nogreen/neustift_06__c1bd8dfb-353b-4d46-aa82-22294bc2ab20.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_nogreen/neustift_06__c1bd8dfb-353b-4d46-aa82-22294bc2ab20.jpg",
+   "name": "neustift_06.jpg",
+   "type": "image",
+   "folder": "street_nogreen",
+   "media_id": "templates/2018-ausserer-street/street_nogreen/neustift_06__c1bd8dfb-353b-4d46-aa82-22294bc2ab20.jpg",
+   "logicalFolder": "street_nogreen",
+   "original_bytes": 208140,
+   "uploaded_bytes": 208140,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2018-ausserer-street/street_nogreen/neustift_07__de4ac8a9-7790-4162-be35-8af71a235f7f.jpg",
+   "url": "https://media.sp-survey.org/templates/2018-ausserer-street/street_nogreen/neustift_07__de4ac8a9-7790-4162-be35-8af71a235f7f.jpg",
+   "name": "neustift_07.jpg",
+   "type": "image",
+   "folder": "street_nogreen",
+   "media_id": "templates/2018-ausserer-street/street_nogreen/neustift_07__de4ac8a9-7790-4162-be35-8af71a235f7f.jpg",
+   "logicalFolder": "street_nogreen",
+   "original_bytes": 208718,
+   "uploaded_bytes": 208718,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Assessing the influence of greenery on the behaviour of Road Users1",
+  "authors": [
+   "Ausserer K.",
+   "Risser R."
+  ],
+  "year": 2018,
+  "venue": "Transactions on Transport Sciences",
+  "doi": "10.5507/tots.2018.002",
+  "url": "https://doi.org/10.5507/tots.2018.002"
+ }
+}

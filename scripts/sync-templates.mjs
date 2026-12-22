@@ -177,7 +177,10 @@ const facet = (tpl, key) => (tpl.tags || [])
   .filter((tag) => String(tag).startsWith(`${key}:`)).map((tag) => String(tag).slice(key.length + 1));
 // Hong Kong and Macau are listed as their own places, never under "China".
 const OWN_PLACE = ['Hong Kong', 'Macau'];
-function placeOf(countries, cities) {
+// Some templates spell a country another way; count each country once, under the library's usual name.
+const SAME_COUNTRY = { 'United States': 'USA', 'United Kingdom': 'UK', Czechia: 'Czech Republic', 'Türkiye': 'Turkey' };
+function placeOf(rawCountries, cities) {
+  const countries = [...new Set(rawCountries.map((country) => SAME_COUNTRY[country] || country))];
   const own = OWN_PLACE.filter((place) => cities.includes(place));
   if (!own.length) return countries;
   const onlyThere = cities.every((city) => OWN_PLACE.includes(city));
