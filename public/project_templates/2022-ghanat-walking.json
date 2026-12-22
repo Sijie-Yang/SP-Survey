@@ -1,0 +1,384 @@
+{
+ "id": "2022-ghanat-walking",
+ "name": "Walking to the Station",
+ "description": "Station intercept survey from Ghanat Bari & Tekel (2022), \"Fractal dimension of streetscape as a proxy to the design dimension of the built environment in walkability research\", Gazi University Journal of Science 35(3):793–806 (150 people walking to Dutluk station, Ankara). For people who live in the neighbourhoods around the station and walk to it regularly: gender, age, education, neighbourhood; weekly hours of utilitarian walking; four neighbourhood questions (roads well connected, residential density high, mixed land use, walkable) and two route questions (walkable, aesthetically pleasing), each 1 strongly agree – 5 strongly disagree plus No opinion. Wording from the paper's Table 6. Edit the neighbourhood names for your own station. Differences: the route is described by street names instead of drawn on the paper's catchment map; walkability and fractal-dimension scores of routes are computed later in GIS; English instead of the original face-to-face (Turkish) survey.",
+ "author": "Ghanat Bari et al.",
+ "year": "2022",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "walkability",
+  "station",
+  "questionnaire",
+  "Ankara",
+  "source:paper",
+  "concept:walkability",
+  "concept:beauty",
+  "scene:street",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:100to300",
+  "country:Turkey",
+  "city:Ankara"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.35378/gujs.721355",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:09:06.736+00:00",
+ "updatedAt": "2026-12-21T09:09:10.334+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this survey.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "lives_nearby",
+      "type": "radiogroup",
+      "title": "Do you live in one of the neighbourhoods around the station?",
+      "choices": [
+       "Yes",
+       "No"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "walks_regularly",
+      "type": "radiogroup",
+      "title": "Do you regularly walk to the station?",
+      "choices": [
+       "Yes",
+       "No"
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "general",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       "Male",
+       "Female"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "age_group",
+      "type": "radiogroup",
+      "title": "Age",
+      "choices": [
+       "18–25",
+       "26–40",
+       "41–55",
+       "56 +"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "Education",
+      "choices": [
+       "Primary school",
+       "Secondary school",
+       "Undergraduate",
+       "Graduate"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "neighborhood",
+      "type": "radiogroup",
+      "title": "Neighborhood where you live",
+      "choices": [
+       "Pınarbaşı",
+       "Uyanış",
+       "Şenlik",
+       "Adnan Menderes",
+       "Köşk"
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "neighbourhood",
+    "elements": [
+     {
+      "name": "walk_hours",
+      "type": "radiogroup",
+      "title": "How many hours do you walk on a weekly basis for utilitarian purposes?",
+      "choices": [
+       "Less than one hour",
+       "One hour",
+       "Two hours",
+       "Three hours",
+       "Four hours or more"
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "connected",
+      "type": "radiogroup",
+      "title": "Do you find the roads of your neighborhood well connected?",
+      "choices": [
+       {
+        "text": "1 Strongly agree",
+        "value": 1
+       },
+       {
+        "text": "2",
+        "value": 2
+       },
+       {
+        "text": "3",
+        "value": 3
+       },
+       {
+        "text": "4",
+        "value": 4
+       },
+       {
+        "text": "5 Strongly disagree",
+        "value": 5
+       },
+       {
+        "text": "No opinion",
+        "value": "no_opinion"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "density_high",
+      "type": "radiogroup",
+      "title": "Is the residential density high in your neighborhood?",
+      "choices": [
+       {
+        "text": "1 Strongly agree",
+        "value": 1
+       },
+       {
+        "text": "2",
+        "value": 2
+       },
+       {
+        "text": "3",
+        "value": 3
+       },
+       {
+        "text": "4",
+        "value": 4
+       },
+       {
+        "text": "5 Strongly disagree",
+        "value": 5
+       },
+       {
+        "text": "No opinion",
+        "value": "no_opinion"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "mixed_use",
+      "type": "radiogroup",
+      "title": "Does your neighborhood have a mixed-land use?",
+      "choices": [
+       {
+        "text": "1 Strongly agree",
+        "value": 1
+       },
+       {
+        "text": "2",
+        "value": 2
+       },
+       {
+        "text": "3",
+        "value": 3
+       },
+       {
+        "text": "4",
+        "value": 4
+       },
+       {
+        "text": "5 Strongly disagree",
+        "value": 5
+       },
+       {
+        "text": "No opinion",
+        "value": "no_opinion"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "hood_walkable",
+      "type": "radiogroup",
+      "title": "Do you consider your neighborhood walkable?",
+      "choices": [
+       {
+        "text": "1 Strongly agree",
+        "value": 1
+       },
+       {
+        "text": "2",
+        "value": 2
+       },
+       {
+        "text": "3",
+        "value": 3
+       },
+       {
+        "text": "4",
+        "value": 4
+       },
+       {
+        "text": "5 Strongly disagree",
+        "value": 5
+       },
+       {
+        "text": "No opinion",
+        "value": "no_opinion"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "route",
+    "elements": [
+     {
+      "name": "route",
+      "type": "comment",
+      "title": "Which route do you most often take from your home to the station?",
+      "isRequired": true
+     },
+     {
+      "name": "route_walkable",
+      "type": "radiogroup",
+      "title": "Do you consider the route you take to be walkable?",
+      "choices": [
+       {
+        "text": "1 Strongly agree",
+        "value": 1
+       },
+       {
+        "text": "2",
+        "value": 2
+       },
+       {
+        "text": "3",
+        "value": 3
+       },
+       {
+        "text": "4",
+        "value": 4
+       },
+       {
+        "text": "5 Strongly disagree",
+        "value": 5
+       },
+       {
+        "text": "No opinion",
+        "value": "no_opinion"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "route_aesthetic",
+      "type": "radiogroup",
+      "title": "Do you consider the route you take to be aesthetically pleasing?",
+      "choices": [
+       {
+        "text": "1 Strongly agree",
+        "value": 1
+       },
+       {
+        "text": "2",
+        "value": 2
+       },
+       {
+        "text": "3",
+        "value": 3
+       },
+       {
+        "text": "4",
+        "value": 4
+       },
+       {
+        "text": "5 Strongly disagree",
+        "value": 5
+       },
+       {
+        "text": "No opinion",
+        "value": "no_opinion"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Walking to the Station",
+  "locale": "en",
+  "spSite": {
+   "id": "site-1a56b81711ffee31",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Walking to the Station</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Walking to the Station\",\n  \"description\": \"Station intercept survey from Ghanat Bari & Tekel (2022), Gazi University Journal of Science 35(3):793–806, which tested the fractal dimension of the streetscape as a proxy for street design in walkability research (150 people walking to Dutluk station, Ankara). Who can take part: people who live in one of the five neighbourhoods around the station and walk to it regularly. Questions: gender, age, education, neighbourhood; weekly hours of utilitarian walking; four neighbourhood questions (roads well connected, residential density high, mixed land use, walkable) and two questions on the route they walk (walkable, aesthetically pleasing), each 1 strongly agree – 5 strongly disagree with a No opinion option, as in the paper. Wording from the paper's Table 6 and Section 3. Edit the neighbourhood names (HOODS in the page) for your own station. Differences from the original study: (1) participants drew their route on a map of the 400 m station catchment; here they describe it by street names, because the paper's map is not published at a usable size; (2) the paper's walkability and fractal-dimension scores of each route are computed later in GIS from the routes and street photos, not in the survey; (3) the original was asked face to face, presumably in Turkish; this template is in English.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this survey.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"lives_nearby\",\n      \"title\": \"Do you live in one of the neighbourhoods around the station?\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"Yes\",\n       \"No\"\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"walks_regularly\",\n      \"title\": \"Do you regularly walk to the station?\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"Yes\",\n       \"No\"\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"general\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"Male\",\n       \"Female\"\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"age_group\",\n      \"title\": \"Age\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"18–25\",\n       \"26–40\",\n       \"41–55\",\n       \"56 +\"\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"education\",\n      \"title\": \"Education\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"Primary school\",\n       \"Secondary school\",\n       \"Undergraduate\",\n       \"Graduate\"\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"neighborhood\",\n      \"title\": \"Neighborhood where you live\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"Pınarbaşı\",\n       \"Uyanış\",\n       \"Şenlik\",\n       \"Adnan Menderes\",\n       \"Köşk\"\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"neighbourhood\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"walk_hours\",\n      \"title\": \"How many hours do you walk on a weekly basis for utilitarian purposes?\",\n      \"isRequired\": true,\n      \"choices\": [\n       \"Less than one hour\",\n       \"One hour\",\n       \"Two hours\",\n       \"Three hours\",\n       \"Four hours or more\"\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"connected\",\n      \"title\": \"Do you find the roads of your neighborhood well connected?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": 1,\n        \"text\": \"1 Strongly agree\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"2\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"3\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"4\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"5 Strongly disagree\"\n       },\n       {\n        \"value\": \"no_opinion\",\n        \"text\": \"No opinion\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"density_high\",\n      \"title\": \"Is the residential density high in your neighborhood?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": 1,\n        \"text\": \"1 Strongly agree\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"2\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"3\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"4\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"5 Strongly disagree\"\n       },\n       {\n        \"value\": \"no_opinion\",\n        \"text\": \"No opinion\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"mixed_use\",\n      \"title\": \"Does your neighborhood have a mixed-land use?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": 1,\n        \"text\": \"1 Strongly agree\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"2\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"3\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"4\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"5 Strongly disagree\"\n       },\n       {\n        \"value\": \"no_opinion\",\n        \"text\": \"No opinion\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"hood_walkable\",\n      \"title\": \"Do you consider your neighborhood walkable?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": 1,\n        \"text\": \"1 Strongly agree\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"2\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"3\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"4\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"5 Strongly disagree\"\n       },\n       {\n        \"value\": \"no_opinion\",\n        \"text\": \"No opinion\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"route\",\n    \"elements\": [\n     {\n      \"type\": \"comment\",\n      \"name\": \"route\",\n      \"title\": \"Which route do you most often take from your home to the station?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"route_walkable\",\n      \"title\": \"Do you consider the route you take to be walkable?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": 1,\n        \"text\": \"1 Strongly agree\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"2\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"3\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"4\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"5 Strongly disagree\"\n       },\n       {\n        \"value\": \"no_opinion\",\n        \"text\": \"No opinion\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"route_aesthetic\",\n      \"title\": \"Do you consider the route you take to be aesthetically pleasing?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": 1,\n        \"text\": \"1 Strongly agree\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"2\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"3\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"4\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"5 Strongly disagree\"\n       },\n       {\n        \"value\": \"no_opinion\",\n        \"text\": \"No opinion\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n\n<style>\n:root{--bg:#f6f5f2;--card:#fff;--ink:#1f1b16;--muted:#6a6259;--line:#e2ddd5;--accent:#1f5f7a;--soft:#e4eff4;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:680px;margin:0 auto;padding:18px 16px 40px}\nh1{font-size:1.35rem;margin:6px 0 8px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}\n.btn{appearance:none;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}\n.top{color:var(--muted);font-size:.9rem}\n.q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0;margin-top:0}.q>b{display:block;margin-bottom:8px;font-weight:600}\n.q.miss>b{color:var(--warn)}\n.sub{font-size:.85rem;color:var(--muted);margin:-4px 0 8px}\n.opts{display:grid;gap:6px}\n.five{display:grid;grid-template-columns:repeat(5,1fr) 1.3fr;gap:4px}\n.five label{display:block;cursor:pointer;position:relative}\n.five input{position:absolute;opacity:0;pointer-events:none}\n.five span{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--line);border-radius:8px;font-weight:600;background:var(--card);text-align:center;font-size:.88rem;padding:2px}\n.five input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}\n.five input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}\n.anch{display:grid;grid-template-columns:repeat(5,1fr) 1.3fr;font-size:.74rem;color:var(--muted);margin-top:3px}\n.anch span:nth-child(5){text-align:right}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card)}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\ntextarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:8px}\n.credit{max-width:680px;margin:0 auto;padding:0 16px 24px;font-size:.78rem;color:var(--muted)}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Questions: Ghanat Bari, M., &amp; Tekel, A. (2022). Fractal dimension of streetscape as a proxy to the design dimension of the built environment in walkability research. Gazi University Journal of Science, 35(3), 793–806. doi:10.35378/gujs.721355. Wording from the paper’s Table 6 and Section 3.</footer>\n<script>\n(function(){\n  /* The five neighbourhoods around Dutluk station (Ankara) in the paper; edit for your own station. */\n  var HOODS=['Pınarbaşı','Uyanış','Şenlik','Adnan Menderes','Köşk'];\n  var STATION='the station';\n  var HOOD_Q=[['connected','Do you find the roads of your neighborhood well connected?'],['density_high','Is the residential density high in your neighborhood?'],['mixed_use','Does your neighborhood have a mixed-land use?'],['hood_walkable','Do you consider your neighborhood walkable?']];\n  var ROUTE_Q=[['route_walkable','Do you consider the route you take to be walkable?'],['route_aesthetic','Do you consider the route you take to be aesthetically pleasing?']];\n  var WALK=['Less than one hour','One hour','Two hours','Three hours','Four hours or more'];\n  var KEY='bari2022station:';\n  var app=document.getElementById('app'),st={},answers={},cur='welcome',busy=false,PREVIEW=false;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function draw(h){app.innerHTML=h;window.scrollTo(0,0);}\n  function picked(n){var x=app.querySelector('input[name=\"'+n+'\"]:checked');return x?x.value:null;}\n  function mark(n,bad){var b=app.querySelector('[data-q=\"'+n+'\"]');if(b)b.classList.toggle('miss',bad);}\n  function radios(n,opts){var v=answers[n];return '<div class=\"opts\">'+opts.map(function(o){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(o)+'\"'+(v===o?' checked':'')+'> '+esc(o)+'</label>';}).join('')+'</div>';}\n  /* 1 = strongly agree … 5 = strongly disagree, plus \"No opinion\" (as in the paper). */\n  function five(n,title){var v=answers[n],h='<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(title)+'</b><div class=\"five\" role=\"radiogroup\" aria-label=\"'+esc(title)+'\">';\n    [1,2,3,4,5,'no_opinion'].forEach(function(k){h+='<label><input type=\"radio\" name=\"'+n+'\" value=\"'+k+'\"'+(String(v)===String(k)?' checked':'')+'><span>'+(k==='no_opinion'?'No opinion':k)+'</span></label>';});\n    return h+'</div><div class=\"anch\"><span>Strongly agree</span><span></span><span></span><span></span><span>Strongly disagree</span><span></span></div></div>';}\n  function conv(v){return v==='no_opinion'?v:Number(v);}\n  function submit(btn,items,after){\n    if(busy)return;var calls=[],miss=false,vals={};\n    items.forEach(function(it){var v=it[1]();mark(it[0],v==null);if(v==null)miss=true;else{vals[it[0]]=v;calls.push(SPSite.answer(it[0],v));}});\n    if(miss&&!PREVIEW)return err('Please answer every question.');\n    busy=true;btn.disabled=true;Promise.all(calls).then(function(rs){busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){btn.disabled=false;return err(bad.error);}\n      Object.keys(vals).forEach(function(k){answers[k]=vals[k];});if(miss){var e=document.getElementById('pv');if(e)e.textContent='Preview: not checked';}setTimeout(after,miss?600:0);});\n  }\n  function g(n){return function(){return picked(n);};}\n  function g5(n){return function(){var v=picked(n);return v==null?null:conv(v);};}\n  function end(msg){cur='thanks';SPSite.showing('thanks');draw('<h1>Thank you</h1><div class=\"card\"><p>'+esc(msg)+'</p></div>');SPSite.complete({screenedOut:true});}\n  function welcome(){\n    cur='welcome';SPSite.showing('welcome');\n    draw('<h1>Walking to the station</h1><div class=\"card\"><p>This short survey is for people who walk to '+STATION+'. It asks about your neighbourhood and the route you usually walk, and takes about 3 minutes. Your answers are anonymous and used for research only.</p>'+\n      '<div class=\"q\" data-q=\"lives_nearby\"><b>Do you live in one of these neighbourhoods: '+esc(HOODS.join(', '))+'?</b>'+radios('lives_nearby',['Yes','No'])+'</div>'+\n      '<div class=\"q\" data-q=\"walks_regularly\"><b>Do you regularly walk to '+STATION+'?</b>'+radios('walks_regularly',['Yes','No'])+'</div>'+\n      '<p style=\"color:var(--ink);margin-top:14px\">I agree to take part in this survey and know I can stop at any time.</p><div class=\"row\"><button class=\"btn\" id=\"yes\">I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('yes').onclick=function(){\n      submit(this,[['consent',function(){return true;}],['lives_nearby',g('lives_nearby')],['walks_regularly',g('walks_regularly')]],function(){st.started=true;save();\n        if(!PREVIEW&&(answers.lives_nearby==='No'||answers.walks_regularly==='No'))return end('Thank you. This survey is for people who live in these neighbourhoods and walk to the station regularly, so no further answers are needed.');\n        go();});};\n    document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){end('You chose not to take part, so no answers were recorded.');});};\n  }\n  function general(){\n    cur='general';SPSite.showing('general');\n    draw('<div class=\"top\">Part 1 of 3</div><h1>General information</h1><div class=\"card\">'+\n      '<div class=\"q\" data-q=\"gender\"><b>Gender</b>'+radios('gender',['Male','Female'])+'</div>'+\n      '<div class=\"q\" data-q=\"age_group\"><b>Age</b>'+radios('age_group',['18–25','26–40','41–55','56 +'])+'</div>'+\n      '<div class=\"q\" data-q=\"education\"><b>Education</b>'+radios('education',['Primary school','Secondary school','Undergraduate','Graduate'])+'</div>'+\n      '<div class=\"q\" data-q=\"neighborhood\"><b>Neighborhood where you live</b>'+radios('neighborhood',HOODS)+'</div>'+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">Next</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('go').onclick=function(){submit(this,[['gender',g('gender')],['age_group',g('age_group')],['education',g('education')],['neighborhood',g('neighborhood')]],function(){st.general=true;save();go();});};\n  }\n  function hood(){\n    cur='hood';SPSite.showing('hood');\n    draw('<div class=\"top\">Part 2 of 3</div><h1>Walking and your neighbourhood</h1><div class=\"card\">'+\n      '<div class=\"q\" data-q=\"walk_hours\"><b>How many hours do you walk on a weekly basis for utilitarian purposes?</b><div class=\"sub\">Walking to get somewhere, such as work, shops or the station.</div>'+radios('walk_hours',WALK)+'</div>'+\n      HOOD_Q.map(function(x){return five(x[0],x[1]);}).join('')+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">Next</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('go').onclick=function(){submit(this,[['walk_hours',g('walk_hours')]].concat(HOOD_Q.map(function(x){return [x[0],g5(x[0])];})),function(){st.hood=true;save();go();});};\n  }\n  function route(){\n    cur='route';SPSite.showing('route');\n    draw('<div class=\"top\">Part 3 of 3</div><h1>Your route to the station</h1><div class=\"card\">'+\n      '<div class=\"q\" data-q=\"route\"><b>Which route do you most often take from your home to '+STATION+'?</b><div class=\"sub\">Name the streets you walk along, in order.</div><textarea id=\"route\">'+esc(answers.route||'')+'</textarea></div>'+\n      ROUTE_Q.map(function(x){return five(x[0],x[1]);}).join('')+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">Finish</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>');\n    document.getElementById('go').onclick=function(){submit(this,[['route',function(){var v=document.getElementById('route').value.trim();return v||null;}]].concat(ROUTE_Q.map(function(x){return [x[0],g5(x[0])];})),function(){st.route=true;save();thanks(true);});};\n  }\n  function thanks(send){\n    cur='thanks';SPSite.showing('thanks');\n    draw('<h1>Thank you!</h1><div class=\"card\"><p>In the original study, 150 people walking to Dutluk station in Ankara answered these questions and drew their route on a map. The routes were then scored with a walkability index and with the fractal dimension of the streetscape, a measure of how visually complex the street scene is, to test whether that measure can stand for the design quality of streets.</p><p style=\"color:var(--ink)\">'+(send?'Submitting your answers…':'Your answers have been saved.')+'</p><div class=\"err\"></div></div>');\n    if(!send)return;\n    SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];setTimeout(function(){\n      if(['consent','lives_nearby','walks_regularly'].some(function(n){return m.indexOf(n)>=0;}))st.started=false;\n      if(['gender','age_group','education','neighborhood'].some(function(n){return m.indexOf(n)>=0;}))st.general=false;\n      if(['walk_hours'].concat(HOOD_Q.map(function(x){return x[0];})).some(function(n){return m.indexOf(n)>=0;}))st.hood=false;\n      if(['route'].concat(ROUTE_Q.map(function(x){return x[0];})).some(function(n){return m.indexOf(n)>=0;}))st.route=false;save();go();},1800);});\n  }\n  function has(n){return answers[n]!=null;}\n  function go(){\n    if(!st.started)return welcome();\n    if(!st.general&&!['gender','age_group','education','neighborhood'].every(has))return general();\n    if(!st.hood&&!['walk_hours'].concat(HOOD_Q.map(function(x){return x[0];})).every(has))return hood();\n    if(!st.route&&!['route'].concat(ROUTE_Q.map(function(x){return x[0];})).every(has))return route();\n    thanks(true);\n  }\n  function show(id){if(id==='welcome')return welcome();if(id==='general')return general();if(id==='hood')return hood();if(id==='route')return route();return thanks(false);}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!((ctx&&ctx.preview)||(SPSite.isPreview&&SPSite.isPreview()));\n    answers=(ctx&&ctx.answers)||SPSite.getAnswers()||{};st=load();\n    if(answers.consent===true)st.started=true;save();\n    SPSite.screens([{id:'welcome',title:'Welcome, who can take part, consent'},{id:'general',title:'General information'},{id:'hood',title:'Weekly walking and four neighbourhood questions'},{id:'route',title:'Your route: describe it, rate walkability and aesthetics'},{id:'thanks',title:'Thank you'}],show);\n    go();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T09:08:24.472Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:08:24.472Z"
+  },
+  "description": "Station intercept survey from Ghanat Bari & Tekel (2022), Gazi University Journal of Science 35(3):793–806, which tested the fractal dimension of the streetscape as a proxy for street design in walkability research (150 people walking to Dutluk station, Ankara). Who can take part: people who live in one of the five neighbourhoods around the station and walk to it regularly. Questions: gender, age, education, neighbourhood; weekly hours of utilitarian walking; four neighbourhood questions (roads well connected, residential density high, mixed land use, walkable) and two questions on the route they walk (walkable, aesthetically pleasing), each 1 strongly agree – 5 strongly disagree with a No opinion option, as in the paper. Wording from the paper's Table 6 and Section 3. Edit the neighbourhood names (HOODS in the page) for your own station. Differences from the original study: (1) participants drew their route on a map of the 400 m station catchment; here they describe it by street names, because the paper's map is not published at a usable size; (2) the paper's walkability and fractal-dimension scores of each route are computed later in GIS from the routes and street photos, not in the survey; (3) the original was asked face to face, presumably in Turkish; this template is in English.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Fractal Dimension of Streetscape as a Proxy to the Design Dimension of the Built Environment in Walkability Research",
+  "authors": [
+   "Ghanat Bari M.",
+   "Tekel A."
+  ],
+  "year": 2022,
+  "venue": "Gazi University Journal of Science",
+  "doi": "10.35378/gujs.721355",
+  "url": "https://doi.org/10.35378/gujs.721355"
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "id": "2023-fancello-momentary",
+ "name": "Momentary mood over 7 days for older adults (GEMA, CES-D)",
+ "description": "Method replication of the geographically-explicit ecological momentary assessment (GEMA) in Fancello et al. (2023), Environment International 178:108095. For 7 days, four times a day (9–12, 12–14, 14–16 and 16–18 h), participants open their own link and answer two of the eight momentary CES-D items ('At the moment, I …': am bothered by things that usually do not bother me; feel depressed; feel that everything I do is an effort; feel happy; feel lonely; enjoy life; feel sad; feel unmotivated or uninspired) on the paper's 4-point scale from 'no, not at all' (0) to 'yes, absolutely' (3). Each item is asked once a day, the eight items in a new random order every day (two per time window). Each answer is stored with the time and, if the participant allows it, the phone's position, so the places of the hours before can be linked to mood as in the paper. Items whose names end in _r are the negative ones the authors reverse-coded. Differences from the original study: (1) no GPS logger or accelerometer worn all day: one phone position is taken at each answer (a web page cannot track in the background); (2) no app alarms at random times: participants open their link within each window (send them reminders yourself); (3) the baseline health and socio-economic questionnaire and the travel diary/mobility survey are not included (their items are not printed in the paper), only age and gender; (4) the CES-D items are worded in English from the paper (original French); intermediate answer labels are ours, the paper prints only the two ends.",
+ "author": "Fancello et al.",
+ "year": "2023",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "ecological-momentary-assessment",
+  "mental-health",
+  "older-adults",
+  "source:paper",
+  "concept:emotion",
+  "scene:street",
+  "scene:nature",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:specific",
+  "sample:100to300",
+  "country:France",
+  "city:Paris"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.envint.2023.108095",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:52:37.112+00:00",
+ "updatedAt": "2026-12-21T08:52:40.015+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this 7-day study, to answer short questionnaires on my phone and to share my position when I answer. I know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "max": 110,
+      "min": 18,
+      "name": "age",
+      "type": "text",
+      "title": "Your age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Other / prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "study_plan",
+      "type": "custom",
+      "title": "Study plan fixed at the start: { start_date (YYYY-MM-DD, day 1), days: 7, windows: ['09-12','12-14','14-16','16-18'], item_order: one list of the 8 item names per day (items 1–2 in window 1, 3–4 in window 2, …) }",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "momentary_mood",
+    "elements": [
+     {
+      "name": "cesd_bothered_r",
+      "type": "rating",
+      "title": "At the moment, I am bothered by things that usually do not bother me",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "cesd_depressed_r",
+      "type": "rating",
+      "title": "At the moment, I feel depressed",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "cesd_effort_r",
+      "type": "rating",
+      "title": "At the moment, I feel that everything I do is an effort",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "cesd_happy",
+      "type": "rating",
+      "title": "At the moment, I feel happy",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "cesd_lonely_r",
+      "type": "rating",
+      "title": "At the moment, I feel lonely",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "cesd_enjoy",
+      "type": "rating",
+      "title": "At the moment, I enjoy life",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "cesd_sad_r",
+      "type": "rating",
+      "title": "At the moment, I feel sad",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "cesd_unmotivated_r",
+      "type": "rating",
+      "title": "At the moment, I feel unmotivated or uninspired",
+      "rateMax": 3,
+      "rateMin": 0,
+      "rateLabels": [
+       "No, not at all",
+       "Rather not",
+       "Rather yes",
+       "Yes, absolutely"
+      ],
+      "maxRateDescription": "Yes, absolutely",
+      "minRateDescription": "No, not at all"
+     },
+     {
+      "name": "ema_prompt",
+      "type": "custom",
+      "title": "One record per answered time window (key d<day>_w<window>): { day, window, window_hours, answered_at (ISO), local_time, items: the two item names asked, position: { lat, lng, accuracy, at } or null, position_error }"
+     }
+    ]
+   },
+   {
+    "name": "end",
+    "elements": [
+     {
+      "name": "study_end",
+      "type": "radiogroup",
+      "title": "How the study ended",
+      "choices": [
+       {
+        "text": "All 7 days are over",
+        "value": "completed_7_days"
+       },
+       {
+        "text": "The participant stopped early",
+        "value": "stopped_early"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Seven-Day Mood Diary (GEMA, momentary CES-D)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-d42e9a0b2209cb0d",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Seven-Day Mood Diary (GEMA, momentary CES-D)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Seven-Day Mood Diary (GEMA, momentary CES-D)\",\n    \"description\": \"Method replication of the geographically-explicit ecological momentary assessment (GEMA) in Fancello et al. (2023), Environment International 178:108095. For 7 days, four times a day (9–12, 12–14, 14–16 and 16–18 h), participants open their own link and answer two of the eight momentary CES-D items ('At the moment, I …': am bothered by things that usually do not bother me; feel depressed; feel that everything I do is an effort; feel happy; feel lonely; enjoy life; feel sad; feel unmotivated or uninspired) on the paper's 4-point scale from 'no, not at all' (0) to 'yes, absolutely' (3). Each item is asked once a day, the eight items in a new random order every day (two per time window). Each answer is stored with the time and, if the participant allows it, the phone's position, so the places of the hours before can be linked to mood as in the paper. Items whose names end in _r are the negative ones the authors reverse-coded (3 = momentarily not depressed). Differences from the original study: (1) no GPS logger or accelerometer worn all day: one phone position is taken at each answer (a web page cannot track in the background); (2) no app alarms at random times: participants open their link within each window (send them reminders yourself); (3) the baseline health and socio-economic questionnaire and the travel diary/mobility survey are not included (their items are not printed in the paper), only age and gender; (4) the CES-D items are worded in English from the paper (original French); intermediate answer labels are ours, the paper prints only the two ends.\",\n    \"locale\": \"en\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this 7-day study, to answer short questionnaires on my phone and to share my position when I answer. I know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"about_you\", \"elements\": [\n        { \"type\": \"number\", \"name\": \"age\", \"title\": \"Your age (years)\", \"isRequired\": true, \"min\": 18, \"max\": 110 },\n        { \"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"isRequired\": true, \"choices\": [ { \"value\": \"female\", \"text\": \"Female\" }, { \"value\": \"male\", \"text\": \"Male\" }, { \"value\": \"other\", \"text\": \"Other / prefer not to say\" } ] },\n        { \"type\": \"custom\", \"name\": \"study_plan\", \"title\": \"Study plan fixed at the start: { start_date (YYYY-MM-DD, day 1), days: 7, windows: ['09-12','12-14','14-16','16-18'], item_order: one list of the 8 item names per day (items 1–2 in window 1, 3–4 in window 2, …) }\", \"isRequired\": true }\n      ] },\n      { \"name\": \"momentary_mood\", \"elements\": [\n        { \"type\": \"rating\", \"name\": \"cesd_bothered_r\", \"title\": \"At the moment, I am bothered by things that usually do not bother me\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"rating\", \"name\": \"cesd_depressed_r\", \"title\": \"At the moment, I feel depressed\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"rating\", \"name\": \"cesd_effort_r\", \"title\": \"At the moment, I feel that everything I do is an effort\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"rating\", \"name\": \"cesd_happy\", \"title\": \"At the moment, I feel happy\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"rating\", \"name\": \"cesd_lonely_r\", \"title\": \"At the moment, I feel lonely\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"rating\", \"name\": \"cesd_enjoy\", \"title\": \"At the moment, I enjoy life\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"rating\", \"name\": \"cesd_sad_r\", \"title\": \"At the moment, I feel sad\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"rating\", \"name\": \"cesd_unmotivated_r\", \"title\": \"At the moment, I feel unmotivated or uninspired\", \"rateMin\": 0, \"rateMax\": 3, \"rateLabels\": [\"No, not at all\", \"Rather not\", \"Rather yes\", \"Yes, absolutely\"], \"minRateDescription\": \"No, not at all\", \"maxRateDescription\": \"Yes, absolutely\" },\n        { \"type\": \"custom\", \"name\": \"ema_prompt\", \"title\": \"One record per answered time window (key d<day>_w<window>): { day, window, window_hours, answered_at (ISO), local_time, items: the two item names asked, position: { lat, lng, accuracy, at } or null, position_error }\" }\n      ] },\n      { \"name\": \"end\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"study_end\", \"title\": \"How the study ended\", \"isRequired\": true, \"choices\": [ { \"value\": \"completed_7_days\", \"text\": \"All 7 days are over\" }, { \"value\": \"stopped_early\", \"text\": \"The participant stopped early\" } ] }\n      ] }\n    ]\n  }\n}\n</script>\n\n<style>\n  :root { --bg:#f2f5f9; --card:#fff; --ink:#18202b; --muted:#5a6573; --line:#d6dde6; --accent:#2b5c8a; --soft:#e4eef8; --ok:#2e7d4f; --miss:#c9d1db; --warn:#b3261e; }\n  * { box-sizing:border-box; }\n  html,body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif; }\n  main { max-width:620px; margin:0 auto; padding:18px 16px 40px; }\n  h1 { font-size:1.4rem; margin:0 0 10px; line-height:1.25; } h2 { font-size:1.05rem; margin:0 0 8px; }\n  p { margin:0 0 10px; } .muted { color:var(--muted); font-size:.92rem; }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:14px; }\n  .btn { appearance:none; border:0; border-radius:12px; padding:14px 22px; font:inherit; font-weight:700; cursor:pointer; background:var(--accent); color:#fff; min-height:52px; }\n  .btn.wide { width:100%; }\n  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--line); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .linkbtn { appearance:none; background:none; border:0; color:var(--muted); text-decoration:underline; font:inherit; font-size:.85rem; cursor:pointer; padding:6px 0; }\n  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center; }\n  .q { margin-top:16px; } .q:first-child { margin-top:0; } .q > b { display:block; margin-bottom:6px; } .q.miss > b { color:var(--warn); }\n  input[type=number] { font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px; width:140px; }\n  label.opt { display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-top:6px; cursor:pointer; }\n  label.opt:has(input:checked) { border-color:var(--accent); background:var(--soft); }\n  .grid { display:grid; grid-template-columns:auto repeat(4,1fr); gap:6px; align-items:center; font-size:.8rem; }\n  .grid .h { color:var(--muted); text-align:center; }\n  .dot { height:22px; border-radius:6px; background:#eef1f5; border:1px dashed var(--line); }\n  .dot.done { background:var(--ok); border:0; } .dot.missed { background:var(--miss); border:0; } .dot.open { background:var(--accent); border:0; animation:pulse 1.4s infinite; }\n  @keyframes pulse { 50% { opacity:.55; } }\n  @media (prefers-reduced-motion: reduce) { .dot.open { animation:none; } }\n  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:.78rem; color:var(--muted); margin-top:8px; }\n  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:4px; vertical-align:-1px; }\n  .link { display:flex; gap:8px; margin-top:8px; } .link input { flex:1; min-width:0; font:inherit; font-size:.8rem; padding:8px; border:1px solid var(--line); border-radius:8px; }\n  .now { font-size:2.1rem; font-weight:800; letter-spacing:.02em; }\n  .item { margin-top:18px; } .item:first-of-type { margin-top:4px; }\n  .item > p { font-size:1.15rem; font-weight:700; margin-bottom:10px; } .item.miss > p { color:var(--warn); }\n  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }\n  .four label { position:relative; cursor:pointer; }\n  .four input { position:absolute; opacity:0; pointer-events:none; }\n  .four span { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:62px; padding:4px; border:1px solid var(--line); border-radius:10px; text-align:center; font-size:.78rem; line-height:1.15; background:#fff; }\n  .four span b { font-size:1.1rem; }\n  .four input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; }\n  .four input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }\n  .err { color:var(--warn); min-height:1.3em; margin-top:8px; font-size:.9rem; } .note { color:var(--accent); font-size:.85rem; }\n  footer { max-width:620px; margin:0 auto; padding:0 16px 24px; font-size:.72rem; color:var(--muted); }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<footer>Method: Fancello, G., Vallée, J., Sueur, C., van Lenthe, F. J., Kestens, Y., Montanari, A., &amp; Chaix, B. (2023). Micro urban spaces and mental well-being: Measuring the exposure to urban landscapes along daily mobility paths and their effects on momentary depressive symptomatology among older population. <i>Environment International, 178</i>, 108095. https://doi.org/10.1016/j.envint.2023.108095. Items: momentary version of the 8-item CES-D (Radloff, 1977; Karim et al., 2015) as printed in the paper.</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var DAYS = 7;\n  var WINDOWS = [[9, 12], [12, 14], [14, 16], [16, 18]];  // local hours, start inclusive, end exclusive\n  var ITEMS = ['cesd_bothered_r', 'cesd_depressed_r', 'cesd_effort_r', 'cesd_happy', 'cesd_lonely_r', 'cesd_enjoy', 'cesd_sad_r', 'cesd_unmotivated_r'];\n  var LABELS = ['No, not at all', 'Rather not', 'Rather yes', 'Yes, absolutely'];\n  var app = document.getElementById('app');\n  var answers = ctx.answers || {};\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var busy = false;\n  var previewAt = null;   // in the preview, the window being tried (the clock is not checked)\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function fail(r) { return r && r.ok === false; }\n  function pad(n) { return (n < 10 ? '0' : '') + n; }\n  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }\n  function plan() { var p = answers.study_plan; if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = null; } } return p && p.start_date ? p : null; }\n  function windowLabel(w) { return pad(WINDOWS[w][0]) + ':00–' + pad(WINDOWS[w][1]) + ':00'; }\n  function answered(d, w) { var a = answers.ema_prompt; return !!(a && a.trials && a.trials.some(function (t) { return t && t.key === 'd' + d + '_w' + w; })); }\n  // where today is in the study: day 1..7 (0 before, 8 after) and the open window, if any\n  function clock() {\n    var p = plan(), now = new Date();\n    var start = new Date(p.start_date + 'T00:00:00'), today = new Date(ymd(now) + 'T00:00:00');\n    var day = Math.round((today - start) / 86400000) + 1, h = now.getHours() + now.getMinutes() / 60, open = -1;\n    WINDOWS.forEach(function (x, i) { if (h >= x[0] && h < x[1]) open = i; });\n    return { day: day, hour: h, open: day >= 1 && day <= DAYS ? open : -1, now: now };\n  }\n  function state(d, w) {\n    if (answered(d, w)) return 'done';\n    var c = clock();\n    if (d < c.day || (d === c.day && c.hour >= WINDOWS[w][1])) return 'missed';\n    if (d === c.day && w === c.open) return 'open';\n    return 'later';\n  }\n  function nextUnanswered() { for (var d = 1; d <= DAYS; d++) for (var w = 0; w < WINDOWS.length; w++) if (!answered(d, w)) return [d, w]; return null; }\n  function over() { var c = clock(); return c.day > DAYS || (c.day === DAYS && c.hour >= WINDOWS[WINDOWS.length - 1][1]); }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    app.innerHTML = '<h1>A week of short mood check-ins</h1><div class=\"card\">'\n      + '<p>For <b>7 days</b>, <b>four times a day</b>, we ask you two very short questions about how you feel at that moment. Each check-in takes less than a minute.</p>'\n      + '<p>Time windows each day: ' + WINDOWS.map(function (x, i) { return '<b>' + windowLabel(i) + '</b>'; }).join(', ') + '. Open your personal link once in each window.</p>'\n      + '<p>When you answer, your phone’s position is recorded once (your phone will ask you to allow it). We use it to describe the kind of places you were in, not to identify you.</p>'\n      + '<p class=\"muted\">Your answers are used for research only. You can stop at any time.</p>'\n      + '<p><b>' + esc(SPSite.getQuestion('consent').title) + '</b></p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return; busy = true; var b = this; b.disabled = true;\n      SPSite.answer('consent', true).then(function (r) { busy = false; if (fail(r)) { b.disabled = false; app.querySelector('.err').textContent = r.error; return; } answers.consent = true; route(); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { app.innerHTML = '<div class=\"card\" data-end><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); });\n    };\n  }\n\n  function aboutYou() {\n    SPSite.showing('about_you'); window.scrollTo(0, 0);\n    var g = SPSite.getQuestion('gender');\n    app.innerHTML = '<h1>Before we start</h1><div class=\"card\">'\n      + '<div class=\"q\" data-q=\"age\"><b>Your age (years)</b><input type=\"number\" name=\"age\" min=\"18\" max=\"110\" inputmode=\"numeric\" value=\"' + (answers.age != null ? esc(answers.age) : '') + '\"></div>'\n      + '<div class=\"q\" data-q=\"gender\"><b>Gender</b>' + g.choices.map(function (c) { return '<label class=\"opt\"><input type=\"radio\" name=\"gender\" value=\"' + c.value + '\"' + (String(answers.gender) === c.value ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div>'\n      + '<p class=\"muted\" style=\"margin-top:16px\">Day 1 of the study is <b>today</b>. Windows that have already passed today are simply skipped.</p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start the 7 days</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var b = this, raw = app.querySelector('[name=age]').value.trim(), age = raw === '' ? null : Number(raw), gx = app.querySelector('input[name=gender]:checked');\n      if (age != null && (isNaN(age) || age < 18 || age > 110)) age = null;\n      app.querySelector('[data-q=age]').classList.toggle('miss', age == null); app.querySelector('[data-q=gender]').classList.toggle('miss', !gx);\n      var miss = age == null || !gx;\n      if (miss && !PREVIEW) { app.querySelector('.err').textContent = 'Please give your age (18–110) and gender.'; return; }\n      // The order of the eight items is drawn once for all 7 days: each item once a day, two per window.\n      var p = plan() || { start_date: ymd(new Date()), days: DAYS, windows: WINDOWS.map(function (x, i) { return windowLabel(i); }), item_order: Array.apply(null, Array(DAYS)).map(function () { return SPSite.shuffle(ITEMS); }) };\n      busy = true; b.disabled = true;\n      var calls = [SPSite.answer('study_plan', p)];\n      if (age != null) calls.push(SPSite.answer('age', age));\n      if (gx) calls.push(SPSite.answer('gender', gx.value));\n      Promise.all(calls).then(function (rs) {\n        busy = false; var bad = rs.filter(fail)[0];\n        if (bad) { b.disabled = false; app.querySelector('.err').textContent = bad.error; return; }\n        answers.study_plan = p; if (age != null) answers.age = age; if (gx) answers.gender = gx.value;\n        if (miss) app.querySelector('.note').textContent = 'Preview: not checked';\n        setTimeout(home, miss ? 500 : 0);\n      });\n    };\n  }\n\n  function home() {\n    SPSite.showing('home'); window.scrollTo(0, 0);\n    var p = plan(); if (!p) return aboutYou();\n    var c = clock(), link = SPSite.getContinueLink(), nu = nextUnanswered();\n    if (!PREVIEW && over()) return end('completed_7_days');\n    if (PREVIEW && !nu) return end('completed_7_days');\n    var grid = '<div class=\"grid\"><span></span>' + WINDOWS.map(function (x, i) { return '<span class=\"h\">' + pad(x[0]) + '–' + pad(x[1]) + '</span>'; }).join('');\n    for (var d = 1; d <= DAYS; d++) { grid += '<span class=\"h\" style=\"text-align:left\">Day ' + d + '</span>'; for (var w = 0; w < WINDOWS.length; w++) grid += '<span class=\"dot ' + state(d, w) + '\" title=\"Day ' + d + ', ' + windowLabel(w) + '\"></span>'; }\n    grid += '</div><div class=\"legend\"><span><i style=\"background:var(--ok)\"></i>answered</span><span><i style=\"background:var(--miss)\"></i>missed</span><span><i style=\"background:var(--accent)\"></i>open now</span></div>';\n    var openNow = c.open >= 0 && !answered(c.day, c.open), msg;\n    if (openNow) msg = '<p>A check-in is open now (' + windowLabel(c.open) + ').</p><button class=\"btn wide\" id=\"ans\" data-next>Start the check-in</button>';\n    else {\n      var next = null;\n      for (var dd = Math.max(1, c.day); dd <= DAYS && !next; dd++) for (var ww = 0; ww < WINDOWS.length && !next; ww++) if (state(dd, ww) === 'later') next = [dd, ww];\n      msg = next ? '<p>No check-in is open right now. The next one opens on <b>day ' + next[0] + ' at ' + pad(WINDOWS[next[1]][0]) + ':00</b>' + (next[0] === c.day ? ' (today)' : '') + '.</p>' : '<p>There are no more check-ins.</p>';\n      if (PREVIEW && nu) msg += '<p class=\"note\">Preview: not checked (the clock decides when a check-in opens). You can try day ' + nu[0] + ', ' + windowLabel(nu[1]) + ' now.</p><button class=\"btn wide\" id=\"ans\" data-next>Start the check-in (preview)</button>';\n    }\n    app.innerHTML = '<h1>Your week</h1><div class=\"card\">' + msg + '</div>'\n      + '<div class=\"card\"><h2>Keep this link</h2><p class=\"muted\">Open it in each time window, on this phone or another one. Save it as a bookmark or on your home screen.</p>'\n      + '<div class=\"link\"><input readonly value=\"' + esc(link || '(your personal link appears here on the participant link)') + '\" aria-label=\"Your personal link\"><button class=\"btn ghost\" id=\"copy\" type=\"button\">Copy</button></div></div>'\n      + '<div class=\"card\">' + grid + '</div>'\n      + '<div class=\"row\"><button class=\"linkbtn\" id=\"stop\">I want to stop taking part early</button></div><div class=\"err\"></div>';\n    var ans = document.getElementById('ans');\n    if (ans) ans.onclick = function () { if (openNow) { previewAt = null; prompt(c.day, c.open); } else { previewAt = nu; prompt(nu[0], nu[1]); } };\n    document.getElementById('copy').onclick = function () { var i = app.querySelector('.link input'); i.select(); try { navigator.clipboard.writeText(i.value); this.textContent = 'Copied'; } catch (e) { document.execCommand && document.execCommand('copy'); } };\n    document.getElementById('stop').onclick = function () { stopScreen(); };\n  }\n\n  function prompt(d, w) {\n    SPSite.showing('check_in'); window.scrollTo(0, 0);\n    var p = plan(), order = (p.item_order && p.item_order[d - 1]) || ITEMS, two = order.slice(w * 2, w * 2 + 2);\n    var opened = new Date();\n    app.innerHTML = '<div class=\"muted\">Day ' + d + ' of ' + DAYS + ' · ' + windowLabel(w) + '</div><h1>Right now…</h1><div class=\"card\">'\n      + two.map(function (n) {\n        var t = SPSite.getQuestion(n).title.replace(/^At the moment,\\s*/, '');\n        return '<div class=\"item\" data-q=\"' + n + '\"><p>At the moment, ' + esc(t) + '</p><div class=\"four\" role=\"radiogroup\" aria-label=\"' + esc(t) + '\">'\n          + LABELS.map(function (l, k) { return '<label><input type=\"radio\" name=\"' + n + '\" value=\"' + k + '\"><span><b>' + k + '</b>' + esc(l) + '</span></label>'; }).join('') + '</div></div>';\n      }).join('')\n      + '<div class=\"row\"><button class=\"btn wide\" id=\"go\" data-next>Send</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var b = this, vals = {}, miss = false;\n      two.forEach(function (n) { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); app.querySelector('[data-q=\"' + n + '\"]').classList.toggle('miss', !x); if (x) vals[n] = Number(x.value); else miss = true; });\n      if (miss && !PREVIEW) { app.querySelector('.err').textContent = 'Please answer both questions.'; return; }\n      if (!PREVIEW && clock().open !== w) { app.querySelector('.err').textContent = 'This check-in window has just closed, so the answer cannot be sent. Please answer in the next window.'; setTimeout(home, 2500); return; }\n      busy = true; b.disabled = true; app.querySelector('.note').textContent = 'Sending…';\n      var located = SPSite.location ? Promise.race([SPSite.location(), new Promise(function (res) { setTimeout(function () { res({ ok: false, error: 'timeout' }); }, 15000); })]) : Promise.resolve({ ok: false, error: 'unsupported' });\n      located.then(function (pos) {\n        var now = new Date(), key = 'd' + d + '_w' + w;\n        var rec = { day: d, window: w + 1, window_hours: windowLabel(w), opened_at: opened.toISOString(), answered_at: now.toISOString(), local_time: pad(now.getHours()) + ':' + pad(now.getMinutes()), items: two,\n          position: pos && pos.ok ? { lat: pos.lat, lng: pos.lng, accuracy: pos.accuracy, at: pos.at } : null, position_error: pos && pos.ok ? null : (pos && pos.error) || 'unavailable' };\n        var calls = Object.keys(vals).map(function (n) { return SPSite.answer(n, vals[n], { key: 'day' + d }); });\n        calls.push(SPSite.answer('ema_prompt', rec, { key: key }));\n        return Promise.all(calls).then(function (rs) {\n          busy = false; var bad = rs.filter(fail)[0];\n          if (bad) { b.disabled = false; app.querySelector('.note').textContent = ''; app.querySelector('.err').textContent = bad.error; return; }\n          var a = answers.ema_prompt = answers.ema_prompt && answers.ema_prompt.trials ? answers.ema_prompt : { trials: [] };\n          a.trials.push({ key: key, value: rec });\n          app.querySelector('.note').textContent = miss ? 'Preview: not checked' : 'Thank you, sent.';\n          setTimeout(home, miss ? 600 : 700);\n        });\n      });\n    };\n  }\n\n  function stopScreen() {\n    SPSite.showing('stop'); window.scrollTo(0, 0);\n    app.innerHTML = '<h1>Stop taking part?</h1><div class=\"card\"><p>Your answers so far will be sent to the researchers and the check-ins end. You cannot add answers afterwards.</p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-stop>Yes, stop and send</button><button class=\"btn ghost\" id=\"back\">No, go back</button></div><div class=\"err\"></div></div>';\n    document.getElementById('back').onclick = home;\n    document.getElementById('yes').onclick = function () { this.disabled = true; end('stopped_early'); };\n  }\n\n  function thanks(sending, how) {\n    SPSite.showing('end'); window.scrollTo(0, 0);\n    app.innerHTML = '<div class=\"card\" data-end><h1>Thank you!</h1><p>' + (how === 'stopped_early' ? 'You stopped the study. ' : 'The 7 days are over. ') + 'In the original study 216 older adults in the Paris region took part for a week. Their momentary mood was better when, in the two hours before, they had done leisure activities or walked and cycled, and had been in walkable places, near water, green and open spaces, or shops and cultural places.</p><p class=\"muted\">' + (sending ? 'Sending your answers…' : '') + '</p><div class=\"err\"></div></div>';\n  }\n  function end(how) {\n    thanks(true, how);\n    SPSite.answer('study_end', how).then(function (r) {\n      if (fail(r)) { app.querySelector('.err').textContent = r.error; return; }\n      answers.study_end = how;\n      return SPSite.complete().then(function (c) { if (fail(c)) { app.querySelector('.err').textContent = 'Something is missing. Taking you back…'; setTimeout(route, 1500); } });\n    });\n  }\n\n  function route() {\n    if (answers.study_end) return thanks(false, String(answers.study_end));\n    if (answers.consent !== true) return welcome();\n    if (!plan() || answers.age == null || answers.gender == null) return aboutYou();\n    home();\n  }\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'about_you', title: 'Age, gender and start of the 7 days' },\n    { id: 'home', title: 'Your week: open check-in, personal link, 7 × 4 overview' },\n    { id: 'check_in', title: 'Check-in: two momentary CES-D items (repeats up to 28 times)' },\n    { id: 'stop', title: 'Stop taking part early' },\n    { id: 'end', title: 'Thank you' }\n  ], function (id) {\n    if (id === 'welcome') return welcome();\n    if (id === 'about_you') return aboutYou();\n    if (id === 'home') { if (!plan()) answers.study_plan = { start_date: ymd(new Date()), item_order: Array.apply(null, Array(DAYS)).map(function () { return ITEMS.slice(); }) }; return home(); }\n    if (id === 'check_in') { if (!plan()) answers.study_plan = { start_date: ymd(new Date()), item_order: Array.apply(null, Array(DAYS)).map(function () { return ITEMS.slice(); }) }; var nu = nextUnanswered() || [1, 0]; return prompt(nu[0], nu[1]); }\n    if (id === 'stop') return stopScreen();\n    thanks(false, 'completed_7_days');\n  });\n  route();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T08:51:13.437Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T08:51:13.437Z"
+  },
+  "description": "Method replication of the geographically-explicit ecological momentary assessment (GEMA) in Fancello et al. (2023), Environment International 178:108095. For 7 days, four times a day (9–12, 12–14, 14–16 and 16–18 h), participants open their own link and answer two of the eight momentary CES-D items ('At the moment, I …': am bothered by things that usually do not bother me; feel depressed; feel that everything I do is an effort; feel happy; feel lonely; enjoy life; feel sad; feel unmotivated or uninspired) on the paper's 4-point scale from 'no, not at all' (0) to 'yes, absolutely' (3). Each item is asked once a day, the eight items in a new random order every day (two per time window). Each answer is stored with the time and, if the participant allows it, the phone's position, so the places of the hours before can be linked to mood as in the paper. Items whose names end in _r are the negative ones the authors reverse-coded (3 = momentarily not depressed). Differences from the original study: (1) no GPS logger or accelerometer worn all day: one phone position is taken at each answer (a web page cannot track in the background); (2) no app alarms at random times: participants open their link within each window (send them reminders yourself); (3) the baseline health and socio-economic questionnaire and the travel diary/mobility survey are not included (their items are not printed in the paper), only age and gender; (4) the CES-D items are worded in English from the paper (original French); intermediate answer labels are ours, the paper prints only the two ends.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Micro urban spaces and mental well-being: Measuring the exposure to urban landscapes along daily mobility paths and their effects on momentary depressive symptomatology among older population",
+  "authors": [
+   "Fancello G.",
+   "Vallée J.",
+   "Sueur C.",
+   "van Lenthe F.J.",
+   "Kestens Y.",
+   "Montanari A.",
+   "Chaix B."
+  ],
+  "year": 2023,
+  "venue": "Environment International",
+  "doi": "10.1016/j.envint.2023.108095",
+  "url": "https://doi.org/10.1016/j.envint.2023.108095"
+ }
+}

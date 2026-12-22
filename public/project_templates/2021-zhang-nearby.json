@@ -1,0 +1,669 @@
+{
+ "id": "2021-zhang-nearby",
+ "name": "Nearby green space quantity, quality and health (Singapore household survey)",
+ "description": "Faithful questionnaire replication of Zhang, Tan & Richards (2021), Landscape and Urban Planning 213, 104131: a nationally representative household survey of 1,000 Singapore residents (977 analysed) on nearby urban green space (within a five-minute walk, about 400 m) and health. All items are copied verbatim from the study's interview questionnaire in the Supplementary Material (Appendix): the definition of nearby green spaces (within 400 m, a 5-minute walk), Q26 amount of nearby green spaces (very insufficient – very sufficient), Q28 overall quality (very bad – very good, with the questionnaire's explanation of quality), Q24 the 17 green-space attributes a)–q), each completing 'If the green spaces…, I will use green spaces more' (disagree strongly – agree strongly), followed by the ranking of the top (up to) five attributes (1 = most important), Q15 self-rated overall health (very good – very bad), and the personal-information questions (sex, age, ethnic group, marital status, education, employment, individual and household monthly earnings) and housing questions (D3, D4). Differences from the original study: (1) the 12-item General Health Questionnaire (GHQ-12) used for mental health is copyrighted and needs a licence, so it is not included: add your licensed copy after the self-rated health question; (2) the rest of the 62-question interview (use of green spaces by distance band, reasons for visiting or not, companions, accessibility, satisfaction, nature relatedness, social capital, smoking, alcohol, physical activity, height and weight, health problems) is not part of this paper's analysis and is left out; (3) the face-to-face household interview is an online form here; GIS measures of green space (vegetation, canopy, park area, Google Street View greenness) are computed by researchers, not asked.",
+ "author": "Zhang et al.",
+ "year": "2021",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "green space",
+  "health",
+  "questionnaire",
+  "source:paper",
+  "concept:greenery",
+  "concept:wellbeing",
+  "concept:overall_quality",
+  "concept:accessibility",
+  "scene:nature",
+  "scene:public_space",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:500to1000",
+  "country:Singapore",
+  "city:Singapore"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.landurbplan.2021.104131",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:01:24.341+00:00",
+ "updatedAt": "2026-12-21T14:00:58.713+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "start",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this survey. My answers are used for research only.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "provision",
+    "elements": [
+     {
+      "name": "perceived_quantity",
+      "type": "rating",
+      "title": "How would you rate the amount of nearby green spaces surrounding your residence? (Whether they are sufficient to fulfill your demand for green space usage)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "rateValues": [
+       {
+        "text": "Very insufficient",
+        "value": 1
+       },
+       {
+        "text": "Insufficient",
+        "value": 2
+       },
+       {
+        "text": "Neutral",
+        "value": 3
+       },
+       {
+        "text": "Sufficient",
+        "value": 4
+       },
+       {
+        "text": "Very sufficient",
+        "value": 5
+       }
+      ],
+      "description": "Nearby green spaces mean the green spaces located within 400 m radius around your residence (you can reach there within 5 mins walking)"
+     },
+     {
+      "name": "perceived_quality",
+      "type": "rating",
+      "title": "How would you rate the overall quality of nearby green spaces surrounding your residence? (Quality of green spaces means the attribute of green space affect your use experience, including facilities, amenities, water features, maintenance, cleanliness, safety, etc.)",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "rateValues": [
+       {
+        "text": "Very bad",
+        "value": 1
+       },
+       {
+        "text": "Bad",
+        "value": 2
+       },
+       {
+        "text": "Neutral",
+        "value": 3
+       },
+       {
+        "text": "Good",
+        "value": 4
+       },
+       {
+        "text": "Very good",
+        "value": 5
+       }
+      ],
+      "description": "Nearby green spaces mean the green spaces located within 400 m radius around your residence (you can reach there within 5 mins walking)"
+     }
+    ]
+   },
+   {
+    "name": "factors",
+    "elements": [
+     {
+      "name": "quality_factors",
+      "rows": [
+       {
+        "text": "a) have more facilities for physical activities",
+        "value": "facilities"
+       },
+       {
+        "text": "b) have more amenities for passive social interaction (e.g. sit down for chatting)",
+        "value": "amenities_passive"
+       },
+       {
+        "text": "c) have more amenities for active social interaction (e.g. community activities, gardening)",
+        "value": "amenities_active"
+       },
+       {
+        "text": "d) have higher accessibility (e.g. shorter distance, shorter travel time from your residence)",
+        "value": "accessibility"
+       },
+       {
+        "text": "e) have more water features in green spaces",
+        "value": "water"
+       },
+       {
+        "text": "f) are in larger size",
+        "value": "size"
+       },
+       {
+        "text": "g) are better maintained (facilities and landscape are in good condition, e.g. presence of irrigation)",
+        "value": "maintenance"
+       },
+       {
+        "text": "h) are cleaner",
+        "value": "cleanliness"
+       },
+       {
+        "text": "i) are safer",
+        "value": "safety"
+       },
+       {
+        "text": "j) have more types of plants",
+        "value": "plant_diversity"
+       },
+       {
+        "text": "k) have more types of animals",
+        "value": "animal_diversity"
+       },
+       {
+        "text": "l) have higher amount of greenery",
+        "value": "greenery"
+       },
+       {
+        "text": "m) are more attractive/aesthetically pleasing",
+        "value": "aesthetics"
+       },
+       {
+        "text": "n) have more human activities/more visitors",
+        "value": "activities"
+       },
+       {
+        "text": "o) have more place for contemplation/ relaxation",
+        "value": "contemplation"
+       },
+       {
+        "text": "p) are more comfortable (e.g. have enough shade, have breeze)",
+        "value": "shade_breeze"
+       },
+       {
+        "text": "q) have more amenities for convenience (e.g. toilets and drinking water points, etc)",
+        "value": "convenience"
+       }
+      ],
+      "type": "matrix",
+      "title": "If the green spaces…, I will use green spaces more",
+      "columns": [
+       {
+        "text": "Disagree strongly",
+        "value": "1"
+       },
+       {
+        "text": "Disagree",
+        "value": "2"
+       },
+       {
+        "text": "Neutral",
+        "value": "3"
+       },
+       {
+        "text": "Agree",
+        "value": "4"
+       },
+       {
+        "text": "Agree strongly",
+        "value": "5"
+       }
+      ],
+      "isRequired": true,
+      "description": "Please indicate how much do you agree or disagree with each of the following statements regarding the green space attributes."
+     },
+     {
+      "name": "top5_factors",
+      "type": "custom",
+      "title": "Then rank top (up to) 5 attributes of green space that are most important factors that encourage you to use green space. Use number “1-5” to indicate its relative importance, the number is bigger, the importance is lower.",
+      "isRequired": true,
+      "description": "Stored as { order: [factor ids, most important first] }; factor ids as in quality_factors."
+     }
+    ]
+   },
+   {
+    "name": "health",
+    "elements": [
+     {
+      "name": "self_rated_health",
+      "type": "rating",
+      "title": "In general, how would you rate your overall health (including both physical and mental health) today?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "rateValues": [
+       {
+        "text": "Very good",
+        "value": 5
+       },
+       {
+        "text": "Good",
+        "value": 4
+       },
+       {
+        "text": "Moderate",
+        "value": 3
+       },
+       {
+        "text": "Bad",
+        "value": 2
+       },
+       {
+        "text": "Very Bad",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Sex:",
+      "choices": [
+       {
+        "text": "Male",
+        "value": "men"
+       },
+       {
+        "text": "Female",
+        "value": "women"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "age",
+      "type": "radiogroup",
+      "title": "Age:",
+      "choices": [
+       {
+        "text": "21-24",
+        "value": "21_24"
+       },
+       {
+        "text": "25-34",
+        "value": "25_34"
+       },
+       {
+        "text": "35-44",
+        "value": "35_44"
+       },
+       {
+        "text": "45-54",
+        "value": "45_54"
+       },
+       {
+        "text": "55-64",
+        "value": "55_64"
+       },
+       {
+        "text": "65-74",
+        "value": "65_74"
+       },
+       {
+        "text": "75-84",
+        "value": "75_84"
+       },
+       {
+        "text": "85 & over",
+        "value": "85_plus"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "ethnicity",
+      "type": "radiogroup",
+      "title": "Ethnic group (As listed in IC):",
+      "choices": [
+       {
+        "text": "Chinese",
+        "value": "chinese"
+       },
+       {
+        "text": "Indian",
+        "value": "indian"
+       },
+       {
+        "text": "Malay",
+        "value": "malay"
+       },
+       {
+        "text": "Others",
+        "value": "others"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "marital_status",
+      "type": "radiogroup",
+      "title": "Marital status:",
+      "choices": [
+       {
+        "text": "Single",
+        "value": "single"
+       },
+       {
+        "text": "Married",
+        "value": "married"
+       },
+       {
+        "text": "Widowed",
+        "value": "widowed"
+       },
+       {
+        "text": "Divorced / Separated",
+        "value": "divorced_separated"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "housing_type",
+      "type": "radiogroup",
+      "title": "What type of housing do you live in?",
+      "choices": [
+       {
+        "text": "HDB 1 – 2 room flat",
+        "value": "hdb_1_2"
+       },
+       {
+        "text": "HDB 3 room flat",
+        "value": "hdb_3"
+       },
+       {
+        "text": "HDB 4 room flat",
+        "value": "hdb_4"
+       },
+       {
+        "text": "HDB 5 room or executive flat",
+        "value": "hdb_5_exec"
+       },
+       {
+        "text": "Private condominium/apartment",
+        "value": "condo"
+       },
+       {
+        "text": "Private housing (landed property)",
+        "value": "landed"
+       },
+       {
+        "text": "Others",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "house_ownership",
+      "type": "radiogroup",
+      "title": "House type:",
+      "choices": [
+       {
+        "text": "Owned",
+        "value": "owned"
+       },
+       {
+        "text": "Rental",
+        "value": "rental"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "employment",
+      "type": "radiogroup",
+      "title": "Your main employment status over the last 12 months:",
+      "choices": [
+       {
+        "text": "Full-time",
+        "value": "full_time"
+       },
+       {
+        "text": "Part-time",
+        "value": "part_time"
+       },
+       {
+        "text": "Self-employed",
+        "value": "self_employed"
+       },
+       {
+        "text": "Retired",
+        "value": "retired"
+       },
+       {
+        "text": "Student/NSF",
+        "value": "student_nsf"
+       },
+       {
+        "text": "Homemaker/ Unemployed",
+        "value": "homemaker_unemployed"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "Highest Education level:",
+      "choices": [
+       {
+        "text": "Below Secondary",
+        "value": "below_secondary"
+       },
+       {
+        "text": "Secondary",
+        "value": "secondary"
+       },
+       {
+        "text": "Post-Secondary (Non-Tertiary)",
+        "value": "post_secondary"
+       },
+       {
+        "text": "Diploma & Professional Qualification",
+        "value": "diploma"
+       },
+       {
+        "text": "University & above",
+        "value": "university"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "individual_income",
+      "type": "dropdown",
+      "title": "Average monthly earnings (S$) of yourself over the last 12 months. (Include Scholarship that you are receiving every month):",
+      "choices": [
+       {
+        "text": "No income",
+        "value": "none"
+       },
+       {
+        "text": "1,000 or less",
+        "value": "le1000"
+       },
+       {
+        "text": "1,001- 2,000",
+        "value": "1001_2000"
+       },
+       {
+        "text": "2,001- 3,000",
+        "value": "2001_3000"
+       },
+       {
+        "text": "3,001- 4,000",
+        "value": "3001_4000"
+       },
+       {
+        "text": "4,001- 5,000",
+        "value": "4001_5000"
+       },
+       {
+        "text": "5,001- 6,000",
+        "value": "5001_6000"
+       },
+       {
+        "text": "6,001- 7,000",
+        "value": "6001_7000"
+       },
+       {
+        "text": "7,001- 8,000",
+        "value": "7001_8000"
+       },
+       {
+        "text": "8,001- 9,000",
+        "value": "8001_9000"
+       },
+       {
+        "text": "9,001- 10,000",
+        "value": "9001_10000"
+       },
+       {
+        "text": "10,001- 11,000",
+        "value": "10001_11000"
+       },
+       {
+        "text": "11,001- 12,000",
+        "value": "11001_12000"
+       },
+       {
+        "text": "Above 12,000",
+        "value": "gt12000"
+       },
+       {
+        "text": "Refused to answer",
+        "value": "refused"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "household_income",
+      "type": "dropdown",
+      "title": "Average monthly earnings (S$) of your household over the last 12 months: (Household includes persons living in the same flat or house, excluding tenants and domestic maids. Average earning per month includes salaries, bonuses, rental income, dividends from shares and other forms of monetary income, averaged over the last 12 months.)",
+      "choices": [
+       {
+        "text": "No income",
+        "value": "none"
+       },
+       {
+        "text": "1,000 or less",
+        "value": "le1000"
+       },
+       {
+        "text": "1,001- 2,000",
+        "value": "1001_2000"
+       },
+       {
+        "text": "2,001- 3,000",
+        "value": "2001_3000"
+       },
+       {
+        "text": "3,001- 4,000",
+        "value": "3001_4000"
+       },
+       {
+        "text": "4,001- 5,000",
+        "value": "4001_5000"
+       },
+       {
+        "text": "5,001- 6,000",
+        "value": "5001_6000"
+       },
+       {
+        "text": "6,001- 7,000",
+        "value": "6001_7000"
+       },
+       {
+        "text": "7,001- 8,000",
+        "value": "7001_8000"
+       },
+       {
+        "text": "8,001- 9,000",
+        "value": "8001_9000"
+       },
+       {
+        "text": "9,001- 10,000",
+        "value": "9001_10000"
+       },
+       {
+        "text": "10,001- 11,000",
+        "value": "10001_11000"
+       },
+       {
+        "text": "11,001- 12,000",
+        "value": "11001_12000"
+       },
+       {
+        "text": "Above 12,000",
+        "value": "gt12000"
+       },
+       {
+        "text": "Refused to answer",
+        "value": "refused"
+       },
+       {
+        "text": "Not sure",
+        "value": "not_sure"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Green spaces near your home and your health",
+  "locale": "en",
+  "spSite": {
+   "id": "site-255dd68120004be1",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Green spaces near your home and your health</title>\n<script type=\"application/json\" id=\"sp-scheme\">{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Green spaces near your home and your health\",\n  \"description\": \"Faithful questionnaire replication of Zhang, Tan & Richards (2021), Landscape and Urban Planning 213, 104131: a nationally representative household survey of 1,000 Singapore residents (977 analysed) on nearby urban green space (within a five-minute walk, about 400 m) and health. All items are copied verbatim from the study's interview questionnaire in the Supplementary Material (Appendix): the definition of nearby green spaces (within 400 m, a 5-minute walk), Q26 amount of nearby green spaces (very insufficient – very sufficient), Q28 overall quality (very bad – very good, with the questionnaire's explanation of quality), Q24 the 17 green-space attributes a)–q), each completing 'If the green spaces…, I will use green spaces more' (disagree strongly – agree strongly), followed by the ranking of the top (up to) five attributes (1 = most important), Q15 self-rated overall health (very good – very bad), and the personal-information questions (sex, age, ethnic group, marital status, education, employment, individual and household monthly earnings) and housing questions (D3, D4). Differences from the original study: (1) the 12-item General Health Questionnaire (GHQ-12) used for mental health is copyrighted and needs a licence, so it is not included: add your licensed copy after the self-rated health question; (2) the rest of the 62-question interview (use of green spaces by distance band, reasons for visiting or not, companions, accessibility, satisfaction, nature relatedness, social capital, smoking, alcohol, physical activity, height and weight, health problems) is not part of this paper's analysis and is left out; (3) the face-to-face household interview is an online form here; GIS measures of green space (vegetation, canopy, park area, Google Street View greenness) are computed by researchers, not asked.\",\n  \"locale\": \"en\",\n  \"imageNote\": \"This survey shows no images: residents answer about the green spaces near their own home.\",\n  \"pages\": [\n   {\n    \"name\": \"start\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this survey. My answers are used for research only.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"provision\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"perceived_quantity\",\n      \"title\": \"How would you rate the amount of nearby green spaces surrounding your residence? (Whether they are sufficient to fulfill your demand for green space usage)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateValues\": [\n       {\n        \"value\": 1,\n        \"text\": \"Very insufficient\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Insufficient\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"Sufficient\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"Very sufficient\"\n       }\n      ],\n      \"description\": \"Nearby green spaces mean the green spaces located within 400 m radius around your residence (you can reach there within 5 mins walking)\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"perceived_quality\",\n      \"title\": \"How would you rate the overall quality of nearby green spaces surrounding your residence? (Quality of green spaces means the attribute of green space affect your use experience, including facilities, amenities, water features, maintenance, cleanliness, safety, etc.)\",\n      \"description\": \"Nearby green spaces mean the green spaces located within 400 m radius around your residence (you can reach there within 5 mins walking)\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateValues\": [\n       {\n        \"value\": 1,\n        \"text\": \"Very bad\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Bad\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"Good\"\n       },\n       {\n        \"value\": 5,\n        \"text\": \"Very good\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"factors\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"quality_factors\",\n      \"title\": \"If the green spaces…, I will use green spaces more\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"facilities\",\n        \"text\": \"a) have more facilities for physical activities\"\n       },\n       {\n        \"value\": \"amenities_passive\",\n        \"text\": \"b) have more amenities for passive social interaction (e.g. sit down for chatting)\"\n       },\n       {\n        \"value\": \"amenities_active\",\n        \"text\": \"c) have more amenities for active social interaction (e.g. community activities, gardening)\"\n       },\n       {\n        \"value\": \"accessibility\",\n        \"text\": \"d) have higher accessibility (e.g. shorter distance, shorter travel time from your residence)\"\n       },\n       {\n        \"value\": \"water\",\n        \"text\": \"e) have more water features in green spaces\"\n       },\n       {\n        \"value\": \"size\",\n        \"text\": \"f) are in larger size\"\n       },\n       {\n        \"value\": \"maintenance\",\n        \"text\": \"g) are better maintained (facilities and landscape are in good condition, e.g. presence of irrigation)\"\n       },\n       {\n        \"value\": \"cleanliness\",\n        \"text\": \"h) are cleaner\"\n       },\n       {\n        \"value\": \"safety\",\n        \"text\": \"i) are safer\"\n       },\n       {\n        \"value\": \"plant_diversity\",\n        \"text\": \"j) have more types of plants\"\n       },\n       {\n        \"value\": \"animal_diversity\",\n        \"text\": \"k) have more types of animals\"\n       },\n       {\n        \"value\": \"greenery\",\n        \"text\": \"l) have higher amount of greenery\"\n       },\n       {\n        \"value\": \"aesthetics\",\n        \"text\": \"m) are more attractive/aesthetically pleasing\"\n       },\n       {\n        \"value\": \"activities\",\n        \"text\": \"n) have more human activities/more visitors\"\n       },\n       {\n        \"value\": \"contemplation\",\n        \"text\": \"o) have more place for contemplation/ relaxation\"\n       },\n       {\n        \"value\": \"shade_breeze\",\n        \"text\": \"p) are more comfortable (e.g. have enough shade, have breeze)\"\n       },\n       {\n        \"value\": \"convenience\",\n        \"text\": \"q) have more amenities for convenience (e.g. toilets and drinking water points, etc)\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Disagree strongly\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Disagree\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Agree\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Agree strongly\"\n       }\n      ],\n      \"description\": \"Please indicate how much do you agree or disagree with each of the following statements regarding the green space attributes.\"\n     },\n     {\n      \"type\": \"custom\",\n      \"name\": \"top5_factors\",\n      \"title\": \"Then rank top (up to) 5 attributes of green space that are most important factors that encourage you to use green space. Use number “1-5” to indicate its relative importance, the number is bigger, the importance is lower.\",\n      \"description\": \"Stored as { order: [factor ids, most important first] }; factor ids as in quality_factors.\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"health\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"self_rated_health\",\n      \"title\": \"In general, how would you rate your overall health (including both physical and mental health) today?\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateValues\": [\n       {\n        \"value\": 5,\n        \"text\": \"Very good\"\n       },\n       {\n        \"value\": 4,\n        \"text\": \"Good\"\n       },\n       {\n        \"value\": 3,\n        \"text\": \"Moderate\"\n       },\n       {\n        \"value\": 2,\n        \"text\": \"Bad\"\n       },\n       {\n        \"value\": 1,\n        \"text\": \"Very Bad\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"about_you\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Sex:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"men\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"women\",\n        \"text\": \"Female\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"age\",\n      \"title\": \"Age:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"21_24\",\n        \"text\": \"21-24\"\n       },\n       {\n        \"value\": \"25_34\",\n        \"text\": \"25-34\"\n       },\n       {\n        \"value\": \"35_44\",\n        \"text\": \"35-44\"\n       },\n       {\n        \"value\": \"45_54\",\n        \"text\": \"45-54\"\n       },\n       {\n        \"value\": \"55_64\",\n        \"text\": \"55-64\"\n       },\n       {\n        \"value\": \"65_74\",\n        \"text\": \"65-74\"\n       },\n       {\n        \"value\": \"75_84\",\n        \"text\": \"75-84\"\n       },\n       {\n        \"value\": \"85_plus\",\n        \"text\": \"85 & over\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"ethnicity\",\n      \"title\": \"Ethnic group (As listed in IC):\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"chinese\",\n        \"text\": \"Chinese\"\n       },\n       {\n        \"value\": \"indian\",\n        \"text\": \"Indian\"\n       },\n       {\n        \"value\": \"malay\",\n        \"text\": \"Malay\"\n       },\n       {\n        \"value\": \"others\",\n        \"text\": \"Others\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"marital_status\",\n      \"title\": \"Marital status:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"single\",\n        \"text\": \"Single\"\n       },\n       {\n        \"value\": \"married\",\n        \"text\": \"Married\"\n       },\n       {\n        \"value\": \"widowed\",\n        \"text\": \"Widowed\"\n       },\n       {\n        \"value\": \"divorced_separated\",\n        \"text\": \"Divorced / Separated\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"housing_type\",\n      \"title\": \"What type of housing do you live in?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"hdb_1_2\",\n        \"text\": \"HDB 1 – 2 room flat\"\n       },\n       {\n        \"value\": \"hdb_3\",\n        \"text\": \"HDB 3 room flat\"\n       },\n       {\n        \"value\": \"hdb_4\",\n        \"text\": \"HDB 4 room flat\"\n       },\n       {\n        \"value\": \"hdb_5_exec\",\n        \"text\": \"HDB 5 room or executive flat\"\n       },\n       {\n        \"value\": \"condo\",\n        \"text\": \"Private condominium/apartment\"\n       },\n       {\n        \"value\": \"landed\",\n        \"text\": \"Private housing (landed property)\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Others\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"house_ownership\",\n      \"title\": \"House type:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"owned\",\n        \"text\": \"Owned\"\n       },\n       {\n        \"value\": \"rental\",\n        \"text\": \"Rental\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"employment\",\n      \"title\": \"Your main employment status over the last 12 months:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"full_time\",\n        \"text\": \"Full-time\"\n       },\n       {\n        \"value\": \"part_time\",\n        \"text\": \"Part-time\"\n       },\n       {\n        \"value\": \"self_employed\",\n        \"text\": \"Self-employed\"\n       },\n       {\n        \"value\": \"retired\",\n        \"text\": \"Retired\"\n       },\n       {\n        \"value\": \"student_nsf\",\n        \"text\": \"Student/NSF\"\n       },\n       {\n        \"value\": \"homemaker_unemployed\",\n        \"text\": \"Homemaker/ Unemployed\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"education\",\n      \"title\": \"Highest Education level:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"below_secondary\",\n        \"text\": \"Below Secondary\"\n       },\n       {\n        \"value\": \"secondary\",\n        \"text\": \"Secondary\"\n       },\n       {\n        \"value\": \"post_secondary\",\n        \"text\": \"Post-Secondary (Non-Tertiary)\"\n       },\n       {\n        \"value\": \"diploma\",\n        \"text\": \"Diploma & Professional Qualification\"\n       },\n       {\n        \"value\": \"university\",\n        \"text\": \"University & above\"\n       }\n      ]\n     },\n     {\n      \"type\": \"dropdown\",\n      \"name\": \"individual_income\",\n      \"title\": \"Average monthly earnings (S$) of yourself over the last 12 months. (Include Scholarship that you are receiving every month):\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"none\",\n        \"text\": \"No income\"\n       },\n       {\n        \"value\": \"le1000\",\n        \"text\": \"1,000 or less\"\n       },\n       {\n        \"value\": \"1001_2000\",\n        \"text\": \"1,001- 2,000\"\n       },\n       {\n        \"value\": \"2001_3000\",\n        \"text\": \"2,001- 3,000\"\n       },\n       {\n        \"value\": \"3001_4000\",\n        \"text\": \"3,001- 4,000\"\n       },\n       {\n        \"value\": \"4001_5000\",\n        \"text\": \"4,001- 5,000\"\n       },\n       {\n        \"value\": \"5001_6000\",\n        \"text\": \"5,001- 6,000\"\n       },\n       {\n        \"value\": \"6001_7000\",\n        \"text\": \"6,001- 7,000\"\n       },\n       {\n        \"value\": \"7001_8000\",\n        \"text\": \"7,001- 8,000\"\n       },\n       {\n        \"value\": \"8001_9000\",\n        \"text\": \"8,001- 9,000\"\n       },\n       {\n        \"value\": \"9001_10000\",\n        \"text\": \"9,001- 10,000\"\n       },\n       {\n        \"value\": \"10001_11000\",\n        \"text\": \"10,001- 11,000\"\n       },\n       {\n        \"value\": \"11001_12000\",\n        \"text\": \"11,001- 12,000\"\n       },\n       {\n        \"value\": \"gt12000\",\n        \"text\": \"Above 12,000\"\n       },\n       {\n        \"value\": \"refused\",\n        \"text\": \"Refused to answer\"\n       }\n      ]\n     },\n     {\n      \"type\": \"dropdown\",\n      \"name\": \"household_income\",\n      \"title\": \"Average monthly earnings (S$) of your household over the last 12 months: (Household includes persons living in the same flat or house, excluding tenants and domestic maids. Average earning per month includes salaries, bonuses, rental income, dividends from shares and other forms of monetary income, averaged over the last 12 months.)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"none\",\n        \"text\": \"No income\"\n       },\n       {\n        \"value\": \"le1000\",\n        \"text\": \"1,000 or less\"\n       },\n       {\n        \"value\": \"1001_2000\",\n        \"text\": \"1,001- 2,000\"\n       },\n       {\n        \"value\": \"2001_3000\",\n        \"text\": \"2,001- 3,000\"\n       },\n       {\n        \"value\": \"3001_4000\",\n        \"text\": \"3,001- 4,000\"\n       },\n       {\n        \"value\": \"4001_5000\",\n        \"text\": \"4,001- 5,000\"\n       },\n       {\n        \"value\": \"5001_6000\",\n        \"text\": \"5,001- 6,000\"\n       },\n       {\n        \"value\": \"6001_7000\",\n        \"text\": \"6,001- 7,000\"\n       },\n       {\n        \"value\": \"7001_8000\",\n        \"text\": \"7,001- 8,000\"\n       },\n       {\n        \"value\": \"8001_9000\",\n        \"text\": \"8,001- 9,000\"\n       },\n       {\n        \"value\": \"9001_10000\",\n        \"text\": \"9,001- 10,000\"\n       },\n       {\n        \"value\": \"10001_11000\",\n        \"text\": \"10,001- 11,000\"\n       },\n       {\n        \"value\": \"11001_12000\",\n        \"text\": \"11,001- 12,000\"\n       },\n       {\n        \"value\": \"gt12000\",\n        \"text\": \"Above 12,000\"\n       },\n       {\n        \"value\": \"refused\",\n        \"text\": \"Refused to answer\"\n       },\n       {\n        \"value\": \"not_sure\",\n        \"text\": \"Not sure\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}</script>\n\n<style>\n  :root { --bg:#f3f2ee; --card:#fff; --ink:#1e2320; --muted:#5d6560; --line:#dcdcd4; --accent:#2f6b4f; --soft:#e6f0ea; }\n  * { box-sizing:border-box; }\n  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif; }\n  main { max-width:840px; margin:0 auto; padding:20px 14px 36px; }\n  .step { font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }\n  .bar { height:5px; background:var(--line); border-radius:3px; margin:6px 0 14px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--accent); transition:width .3s; }\n  h1 { font-size:1.4rem; line-height:1.3; margin:0 0 10px; } h2 { font-size:1.08rem; margin:0 0 8px; line-height:1.4; }\n  p { margin:0 0 10px; color:var(--muted); }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:12px; }\n  .btns { margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }\n  .btn { padding:12px 24px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .btn.ghost { background:none; color:var(--accent); border:1px solid var(--accent); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  input, textarea { accent-color:var(--accent); }\n  input[type=number], input[type=text], textarea, select { padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; }\n  input[type=number] { width:8em; } input[type=text], textarea { width:100%; }\n  fieldset { border:0; padding:0; margin:0 0 20px; } fieldset.need legend { color:#b3261e; }\n  legend { font-weight:600; margin-bottom:8px; } legend small { display:block; font-weight:400; color:var(--muted); font-size:.85rem; }\n  .opts { display:flex; flex-wrap:wrap; gap:6px; }\n  .opts label { display:flex; gap:6px; align-items:center; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; background:#fff; }\n  .opts label:has(input:checked) { border-color:var(--accent); background:var(--soft); }\n  .scale { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:5px; }\n  .scale label { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 2px; border:1px solid var(--line); border-radius:10px; cursor:pointer; background:#fff; text-align:center; font-size:.9rem; }\n  .scale.lab label b { font-weight:500; font-size:.8rem; line-height:1.2; }\n  .scale label:has(input:checked) { border-color:var(--accent); background:var(--soft); }\n  .poles { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-top:4px; gap:10px; }\n  .sl input[type=range] { width:100%; } .sl .val { float:right; font-weight:700; color:var(--accent); } .sl.untouched input[type=range] { opacity:.5; }\n  table.m { width:100%; border-collapse:collapse; font-size:.92rem; table-layout:fixed; } table.m th:first-child { width:42%; }\n  table.m th { font-weight:600; font-size:.76rem; color:var(--muted); padding:4px 2px; text-align:center; vertical-align:bottom; }\n  table.m td { border-top:1px solid var(--line); padding:8px 2px; text-align:center; }\n  table.m td:first-child { text-align:left; padding-right:8px; }\n  .m-row { display:none; }\n  .err { color:#b3261e; min-height:1.3em; margin:8px 0 0; visibility:hidden; } .err.on { visibility:visible; }\n  footer { font-size:.78rem; color:var(--muted); max-width:840px; margin:0 auto; padding:0 14px 24px; }\n  @media (max-width:640px) {\n    .scale.lab { grid-template-columns:1fr; } .scale.lab label { flex-direction:row; justify-content:flex-start; gap:8px; padding:8px 12px; }\n    table.m thead { display:none; } table.m tr { display:block; border-top:1px solid var(--line); padding:8px 0; }\n    table.m td { display:inline-flex; border:0; padding:2px; } table.m td:first-child { display:block; font-weight:600; margin-bottom:4px; }\n    table.m td label { display:flex; gap:4px; align-items:center; border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:.82rem; }\n    table.m td label:has(input:checked) { border-color:var(--accent); background:var(--soft); } .m-row { display:inline; }\n  }\n</style>\n\n<style>\n  .rank { display:grid; gap:6px; }\n  .rank button { display:flex; gap:10px; align-items:center; text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font:inherit; cursor:pointer; color:var(--ink); }\n  .rank button .no { flex:0 0 28px; height:28px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--muted); }\n  .rank button.on { border-color:var(--accent); background:var(--soft); } .rank button.on .no { background:var(--accent); color:#fff; border-color:var(--accent); }\n  .rank button:disabled { opacity:.45; cursor:not-allowed; }\n  .note { font-size:.86rem; background:#fff8e6; border:1px solid #ecd9a6; border-radius:10px; padding:10px 12px; color:#6b5418; }\n</style>\n</head>\n<body>\n<main><div class=\"step\" id=\"step\"></div><div class=\"bar\"><i id=\"prog\"></i></div><div id=\"app\"><p>Loading…</p></div></main>\n<footer>Zhang, L., Tan, P. Y., &amp; Richards, D. (2021). Relative importance of quantitative and qualitative aspects of urban green spaces in promoting health. <i>Landscape and Urban Planning, 213</i>, 104131. https://doi.org/10.1016/j.landurbplan.2021.104131 · Questions and answer categories verbatim from the study questionnaire in the Supplementary Material.</footer>\n<script>\nSPSite.onReady(function (ctx) {\n/* questionnaire helpers (batch 10, round 2) */\nvar esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };\nvar Q = function (n) { return SPSite.getQuestion(n); };\nvar A = function () { return SPSite.getAnswers(); };\nvar PREVIEW = SPSite.isPreview();\nvar app;\nvar UI = {\n  next: 'Next', back: 'Back', finish: 'Finish', missing: 'Please answer: ', saving: 'This answer could not be saved.',\n  pnote: 'Preview: not checked', other: 'Please specify'\n};\nfunction qtitle(n, t) { return '<legend>' + esc(t || Q(n).title) + (Q(n).description ? '<small>' + esc(Q(n).description) + '</small>' : '') + '</legend>'; }\nfunction fRadios(n, t) {\n  var cur = A()[n];\n  return '<fieldset data-q=\"' + n + '\">' + qtitle(n, t) + '<div class=\"opts\">' + Q(n).choices.map(function (c) {\n    return '<label><input type=\"radio\" name=\"' + n + '\" value=\"' + esc(c.value) + '\"' + (String(cur) === c.value ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div></fieldset>';\n}\nfunction fChecks(n, t) {\n  var cur = A()[n] || [];\n  return '<fieldset data-q=\"' + n + '\">' + qtitle(n, t) + '<div class=\"opts\">' + Q(n).choices.map(function (c) {\n    return '<label><input type=\"checkbox\" name=\"' + n + '\" value=\"' + esc(c.value) + '\"' + (cur.indexOf(c.value) >= 0 ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div></fieldset>';\n}\nfunction fBool(n, t) {\n  var q = Q(n), cur = A()[n];\n  return '<fieldset data-q=\"' + n + '\">' + qtitle(n, t) + '<div class=\"opts\"><label><input type=\"radio\" name=\"' + n + '\" value=\"true\"' + (String(cur) === 'true' ? ' checked' : '') + '> ' + esc(q.labelTrue || 'Yes') + '</label><label><input type=\"radio\" name=\"' + n + '\" value=\"false\"' + (String(cur) === 'false' ? ' checked' : '') + '> ' + esc(q.labelFalse || 'No') + '</label></div></fieldset>';\n}\nfunction fScale(n, t) {\n  var q = Q(n), cur = A()[n], vals = [];\n  if (q.rateValues && q.rateValues.length) vals = q.rateValues.map(function (v) { return { v: Number(v.value), t: v.text }; });\n  else for (var i = q.rateMin; i <= q.rateMax; i++) vals.push({ v: i, t: '' });\n  var labelled = vals.some(function (v) { return v.t && String(v.t) !== String(v.v); });\n  return '<fieldset data-q=\"' + n + '\">' + qtitle(n, t) + '<div class=\"scale' + (labelled ? ' lab' : '') + '\" style=\"--n:' + vals.length + '\">' + vals.map(function (v) {\n    return '<label><input type=\"radio\" name=\"' + n + '\" value=\"' + v.v + '\"' + (cur != null && Number(cur) === v.v ? ' checked' : '') + '><b>' + (labelled ? esc(v.t) : v.v) + '</b></label>'; }).join('') + '</div>'\n    + (!labelled && (q.minLabel || q.maxLabel) ? '<div class=\"poles\"><span>' + esc(q.minLabel || '') + '</span><span>' + esc(q.maxLabel || '') + '</span></div>' : '') + '</fieldset>';\n}\nfunction fMatrix(n, t) {\n  var q = Q(n), cur = A()[n] || {};\n  return '<fieldset data-q=\"' + n + '\">' + qtitle(n, t) + '<table class=\"m\"><thead><tr><th></th>' + q.columns.map(function (c) { return '<th>' + esc(c.text) + '</th>'; }).join('') + '</tr></thead><tbody>'\n    + q.rows.map(function (r) {\n      return '<tr><td>' + esc(r.text) + '</td>' + q.columns.map(function (c) {\n        return '<td><label><input type=\"radio\" name=\"' + n + '__' + r.value + '\" value=\"' + esc(c.value) + '\"' + (String(cur[r.value]) === c.value ? ' checked' : '') + ' aria-label=\"' + esc(r.text + ': ' + c.text) + '\"><span class=\"m-row\">' + esc(c.text) + '</span></label></td>'; }).join('') + '</tr>';\n    }).join('') + '</tbody></table></fieldset>';\n}\nfunction fNum(n, t, unit) {\n  var q = Q(n), cur = A()[n];\n  return '<fieldset data-q=\"' + n + '\">' + qtitle(n, t) + '<input type=\"number\" name=\"' + n + '\" inputmode=\"numeric\"' + (q.min != null ? ' min=\"' + q.min + '\"' : '') + (q.max != null ? ' max=\"' + q.max + '\"' : '') + ' value=\"' + esc(cur == null ? '' : cur) + '\"> ' + esc(unit || '') + '</fieldset>';\n}\nfunction fText(n, t, long) {\n  var cur = A()[n];\n  return '<fieldset data-q=\"' + n + '\">' + qtitle(n, t) + (long ? '<textarea name=\"' + n + '\" rows=\"3\">' + esc(cur || '') + '</textarea>' : '<input type=\"text\" name=\"' + n + '\" value=\"' + esc(cur || '') + '\">') + '</fieldset>';\n}\nfunction fSlider(n, t, left, right) {\n  var q = Q(n), cur = A()[n], has = cur != null;\n  return '<fieldset data-q=\"' + n + '\" class=\"sl' + (has ? '' : ' untouched') + '\">' + qtitle(n, t) + '<span class=\"val\">' + (has ? cur : '–') + '</span><input type=\"range\" name=\"' + n + '\" min=\"' + q.rateMin + '\" max=\"' + q.rateMax + '\" step=\"1\" value=\"' + (has ? cur : Math.round((q.rateMin + q.rateMax) / 2)) + '\"' + (has ? ' data-touched=\"1\"' : '') + '><div class=\"poles\"><span>' + esc(left || q.minLabel || q.rateMin) + '</span><span>' + esc(right || q.maxLabel || q.rateMax) + '</span></div></fieldset>';\n}\nfunction wireSliders() {\n  app.querySelectorAll('.sl input[type=range]').forEach(function (r) {\n    function set() { r.dataset.touched = '1'; var f = r.closest('.sl'); f.classList.remove('untouched'); f.querySelector('.val').textContent = r.value; }\n    r.addEventListener('input', set); r.addEventListener('change', set);\n  });\n}\n/* read one question from the screen: undefined = not answered */\nfunction readQ(n) {\n  var q = Q(n);\n  if (q.kind === 'matrix') {\n    var out = {}, miss = 0;\n    q.rows.forEach(function (r) { var x = app.querySelector('input[name=\"' + n + '__' + r.value + '\"]:checked'); if (x) out[r.value] = x.value; else miss++; });\n    return miss ? undefined : out;\n  }\n  if (q.kind === 'multiChoice') { var v = [].map.call(app.querySelectorAll('input[name=\"' + n + '\"]:checked'), function (x) { return x.value; }); return v.length ? v : undefined; }\n  var el = app.querySelector('[name=\"' + n + '\"]');\n  if (!el) return undefined;\n  if (el.type === 'radio') { var c = app.querySelector('input[name=\"' + n + '\"]:checked'); if (!c) return undefined; if (q.kind === 'boolean') return c.value === 'true'; if (q.kind === 'rating' || q.kind === 'number') return Number(c.value); return c.value; }\n  if (el.type === 'range') return el.dataset.touched ? Number(el.value) : undefined;\n  if (el.type === 'number') { if (el.value === '') return undefined; var x = Number(el.value); if ((q.min != null && x < q.min) || (q.max != null && x > q.max)) return undefined; return x; }\n  var s = (el.value || '').trim(); return s ? s : undefined;\n}\nfunction err(m) { var e = document.getElementById('err'); if (e) { e.textContent = m; e.classList.add('on'); } }\n/* save the listed questions; optional[] may stay empty; then go on */\nfunction save(names, btn, then, optional) {\n  optional = optional || [];\n  var list = [], miss = [];\n  names.forEach(function (n) {\n    var v = readQ(n);\n    if (v === undefined) { if (optional.indexOf(n) < 0) miss.push(n); return; }\n    list.push(SPSite.answer(n, v));\n  });\n  if (miss.length) {\n    app.querySelectorAll('fieldset').forEach(function (f) { f.classList.toggle('need', miss.indexOf(f.dataset.q) >= 0); });\n    if (!PREVIEW) { err(UI.missing + miss.map(function (n) { var f = app.querySelector('fieldset[data-q=\"' + n + '\"] legend'); return f ? '“' + f.firstChild.textContent.slice(0, 50) + '”' : n; }).join(', ')); var f0 = app.querySelector('fieldset.need'); if (f0) f0.scrollIntoView({ block: 'center' }); return; }\n    err(UI.pnote + ' (' + miss.length + ')');\n  }\n  btn.disabled = true;\n  Promise.all(list).then(function (rs) {\n    var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n    if (bad) { btn.disabled = false; err(bad.error || UI.saving); return; }\n    then();\n  });\n}\nfunction buttons(last, hasBack) { return '<div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>' + (last ? UI.finish : UI.next) + '</button>' + (hasBack ? '<button class=\"btn ghost\" id=\"back\">' + UI.back + '</button>' : '') + '</div><p class=\"err\" id=\"err\"></p>'; }\n\n  app = document.getElementById('app');\n  var FLOW = ['welcome', 'nearby', 'factors', 'top5', 'health', 'you'];\n  var STEP = { welcome: 'Welcome', nearby: 'Part 1 of 5 · Green spaces near your home', factors: 'Part 2 of 5 · What would make you use them more', top5: 'Part 3 of 5 · The five most important', health: 'Part 4 of 5 · Your health', you: 'Part 5 of 5 · About you', end: '', declined: '' };\n  var VIEWS = { welcome: welcome, nearby: nearby, factors: factors, top5: top5, health: health, you: you, end: end, declined: declined };\n  function show(id) {\n    SPSite.showing(id); window.scrollTo(0, 0);\n    document.getElementById('step').textContent = STEP[id];\n    var k = FLOW.indexOf(id); document.getElementById('prog').style.width = (k < 0 ? 100 : 100 * k / FLOW.length) + '%';\n    VIEWS[id]();\n  }\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'nearby', title: 'Perceived quantity and overall quality of nearby green spaces' },\n    { id: 'factors', title: '17 usage-quality factors (agree–disagree)' },\n    { id: 'top5', title: 'Rank the top five factors' },\n    { id: 'health', title: 'General self-rated health (GHQ-12 needs a licence)' },\n    { id: 'you', title: 'Demographic and socio-economic questions' },\n    { id: 'end', title: 'Thank you' },\n    { id: 'declined', title: 'Did not agree (ends here)' }\n  ], show);\n  function welcome() {\n    app.innerHTML = '<h1>Green spaces near your home and your health</h1>'\n      + '<p>This survey asks about the green spaces near your home, what would make you use them more, and your health. In this survey, green spaces shall refer to any form of natural or semi-natural environment, including park, neighborhood green space, roof garden, private green space and other green space (e.g. school field, green space in work place).</p><p>It takes about 8 minutes. Your answers are anonymous.</p>'\n      + '<div class=\"card\"><label style=\"display:flex;gap:10px\"><input type=\"checkbox\" id=\"agree\"> <span>' + esc(Q('consent').title) + '</span></label>'\n      + '<div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>Start</button><button class=\"btn ghost\" id=\"no\">I do not want to take part</button></div><p class=\"err\" id=\"err\"></p></div>';\n    document.getElementById('no').onclick = function () { this.disabled = true; SPSite.answer('consent', false).then(function () { show('declined'); SPSite.complete({ screenedOut: true }); }); };\n    document.getElementById('go').onclick = function () {\n      if (!document.getElementById('agree').checked) { if (!PREVIEW) return err('Please tick the box to agree, or choose that you do not want to take part.'); err(UI.pnote); return show('nearby'); }\n      this.disabled = true; SPSite.answer('consent', true).then(function () { show('nearby'); });\n    };\n  }\n  function nearby() {\n    app.innerHTML = '<div class=\"card\">' + fScale('perceived_quantity') + fScale('perceived_quality') + buttons(false, true) + '</div>';\n    document.getElementById('back').onclick = function () { show('welcome'); };\n    document.getElementById('go').onclick = function () { save(['perceived_quantity', 'perceived_quality'], this, function () { show('factors'); }); };\n  }\n  function factors() {\n    app.innerHTML = '<div class=\"card\"><p>How much do you agree with each sentence?</p>' + fMatrix('quality_factors') + buttons(false, true) + '</div>';\n    document.getElementById('back').onclick = function () { show('nearby'); };\n    document.getElementById('go').onclick = function () { save(['quality_factors'], this, function () { show('top5'); }); };\n  }\n  function top5() {\n    var rows = Q('quality_factors').rows, cur = A().top5_factors, order = (cur && cur.order) ? cur.order.slice() : [];\n    app.innerHTML = '<div class=\"card\"><h2>Which factors would most encourage you to use green spaces?</h2><p>Tap up to five factors in order of importance: the first one you tap is number 1 (most important). Tap again to remove. Next becomes available after your first choice.</p><div class=\"rank\" id=\"rk\"></div>' + buttons(false, true) + '</div>';\n    var box = document.getElementById('rk');\n    function draw() {\n      box.innerHTML = rows.map(function (r) {\n        var k = order.indexOf(r.value);\n        return '<button type=\"button\" data-pick data-v=\"' + r.value + '\" class=\"' + (k >= 0 ? 'on' : '') + '\"' + (k < 0 && order.length >= 5 ? ' disabled' : '') + '><span class=\"no\">' + (k >= 0 ? k + 1 : '') + '</span><span>If the green spaces ' + esc(r.text.replace(/^… /, '')) + '</span></button>';\n      }).join('');\n      box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { var v = b.dataset.v, k = order.indexOf(v); if (k >= 0) order.splice(k, 1); else if (order.length < 5) order.push(v); draw(); }; });\n      var go = document.getElementById('go'); if (go) go.disabled = !order.length;\n    }\n    draw();\n    document.getElementById('back').onclick = function () { show('factors'); };\n    document.getElementById('go').onclick = function () {\n      var btn = this;\n      if (!order.length) { if (!PREVIEW) return err('Please tap at least one factor.'); err(UI.pnote); return show('health'); }\n      btn.disabled = true;\n      SPSite.answer('top5_factors', { order: order }).then(function (r) { if (r && r.ok === false) { btn.disabled = false; return err(r.error); } show('health'); });\n    };\n  }\n  function health() {\n    app.innerHTML = '<div class=\"card\">' + fScale('self_rated_health') + '<p class=\"note\">Researchers: the original study also used the 12-item General Health Questionnaire (GHQ-12) here. It is copyrighted, so it is not included in this template; add your licensed copy after this question.</p>' + buttons(false, true) + '</div>';\n    document.getElementById('back').onclick = function () { show('top5'); };\n    document.getElementById('go').onclick = function () { save(['self_rated_health'], this, function () { show('you'); }); };\n  }\n  var YOU = ['gender', 'age', 'ethnicity', 'marital_status', 'housing_type', 'house_ownership', 'employment', 'education', 'individual_income', 'household_income'];\n  function dd(n) { var q = Q(n), cur = A()[n]; return '<fieldset data-q=\"' + n + '\"><legend>' + esc(q.title) + '</legend><select name=\"' + n + '\"><option value=\"\">Choose…</option>' + q.choices.map(function (c) { return '<option value=\"' + esc(c.value) + '\"' + (cur === c.value ? ' selected' : '') + '>' + esc(c.text) + '</option>'; }).join('') + '</select></fieldset>'; }\n  function you() {\n    app.innerHTML = '<div class=\"card\">' + YOU.map(function (n) { return /income/.test(n) ? dd(n) : fRadios(n); }).join('') + buttons(true, true) + '</div>';\n    document.getElementById('back').onclick = function () { show('health'); };\n    document.getElementById('go').onclick = function () {\n      var btn = this;\n      save(YOU, btn, function () {\n        SPSite.complete().then(function (r) {\n          if (r.ok) return show('end');\n          btn.disabled = false; var m = r.missing || [];\n          if (m.indexOf('consent') >= 0) show('welcome');\n          else if (m.indexOf('perceived_quantity') >= 0 || m.indexOf('perceived_quality') >= 0) show('nearby');\n          else if (m.indexOf('quality_factors') >= 0) show('factors');\n          else if (m.indexOf('top5_factors') >= 0) show('top5');\n          else if (m.indexOf('self_rated_health') >= 0) show('health');\n          else err(r.error || 'Some answers are missing.');\n        });\n      });\n    };\n  }\n  function end() { app.innerHTML = '<div class=\"card\"><h1>Thank you!</h1><p>Submitting your answers…</p></div>'; }\n  function declined() { app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no questions will be asked. You can close this page.</p></div>'; }\n  (function start() {\n    var a = ctx.answers || {};\n    if (String(a.consent) === 'false') return show('declined');\n    if (String(a.consent) !== 'true') return show('welcome');\n    if (a.perceived_quantity == null || a.perceived_quality == null) return show('nearby');\n    if (!a.quality_factors) return show('factors');\n    if (!a.top5_factors) return show('top5');\n    if (a.self_rated_health == null) return show('health');\n    show('you');\n  })();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "This survey shows no images: residents answer about the green spaces near their own home.",
+   "importedAt": "2026-12-21T13:58:39.779Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T13:58:39.779Z"
+  },
+  "description": "Faithful questionnaire replication of Zhang, Tan & Richards (2021), Landscape and Urban Planning 213, 104131: a nationally representative household survey of 1,000 Singapore residents (977 analysed) on nearby urban green space (within a five-minute walk, about 400 m) and health. All items are copied verbatim from the study's interview questionnaire in the Supplementary Material (Appendix): the definition of nearby green spaces (within 400 m, a 5-minute walk), Q26 amount of nearby green spaces (very insufficient – very sufficient), Q28 overall quality (very bad – very good, with the questionnaire's explanation of quality), Q24 the 17 green-space attributes a)–q), each completing 'If the green spaces…, I will use green spaces more' (disagree strongly – agree strongly), followed by the ranking of the top (up to) five attributes (1 = most important), Q15 self-rated overall health (very good – very bad), and the personal-information questions (sex, age, ethnic group, marital status, education, employment, individual and household monthly earnings) and housing questions (D3, D4). Differences from the original study: (1) the 12-item General Health Questionnaire (GHQ-12) used for mental health is copyrighted and needs a licence, so it is not included: add your licensed copy after the self-rated health question; (2) the rest of the 62-question interview (use of green spaces by distance band, reasons for visiting or not, companions, accessibility, satisfaction, nature relatedness, social capital, smoking, alcohol, physical activity, height and weight, health problems) is not part of this paper's analysis and is left out; (3) the face-to-face household interview is an online form here; GIS measures of green space (vegetation, canopy, park area, Google Street View greenness) are computed by researchers, not asked.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Relative importance of quantitative and qualitative aspects of urban green spaces in promoting health",
+  "authors": [
+   "Zhang L.",
+   "Tan P.Y.",
+   "Richards D."
+  ],
+  "year": 2021,
+  "venue": "Landscape and Urban Planning",
+  "doi": "10.1016/j.landurbplan.2021.104131",
+  "url": "https://doi.org/10.1016/j.landurbplan.2021.104131"
+ }
+}

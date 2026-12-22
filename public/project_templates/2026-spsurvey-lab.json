@@ -1,0 +1,269 @@
+{
+ "id": "2026-spsurvey-lab",
+ "name": "Lab Device Sync: Eye Tracker, EEG or Heart Rate with Time Marks",
+ "description": "Shows how a survey page works together with a lab device that records on its own computer (Tobii or other eye tracker, EEG, heart rate, skin conductance, a VR headset's software). The experimenter types the participant number used in the device software, starts the device recording and presses Start: the page flashes a white square in the bottom-left corner with a short beep (the sync signal; tape a light sensor there for precise EEG timing). Then 8 street photos are shown full screen after a fixation cross, each followed by a calm-to-stressful rating, with a short break halfway. The page records a time mark, accurate to one screen frame, when the cross appears, when each photo appears and disappears, and when each rating starts. At the end the experimenter can upload the device's own export file (up to 50 MB). You get marks.csv to line the device data up with the photos, the ratings, and the device file. The platform does not read or analyse the device signal itself. Comes with 12 Singapore street views (Google Street View, © Google); replace them with your own photos in the folder streets (at least 8).",
+ "author": "SP-Survey",
+ "year": "2026",
+ "category": "AI Template",
+ "tags": [
+  "lab device",
+  "eye tracker",
+  "EEG",
+  "heart rate",
+  "skin conductance",
+  "sync flash",
+  "time marks",
+  "event markers",
+  "capability demo",
+  "source:ai",
+  "concept:emotion",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "task:measures",
+  "setting:lab"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": null,
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T15:56:06.148+00:00",
+ "updatedAt": "2026-12-21T15:56:33.606+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "setup",
+    "elements": [
+     {
+      "name": "device_id",
+      "type": "text",
+      "title": "Participant number (the same number typed into the device software)",
+      "isRequired": true
+     },
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "The participant agrees to take part and to the device recording.",
+      "labelTrue": "Agrees",
+      "isRequired": true,
+      "labelFalse": "Does not agree"
+     }
+    ]
+   },
+   {
+    "name": "viewing",
+    "elements": [
+     {
+      "name": "street_calm",
+      "type": "imagerating",
+      "title": "How calm or stressful does this street feel?",
+      "choices": [],
+      "rateMax": 7,
+      "rateMin": 1,
+      "imageCount": 1,
+      "isRequired": true,
+      "trialCount": 8,
+      "mediaFolders": [
+       "streets"
+      ],
+      "imageSelectionMode": "huggingface_random",
+      "maxRateDescription": "Very calm",
+      "minRateDescription": "Very stressful",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": true
+     }
+    ]
+   },
+   {
+    "name": "experimenter",
+    "elements": [
+     {
+      "name": "device_file",
+      "type": "custom",
+      "title": "Device recording file uploaded by the experimenter (optional)"
+     }
+    ]
+   }
+  ],
+  "title": "Lab devices in sync: eye tracker, EEG or heart rate while viewing streets",
+  "locale": "en",
+  "spSite": {
+   "id": "site-f8db8bf881b86f4e",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Lab devices in sync: eye tracker, EEG or heart rate while viewing streets</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Lab devices in sync: eye tracker, EEG or heart rate while viewing streets\",\n    \"description\": \"A lab session: the participant looks at 8 street photos while a lab device (eye tracker, EEG, heart-rate or skin-conductance sensor) records on its own computer. The page flashes a sync signal at the start and marks the exact moment each photo appears and disappears, so the device data can be lined up with the photos afterwards. About 6 minutes.\",\n    \"locale\": \"en\",\n    \"imageNote\": \"Each participant sees 8 street photos, drawn at random from the folder streets, one per round, and no photo is shown twice to the same person. Each photo stays on screen for 6 seconds after a 1-second fixation cross, and the page marks when it appears and disappears. Upload at least 8 photos to the folder streets.\",\n    \"pages\": [\n      { \"name\": \"setup\", \"elements\": [\n        { \"type\": \"text\", \"name\": \"device_id\", \"title\": \"Participant number (the same number typed into the device software)\", \"isRequired\": true },\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"The participant agrees to take part and to the device recording.\", \"isRequired\": true, \"labelTrue\": \"Agrees\", \"labelFalse\": \"Does not agree\" }\n      ] },\n      { \"name\": \"viewing\", \"elements\": [\n        { \"type\": \"imagerating\", \"name\": \"street_calm\", \"title\": \"How calm or stressful does this street feel?\", \"isRequired\": true,\n          \"imageCount\": 1, \"trialCount\": 8, \"rateMin\": 1, \"rateMax\": 7,\n          \"minRateDescription\": \"Very stressful\", \"maxRateDescription\": \"Very calm\",\n          \"mediaFolders\": [\"streets\"],\n          \"imageSelectionMode\": \"huggingface_random\", \"randomImageSelection\": true, \"excludePreviouslyUsedImages\": true, \"choices\": [] }\n      ] },\n      { \"name\": \"experimenter\", \"elements\": [\n        { \"type\": \"custom\", \"name\": \"device_file\", \"title\": \"Device recording file uploaded by the experimenter (optional)\" }\n      ] }\n    ]\n  }\n}\n</script>\n\n\n<style>\n  :root { --bg:#f5f4f0; --card:#fff; --ink:#1d2125; --muted:#5b6168; --line:#dcd9d2; --accent:#1f5f8b; --ok:#2e7d4f; --warn:#a4501c; }\n  * { box-sizing:border-box; }\n  body { margin:0; font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif; background:var(--bg); color:var(--ink); }\n  main { max-width:900px; margin:0 auto; padding:22px 16px 48px; }\n  h1 { font-size:1.45rem; line-height:1.25; margin:0 0 10px; }\n  h2 { font-size:1.1rem; margin:0 0 8px; }\n  p { margin:0 0 10px; }\n  .muted { color:var(--muted); }\n  .small { font-size:.88rem; }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:14px; }\n  .tag { display:inline-block; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px; }\n  .row { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; margin-top:8px; }\n  .btn { display:inline-block; margin-top:14px; padding:12px 22px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .btns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }\n  .error { color:#b3261e; min-height:1.2em; margin:8px 0 0; }\n  .note { color:var(--warn); font-size:.9rem; min-height:1.2em; margin:8px 0 0; }\n  .okline { color:var(--ok); font-weight:600; }\n  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:6px 0 14px; }\n  .bar i { display:block; height:100%; background:var(--accent); transition:width .2s; }\n  .scale { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:10px; }\n  .scale button { padding:10px 0; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .scale button.on { background:var(--accent); color:#fff; border-color:var(--accent); }\n  .ends { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin-top:4px; }\n  .linkbox { display:flex; gap:8px; margin-top:8px; }\n  .linkbox input { flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:.85rem; background:#fafafa; }\n  input[type=text], textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }\n  textarea { min-height:90px; }\n  .steps { list-style:none; padding:0; margin:10px 0 0; }\n  .steps li { padding:8px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }\n  .steps li:last-child { border-bottom:0; }\n  .done { color:var(--ok); font-weight:600; }\n  @media (max-width:560px) { .scale { gap:4px; } .scale button { padding:9px 0; } h1 { font-size:1.25rem; } }\n\n  body.dark { background:#000; }\n  .full { position:fixed; inset:0; background:#000; display:flex; align-items:center; justify-content:center; z-index:5; }\n  .full img { max-width:100vw; max-height:100vh; width:auto; height:auto; display:block; }\n  .cross { color:#fff; font:300 64px/1 system-ui,sans-serif; }\n  .who { display:inline-block; background:#eef3f8; color:var(--accent); border-radius:6px; padding:2px 8px; font-size:.8rem; font-weight:700; margin-bottom:8px; }\n  .filename { font-family:ui-monospace,monospace; font-size:.9rem; }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var FIX_MS = 1000, IMAGE_MS = 6000;\n  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };\n  var q = SPSite.getQuestion('street_calm');\n  var rounds = q.trials || [{ media: q.media }];\n  var preview = SPSite.isPreview();\n  var trial = 0;\n  var store = {\n    get: function () { try { return JSON.parse(localStorage.getItem('lab_state') || '{}'); } catch (e) { return {}; } },\n    set: function (k, v) { var s = store.get(); s[k] = v; localStorage.setItem('lab_state', JSON.stringify(s)); }\n  };\n\n  SPSite.screens([\n    { id: 'setup', title: 'Experimenter: participant number and consent' },\n    { id: 'sync', title: 'Start the device recording, then the sync flash' },\n    { id: 'trial', title: 'Fixation cross, street photo, rating (8 rounds)' },\n    { id: 'break', title: 'Short break halfway' },\n    { id: 'device', title: 'Experimenter: upload the device file (optional)' },\n    { id: 'end', title: 'Finish' }\n  ], function (id) {\n    trial = firstOpen();\n    ({ setup: setup, sync: sync, trial: function () { fixation(); }, 'break': pause, device: device, end: finish })[id]();\n  });\n\n  function done() { var a = SPSite.getAnswers().street_calm; return a && a.trials ? a.trials.filter(function (t) { return t && t.value != null; }).length : 0; }\n  function firstOpen() { var a = SPSite.getAnswers().street_calm, t = a && a.trials ? a.trials : []; for (var i = 0; i < rounds.length; i += 1) if (!t[i] || t[i].value == null) return i; return 0; }\n  function light() { document.body.classList.remove('dark'); }\n\n  function setup() {\n    SPSite.showing('setup'); light();\n    var a = SPSite.getAnswers();\n    app.innerHTML = '<span class=\"tag\">Lab device session</span><h1>' + esc(ctx.survey.title) + '</h1>'\n      + '<p class=\"muted\">' + esc(ctx.survey.description) + '</p>'\n      + '<div class=\"card\"><span class=\"who\">For the experimenter</span>'\n      + '<p><label for=\"pid\"><strong>' + esc(SPSite.getQuestion('device_id').title) + '</strong></label></p>'\n      + '<input type=\"text\" id=\"pid\" autocomplete=\"off\" placeholder=\"e.g. P07\" value=\"' + esc(a.device_id || '') + '\">'\n      + '<label class=\"row\"><input type=\"checkbox\" id=\"agree\"' + (a.consent === true ? ' checked' : '') + '> <span>' + esc(SPSite.getQuestion('consent').title) + '</span></label>'\n      + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p><p class=\"note\" id=\"note\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var go = this, id = document.getElementById('pid').value.trim(), ok = document.getElementById('agree').checked;\n      var problem = !id ? 'Type the participant number first.' : (!ok ? 'The participant must agree before the session starts.' : '');\n      if (problem && !preview) { document.getElementById('err').textContent = problem; return; }\n      go.disabled = true;\n      var jobs = [];\n      if (id) jobs.push(SPSite.answer('device_id', id));\n      if (ok) jobs.push(SPSite.answer('consent', true));\n      Promise.all(jobs).then(function (rs) {\n        var bad = rs.filter(function (r) { return !r.ok; })[0];\n        if (bad) { go.disabled = false; document.getElementById('err').textContent = bad.error; return; }\n        if (problem) { document.getElementById('note').textContent = 'Preview: not checked (' + problem + ')'; setTimeout(sync, 900); return; }\n        sync();\n      });\n    };\n  }\n\n  function sync() {\n    SPSite.showing('sync'); light();\n    app.innerHTML = '<span class=\"tag\">Line up the clocks</span><h1>Start the device recording</h1>'\n      + '<div class=\"card\"><span class=\"who\">For the experimenter</span><ol>'\n      + '<li>Start the recording on the eye tracker / EEG / sensor software now.</li>'\n      + '<li>If you use a light sensor (for precise EEG timing), tape it over the bottom-left corner of this screen.</li>'\n      + '<li>Press <strong>Start</strong>: a white square flashes in the bottom-left corner with a short beep. This is the sync signal the device data is lined up with.</li></ol>'\n      + '<p class=\"muted small\">The device must already be recording when you press Start.</p>'\n      + '<button class=\"btn\" id=\"go\">Start</button></div>';\n    document.getElementById('go').onclick = function () {\n      this.disabled = true;\n      SPSite.syncFlash().then(function () {\n        store.set('synced', true);\n        app.querySelector('.card').innerHTML = '<p class=\"okline\">Sync signal sent.</p><p>Hand over to the participant. They look at each street photo while it is shown, then rate it.</p><button class=\"btn\" id=\"go2\">Begin the photos</button>';\n        document.getElementById('go2').onclick = function () { trial = firstOpen(); fixation(); };\n      });\n    };\n  }\n\n  function fixation() {\n    SPSite.showing('trial');\n    document.body.classList.add('dark');\n    app.innerHTML = '<div class=\"full\"><span class=\"cross\" aria-label=\"Look at the cross\">+</span></div>';\n    SPSite.mark('fixation_on', { round: trial + 1 });\n    // Load the photo during the cross, so it appears whole at once (its mark is then exact).\n    var pre = new Image(), ready = false, waited = false;\n    var go = function () { if (ready && waited) show(); };\n    pre.onload = pre.onerror = function () { ready = true; go(); };\n    pre.src = rounds[trial].media[0].url;\n    setTimeout(function () { waited = true; go(); }, FIX_MS);\n  }\n\n  function show() {\n    var file = rounds[trial].media[0];\n    app.innerHTML = '<div class=\"full\"><img id=\"pic\" alt=\"Street photo ' + (trial + 1) + '\" src=\"' + esc(file.url) + '\"></div>';\n    var img = document.getElementById('pic');\n    var shown = false;\n    function on() {\n      if (shown) return; shown = true;\n      SPSite.mark('image_on', { name: file.name, round: trial + 1 });\n      setTimeout(function () {\n        SPSite.mark('image_off', { name: file.name, round: trial + 1 });\n        rate(file);\n      }, IMAGE_MS);\n    }\n    if (img.complete) on(); else { img.onload = on; img.onerror = on; }\n  }\n\n  function rate(file) {\n    light();\n    SPSite.mark('rating_on', { name: file.name, round: trial + 1 });\n    var chosen = null, html = '<span class=\"tag\">Photo ' + (trial + 1) + ' of ' + rounds.length + '</span>'\n      + '<div class=\"bar\"><i style=\"width:' + (100 * (trial + 1) / rounds.length) + '%\"></i></div>'\n      + '<div class=\"card\"><h2>' + esc(q.title) + '</h2><p class=\"muted small\">Think of the street you just saw.</p><div class=\"scale\">';\n    for (var v = q.rateMin; v <= q.rateMax; v += 1) html += '<button type=\"button\" data-v=\"' + v + '\">' + v + '</button>';\n    html += '</div><div class=\"ends\"><span>Very stressful</span><span>Very calm</span></div><button class=\"btn\" id=\"go\" disabled>Next</button><p class=\"error\" id=\"err\"></p></div>';\n    app.innerHTML = html;\n    var go = document.getElementById('go');\n    app.querySelectorAll('.scale button').forEach(function (b) {\n      b.onclick = function () { chosen = Number(b.dataset.v); app.querySelectorAll('.scale button').forEach(function (x) { x.classList.toggle('on', x === b); }); go.disabled = false; };\n    });\n    go.onclick = function () {\n      go.disabled = true;\n      SPSite.answer('street_calm', chosen, { trial: trial }).then(function (r) {\n        if (!r.ok) { go.disabled = false; document.getElementById('err').textContent = r.error; return; }\n        trial += 1;\n        if (trial === Math.floor(rounds.length / 2) && !store.get().breakDone) pause();\n        else if (trial < rounds.length) fixation();\n        else device();\n      });\n    };\n  }\n\n  function pause() {\n    SPSite.showing('break'); light();\n    SPSite.mark('break_on');\n    app.innerHTML = '<span class=\"tag\">Halfway</span><h1>Short break</h1><div class=\"card\"><p>Rest your eyes for a moment. Keep sitting as you are, so the device keeps recording well.</p><button class=\"btn\" id=\"go\">Continue</button></div>';\n    document.getElementById('go').onclick = function () { store.set('breakDone', true); SPSite.mark('break_off'); trial = firstOpen(); fixation(); };\n  }\n\n  function device() {\n    SPSite.showing('device'); light();\n    SPSite.mark('photos_done');\n    var saved = SPSite.getAnswers().device_file;\n    app.innerHTML = '<span class=\"tag\">Photos finished</span><h1>Thank you, the viewing part is done</h1>'\n      + '<div class=\"card\"><span class=\"who\">For the experimenter</span>'\n      + '<p>Stop the device recording. If you want the device file kept with this response, choose it below (any file type, up to 50 MB; zip a larger export, or keep it in the lab: the participant number already links the two).</p>'\n      + '<input type=\"file\" id=\"file\"><p id=\"status\" class=\"muted small\">' + (saved && saved.name ? 'Uploaded: <span class=\"filename\">' + esc(saved.name) + '</span>' : 'No file uploaded (optional).') + '</p>'\n      + '<button class=\"btn\" id=\"go\">Finish the session</button><p class=\"error\" id=\"err\"></p></div>';\n    var input = document.getElementById('file'), status = document.getElementById('status'), busy = false;\n    input.onchange = function () {\n      var f = input.files && input.files[0];\n      if (!f) return;\n      busy = true; status.textContent = 'Uploading ' + f.name + '\\u2026';\n      SPSite.saveFile(f, { label: 'device' }).then(function (r) {\n        busy = false;\n        if (!r || !r.ok) { status.innerHTML = '<span class=\"error\">The file did not upload (' + esc(r && r.error || 'error') + '). Choose it again to retry.</span>'; return; }\n        status.innerHTML = 'Uploaded: <span class=\"filename\">' + esc(r.file.name) + '</span>';\n        SPSite.answer('device_file', { fileId: r.file.id, name: r.file.name, size: r.file.size });\n      });\n    };\n    document.getElementById('go').onclick = function () {\n      if (busy) { document.getElementById('err').textContent = 'Wait until the upload has finished.'; return; }\n      finish();\n    };\n  }\n\n  function finish() {\n    SPSite.showing('end'); light();\n    app.innerHTML = '<h1>Saving the session</h1><div class=\"card\"><p>Submitting\\u2026</p><p class=\"error\" id=\"err\"></p></div>';\n    SPSite.complete().then(function (r) {\n      if (r.ok) return;\n      document.getElementById('err').textContent = r.missing && r.missing.length ? 'Missing: ' + r.missing.join(', ') + '. Going back.' : (r.error || 'Could not submit.');\n      setTimeout(start, 1500);\n    });\n  }\n\n  function start() {\n    var a = SPSite.getAnswers(), s = store.get();\n    if (!a.device_id || a.consent !== true) { setup(); return; }\n    if (!s.synced) { sync(); return; }\n    // After a refresh the device clocks are still lined up; go on with the next photo.\n    if (done() < rounds.length) { trial = firstOpen(); fixation(); return; }\n    device();\n  }\n  start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant sees 8 street photos, drawn at random from the folder streets, one per round, and no photo is shown twice to the same person. Each photo stays on screen for 6 seconds after a 1-second fixation cross, and the page marks when it appears and disappears. Upload at least 8 photos to the folder streets.",
+   "importedAt": "2026-12-21T15:53:31.133Z",
+   "mediaFolders": [
+    "streets"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T15:53:31.133Z"
+  },
+  "description": "A lab session: the participant looks at 8 street photos while a lab device (eye tracker, EEG, heart-rate or skin-conductance sensor) records on its own computer. The page flashes a sync signal at the start and marks the exact moment each photo appears and disappears, so the device data can be lined up with the photos afterwards. About 6 minutes.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_01__00871051-503c-4365-a7e6-9af43f1859fe.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_01__00871051-503c-4365-a7e6-9af43f1859fe.jpg",
+   "name": "sg_street_01.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_01__00871051-503c-4365-a7e6-9af43f1859fe.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165945,
+   "uploaded_bytes": 165945,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_02__28348ddf-6482-40eb-8253-7b906124cc4f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_02__28348ddf-6482-40eb-8253-7b906124cc4f.jpg",
+   "name": "sg_street_02.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_02__28348ddf-6482-40eb-8253-7b906124cc4f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 200032,
+   "uploaded_bytes": 200032,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_03__efe767c3-f58a-4217-866e-727afcfe365b.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_03__efe767c3-f58a-4217-866e-727afcfe365b.jpg",
+   "name": "sg_street_03.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_03__efe767c3-f58a-4217-866e-727afcfe365b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139014,
+   "uploaded_bytes": 139014,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_04__9f972983-9fdd-40f9-88dd-193131c2d377.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_04__9f972983-9fdd-40f9-88dd-193131c2d377.jpg",
+   "name": "sg_street_04.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_04__9f972983-9fdd-40f9-88dd-193131c2d377.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 154118,
+   "uploaded_bytes": 154118,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_05__d5e35fee-0395-4ff2-9efd-20b5aa8ff710.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_05__d5e35fee-0395-4ff2-9efd-20b5aa8ff710.jpg",
+   "name": "sg_street_05.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_05__d5e35fee-0395-4ff2-9efd-20b5aa8ff710.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139767,
+   "uploaded_bytes": 139767,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_06__062438be-f6d6-4853-8603-2c891354cef2.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_06__062438be-f6d6-4853-8603-2c891354cef2.jpg",
+   "name": "sg_street_06.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_06__062438be-f6d6-4853-8603-2c891354cef2.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 126129,
+   "uploaded_bytes": 126129,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_07__a8f2d761-551d-4e09-b0b6-58e3ee477232.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_07__a8f2d761-551d-4e09-b0b6-58e3ee477232.jpg",
+   "name": "sg_street_07.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_07__a8f2d761-551d-4e09-b0b6-58e3ee477232.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 177139,
+   "uploaded_bytes": 177139,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_08__f8315c85-8c4a-44ed-8f07-b009fb1fcf42.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_08__f8315c85-8c4a-44ed-8f07-b009fb1fcf42.jpg",
+   "name": "sg_street_08.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_08__f8315c85-8c4a-44ed-8f07-b009fb1fcf42.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139612,
+   "uploaded_bytes": 139612,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_09__cb4947f0-7805-49db-bb29-73f1258d6844.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_09__cb4947f0-7805-49db-bb29-73f1258d6844.jpg",
+   "name": "sg_street_09.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_09__cb4947f0-7805-49db-bb29-73f1258d6844.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 175117,
+   "uploaded_bytes": 175117,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_10__be7992f2-13b5-4af0-b030-8b981fc225c5.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_10__be7992f2-13b5-4af0-b030-8b981fc225c5.jpg",
+   "name": "sg_street_10.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_10__be7992f2-13b5-4af0-b030-8b981fc225c5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 175977,
+   "uploaded_bytes": 175977,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_11__e14d4f04-79bf-4857-853f-3efb63cf991b.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_11__e14d4f04-79bf-4857-853f-3efb63cf991b.jpg",
+   "name": "sg_street_11.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_11__e14d4f04-79bf-4857-853f-3efb63cf991b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 161862,
+   "uploaded_bytes": 161862,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-lab/streets/sg_street_12__51971f58-0960-4e35-8f54-adbeeea0c2d5.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-lab/streets/sg_street_12__51971f58-0960-4e35-8f54-adbeeea0c2d5.jpg",
+   "name": "sg_street_12.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-lab/streets/sg_street_12__51971f58-0960-4e35-8f54-adbeeea0c2d5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 169240,
+   "uploaded_bytes": 169240,
+   "image_compressed": false
+  }
+ ],
+ "paper": null
+}

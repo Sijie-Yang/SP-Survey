@@ -1,0 +1,806 @@
+{
+ "id": "2025-wu-urban",
+ "name": "Urban poverty Shanghai – which street view feels more poverty?",
+ "description": "Method replication of Wu et al. (2025, Sustainable Cities and Society): participants make 20 pairwise choices of which Shanghai street view feels more poverty; the platform scores each image (TrueSkill; the paper used Elo with 62 planning/GIS professionals). Images are 53 new Baidu panoramas from 13 districts shown as cube-map side faces, not the paper's 2,000. Question wording reconstructed from the paper.",
+ "author": "Wu et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "poverty",
+  "pairwise",
+  "street-view",
+  "source:paper",
+  "concept:wealth",
+  "concept:overall_quality",
+  "concept:enclosure",
+  "concept:greenery",
+  "scene:street",
+  "modality:street_view",
+  "task:pairwise",
+  "setting:online",
+  "participants:experts",
+  "sample:lt100",
+  "country:China",
+  "city:Shanghai"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.scs.2025.106267",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:45:08.699+00:00",
+ "updatedAt": "2026-12-21T12:45:12.59+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "field",
+      "type": "radiogroup",
+      "title": "What is your professional field?",
+      "choices": [
+       {
+        "text": "Urban planning or urban design",
+        "value": "planning_design"
+       },
+       {
+        "text": "GIS or geography",
+        "value": "gis"
+       },
+       {
+        "text": "Architecture or landscape architecture",
+        "value": "architecture_landscape"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "years_shanghai",
+      "type": "radiogroup",
+      "title": "How long have you lived in Shanghai?",
+      "choices": [
+       {
+        "text": "More than 5 years",
+        "value": "over5"
+       },
+       {
+        "text": "1 to 5 years",
+        "value": "1to5"
+       },
+       {
+        "text": "Less than 1 year",
+        "value": "under1"
+       },
+       {
+        "text": "I do not live in Shanghai",
+        "value": "never"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "compare",
+    "elements": [
+     {
+      "name": "more_poverty",
+      "type": "imagepicker",
+      "title": "Which street view feels more poverty?",
+      "choices": [],
+      "imageCount": 2,
+      "trialCount": 20,
+      "description": "Choose the street view of the two that feels poorer.",
+      "mediaFolders": [
+       "streets"
+      ],
+      "imageSelectionMode": "huggingface_random",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": false
+     }
+    ]
+   }
+  ],
+  "title": "Perceived urban poverty in Shanghai street views: pairwise comparison (Wu et al. 2025)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-ae3c4b2b59a238e7",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Perceived urban poverty in street views</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Perceived urban poverty in Shanghai street views: pairwise comparison (Wu et al. 2025)\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Wu et al. (2025, Sustainable Cities and Society 123, 106267) measured fine-scale urban poverty in Shanghai from street-view images. They pre-selected 2,000 Baidu panoramas that evenly covered poor and wealthy areas, re-projected them from the cylindrical panorama to a cube map to reduce distortion, and invited 62 professional volunteers (urban design, planning and GIS, from universities, companies and public institutions, living in Shanghai for more than 5 years) to compare pairs of images and choose which of the two felt more poverty. An Elo rating per image (about 1000–1400) was used to train the CLIP model that then scored all Shanghai panoramas. This template runs the human comparison step: each participant makes 20 choices between two street views drawn at random by the platform; the platform scores every image from these choices (TrueSkill). Differences from the original study: (1) 53 new Baidu street-view panoramas (2019–2023) from 13 Shanghai districts, central and outer, not the paper's 2,000 images; each is shown as the four side faces of its cube map (front, right, back, left, 90° each) without the top and bottom faces and with the car roof cut off; (2) the platform scores images with TrueSkill instead of Elo; (3) the number of comparisons per volunteer is not reported in the paper; here it is 20; (4) participants are asked about their field and years in Shanghai, but nobody is screened out. The question wording is reconstructed from the paper's description (not verbatim): \\\"Which street view feels more poverty?\\\"\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\"streets\"],\n  \"imageNote\": \"The platform draws 2 street views from the folder \\\"streets\\\" for each of the 20 comparisons. The example library holds 53 Baidu street-view panoramas of Shanghai (2019–2023, 13 districts), each rendered as the four side faces of a cube map in one strip (1920 × 292). Put your own street views in \\\"streets\\\" to compare places in your city.\",\n  \"exampleFiles\": [\"sh_001.jpg\", \"sh_015.jpg\", \"sh_068.jpg\"],\n  \"pages\": [\n   {\"name\": \"welcome\", \"elements\": [\n    {\"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\"},\n    {\"type\": \"radiogroup\", \"name\": \"field\", \"title\": \"What is your professional field?\", \"isRequired\": true, \"choices\": [{\"value\": \"planning_design\", \"text\": \"Urban planning or urban design\"}, {\"value\": \"gis\", \"text\": \"GIS or geography\"}, {\"value\": \"architecture_landscape\", \"text\": \"Architecture or landscape architecture\"}, {\"value\": \"other\", \"text\": \"Other\"}]},\n    {\"type\": \"radiogroup\", \"name\": \"years_shanghai\", \"title\": \"How long have you lived in Shanghai?\", \"isRequired\": true, \"choices\": [{\"value\": \"over5\", \"text\": \"More than 5 years\"}, {\"value\": \"1to5\", \"text\": \"1 to 5 years\"}, {\"value\": \"under1\", \"text\": \"Less than 1 year\"}, {\"value\": \"never\", \"text\": \"I do not live in Shanghai\"}]}\n   ]},\n   {\"name\": \"compare\", \"elements\": [\n    {\"type\": \"imagepicker\", \"name\": \"more_poverty\", \"title\": \"Which street view feels more poverty?\", \"description\": \"Choose the street view of the two that feels poorer.\", \"imageCount\": 2, \"trialCount\": 20, \"mediaFolders\": [\"streets\"], \"randomImageSelection\": true, \"excludePreviouslyUsedImages\": false, \"choices\": []}\n   ]}\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f3f1;--ink:#20221f;--muted:#5d605a;--line:#d8d9d3;--acc:#7a4a1f;--warn:#b3261e}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:1000px;margin:0 auto;padding:16px 14px 30px}\n.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:14px}\nh1{font-size:1.35rem;line-height:1.25;margin:0 0 12px}\np{margin:0 0 12px;color:var(--muted)}\n.q{margin:14px 0}.q b{display:block;margin-bottom:6px}.q.miss b{color:var(--warn)}\n.q label{display:block;padding:4px 0}\ninput[type=radio]{width:19px;height:19px;accent-color:var(--acc)}\n.top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}\n.bar{height:4px;background:var(--line);border-radius:2px;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px}\n.stmt{font-size:1.15rem;font-weight:700;margin:4px 0 10px}\n.opt{display:block;width:100%;border:3px solid transparent;border-radius:10px;padding:0;margin:0 0 10px;background:#fff;cursor:pointer;overflow:hidden;font:inherit;color:var(--ink);text-align:left}\n.opt:hover,.opt:focus-visible{border-color:var(--acc)}\n.opt img{display:block;width:100%;aspect-ratio:1920/292;object-fit:cover;background:#ddd}\n.opt span{display:block;padding:6px 10px;font-weight:600}\n.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}\n.btn{appearance:none;border:0;border-radius:9px;padding:11px 24px;font:inherit;font-weight:600;background:var(--acc);color:#fff;cursor:pointer}\n.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}\n.btn:disabled,.opt:disabled{opacity:.5}\n.err{color:var(--warn);min-height:1.3em;margin-top:8px}\n.note{color:#8a5a00;font-size:.85rem}\nfooter{max-width:1000px;margin:0 auto;padding:0 14px 24px;font-size:.76rem;color:var(--muted)}\n@media (max-width:600px){.opt img{aspect-ratio:3/1}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer>Study: Wu, C., Liang, Y., Zhao, M., Teng, M., Yue, H., &amp; Ye, Y. (2025). Perceiving the fine-scale urban poverty using street view images through a vision-language model. <i>Sustainable Cities and Society, 123</i>, 106267. https://doi.org/10.1016/j.scs.2025.106267 · Method replication: images are Baidu street-view panoramas of Shanghai (2019–2023) shown as cube-map side faces, not the paper's images. Question reconstructed from the paper's description.</footer>\n<script>\n(function () {\n  var KEY = 'wu2025poverty:', Q = 'more_poverty';\n  var app = document.getElementById('app'), answers = {}, PREVIEW = false, busy = false, st = {}, picked = {}, walk = 0;\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  function err(m) { var e = app.querySelector('.err'); if (e) e.textContent = m || ''; }\n  function save() { try { localStorage.setItem(KEY + 'st', JSON.stringify(st)); } catch (e) {} }\n  function load() { try { return JSON.parse(localStorage.getItem(KEY + 'st')) || {}; } catch (e) { return {}; } }\n  function ok(r) { return !(r && r.ok === false); }\n  function on(id) { busy = false; SPSite.showing(id); window.scrollTo(0, 0); }\n  function trials() { var x = SPSite.getQuestion(Q); return (x && x.trials) || []; }\n  function nextIdx() { var t = trials(); for (var i = 0; i < t.length; i++) if (picked[i] == null) return i; return -1; }\n  var SCREENS = [\n    { id: 'welcome', title: 'Welcome, consent and two background questions' },\n    { id: 'howto', title: 'How it works' },\n    { id: 'compare', title: 'Which street view feels more poverty? (20 pairs)' },\n    { id: 'thanks', title: 'Thank you' }\n  ];\n  function radios(name, opts) { return opts.map(function (c) { return '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + c[0] + '\"' + (answers[name] === c[0] ? ' checked' : '') + '> ' + c[1] + '</label>'; }).join(''); }\n  function welcome() {\n    on('welcome');\n    app.innerHTML = '<div class=\"card\"><h1>Street views and urban poverty</h1><p>This study asks how poor or well-off city streets look. You will see pairs of street views of Shanghai, China, and choose the one that feels poorer. It takes about 5 minutes. Taking part is voluntary and your answers are anonymous. The original study asked professionals in urban planning, urban design and GIS who had lived in Shanghai for more than 5 years.</p>' +\n      '<div class=\"q\" data-q=\"field\"><b>What is your professional field?</b>' + radios('field', [['planning_design', 'Urban planning or urban design'], ['gis', 'GIS or geography'], ['architecture_landscape', 'Architecture or landscape architecture'], ['other', 'Other']]) + '</div>' +\n      '<div class=\"q\" data-q=\"years_shanghai\"><b>How long have you lived in Shanghai?</b>' + radios('years_shanghai', [['over5', 'More than 5 years'], ['1to5', '1 to 5 years'], ['under1', 'Less than 1 year'], ['never', 'I do not live in Shanghai']]) + '</div>' +\n      '<p style=\"color:var(--ink)\">I agree to take part in this study.</p><div class=\"btns\"><button class=\"btn\" id=\"yes\" data-next>I agree</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return;\n      var f = app.querySelector('input[name=field]:checked'), y = app.querySelector('input[name=years_shanghai]:checked');\n      app.querySelector('[data-q=field]').classList.toggle('miss', !f); app.querySelector('[data-q=years_shanghai]').classList.toggle('miss', !y);\n      if (!(f && y) && !PREVIEW) return err('Please answer the two questions marked in red.');\n      busy = true; var b = this; b.disabled = true;\n      var calls = [SPSite.answer('consent', true)]; if (f) calls.push(SPSite.answer('field', f.value)); if (y) calls.push(SPSite.answer('years_shanghai', y.value));\n      Promise.all(calls).then(function (rs) {\n        var bad = rs.filter(function (r) { return !ok(r); })[0]; if (bad) { busy = false; b.disabled = false; return err(bad.error); }\n        answers.consent = true; if (f) answers.field = f.value; if (y) answers.years_shanghai = y.value; st.bgDone = true; save();\n        if (!(f && y)) { document.getElementById('pv').textContent = 'Preview: not checked'; var mine = walk; return setTimeout(function () { if (mine === walk) go(); }, 400); }\n        go();\n      });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); });\n    };\n  }\n  function howto() {\n    on('howto');\n    app.innerHTML = '<div class=\"card\"><h1>How it works</h1><p>Each screen shows two street views, one above the other. Each strip shows the view all around one point on the street: front, right, back and left. Look at both and choose the one that feels <b>more poverty</b>. Go with your impression; there are no right or wrong answers. There are 20 pairs.</p><div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>Start</button></div></div>';\n    document.getElementById('go').onclick = function () { st.howtoDone = true; save(); go(); };\n  }\n  function compare() {\n    on('compare');\n    var i = nextIdx(), t = trials();\n    if (i < 0) {\n      if (!t.length) { app.innerHTML = '<div class=\"card\"><h1>Not ready yet</h1><p>' + (PREVIEW ? 'Preview: the street views come from the folder \"streets\" on the platform.' : 'This survey is not ready yet: its street views have not been uploaded.') + '</p><div class=\"btns\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div></div>'; document.getElementById('go').onclick = function () { st.compareDone = true; save(); go(); }; return; }\n      st.compareDone = true; save(); return go();\n    }\n    var tr = t[i], ch = (tr.choices || []).slice(0, 2);\n    app.innerHTML = '<div class=\"card\"><div class=\"top\"><span>Pair ' + (i + 1) + ' of ' + t.length + '</span></div><div class=\"bar\"><i style=\"width:' + (100 * i / t.length).toFixed(1) + '%\"></i></div>' +\n      '<div class=\"stmt\">Which street view feels more poverty?</div>' +\n      ch.map(function (c, k) { return '<button type=\"button\" class=\"opt\" data-pick data-v=\"' + esc(c.value) + '\"><img alt=\"Street view ' + (k ? 'B' : 'A') + '\" src=\"' + esc(c.imageUrl || (tr.media && tr.media[k] && tr.media[k].url)) + '\"><span>' + (k ? 'B: this one (lower)' : 'A: this one (upper)') + '</span></button>'; }).join('') +\n      '<div class=\"err\"></div></div>';\n    [].forEach.call(app.querySelectorAll('.opt'), function (b) {\n      b.onclick = function () {\n        if (busy) return; busy = true; var v = b.getAttribute('data-v');\n        [].forEach.call(app.querySelectorAll('.opt'), function (x) { x.disabled = true; });\n        SPSite.answer(Q, v, { trial: i }).then(function (r) {\n          if (!ok(r)) { busy = false; [].forEach.call(app.querySelectorAll('.opt'), function (x) { x.disabled = false; }); return err(r.error); }\n          picked[i] = v; busy = false; setTimeout(compare, 120);\n        });\n      };\n    });\n  }\n  function thanks(submit) {\n    on('thanks');\n    app.innerHTML = '<div class=\"card\"><h1>Thank you!</h1><p>In the original study, the model trained on these choices produced a poverty map of Shanghai that matched a poverty index built from census, housing, service and land-use data (correlation about 0.69). Streets that felt more enclosed (taller buildings relative to street width) and had less greenery went with stronger perceived poverty; traffic congestion, poor infrastructure and building facades were named as things to improve.</p><p style=\"color:var(--ink)\">' + (submit ? 'Submitting your answers…' : 'Your answers are saved.') + '</p><div class=\"err\"></div></div>';\n    if (submit) SPSite.complete().then(function (r) { if (!ok(r)) err(r.error || 'Some answers are missing.'); });\n  }\n  function go() {\n    walk++;\n    if (answers.consent !== true || !st.bgDone) return welcome();\n    if (!st.howtoDone) return howto();\n    if (!st.compareDone) return compare();\n    thanks(true);\n  }\n  function show(id) { walk++; ({ welcome: welcome, howto: howto, compare: compare, thanks: function () { thanks(false); } }[id] || welcome)(); }\n  SPSite.onReady(function (ctx) {\n    PREVIEW = !!((ctx && ctx.preview) || (SPSite.isPreview && SPSite.isPreview()));\n    var got = (ctx && ctx.answers) || {};\n    st = load();\n    if (got.consent === true) answers.consent = true;\n    if (got.field && got.years_shanghai) { answers.field = got.field; answers.years_shanghai = got.years_shanghai; st.bgDone = true; }\n    var a = got[Q]; ((a && a.trials) || []).forEach(function (t, k) { if (t && t.value != null) picked[k] = t.value; });\n    SPSite.screens(SCREENS, show);\n    go();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "The platform draws 2 street views from the folder \"streets\" for each of the 20 comparisons. The example library holds 53 Baidu street-view panoramas of Shanghai (2019–2023, 13 districts), each rendered as the four side faces of a cube map in one strip (1920 × 292). Put your own street views in \"streets\" to compare places in your city.",
+   "importedAt": "2026-12-21T12:43:51.006Z",
+   "mediaFolders": [
+    "streets"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:43:51.006Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Wu et al. (2025, Sustainable Cities and Society 123, 106267) measured fine-scale urban poverty in Shanghai from street-view images. They pre-selected 2,000 Baidu panoramas that evenly covered poor and wealthy areas, re-projected them from the cylindrical panorama to a cube map to reduce distortion, and invited 62 professional volunteers (urban design, planning and GIS, from universities, companies and public institutions, living in Shanghai for more than 5 years) to compare pairs of images and choose which of the two felt more poverty. An Elo rating per image (about 1000–1400) was used to train the CLIP model that then scored all Shanghai panoramas. This template runs the human comparison step: each participant makes 20 choices between two street views drawn at random by the platform; the platform scores every image from these choices (TrueSkill). Differences from the original study: (1) 53 new Baidu street-view panoramas (2019–2023) from 13 Shanghai districts, central and outer, not the paper's 2,000 images; each is shown as the four side faces of its cube map (front, right, back, left, 90° each) without the top and bottom faces and with the car roof cut off; (2) the platform scores images with TrueSkill instead of Elo; (3) the number of comparisons per volunteer is not reported in the paper; here it is 20; (4) participants are asked about their field and years in Shanghai, but nobody is screened out. The question wording is reconstructed from the paper's description (not verbatim): \"Which street view feels more poverty?\"",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-wu-urban/streets/sh_001__5867ae15-ff54-4155-b2fc-7c3f50654149.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_001__5867ae15-ff54-4155-b2fc-7c3f50654149.jpg",
+   "name": "sh_001.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_001__5867ae15-ff54-4155-b2fc-7c3f50654149.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 142453,
+   "uploaded_bytes": 142453,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_002__2f825861-b00f-47a6-8844-3d1ba58c4163.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_002__2f825861-b00f-47a6-8844-3d1ba58c4163.jpg",
+   "name": "sh_002.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_002__2f825861-b00f-47a6-8844-3d1ba58c4163.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 238174,
+   "uploaded_bytes": 238174,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_003__72e1e7bb-d2d9-45db-8ffd-42b9444e44d3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_003__72e1e7bb-d2d9-45db-8ffd-42b9444e44d3.jpg",
+   "name": "sh_003.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_003__72e1e7bb-d2d9-45db-8ffd-42b9444e44d3.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 191525,
+   "uploaded_bytes": 191525,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_004__ebc57bc0-c43c-4880-a786-67fad1786510.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_004__ebc57bc0-c43c-4880-a786-67fad1786510.jpg",
+   "name": "sh_004.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_004__ebc57bc0-c43c-4880-a786-67fad1786510.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 184190,
+   "uploaded_bytes": 184190,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_007__4a1d3258-56f7-4b12-afac-6a6839b4963f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_007__4a1d3258-56f7-4b12-afac-6a6839b4963f.jpg",
+   "name": "sh_007.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_007__4a1d3258-56f7-4b12-afac-6a6839b4963f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 215874,
+   "uploaded_bytes": 215874,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_009__f68202f6-3c50-433e-98e3-7011a835e7a1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_009__f68202f6-3c50-433e-98e3-7011a835e7a1.jpg",
+   "name": "sh_009.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_009__f68202f6-3c50-433e-98e3-7011a835e7a1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 238522,
+   "uploaded_bytes": 238522,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_013__6d5e67ca-359a-4c10-9672-e403fbc7b83a.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_013__6d5e67ca-359a-4c10-9672-e403fbc7b83a.jpg",
+   "name": "sh_013.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_013__6d5e67ca-359a-4c10-9672-e403fbc7b83a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 162241,
+   "uploaded_bytes": 162241,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_015__8776ca5b-8422-4299-86b3-f118cf7a6594.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_015__8776ca5b-8422-4299-86b3-f118cf7a6594.jpg",
+   "name": "sh_015.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_015__8776ca5b-8422-4299-86b3-f118cf7a6594.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 181686,
+   "uploaded_bytes": 181686,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_016__638aa011-ab50-4413-90f8-f0e999627dce.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_016__638aa011-ab50-4413-90f8-f0e999627dce.jpg",
+   "name": "sh_016.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_016__638aa011-ab50-4413-90f8-f0e999627dce.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 235036,
+   "uploaded_bytes": 235036,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_017__e7a7a021-c726-4e6a-8377-b542efba9316.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_017__e7a7a021-c726-4e6a-8377-b542efba9316.jpg",
+   "name": "sh_017.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_017__e7a7a021-c726-4e6a-8377-b542efba9316.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 170538,
+   "uploaded_bytes": 170538,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_018__97a784c3-dfdc-4714-9502-6c0c7dcaf8ee.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_018__97a784c3-dfdc-4714-9502-6c0c7dcaf8ee.jpg",
+   "name": "sh_018.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_018__97a784c3-dfdc-4714-9502-6c0c7dcaf8ee.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 223509,
+   "uploaded_bytes": 223509,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_019__3c221f15-376e-4d8a-9a91-9ebda1cdf8a7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_019__3c221f15-376e-4d8a-9a91-9ebda1cdf8a7.jpg",
+   "name": "sh_019.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_019__3c221f15-376e-4d8a-9a91-9ebda1cdf8a7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 189141,
+   "uploaded_bytes": 189141,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_022__f5a1db93-5c62-488b-8cdb-492ec6d16b4a.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_022__f5a1db93-5c62-488b-8cdb-492ec6d16b4a.jpg",
+   "name": "sh_022.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_022__f5a1db93-5c62-488b-8cdb-492ec6d16b4a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 203067,
+   "uploaded_bytes": 203067,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_024__e9172319-f67f-4428-978a-1a3b7553f795.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_024__e9172319-f67f-4428-978a-1a3b7553f795.jpg",
+   "name": "sh_024.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_024__e9172319-f67f-4428-978a-1a3b7553f795.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 195286,
+   "uploaded_bytes": 195286,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_026__5656cc19-0ff3-4ba5-87c7-1fc16e47e5d4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_026__5656cc19-0ff3-4ba5-87c7-1fc16e47e5d4.jpg",
+   "name": "sh_026.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_026__5656cc19-0ff3-4ba5-87c7-1fc16e47e5d4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 221314,
+   "uploaded_bytes": 221314,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_027__1a206fab-fa42-40f6-b50b-06a71eec1d6f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_027__1a206fab-fa42-40f6-b50b-06a71eec1d6f.jpg",
+   "name": "sh_027.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_027__1a206fab-fa42-40f6-b50b-06a71eec1d6f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 162696,
+   "uploaded_bytes": 162696,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_028__109bc03f-3738-4746-9bb9-b0ea3f22a4f7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_028__109bc03f-3738-4746-9bb9-b0ea3f22a4f7.jpg",
+   "name": "sh_028.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_028__109bc03f-3738-4746-9bb9-b0ea3f22a4f7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 212343,
+   "uploaded_bytes": 212343,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_029__aae66af4-69b7-4a29-b6ac-de994dc78381.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_029__aae66af4-69b7-4a29-b6ac-de994dc78381.jpg",
+   "name": "sh_029.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_029__aae66af4-69b7-4a29-b6ac-de994dc78381.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 240330,
+   "uploaded_bytes": 240330,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_031__7ca0d463-6fef-4dec-a1fe-96b1c2238cd5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_031__7ca0d463-6fef-4dec-a1fe-96b1c2238cd5.jpg",
+   "name": "sh_031.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_031__7ca0d463-6fef-4dec-a1fe-96b1c2238cd5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 216469,
+   "uploaded_bytes": 216469,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_032__6cb9c47b-d45e-4667-98bf-985f6b2bec86.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_032__6cb9c47b-d45e-4667-98bf-985f6b2bec86.jpg",
+   "name": "sh_032.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_032__6cb9c47b-d45e-4667-98bf-985f6b2bec86.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 158803,
+   "uploaded_bytes": 158803,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_033__d357763c-a258-4fef-b2b6-0ff4bdcd68f6.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_033__d357763c-a258-4fef-b2b6-0ff4bdcd68f6.jpg",
+   "name": "sh_033.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_033__d357763c-a258-4fef-b2b6-0ff4bdcd68f6.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 213225,
+   "uploaded_bytes": 213225,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_034__2dd1bfd3-8808-44a0-814c-faa478186c14.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_034__2dd1bfd3-8808-44a0-814c-faa478186c14.jpg",
+   "name": "sh_034.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_034__2dd1bfd3-8808-44a0-814c-faa478186c14.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 155432,
+   "uploaded_bytes": 155432,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_035__d5211192-1af7-45b5-85e7-ee2d9c73eff1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_035__d5211192-1af7-45b5-85e7-ee2d9c73eff1.jpg",
+   "name": "sh_035.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_035__d5211192-1af7-45b5-85e7-ee2d9c73eff1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 200248,
+   "uploaded_bytes": 200248,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_036__893baa75-b5ce-4560-ab96-a990592a705c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_036__893baa75-b5ce-4560-ab96-a990592a705c.jpg",
+   "name": "sh_036.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_036__893baa75-b5ce-4560-ab96-a990592a705c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 212725,
+   "uploaded_bytes": 212725,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_038__7717cff0-ac1f-4789-af74-e067264cd0de.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_038__7717cff0-ac1f-4789-af74-e067264cd0de.jpg",
+   "name": "sh_038.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_038__7717cff0-ac1f-4789-af74-e067264cd0de.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 158442,
+   "uploaded_bytes": 158442,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_039__91208104-8df5-4bb6-a6f0-22fdbb38457b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_039__91208104-8df5-4bb6-a6f0-22fdbb38457b.jpg",
+   "name": "sh_039.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_039__91208104-8df5-4bb6-a6f0-22fdbb38457b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 146283,
+   "uploaded_bytes": 146283,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_040__1d2ae658-8fb5-454b-9a07-379c7fb317b1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_040__1d2ae658-8fb5-454b-9a07-379c7fb317b1.jpg",
+   "name": "sh_040.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_040__1d2ae658-8fb5-454b-9a07-379c7fb317b1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 118516,
+   "uploaded_bytes": 118516,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_041__081a449b-0e2c-410e-903d-e654f56c8bc9.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_041__081a449b-0e2c-410e-903d-e654f56c8bc9.jpg",
+   "name": "sh_041.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_041__081a449b-0e2c-410e-903d-e654f56c8bc9.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 116911,
+   "uploaded_bytes": 116911,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_042__dfad82bd-c4a8-49fa-9090-6672fb2e342b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_042__dfad82bd-c4a8-49fa-9090-6672fb2e342b.jpg",
+   "name": "sh_042.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_042__dfad82bd-c4a8-49fa-9090-6672fb2e342b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 152486,
+   "uploaded_bytes": 152486,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_043__e01cc889-22ec-4fbf-8b2e-0319b46a4a15.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_043__e01cc889-22ec-4fbf-8b2e-0319b46a4a15.jpg",
+   "name": "sh_043.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_043__e01cc889-22ec-4fbf-8b2e-0319b46a4a15.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 180222,
+   "uploaded_bytes": 180222,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_045__4b95850c-7893-4078-9aa3-487e86c17ac3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_045__4b95850c-7893-4078-9aa3-487e86c17ac3.jpg",
+   "name": "sh_045.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_045__4b95850c-7893-4078-9aa3-487e86c17ac3.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 225722,
+   "uploaded_bytes": 225722,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_046__41e9e4e5-9f74-4a3f-a468-eae930079881.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_046__41e9e4e5-9f74-4a3f-a468-eae930079881.jpg",
+   "name": "sh_046.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_046__41e9e4e5-9f74-4a3f-a468-eae930079881.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 157031,
+   "uploaded_bytes": 157031,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_047__7f38c306-46b9-4306-a97b-0dbda6c61ec4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_047__7f38c306-46b9-4306-a97b-0dbda6c61ec4.jpg",
+   "name": "sh_047.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_047__7f38c306-46b9-4306-a97b-0dbda6c61ec4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165779,
+   "uploaded_bytes": 165779,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_051__d490f6ba-e3d3-4d2d-a381-cf2f62172a23.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_051__d490f6ba-e3d3-4d2d-a381-cf2f62172a23.jpg",
+   "name": "sh_051.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_051__d490f6ba-e3d3-4d2d-a381-cf2f62172a23.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 192614,
+   "uploaded_bytes": 192614,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_052__11fd1323-d61a-45cd-a73d-d126a5f248b1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_052__11fd1323-d61a-45cd-a73d-d126a5f248b1.jpg",
+   "name": "sh_052.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_052__11fd1323-d61a-45cd-a73d-d126a5f248b1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 215525,
+   "uploaded_bytes": 215525,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_053__7a511a1f-6238-42bd-a442-b349f2d4e5a4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_053__7a511a1f-6238-42bd-a442-b349f2d4e5a4.jpg",
+   "name": "sh_053.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_053__7a511a1f-6238-42bd-a442-b349f2d4e5a4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 253584,
+   "uploaded_bytes": 253584,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_061__31c11e1a-5b5d-4e49-be84-a6457b7f9bf3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_061__31c11e1a-5b5d-4e49-be84-a6457b7f9bf3.jpg",
+   "name": "sh_061.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_061__31c11e1a-5b5d-4e49-be84-a6457b7f9bf3.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 214313,
+   "uploaded_bytes": 214313,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_063__9e631030-b308-43ba-815a-4ab0e7675729.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_063__9e631030-b308-43ba-815a-4ab0e7675729.jpg",
+   "name": "sh_063.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_063__9e631030-b308-43ba-815a-4ab0e7675729.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 216807,
+   "uploaded_bytes": 216807,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_064__4f97c04e-bf89-4123-a50c-f72c0891204f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_064__4f97c04e-bf89-4123-a50c-f72c0891204f.jpg",
+   "name": "sh_064.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_064__4f97c04e-bf89-4123-a50c-f72c0891204f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 107391,
+   "uploaded_bytes": 107391,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_066__68f17e66-9954-47d8-827c-e1a40938467b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_066__68f17e66-9954-47d8-827c-e1a40938467b.jpg",
+   "name": "sh_066.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_066__68f17e66-9954-47d8-827c-e1a40938467b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 117723,
+   "uploaded_bytes": 117723,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_067__6644da03-bf47-413d-91d4-f3cd21cf3c99.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_067__6644da03-bf47-413d-91d4-f3cd21cf3c99.jpg",
+   "name": "sh_067.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_067__6644da03-bf47-413d-91d4-f3cd21cf3c99.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 230157,
+   "uploaded_bytes": 230157,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_068__94d4b113-c25a-4bb8-b0bb-ab22a958ed81.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_068__94d4b113-c25a-4bb8-b0bb-ab22a958ed81.jpg",
+   "name": "sh_068.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_068__94d4b113-c25a-4bb8-b0bb-ab22a958ed81.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 144723,
+   "uploaded_bytes": 144723,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_069__a258e3ab-de63-4253-a1e5-74dc7a033dcd.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_069__a258e3ab-de63-4253-a1e5-74dc7a033dcd.jpg",
+   "name": "sh_069.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_069__a258e3ab-de63-4253-a1e5-74dc7a033dcd.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 173248,
+   "uploaded_bytes": 173248,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_072__e6a989b3-9c65-4886-af06-af5ac8f162eb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_072__e6a989b3-9c65-4886-af06-af5ac8f162eb.jpg",
+   "name": "sh_072.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_072__e6a989b3-9c65-4886-af06-af5ac8f162eb.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 201032,
+   "uploaded_bytes": 201032,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_073__698db947-8267-4788-a07d-e44435bdf7b1.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_073__698db947-8267-4788-a07d-e44435bdf7b1.jpg",
+   "name": "sh_073.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_073__698db947-8267-4788-a07d-e44435bdf7b1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 130069,
+   "uploaded_bytes": 130069,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_074__dacfe700-373b-4472-a0d8-b6e817748d03.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_074__dacfe700-373b-4472-a0d8-b6e817748d03.jpg",
+   "name": "sh_074.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_074__dacfe700-373b-4472-a0d8-b6e817748d03.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 198018,
+   "uploaded_bytes": 198018,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_075__5ad82f3c-ecba-4a94-8f8f-4fcfaf861ada.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_075__5ad82f3c-ecba-4a94-8f8f-4fcfaf861ada.jpg",
+   "name": "sh_075.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_075__5ad82f3c-ecba-4a94-8f8f-4fcfaf861ada.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 177158,
+   "uploaded_bytes": 177158,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_077__0b59157f-694b-42cd-8591-d5cc19d768c4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_077__0b59157f-694b-42cd-8591-d5cc19d768c4.jpg",
+   "name": "sh_077.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_077__0b59157f-694b-42cd-8591-d5cc19d768c4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 143524,
+   "uploaded_bytes": 143524,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_079__c14f5ba7-6c41-47d4-9f25-792c23185fdb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_079__c14f5ba7-6c41-47d4-9f25-792c23185fdb.jpg",
+   "name": "sh_079.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_079__c14f5ba7-6c41-47d4-9f25-792c23185fdb.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 195711,
+   "uploaded_bytes": 195711,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_080__34e9f95a-d23d-4084-93c1-5f2826e1de6c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_080__34e9f95a-d23d-4084-93c1-5f2826e1de6c.jpg",
+   "name": "sh_080.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_080__34e9f95a-d23d-4084-93c1-5f2826e1de6c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 97067,
+   "uploaded_bytes": 97067,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_082__9b46f246-3cea-4972-af9d-41ca247525fe.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_082__9b46f246-3cea-4972-af9d-41ca247525fe.jpg",
+   "name": "sh_082.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_082__9b46f246-3cea-4972-af9d-41ca247525fe.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 134998,
+   "uploaded_bytes": 134998,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_083__3adda63c-c457-4f20-92c9-44c5d5741efb.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_083__3adda63c-c457-4f20-92c9-44c5d5741efb.jpg",
+   "name": "sh_083.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_083__3adda63c-c457-4f20-92c9-44c5d5741efb.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 179062,
+   "uploaded_bytes": 179062,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-wu-urban/streets/sh_084__c0400d9d-bc3e-4bd7-a885-f73952fe4424.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-wu-urban/streets/sh_084__c0400d9d-bc3e-4bd7-a885-f73952fe4424.jpg",
+   "name": "sh_084.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-wu-urban/streets/sh_084__c0400d9d-bc3e-4bd7-a885-f73952fe4424.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 121686,
+   "uploaded_bytes": 121686,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Perceiving the fine-scale urban poverty using street view images through a vision-language model",
+  "authors": [
+   "Wu C.",
+   "Liang Y.",
+   "Zhao M.",
+   "Teng M.",
+   "Yue H.",
+   "Ye Y."
+  ],
+  "year": 2025,
+  "venue": "Sustainable Cities and Society",
+  "doi": "10.1016/j.scs.2025.106267",
+  "url": "https://doi.org/10.1016/j.scs.2025.106267"
+ }
+}

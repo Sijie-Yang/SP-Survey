@@ -1,0 +1,595 @@
+{
+ "id": "2024-patwary-indoor",
+ "name": "Indoor plants, window views, time outdoors and mental health during and after COVID-19 lockdown (Patwary et al., 2024)",
+ "description": "Faithful replication of the online survey in Patwary et al. (2024, Frontiers in Public Health 12:1334425), answered by 1,216 adults in Bangladesh and Egypt in early 2021. For two time points (the COVID-19 lockdown and the current time) it asks the number of indoor plants, which of 12 built or natural elements are visible from the windows of the home (present/absent), the outdoor spaces visited and the average hours per day spent there (<1, 1–2, 3–5, >5 h), and PHQ-2 depression and GAD-2 anxiety (0 not at all – 3 almost every day). Covariates: gender, age, marital status, urban/rural residence, monthly family income in USD bands, COVID-19 diagnosis, long-standing illness, smoking and height/weight for BMI, plus the location used to compute NDVI. No images. Differences from the original study: (1) English only (the original was translated into Bengali and Arabic, run on KoBoToolbox); (2) location is typed as city/neighbourhood instead of a GPS check-in; (3) outdoor spaces are a free-text answer because the paper does not print its response options.",
+ "author": "Patwary et al.",
+ "year": "2024",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "greenspace",
+  "window view",
+  "mental health",
+  "COVID-19",
+  "questionnaire",
+  "source:paper",
+  "concept:wellbeing",
+  "concept:greenery",
+  "concept:naturalness",
+  "scene:nature",
+  "scene:window_view",
+  "task:questionnaire",
+  "setting:online",
+  "participants:public",
+  "sample:gt1000",
+  "country:Bangladesh",
+  "country:Egypt"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.3389/fpubh.2024.1334425",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:17:47.029+00:00",
+ "updatedAt": "2026-12-21T09:17:50.356+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I am 18 or older and agree to take part. My answers are anonymous and used only for research.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "country",
+      "type": "radiogroup",
+      "title": "Which country do you live in?",
+      "choices": [
+       {
+        "text": "Bangladesh",
+        "value": "bangladesh"
+       },
+       {
+        "text": "Egypt",
+        "value": "egypt"
+       },
+       {
+        "text": "Another country",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "location",
+      "type": "text",
+      "title": "Your city and neighbourhood (or nearest landmark)",
+      "isRequired": true,
+      "description": "Used only to compute the greenness (NDVI) around where you live; please give no house number."
+     },
+     {
+      "name": "residence",
+      "type": "radiogroup",
+      "title": "Current place of residence",
+      "choices": [
+       {
+        "text": "Urban",
+        "value": "urban"
+       },
+       {
+        "text": "Rural",
+        "value": "rural"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Female",
+        "value": "female"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 100,
+      "min": 18,
+      "name": "age",
+      "type": "text",
+      "title": "Age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "marital_status",
+      "type": "radiogroup",
+      "title": "Marital status",
+      "choices": [
+       {
+        "text": "Single",
+        "value": "single"
+       },
+       {
+        "text": "Married",
+        "value": "married"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "family_income",
+      "type": "radiogroup",
+      "title": "Monthly family income (in local currency, converted to US dollars)",
+      "choices": [
+       {
+        "text": "0–100 USD",
+        "value": "0_100"
+       },
+       {
+        "text": "101–200 USD",
+        "value": "101_200"
+       },
+       {
+        "text": "201–400 USD",
+        "value": "201_400"
+       },
+       {
+        "text": "More than 400 USD",
+        "value": "gt400"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "health",
+    "elements": [
+     {
+      "name": "covid_diagnosis",
+      "type": "radiogroup",
+      "title": "COVID-19 diagnosis",
+      "choices": [
+       {
+        "text": "I tested positive at least once",
+        "value": "positive"
+       },
+       {
+        "text": "I tested negative and never tested positive",
+        "value": "negative"
+       },
+       {
+        "text": "I was never tested",
+        "value": "never_tested"
+       },
+       {
+        "text": "At least one of my family members tested positive",
+        "value": "family_positive"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "chronic_illness",
+      "type": "radiogroup",
+      "title": "Do you have a long-standing (chronic) physical illness?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "smoking",
+      "type": "radiogroup",
+      "title": "Do you smoke?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 230,
+      "min": 100,
+      "name": "height_cm",
+      "type": "text",
+      "title": "Height (cm)",
+      "inputType": "number",
+      "isRequired": true,
+      "description": "With weight, used for body mass index (BMI)."
+     },
+     {
+      "max": 250,
+      "min": 25,
+      "name": "weight_kg",
+      "type": "text",
+      "title": "Weight (kg)",
+      "inputType": "number",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "nature_lockdown",
+    "elements": [
+     {
+      "max": 500,
+      "min": 0,
+      "name": "plants_lockdown",
+      "type": "text",
+      "title": "How many indoor plants are in this home? (during the COVID-19 lockdown)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "window_views_lockdown",
+      "type": "checkbox",
+      "title": "What can you see through any of the windows of your residence? (during the COVID-19 lockdown)",
+      "choices": [
+       {
+        "text": "Industrial building(s)",
+        "value": "industrial"
+       },
+       {
+        "text": "Courtyard / housing block patio",
+        "value": "courtyard"
+       },
+       {
+        "text": "Urban area (houses and streets)",
+        "value": "urban"
+       },
+       {
+        "text": "Road",
+        "value": "road"
+       },
+       {
+        "text": "Park(s)",
+        "value": "park"
+       },
+       {
+        "text": "River(s)",
+        "value": "river"
+       },
+       {
+        "text": "Lake(s)",
+        "value": "lake"
+       },
+       {
+        "text": "Agricultural area(s)",
+        "value": "agricultural"
+       },
+       {
+        "text": "Countryside",
+        "value": "countryside"
+       },
+       {
+        "text": "Woodland(s) / forest",
+        "value": "woodland"
+       },
+       {
+        "text": "Hill(s) / mountain(s)",
+        "value": "hill"
+       },
+       {
+        "text": "Little access to outdoor views because of neighbour's walls, or no window views",
+        "value": "no_view"
+       }
+      ],
+      "isRequired": true,
+      "description": "Tick everything that is visible (present / absent)."
+     },
+     {
+      "name": "outdoor_spaces_lockdown",
+      "type": "text",
+      "title": "Which outdoor spaces did you have physical access to during the COVID-19 lockdown?",
+      "isRequired": true
+     },
+     {
+      "name": "outdoor_hours_lockdown",
+      "type": "radiogroup",
+      "title": "How many hours did you spend each day at the places you visited, on average? (during the COVID-19 lockdown)",
+      "choices": [
+       {
+        "text": "Less than 1 hour",
+        "value": "lt1"
+       },
+       {
+        "text": "1–2 hours",
+        "value": "1_2"
+       },
+       {
+        "text": "3–5 hours",
+        "value": "3_5"
+       },
+       {
+        "text": "More than 5 hours",
+        "value": "gt5"
+       }
+      ],
+      "isRequired": true,
+      "description": "If you visited two or more outdoor spaces, give the total average number of hours per day for all of them."
+     },
+     {
+      "name": "mental_lockdown",
+      "rows": [
+       {
+        "text": "Little interest or pleasure in doing things",
+        "value": "phq_interest"
+       },
+       {
+        "text": "Feeling down, depressed, or hopeless",
+        "value": "phq_down"
+       },
+       {
+        "text": "Feeling nervous, anxious, or on edge",
+        "value": "gad_nervous"
+       },
+       {
+        "text": "Not being able to stop or control worrying",
+        "value": "gad_worry"
+       }
+      ],
+      "type": "matrix",
+      "title": "Over two weeks during the COVID-19 lockdown, how often were you bothered by …",
+      "columns": [
+       {
+        "text": "0 Not at all",
+        "value": "0"
+       },
+       {
+        "text": "1 Several days",
+        "value": "1"
+       },
+       {
+        "text": "2 More than half of the days",
+        "value": "2"
+       },
+       {
+        "text": "3 Almost every day",
+        "value": "3"
+       }
+      ],
+      "isRequired": true,
+      "description": "PHQ-2 (phq_*) and GAD-2 (gad_*), each 0–3; sums 0–6, ≥3 = higher risk."
+     }
+    ]
+   },
+   {
+    "name": "nature_now",
+    "elements": [
+     {
+      "max": 500,
+      "min": 0,
+      "name": "plants_now",
+      "type": "text",
+      "title": "How many indoor plants are in this home? (now (at the current time))",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "window_views_now",
+      "type": "checkbox",
+      "title": "What can you see through any of the windows of your residence? (now (at the current time))",
+      "choices": [
+       {
+        "text": "Industrial building(s)",
+        "value": "industrial"
+       },
+       {
+        "text": "Courtyard / housing block patio",
+        "value": "courtyard"
+       },
+       {
+        "text": "Urban area (houses and streets)",
+        "value": "urban"
+       },
+       {
+        "text": "Road",
+        "value": "road"
+       },
+       {
+        "text": "Park(s)",
+        "value": "park"
+       },
+       {
+        "text": "River(s)",
+        "value": "river"
+       },
+       {
+        "text": "Lake(s)",
+        "value": "lake"
+       },
+       {
+        "text": "Agricultural area(s)",
+        "value": "agricultural"
+       },
+       {
+        "text": "Countryside",
+        "value": "countryside"
+       },
+       {
+        "text": "Woodland(s) / forest",
+        "value": "woodland"
+       },
+       {
+        "text": "Hill(s) / mountain(s)",
+        "value": "hill"
+       },
+       {
+        "text": "Little access to outdoor views because of neighbour's walls, or no window views",
+        "value": "no_view"
+       }
+      ],
+      "isRequired": true,
+      "description": "Tick everything that is visible (present / absent)."
+     },
+     {
+      "name": "outdoor_spaces_now",
+      "type": "text",
+      "title": "Which outdoor green spaces have you visited in the last four weeks?",
+      "isRequired": true
+     },
+     {
+      "name": "outdoor_hours_now",
+      "type": "radiogroup",
+      "title": "How many hours did you spend each day at the places you visited, on average? (now (at the current time))",
+      "choices": [
+       {
+        "text": "Less than 1 hour",
+        "value": "lt1"
+       },
+       {
+        "text": "1–2 hours",
+        "value": "1_2"
+       },
+       {
+        "text": "3–5 hours",
+        "value": "3_5"
+       },
+       {
+        "text": "More than 5 hours",
+        "value": "gt5"
+       }
+      ],
+      "isRequired": true,
+      "description": "If you visited two or more outdoor spaces, give the total average number of hours per day for all of them."
+     },
+     {
+      "name": "mental_now",
+      "rows": [
+       {
+        "text": "Little interest or pleasure in doing things",
+        "value": "phq_interest"
+       },
+       {
+        "text": "Feeling down, depressed, or hopeless",
+        "value": "phq_down"
+       },
+       {
+        "text": "Feeling nervous, anxious, or on edge",
+        "value": "gad_nervous"
+       },
+       {
+        "text": "Not being able to stop or control worrying",
+        "value": "gad_worry"
+       }
+      ],
+      "type": "matrix",
+      "title": "Over two weeks now (at the current time), how often were you bothered by …",
+      "columns": [
+       {
+        "text": "0 Not at all",
+        "value": "0"
+       },
+       {
+        "text": "1 Several days",
+        "value": "1"
+       },
+       {
+        "text": "2 More than half of the days",
+        "value": "2"
+       },
+       {
+        "text": "3 Almost every day",
+        "value": "3"
+       }
+      ],
+      "isRequired": true,
+      "description": "PHQ-2 (phq_*) and GAD-2 (gad_*), each 0–3; sums 0–6, ≥3 = higher risk."
+     }
+    ]
+   }
+  ],
+  "title": "Nature around you and how you feel: during the lockdown and now",
+  "locale": "en",
+  "spSite": {
+   "id": "site-84debde6009841ec",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Nature exposure and mental health during and after COVID-19 lockdown (Patwary et al., 2024)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Nature around you and how you feel: during the lockdown and now\",\n  \"description\": \"An online survey about the plants in your home, what you see from your windows, the time you spend outdoors and how you have been feeling, asked for the COVID-19 lockdown period and for now. About 8 minutes.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I am 18 or older and agree to take part. My answers are anonymous and used only for research.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"about_you\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"country\",\n      \"title\": \"Which country do you live in?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"bangladesh\",\n        \"text\": \"Bangladesh\"\n       },\n       {\n        \"value\": \"egypt\",\n        \"text\": \"Egypt\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Another country\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"location\",\n      \"title\": \"Your city and neighbourhood (or nearest landmark)\",\n      \"description\": \"Used only to compute the greenness (NDVI) around where you live; please give no house number.\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"residence\",\n      \"title\": \"Current place of residence\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"urban\",\n        \"text\": \"Urban\"\n       },\n       {\n        \"value\": \"rural\",\n        \"text\": \"Rural\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"Age (years)\",\n      \"min\": 18,\n      \"max\": 100,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"marital_status\",\n      \"title\": \"Marital status\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"single\",\n        \"text\": \"Single\"\n       },\n       {\n        \"value\": \"married\",\n        \"text\": \"Married\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"family_income\",\n      \"title\": \"Monthly family income (in local currency, converted to US dollars)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0_100\",\n        \"text\": \"0–100 USD\"\n       },\n       {\n        \"value\": \"101_200\",\n        \"text\": \"101–200 USD\"\n       },\n       {\n        \"value\": \"201_400\",\n        \"text\": \"201–400 USD\"\n       },\n       {\n        \"value\": \"gt400\",\n        \"text\": \"More than 400 USD\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"health\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"covid_diagnosis\",\n      \"title\": \"COVID-19 diagnosis\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"positive\",\n        \"text\": \"I tested positive at least once\"\n       },\n       {\n        \"value\": \"negative\",\n        \"text\": \"I tested negative and never tested positive\"\n       },\n       {\n        \"value\": \"never_tested\",\n        \"text\": \"I was never tested\"\n       },\n       {\n        \"value\": \"family_positive\",\n        \"text\": \"At least one of my family members tested positive\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"chronic_illness\",\n      \"title\": \"Do you have a long-standing (chronic) physical illness?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"smoking\",\n      \"title\": \"Do you smoke?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"height_cm\",\n      \"title\": \"Height (cm)\",\n      \"description\": \"With weight, used for body mass index (BMI).\",\n      \"min\": 100,\n      \"max\": 230,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"weight_kg\",\n      \"title\": \"Weight (kg)\",\n      \"min\": 25,\n      \"max\": 250,\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"nature_lockdown\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"plants_lockdown\",\n      \"title\": \"How many indoor plants are in this home? (during the COVID-19 lockdown)\",\n      \"min\": 0,\n      \"max\": 500,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"window_views_lockdown\",\n      \"title\": \"What can you see through any of the windows of your residence? (during the COVID-19 lockdown)\",\n      \"description\": \"Tick everything that is visible (present / absent).\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"industrial\",\n        \"text\": \"Industrial building(s)\"\n       },\n       {\n        \"value\": \"courtyard\",\n        \"text\": \"Courtyard / housing block patio\"\n       },\n       {\n        \"value\": \"urban\",\n        \"text\": \"Urban area (houses and streets)\"\n       },\n       {\n        \"value\": \"road\",\n        \"text\": \"Road\"\n       },\n       {\n        \"value\": \"park\",\n        \"text\": \"Park(s)\"\n       },\n       {\n        \"value\": \"river\",\n        \"text\": \"River(s)\"\n       },\n       {\n        \"value\": \"lake\",\n        \"text\": \"Lake(s)\"\n       },\n       {\n        \"value\": \"agricultural\",\n        \"text\": \"Agricultural area(s)\"\n       },\n       {\n        \"value\": \"countryside\",\n        \"text\": \"Countryside\"\n       },\n       {\n        \"value\": \"woodland\",\n        \"text\": \"Woodland(s) / forest\"\n       },\n       {\n        \"value\": \"hill\",\n        \"text\": \"Hill(s) / mountain(s)\"\n       },\n       {\n        \"value\": \"no_view\",\n        \"text\": \"Little access to outdoor views because of neighbour's walls, or no window views\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"outdoor_spaces_lockdown\",\n      \"title\": \"Which outdoor spaces did you have physical access to during the COVID-19 lockdown?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"outdoor_hours_lockdown\",\n      \"title\": \"How many hours did you spend each day at the places you visited, on average? (during the COVID-19 lockdown)\",\n      \"description\": \"If you visited two or more outdoor spaces, give the total average number of hours per day for all of them.\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"lt1\",\n        \"text\": \"Less than 1 hour\"\n       },\n       {\n        \"value\": \"1_2\",\n        \"text\": \"1–2 hours\"\n       },\n       {\n        \"value\": \"3_5\",\n        \"text\": \"3–5 hours\"\n       },\n       {\n        \"value\": \"gt5\",\n        \"text\": \"More than 5 hours\"\n       }\n      ]\n     },\n     {\n      \"type\": \"matrix\",\n      \"name\": \"mental_lockdown\",\n      \"title\": \"Over two weeks during the COVID-19 lockdown, how often were you bothered by …\",\n      \"description\": \"PHQ-2 (phq_*) and GAD-2 (gad_*), each 0–3; sums 0–6, ≥3 = higher risk.\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"phq_interest\",\n        \"text\": \"Little interest or pleasure in doing things\"\n       },\n       {\n        \"value\": \"phq_down\",\n        \"text\": \"Feeling down, depressed, or hopeless\"\n       },\n       {\n        \"value\": \"gad_nervous\",\n        \"text\": \"Feeling nervous, anxious, or on edge\"\n       },\n       {\n        \"value\": \"gad_worry\",\n        \"text\": \"Not being able to stop or control worrying\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"0 Not at all\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"1 Several days\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2 More than half of the days\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3 Almost every day\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"nature_now\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"plants_now\",\n      \"title\": \"How many indoor plants are in this home? (now (at the current time))\",\n      \"min\": 0,\n      \"max\": 500,\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"window_views_now\",\n      \"title\": \"What can you see through any of the windows of your residence? (now (at the current time))\",\n      \"description\": \"Tick everything that is visible (present / absent).\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"industrial\",\n        \"text\": \"Industrial building(s)\"\n       },\n       {\n        \"value\": \"courtyard\",\n        \"text\": \"Courtyard / housing block patio\"\n       },\n       {\n        \"value\": \"urban\",\n        \"text\": \"Urban area (houses and streets)\"\n       },\n       {\n        \"value\": \"road\",\n        \"text\": \"Road\"\n       },\n       {\n        \"value\": \"park\",\n        \"text\": \"Park(s)\"\n       },\n       {\n        \"value\": \"river\",\n        \"text\": \"River(s)\"\n       },\n       {\n        \"value\": \"lake\",\n        \"text\": \"Lake(s)\"\n       },\n       {\n        \"value\": \"agricultural\",\n        \"text\": \"Agricultural area(s)\"\n       },\n       {\n        \"value\": \"countryside\",\n        \"text\": \"Countryside\"\n       },\n       {\n        \"value\": \"woodland\",\n        \"text\": \"Woodland(s) / forest\"\n       },\n       {\n        \"value\": \"hill\",\n        \"text\": \"Hill(s) / mountain(s)\"\n       },\n       {\n        \"value\": \"no_view\",\n        \"text\": \"Little access to outdoor views because of neighbour's walls, or no window views\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"outdoor_spaces_now\",\n      \"title\": \"Which outdoor green spaces have you visited in the last four weeks?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"outdoor_hours_now\",\n      \"title\": \"How many hours did you spend each day at the places you visited, on average? (now (at the current time))\",\n      \"description\": \"If you visited two or more outdoor spaces, give the total average number of hours per day for all of them.\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"lt1\",\n        \"text\": \"Less than 1 hour\"\n       },\n       {\n        \"value\": \"1_2\",\n        \"text\": \"1–2 hours\"\n       },\n       {\n        \"value\": \"3_5\",\n        \"text\": \"3–5 hours\"\n       },\n       {\n        \"value\": \"gt5\",\n        \"text\": \"More than 5 hours\"\n       }\n      ]\n     },\n     {\n      \"type\": \"matrix\",\n      \"name\": \"mental_now\",\n      \"title\": \"Over two weeks now (at the current time), how often were you bothered by …\",\n      \"description\": \"PHQ-2 (phq_*) and GAD-2 (gad_*), each 0–3; sums 0–6, ≥3 = higher risk.\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"phq_interest\",\n        \"text\": \"Little interest or pleasure in doing things\"\n       },\n       {\n        \"value\": \"phq_down\",\n        \"text\": \"Feeling down, depressed, or hopeless\"\n       },\n       {\n        \"value\": \"gad_nervous\",\n        \"text\": \"Feeling nervous, anxious, or on edge\"\n       },\n       {\n        \"value\": \"gad_worry\",\n        \"text\": \"Not being able to stop or control worrying\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"0 Not at all\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"1 Several days\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2 More than half of the days\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3 Almost every day\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n\n<style>\n  :root { --ink: #1e2633; --muted: #5d6674; --line: #dce1e8; --accent: #3f7a3a; --bg: #f2f5f8; }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }\n  main { max-width: 780px; margin: 0 auto; padding: 26px 16px 60px; }\n  h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 8px; }\n  h2 { font-size: 1.02rem; margin: 22px 0 6px; }\n  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 14px 0; }\n  .muted { color: var(--muted); font-size: .92rem; }\n  .btn { display: inline-block; margin-top: 16px; padding: 12px 26px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }\n  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }\n  .btn:disabled { opacity: .45; cursor: not-allowed; }\n  .error { color: #a4231b; min-height: 1.3em; margin: 8px 0 0; font-size: .95rem; }\n  label.opt { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin: 6px 0; cursor: pointer; background: #fff; }\n  input[type=number], input[type=text] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }\n  input[type=number] { width: 130px; } input[type=text] { width: 100%; }\n  .block.missing, .item.missing { background: #fff3f1; border-radius: 8px; }\n  .nums { display: flex; gap: 3px; }\n  .nums label { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-weight: 600; }\n  .nums input { accent-color: var(--accent); margin: 0 0 2px; }\n  .ends { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-top: 3px; }\n  .item { padding: 10px 6px; border-top: 1px solid var(--line); }\n  .item:first-of-type { border-top: 0; }\n  .item .q { font-weight: 600; margin-bottom: 6px; }\n  .cols { display: grid; gap: 4px; }\n  .cols label { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: .74rem; line-height: 1.2; color: var(--muted); cursor: pointer; padding: 5px 2px; border: 1px solid var(--line); border-radius: 8px; }\n  .cols input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0 0 3px; }\n  .def { background: #eef4f9; border-radius: 10px; padding: 10px 12px; font-size: .88rem; color: var(--muted); }\n  textarea { font: inherit; width: 100%; min-height: 90px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }\n  .cite { margin-top: 26px; font-size: .78rem; color: var(--muted); }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var preview = SPSite.isPreview();\n  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };\n  var answers = ctx.answers || {};\n  var CITE = 'Patwary, M. M., Bardhan, M., İnan, H. E., Browning, M. H. E. M., Disha, A. S., Haque, M. Z., Helmy, M., Ashraf, S., Dzhambov, A. M., Shuvo, F. K., et al. (2024). Exposure to urban green spaces and mental health during the COVID-19 pandemic: evidence from two low and lower-middle-income countries. <i>Frontiers in Public Health, 12</i>, 1334425. https://doi.org/10.3389/fpubh.2024.1334425. Questions from Sections 2.2–2.4 of the paper. No images.';\n\n  function lock(btn) { btn.disabled = true; return function () { btn.disabled = false; }; }\n  function show(id) {\n    SPSite.showing(id); window.scrollTo(0, 0);\n    ({ welcome: welcome, about: about, health: health, lockdown: function () { nature('lockdown'); }, now: function () { nature('now'); }, done: finish })[id]();\n  }\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'about', title: 'About you' },\n    { id: 'health', title: 'Health and COVID-19' },\n    { id: 'lockdown', title: 'During the lockdown: plants, window views, outdoors, feelings' },\n    { id: 'now', title: 'Now: plants, window views, outdoors, feelings' },\n    { id: 'done', title: 'Finish and submit' }\n  ], show);\n\n  function save(list) {\n    return Promise.all(list.map(function (a) { return SPSite.answer(a[0], a[1]); })).then(function (rs) {\n      var bad = rs.filter(function (r) { return !r.ok; })[0];\n      answers = SPSite.getAnswers();\n      return bad ? bad.error : null;\n    });\n  }\n  function picked(name) { var el = app.querySelector('input[name=\"' + name + '\"]:checked'); return el ? el.value : null; }\n  // Long option lists as stacked choices, number scales (0–10) as a row of numbers with end labels.\n  function radios(name) {\n    var q = SPSite.getQuestion(name), cur = answers[name];\n    var isScale = q.choices.every(function (c) { return /^\\d+$/.test(String(c.value)); });\n    var head = '<h2>' + esc(q.title) + '</h2>';\n    if (!isScale) return '<div class=\"block\" data-q=\"' + name + '\">' + head + q.choices.map(function (c) {\n      return '<label class=\"opt\"><input type=\"radio\" name=\"' + name + '\" value=\"' + esc(c.value) + '\"' + (cur != null && String(cur) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>';\n    }).join('') + '</div>';\n    var first = q.choices[0].text.replace(/^\\d+\\s*/, ''), last = q.choices[q.choices.length - 1].text.replace(/^\\d+\\s*/, '');\n    return '<div class=\"block\" data-q=\"' + name + '\">' + head + '<div class=\"nums\">' + q.choices.map(function (c) {\n      return '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + c.value + '\"' + (cur != null && String(cur) === String(c.value) ? ' checked' : '') + '>' + c.value + '</label>';\n    }).join('') + '</div>' + (first || last ? '<div class=\"ends\"><span>' + esc(first) + '</span><span>' + esc(last) + '</span></div>' : '') + '</div>';\n  }\n  function matrix(name) {\n    var q = SPSite.getQuestion(name), p = answers[name] && typeof answers[name] === 'object' ? answers[name] : {};\n    return '<div class=\"block\" data-q=\"' + name + '\"><h2>' + esc(q.title) + '</h2>' + q.rows.map(function (r) {\n      return '<div class=\"item\" data-row=\"' + name + '__' + r.value + '\"><div class=\"q\">' + esc(r.text) + '</div><div class=\"cols\" style=\"grid-template-columns:repeat(' + q.columns.length + ',1fr)\">'\n        + q.columns.map(function (c) { return '<label><input type=\"radio\" name=\"' + name + '__' + r.value + '\" value=\"' + esc(c.value) + '\"' + (p[r.value] != null && String(p[r.value]) === String(c.value) ? ' checked' : '') + '>' + esc(c.text) + '</label>'; }).join('')\n        + '</div></div>';\n    }).join('') + '</div>';\n  }\n  function readMatrix(name) {\n    var q = SPSite.getQuestion(name), v = {}, miss = 0;\n    q.rows.forEach(function (r) {\n      var el = app.querySelector('input[name=\"' + name + '__' + r.value + '\"]:checked'), it = app.querySelector('[data-row=\"' + name + '__' + r.value + '\"]');\n      if (el) { v[r.value] = el.value; it.classList.remove('missing'); } else { miss += 1; it.classList.add('missing'); }\n    });\n    return miss ? null : v;\n  }\n  function mark(name, bad) { var b = app.querySelector('[data-q=\"' + name + '\"]'); if (b) b.classList.toggle('missing', !!bad); }\n  // Collects the listed questions, checks them, saves them, then opens the next screen.\n  function submitScreen(btn, items, nextId) {\n    var err = document.getElementById('err'), list = [], missing = 0;\n    items.forEach(function (it) {\n      var v = it.read();\n      if (v == null || v === '') { if (it.required !== false) { missing += 1; mark(it.name, true); } } else { mark(it.name, false); list.push([it.name, v]); }\n    });\n    if (missing) { if (!preview) { err.textContent = 'Please answer every question (' + missing + ' left).'; return; } err.textContent = 'Preview: not checked'; }\n    var undo = lock(btn);\n    save(list).then(function (e) { if (e) { undo(); err.textContent = e; return; } show(nextId); });\n  }\n  function radioItem(name, req) { return { name: name, required: req, read: function () { var v = picked(name); return v == null ? null : (/^\\d+$/.test(String(SPSite.getQuestion(name).choices[0].value)) ? Number(v) : v); } }; }\n  function matrixItem(name) { return { name: name, read: function () { return readMatrix(name); } }; }\n\n  function page(h, intro, inner) { return '<h1>' + esc(h) + '</h1>' + (intro || '') + '<div class=\"card\">' + inner + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p></div>'; }\n  function box(name, type) {\n    var q = SPSite.getQuestion(name), v = answers[name] != null ? answers[name] : '';\n    return '<div class=\"block\" data-q=\"' + name + '\"><h2>' + esc(q.title) + '</h2>' + (q.description ? '<p class=\"muted\">' + esc(q.description) + '</p>' : '')\n      + '<input type=\"' + type + '\" id=\"f_' + name + '\"' + (type === 'number' ? ' min=\"' + q.min + '\" max=\"' + q.max + '\" inputmode=\"numeric\"' : ' maxlength=\"200\"') + ' value=\"' + esc(v) + '\"></div>';\n  }\n  function boxItem(name) {\n    var q = SPSite.getQuestion(name);\n    return { name: name, read: function () {\n      var r = document.getElementById('f_' + name).value.trim();\n      if (q.type !== 'number') return r || null;\n      var n = Number(r); return r !== '' && Number.isFinite(n) && n >= q.min && n <= q.max ? n : null;\n    } };\n  }\n  function checks(name) {\n    var q = SPSite.getQuestion(name), cur = Array.isArray(answers[name]) ? answers[name].map(String) : [];\n    return '<div class=\"block\" data-q=\"' + name + '\"><h2>' + esc(q.title) + '</h2><p class=\"muted\">' + esc(q.description) + '</p>' + q.choices.map(function (c) {\n      return '<label class=\"opt\"><input type=\"checkbox\" name=\"' + name + '\" value=\"' + esc(c.value) + '\"' + (cur.indexOf(String(c.value)) >= 0 ? ' checked' : '') + '> ' + esc(c.text) + '</label>';\n    }).join('') + '</div>';\n  }\n  function checkItem(name) { return { name: name, read: function () { var v = [].map.call(app.querySelectorAll('input[name=\"' + name + '\"]:checked'), function (i) { return i.value; }); return v.length ? v : null; } }; }\n\n  function welcome() {\n    app.innerHTML = '<h1>' + esc(ctx.survey.title) + '</h1><div class=\"card\">'\n      + '<p>This survey asks about the nature around you (plants at home, what you see from your windows, the outdoor spaces you visit) and how you have been feeling. Most questions are asked twice: for the <b>COVID-19 lockdown</b> period and for <b>now</b>.</p>'\n      + '<p>It is for people aged 18 and above and takes about 8 minutes.</p>'\n      + '<p class=\"muted\">Taking part is voluntary and anonymous; you can stop at any time.</p>'\n      + '<label class=\"opt\"><input type=\"checkbox\" id=\"agree\"> ' + esc(SPSite.getQuestion('consent').title) + '</label>'\n      + '<button class=\"btn\" id=\"go\">Start</button> <button class=\"btn ghost\" id=\"no\">I do not want to take part</button><p class=\"error\" id=\"err\"></p></div>'\n      + '<p class=\"cite\">' + CITE + '</p>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), agreed = document.getElementById('agree').checked;\n      if (!agreed && !preview) { err.textContent = 'Please tick the box to agree, or choose “I do not want to take part”.'; return; }\n      var undo = lock(this);\n      if (!agreed) { err.textContent = 'Preview: not checked'; show('about'); return; }\n      save([['consent', true]]).then(function (e) { if (e) { undo(); err.textContent = e; return; } show('about'); });\n    };\n    document.getElementById('no').onclick = function () {\n      var undo = lock(this);\n      SPSite.answer('consent', false).then(function () { return SPSite.complete({ screenedOut: true }); }).then(function (r) {\n        if (r && r.ok) app.innerHTML = '<div class=\"card\"><p>Thank you. You chose not to take part.</p></div>'; else undo();\n      });\n    };\n  }\n\n  function about() {\n    app.innerHTML = page('About you', '', radios('country') + box('location', 'text') + radios('residence') + radios('gender') + box('age', 'number') + radios('marital_status') + radios('family_income'));\n    document.getElementById('go').onclick = function () {\n      submitScreen(this, [radioItem('country'), boxItem('location'), radioItem('residence'), radioItem('gender'), boxItem('age'), radioItem('marital_status'), radioItem('family_income')], 'health');\n    };\n  }\n  function health() {\n    app.innerHTML = page('Health', '', radios('covid_diagnosis') + radios('chronic_illness') + radios('smoking') + box('height_cm', 'number') + box('weight_kg', 'number'));\n    document.getElementById('go').onclick = function () {\n      submitScreen(this, [radioItem('covid_diagnosis'), radioItem('chronic_illness'), radioItem('smoking'), boxItem('height_cm'), boxItem('weight_kg')], 'lockdown');\n    };\n  }\n  function nature(k) {\n    var head = k === 'lockdown' ? 'During the COVID-19 lockdown' : 'Now (at the current time)';\n    var intro = k === 'lockdown' ? '<p class=\"muted\">Please think back to the period of the COVID-19 lockdown.</p>' : '<p class=\"muted\">Now please answer for the current time.</p>';\n    app.innerHTML = page(head, intro, box('plants_' + k, 'number') + checks('window_views_' + k) + box('outdoor_spaces_' + k, 'text') + radios('outdoor_hours_' + k)\n      + '<p class=\"muted\" style=\"margin-top:22px\">0 = not at all, 1 = several days, 2 = more than half of the days, 3 = almost every day.</p>' + matrix('mental_' + k));\n    document.getElementById('go').onclick = function () {\n      submitScreen(this, [boxItem('plants_' + k), checkItem('window_views_' + k), boxItem('outdoor_spaces_' + k), radioItem('outdoor_hours_' + k), matrixItem('mental_' + k)], k === 'lockdown' ? 'now' : 'done');\n    };\n  }\n\n  function finish() {\n    app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>That was the last question. Press the button to send your answers.</p><button class=\"btn\" id=\"go\">Submit</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var undo = lock(this), err = document.getElementById('err');\n      SPSite.complete().then(function (r) { if (!r.ok) { undo(); err.textContent = r.error || 'Some answers are missing.'; return; } app.innerHTML = '<div class=\"card\"><p>Submitting…</p></div>'; });\n    };\n  }\n\n  function start() {\n    if (answers.consent !== true) return show('welcome');\n    if (answers.family_income == null || answers.location == null) return show('about');\n    if (answers.weight_kg == null) return show('health');\n    if (answers.mental_lockdown == null) return show('lockdown');\n    if (answers.mental_now == null) return show('now');\n    show('done');\n  }\n  start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T09:17:24.147Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:17:24.147Z"
+  },
+  "description": "An online survey about the plants in your home, what you see from your windows, the time you spend outdoors and how you have been feeling, asked for the COVID-19 lockdown period and for now. About 8 minutes.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Exposure to urban green spaces and mental health during the COVID-19 pandemic: evidence from two low and lower-middle-income countries",
+  "authors": [
+   "Patwary M.M.",
+   "Bardhan M.",
+   "İnan H.E.",
+   "Browning M.H.E.M.",
+   "Disha A.S.",
+   "Haque M.Z.",
+   "Helmy M.",
+   "Ashraf S.",
+   "Dzhambov A.M.",
+   "Shuvo F.K.",
+   "Alam M.A.",
+   "Billah S.M.",
+   "Kabir M.P.",
+   "Hossain M.R.",
+   "Azam M.G.",
+   "Rahman M.M.",
+   "Swed S.",
+   "Sah R.",
+   "Montenegro-Idrogo J.J.",
+   "Bonilla-Aldana D.K."
+  ],
+  "year": 2024,
+  "venue": "Frontiers in Public Health",
+  "doi": "10.3389/fpubh.2024.1334425",
+  "url": "https://doi.org/10.3389/fpubh.2024.1334425"
+ }
+}

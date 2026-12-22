@@ -1,0 +1,305 @@
+{
+ "id": "2026-xiong-active",
+ "name": "Active Travel Street Survey: Walking and Cycling Scores",
+ "description": "Faithful replication of the street-user questionnaire in Xiong, Lin, Zhang & Zhu (2026), Transportation Research Record (Active Travel Index, 52 subdistricts of Beijing, Shanghai and Shenzhen, 2,520 responses): subdistrict, role (resident, business owner, tourist, student or parent), a 1–10 score for the street's walking and, if they cycle, cycling environment, a short reason for low (1–5) or high (9–10) scores, and daily steps. Items reconstructed from the paper's description (not verbatim): the scoring, follow-up and daily-steps questions (the two demographic questions are quoted in the paper). No images; equipment-based measurements omitted.",
+ "author": "Xiong et al.",
+ "year": "2026",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "walkability",
+  "bikeability",
+  "active travel"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1177/03611981261442082",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:48:25.323+00:00",
+ "updatedAt": "2026-12-21T12:50:48.412+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about",
+    "elements": [
+     {
+      "name": "city",
+      "type": "radiogroup",
+      "title": "Which city are you in?",
+      "choices": [
+       {
+        "text": "Beijing",
+        "value": "beijing"
+       },
+       {
+        "text": "Shanghai",
+        "value": "shanghai"
+       },
+       {
+        "text": "Shenzhen",
+        "value": "shenzhen"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "subdistrict",
+      "type": "comment",
+      "title": "Which subdistrict are you currently in?",
+      "isRequired": true
+     },
+     {
+      "name": "street",
+      "type": "comment",
+      "title": "Which street are you rating?",
+      "isRequired": true
+     },
+     {
+      "name": "role",
+      "type": "radiogroup",
+      "title": "Are you a resident, business owner, tourist, student, or a parent picking up/dropping off children?",
+      "choices": [
+       {
+        "text": "Resident",
+        "value": "resident"
+       },
+       {
+        "text": "Business owner",
+        "value": "business_owner"
+       },
+       {
+        "text": "Tourist",
+        "value": "tourist"
+       },
+       {
+        "text": "Student",
+        "value": "student"
+       },
+       {
+        "text": "Parent picking up/dropping off children",
+        "value": "parent"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "walking",
+    "elements": [
+     {
+      "name": "walking_score",
+      "type": "radiogroup",
+      "title": "Score the walking environment of this street from 1 (very poor) to 10 (excellent).",
+      "choices": [
+       {
+        "text": "1",
+        "value": "1"
+       },
+       {
+        "text": "2",
+        "value": "2"
+       },
+       {
+        "text": "3",
+        "value": "3"
+       },
+       {
+        "text": "4",
+        "value": "4"
+       },
+       {
+        "text": "5",
+        "value": "5"
+       },
+       {
+        "text": "6",
+        "value": "6"
+       },
+       {
+        "text": "7",
+        "value": "7"
+       },
+       {
+        "text": "8",
+        "value": "8"
+       },
+       {
+        "text": "9",
+        "value": "9"
+       },
+       {
+        "text": "10",
+        "value": "10"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "walking_reason",
+      "type": "comment",
+      "title": "If you gave 1–5 or 9–10: briefly, why?",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "cycling",
+    "elements": [
+     {
+      "name": "cycles_here",
+      "type": "radiogroup",
+      "title": "Do you cycle on this street?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "cycling_score",
+      "type": "radiogroup",
+      "title": "Score the cycling environment of this street from 1 (very poor) to 10 (excellent).",
+      "choices": [
+       {
+        "text": "1",
+        "value": "1"
+       },
+       {
+        "text": "2",
+        "value": "2"
+       },
+       {
+        "text": "3",
+        "value": "3"
+       },
+       {
+        "text": "4",
+        "value": "4"
+       },
+       {
+        "text": "5",
+        "value": "5"
+       },
+       {
+        "text": "6",
+        "value": "6"
+       },
+       {
+        "text": "7",
+        "value": "7"
+       },
+       {
+        "text": "8",
+        "value": "8"
+       },
+       {
+        "text": "9",
+        "value": "9"
+       },
+       {
+        "text": "10",
+        "value": "10"
+       }
+      ],
+      "visibleIf": "{cycles_here} = 'yes'",
+      "isRequired": false
+     },
+     {
+      "name": "cycling_reason",
+      "type": "comment",
+      "title": "If you gave 1–5 or 9–10: briefly, why?",
+      "visibleIf": "{cycles_here} = 'yes'",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "steps",
+    "elements": [
+     {
+      "max": 60000,
+      "min": 0,
+      "name": "daily_steps",
+      "type": "text",
+      "title": "About how many steps do you walk on a typical working day?",
+      "inputType": "number",
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Rate the Walking and Cycling Environment of Your Street (Active Travel Index Survey)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-e3252c1bef2cdae3",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Rate the Walking and Cycling Environment of Your Street (Active Travel Index Survey)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Rate the Walking and Cycling Environment of Your Street (Active Travel Index Survey)\",\n  \"description\": \"Faithful replication of the street-user questionnaire in Xiong, Lin, Zhang & Zhu (2026), Transportation Research Record, used for the Active Travel Index of 52 subdistricts in Beijing, Shanghai and Shenzhen (2,520 valid responses via Microsoft Forms and QR-code posters on the street). Participants say which subdistrict they are in and whether they are a resident, business owner, tourist, student or a parent picking up or dropping off children, then score the walking environment and, if they cycle there, the cycling environment of the street on a scale from 1 to 10. For low (1–5) or high (9–10) scores they briefly explain why. They also report their daily steps on a typical working day (indicator C11). The two quoted questions are from the paper; Items reconstructed from the paper's description (not verbatim): the street-scoring questions, the follow-up explanations and the daily-steps question. The equipment-based sidewalk and bicycle-lane measurements of the index are omitted. No images: people answer about the street where they are.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"about\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"city\",\n      \"title\": \"Which city are you in?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"beijing\",\n        \"text\": \"Beijing\"\n       },\n       {\n        \"value\": \"shanghai\",\n        \"text\": \"Shanghai\"\n       },\n       {\n        \"value\": \"shenzhen\",\n        \"text\": \"Shenzhen\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"subdistrict\",\n      \"title\": \"Which subdistrict are you currently in?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"street\",\n      \"title\": \"Which street are you rating?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"role\",\n      \"title\": \"Are you a resident, business owner, tourist, student, or a parent picking up/dropping off children?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"resident\",\n        \"text\": \"Resident\"\n       },\n       {\n        \"value\": \"business_owner\",\n        \"text\": \"Business owner\"\n       },\n       {\n        \"value\": \"tourist\",\n        \"text\": \"Tourist\"\n       },\n       {\n        \"value\": \"student\",\n        \"text\": \"Student\"\n       },\n       {\n        \"value\": \"parent\",\n        \"text\": \"Parent picking up/dropping off children\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"walking\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"walking_score\",\n      \"title\": \"Score the walking environment of this street from 1 (very poor) to 10 (excellent).\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"1\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"4\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"5\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"6\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"7\"\n       },\n       {\n        \"value\": \"8\",\n        \"text\": \"8\"\n       },\n       {\n        \"value\": \"9\",\n        \"text\": \"9\"\n       },\n       {\n        \"value\": \"10\",\n        \"text\": \"10\"\n       }\n      ]\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"walking_reason\",\n      \"title\": \"If you gave 1–5 or 9–10: briefly, why?\",\n      \"isRequired\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"cycling\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"cycles_here\",\n      \"title\": \"Do you cycle on this street?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"cycling_score\",\n      \"title\": \"Score the cycling environment of this street from 1 (very poor) to 10 (excellent).\",\n      \"isRequired\": false,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"1\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"4\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"5\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"6\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"7\"\n       },\n       {\n        \"value\": \"8\",\n        \"text\": \"8\"\n       },\n       {\n        \"value\": \"9\",\n        \"text\": \"9\"\n       },\n       {\n        \"value\": \"10\",\n        \"text\": \"10\"\n       }\n      ],\n      \"visibleIf\": \"{cycles_here} = 'yes'\"\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"cycling_reason\",\n      \"title\": \"If you gave 1–5 or 9–10: briefly, why?\",\n      \"isRequired\": false,\n      \"visibleIf\": \"{cycles_here} = 'yes'\"\n     }\n    ]\n   },\n   {\n    \"name\": \"steps\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"daily_steps\",\n      \"title\": \"About how many steps do you walk on a typical working day?\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 60000\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f0f2f4;--card:#fff;--ink:#1b1f24;--muted:#5a626c;--line:#d9dee4;--accent:#1f6f6a;--soft:#e8eff6;--warn:#a1261b}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:760px;margin:0 auto;padding:16px 14px 40px}\nh1{font-size:1.3rem;line-height:1.3;margin:4px 0 10px}\np{margin:0 0 10px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}\n.btn{appearance:none;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:default}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}\n.err{color:var(--warn);min-height:1.3em;margin-top:8px}\n.note{color:var(--accent);font-size:.86rem}\n.q{margin-top:22px}.q:first-child{margin-top:0}\n.q>b{display:block;margin-bottom:4px}\n.q.miss>b,.mrow.miss .mt{color:var(--warn)}\nlabel.opt{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 6px 0 0;cursor:pointer;background:#fff}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\ninput[type=number]{width:130px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px}\ntextarea{width:100%;min-height:80px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px}\n.mrow{padding:10px 0;border-top:1px solid var(--line)}.mrow:first-of-type{border-top:0}\n.mt{font-size:.95rem;margin-bottom:6px}\n.scale{display:grid;gap:5px}\n.scale label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.74rem;line-height:1.15;text-align:center;background:#fff}\n.scale label input{margin:0}\n.scale label:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.top{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted)}\n.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--accent)}\n.pic{margin:4px 0 12px}.pic img{display:block;width:100%;border-radius:12px;background:#ddd}.pic .cap{font-size:.8rem;color:var(--muted);margin-top:4px}\nfooter{max-width:760px;margin:0 auto;padding:0 14px 24px;font-size:.75rem;color:var(--muted)}\n@media (max-width:560px){.scale label{font-size:.66rem}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer>Study: Xiong, W., Lin, X., Zhang, Y., &amp; Zhu, H. (2026). Evaluating pedestrian and cyclist friendliness in urban neighborhoods using an Active Travel Index system: Application in 52 Chinese city sub-districts. <i>Transportation Research Record</i>. https://doi.org/10.1177/03611981261442082. Questions from the description of the survey in the paper.</footer>\n<script>\nvar DEF = {\"forms\": [{\"id\": \"about\", \"title\": \"Where you are\", \"qs\": [{\"q\": \"city\", \"t\": \"Which city are you in?\", \"k\": \"radio\", \"o\": [[\"beijing\", \"Beijing\"], [\"shanghai\", \"Shanghai\"], [\"shenzhen\", \"Shenzhen\"], [\"other\", \"Other\"]]}, {\"q\": \"subdistrict\", \"t\": \"Which subdistrict are you currently in?\", \"k\": \"text\"}, {\"q\": \"street\", \"t\": \"Which street are you rating?\", \"k\": \"text\"}, {\"q\": \"role\", \"t\": \"Are you a resident, business owner, tourist, student, or a parent picking up/dropping off children?\", \"k\": \"radio\", \"o\": [[\"resident\", \"Resident\"], [\"business_owner\", \"Business owner\"], [\"tourist\", \"Tourist\"], [\"student\", \"Student\"], [\"parent\", \"Parent picking up/dropping off children\"], [\"other\", \"Other\"]]}]}, {\"id\": \"walking\", \"title\": \"Walking on this street\", \"qs\": [{\"q\": \"walking_score\", \"t\": \"Score the walking environment of this street from 1 (very poor) to 10 (excellent).\", \"k\": \"radio\", \"o\": [[\"1\", \"1\"], [\"2\", \"2\"], [\"3\", \"3\"], [\"4\", \"4\"], [\"5\", \"5\"], [\"6\", \"6\"], [\"7\", \"7\"], [\"8\", \"8\"], [\"9\", \"9\"], [\"10\", \"10\"]]}, {\"q\": \"walking_reason\", \"t\": \"If you gave 1–5 or 9–10: briefly, why?\", \"k\": \"text\", \"opt\": true}]}, {\"id\": \"cycling\", \"title\": \"Cycling on this street\", \"qs\": [{\"q\": \"cycles_here\", \"t\": \"Do you cycle on this street?\", \"k\": \"radio\", \"o\": [[\"yes\", \"Yes\"], [\"no\", \"No\"]]}, {\"q\": \"cycling_score\", \"t\": \"Score the cycling environment of this street from 1 (very poor) to 10 (excellent).\", \"k\": \"radio\", \"o\": [[\"1\", \"1\"], [\"2\", \"2\"], [\"3\", \"3\"], [\"4\", \"4\"], [\"5\", \"5\"], [\"6\", \"6\"], [\"7\", \"7\"], [\"8\", \"8\"], [\"9\", \"9\"], [\"10\", \"10\"]], \"when\": [\"cycles_here\", \"yes\"]}, {\"q\": \"cycling_reason\", \"t\": \"If you gave 1–5 or 9–10: briefly, why?\", \"k\": \"text\", \"opt\": true, \"when\": [\"cycles_here\", \"yes\"]}]}, {\"id\": \"steps\", \"title\": \"Your daily walking\", \"qs\": [{\"q\": \"daily_steps\", \"t\": \"About how many steps do you walk on a typical working day?\", \"k\": \"number\", \"min\": 0, \"max\": 60000}]}], \"welcome\": {\"title\": \"How good is this street for walking and cycling?\", \"paras\": [\"This short survey is for people on this street: residents, business owners, visitors, students and parents. It asks you to score how good the street is for walking and cycling.\", \"It takes about 3 minutes. Your answers are anonymous and are used only for research.\"]}, \"thanks\": [\"In the original study, 2,520 street users in 52 subdistricts of Beijing, Shanghai and Shenzhen answered this survey; their scores fed into an Active Travel Index together with on-site measurements of sidewalks and bicycle lanes.\"], \"folder\": null, \"accent\": \"#1f6f6a\"};\n(function () {\n  var app = document.getElementById('app');\n  var answers = {}, preview = false, busy = false, media = {}, screenNo = 0, F = DEF.forms;\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  function err(m) { var e = app.querySelector('.err'); if (e) e.textContent = m || ''; }\n  function top() { window.scrollTo(0, 0); }\n  function stem(n) { return String(n).replace(/^.*\\//, '').replace(/\\.[a-z0-9]+$/i, ''); }\n  function has(x) {\n    var v = answers[x.q];\n    if (x.k === 'matrix') return !!(v && typeof v === 'object' && x.rows.every(function (r) { return v[r[0]] != null; }));\n    return v != null && v !== '' && !(Array.isArray(v) && !v.length);\n  }\n  // A question is shown only when its condition (if any) is met.\n  function visible(x) {\n    if (!x.when) return true;\n    var ins = app.querySelectorAll('input[name=\"' + x.when[0] + '\"]'), v;\n    if (ins.length) v = [].slice.call(ins).filter(function (i) { return i.checked; }).map(function (i) { return i.value; });\n    else v = answers[x.when[0]];\n    return Array.isArray(v) ? v.indexOf(String(x.when[1])) >= 0 : String(v) === String(x.when[1]);\n  }\n  function needed(f) { return f.qs.filter(function (x) { return !x.opt && visible(x); }); }\n  function formDone(f) { return needed(f).every(has); }\n\n  function welcome() {\n    screenNo++; SPSite.showing('welcome');\n    app.innerHTML = '<h1>' + esc(DEF.welcome.title) + '</h1><div class=\"card\">' + DEF.welcome.paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +\n      '<p style=\"color:var(--ink)\">I agree to take part in this study.</p>' +\n      '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return; busy = true; var b = this; b.disabled = true;\n      SPSite.answer('consent', true).then(function (r) { busy = false; if (r && r.ok === false) { b.disabled = false; return err(r.error); } answers.consent = true; top(); form(firstForm()); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () {\n        SPSite.showing('end');\n        app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';\n        SPSite.complete({ screenedOut: true });\n      });\n    };\n  }\n\n  function qhtml(x) {\n    var cur = answers[x.q], hide = visible(x) ? '' : ' style=\"display:none\"';\n    if (x.k === 'radio' || x.k === 'check') {\n      var multi = x.k === 'check';\n      return '<div class=\"q\" data-q=\"' + x.q + '\"' + hide + '><b>' + esc(x.t) + '</b><div>' + x.o.map(function (o) {\n        var on = multi ? (Array.isArray(cur) && cur.indexOf(o[0]) >= 0) : String(cur) === o[0];\n        return '<label class=\"opt\"><input type=\"' + (multi ? 'checkbox' : 'radio') + '\" name=\"' + x.q + '\" value=\"' + esc(o[0]) + '\"' + (on ? ' checked' : '') + '> ' + esc(o[1]) + '</label>';\n      }).join('') + '</div></div>';\n    }\n    if (x.k === 'matrix') {\n      return '<div class=\"q\" data-q=\"' + x.q + '\"' + hide + '><b>' + esc(x.t) + '</b>' + x.rows.map(function (r) {\n        var c = cur && cur[r[0]];\n        return '<div class=\"mrow\" data-row=\"' + x.q + '.' + r[0] + '\"><div class=\"mt\">' + esc(r[1]) + '</div><div class=\"scale\" style=\"grid-template-columns:repeat(' + x.o.length + ',1fr)\">' + x.o.map(function (o) {\n          return '<label><input type=\"radio\" name=\"' + x.q + '.' + r[0] + '\" value=\"' + esc(o[0]) + '\"' + (String(c) === o[0] ? ' checked' : '') + '>' + esc(o[1]) + '</label>';\n        }).join('') + '</div></div>';\n      }).join('') + '</div>';\n    }\n    if (x.k === 'number') return '<div class=\"q\" data-q=\"' + x.q + '\"' + hide + '><b>' + esc(x.t) + '</b><input type=\"number\" id=\"n_' + x.q + '\" min=\"' + (x.min || 0) + '\" max=\"' + (x.max || 999) + '\" value=\"' + (cur != null ? esc(cur) : '') + '\"></div>';\n    if (x.k === 'text') return '<div class=\"q\" data-q=\"' + x.q + '\"' + hide + '><b>' + esc(x.t) + (x.opt ? ' <span style=\"font-weight:400;color:var(--muted)\">(optional)</span>' : '') + '</b><textarea id=\"t_' + x.q + '\">' + esc(cur || '') + '</textarea></div>';\n    return '';\n  }\n  function read(x) {\n    if (x.k === 'radio') { var r = app.querySelector('input[name=\"' + x.q + '\"]:checked'); return r ? r.value : null; }\n    if (x.k === 'check') { var xs = [].slice.call(app.querySelectorAll('input[name=\"' + x.q + '\"]:checked')).map(function (i) { return i.value; }); return xs.length ? xs : null; }\n    if (x.k === 'matrix') { var o = {}, n = 0; x.rows.forEach(function (r) { var c = app.querySelector('input[name=\"' + x.q + '.' + r[0] + '\"]:checked'); if (c) { o[r[0]] = c.value; n++; } }); return n ? o : null; }\n    if (x.k === 'number') { var v = document.getElementById('n_' + x.q).value.trim(); if (v === '' || isNaN(+v) || +v < (x.min || 0) || +v > (x.max || 999)) return null; return +v; }\n    if (x.k === 'text') { var t = document.getElementById('t_' + x.q).value.trim(); return t || null; }\n  }\n  function firstForm() { for (var k = 0; k < F.length; k++) if (!formDone(F[k])) return k; return F.length; }\n  function form(k) {\n    if (k >= F.length) return thanks(true);\n    screenNo++; var my = screenNo, f = F[k];\n    SPSite.showing(f.id);\n    var pic = '';\n    if (f.pic && media[f.pic]) pic = '<div class=\"pic\"><img src=\"' + esc(media[f.pic].url) + '\" alt=\"' + esc(f.picAlt || '') + '\">' + (f.picCap ? '<div class=\"cap\">' + esc(f.picCap) + '</div>' : '') + '</div>';\n    app.innerHTML = '<div class=\"top\"><span>Part ' + (k + 1) + ' of ' + F.length + '</span></div><div class=\"bar\"><i style=\"width:' + (100 * k / F.length) + '%\"></i></div>' +\n      '<h1>' + esc(f.title) + '</h1>' + (f.intro ? '<p>' + esc(f.intro) + '</p>' : '') + pic + '<div class=\"card\">' + f.qs.map(qhtml).join('') +\n      '<div class=\"row\"><button class=\"btn ghost\" id=\"back\">Back</button><button class=\"btn\" id=\"go\" data-next>' + (k + 1 < F.length ? 'Continue' : 'Finish') + '</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    // Show or hide follow-up questions as answers change.\n    app.onchange = function () {\n      f.qs.forEach(function (x) { if (!x.when) return; var el = app.querySelector('[data-q=\"' + x.q + '\"]'); if (el) el.style.display = visible(x) ? '' : 'none'; });\n    };\n    document.getElementById('back').onclick = function () { top(); if (k === 0) welcome(); else form(k - 1); };\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var vals = {}, miss = 0;\n      f.qs.forEach(function (x) {\n        if (!visible(x)) return;\n        var v = read(x), ok = v != null && !(x.k === 'matrix' && Object.keys(v).length < x.rows.length);\n        var el = app.querySelector('[data-q=\"' + x.q + '\"]'); el.classList.toggle('miss', !ok && !x.opt);\n        if (x.k === 'matrix') x.rows.forEach(function (r) { app.querySelector('[data-row=\"' + x.q + '.' + r[0] + '\"]').classList.toggle('miss', !(v && v[r[0]] != null)); });\n        if (v != null) vals[x.q] = v;\n        if (!ok && !x.opt) miss++;\n      });\n      if (miss && !preview) return err('Please answer every question (' + miss + ' left).');\n      if (miss) {\n        app.querySelector('.note').textContent = 'Preview: not checked';\n        // Preview only: unanswered required questions get the first option so the walk-through can go on.\n        f.qs.forEach(function (x) {\n          if (x.opt || !visible(x)) return;\n          if (x.k === 'radio' && vals[x.q] == null) vals[x.q] = x.o[0][0];\n          if (x.k === 'check' && vals[x.q] == null) vals[x.q] = [x.o[0][0]];\n          if (x.k === 'number' && vals[x.q] == null) vals[x.q] = x.min || 0;\n          if (x.k === 'text' && vals[x.q] == null) vals[x.q] = 'Preview: not checked';\n          if (x.k === 'matrix') { var o = vals[x.q] || {}; x.rows.forEach(function (r) { if (o[r[0]] == null) o[r[0]] = x.o[Math.floor(x.o.length / 2)][0]; }); vals[x.q] = o; }\n        });\n      }\n      var b = this; busy = true; b.disabled = true;\n      Promise.all(Object.keys(vals).map(function (q) { return SPSite.answer(q, vals[q]); })).then(function (rs) {\n        busy = false; var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n        if (bad) { b.disabled = false; return err(bad.error); }\n        Object.keys(vals).forEach(function (q) { answers[q] = vals[q]; });\n        if (my === screenNo) { top(); form(k + 1); }\n      });\n    };\n  }\n\n  function thanks(submit) {\n    screenNo++; SPSite.showing('end');\n    app.innerHTML = '<h1>Thank you!</h1><div class=\"card\">' + DEF.thanks.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +\n      '<p style=\"color:var(--ink)\">' + (submit ? 'Submitting your answers…' : '') + '</p><div class=\"err\"></div></div>';\n    if (!submit) return;\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) {\n        err(r.error); var m = r.missing || [];\n        setTimeout(function () {\n          if (m.indexOf('consent') >= 0) return welcome();\n          for (var k = 0; k < F.length; k++) if (F[k].qs.some(function (x) { return m.indexOf(x.q) >= 0; })) return form(k);\n          form(Math.min(firstForm(), F.length - 1));\n        }, 1500);\n      }\n    });\n  }\n\n  function show(id) {\n    if (id === 'welcome') return welcome();\n    for (var k = 0; k < F.length; k++) if (F[k].id === id) return form(k);\n    if (id === 'end') return thanks(false);\n  }\n\n  SPSite.onReady(function (ctx) {\n    preview = !!((ctx && ctx.preview) || (SPSite.isPreview && SPSite.isPreview()));\n    answers = (ctx && ctx.answers) || SPSite.getAnswers() || {};\n    SPSite.screens([{ id: 'welcome', title: 'Welcome and consent' }].concat(F.map(function (f) { return { id: f.id, title: f.title + ' (' + f.qs.length + ' questions)' }; })).concat([{ id: 'end', title: 'Thank you' }]), show);\n    if (answers.consent !== true) return welcome();\n    var k = firstForm(); if (k >= F.length) return thanks(true);\n    form(k);\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T12:50:41.925Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:50:41.925Z"
+  },
+  "description": "Faithful replication of the street-user questionnaire in Xiong, Lin, Zhang & Zhu (2026), Transportation Research Record, used for the Active Travel Index of 52 subdistricts in Beijing, Shanghai and Shenzhen (2,520 valid responses via Microsoft Forms and QR-code posters on the street). Participants say which subdistrict they are in and whether they are a resident, business owner, tourist, student or a parent picking up or dropping off children, then score the walking environment and, if they cycle there, the cycling environment of the street on a scale from 1 to 10. For low (1–5) or high (9–10) scores they briefly explain why. They also report their daily steps on a typical working day (indicator C11). The two quoted questions are from the paper; Items reconstructed from the paper's description (not verbatim): the street-scoring questions, the follow-up explanations and the daily-steps question. The equipment-based sidewalk and bicycle-lane measurements of the index are omitted. No images: people answer about the street where they are.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Evaluating Pedestrian and Cyclist Friendliness in Urban Neighborhoods Using an Active Travel Index System: Application in 52 Chinese City Sub-Districts",
+  "authors": [
+   "Xiong W.",
+   "Lin X.",
+   "Zhang Y.",
+   "Zhu H."
+  ],
+  "year": 2026,
+  "venue": "Transportation Research Record",
+  "doi": "10.1177/03611981261442082",
+  "url": "https://doi.org/10.1177/03611981261442082"
+ }
+}

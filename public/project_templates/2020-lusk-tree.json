@@ -1,0 +1,512 @@
+{
+ "id": "2020-lusk-tree",
+ "name": "Tree Locations by Cycle Tracks: Photomontage Ratings",
+ "description": "Faithful replication of the visual preference survey in Lusk, da Silva Filho & Dobbert (2020), Cities 106:102111, with the paper's own photomontages (Fig. 2, 21 pictures of five Boston-area cycle tracks). As on the clipboard in the field, a participant says whether they are a pedestrian or a cyclist, gives age and gender, picks the cycle track they use (or gets one at random) and then rates each of that track's 4–5 photomontages (the existing view and photoshopped versions: no trees; trees between sidewalk and cycle track; trees between cycle track and street/parked cars; trees and bushes there; on Western Avenue also trees between parked cars) on four 7-point statements: I like this; This blocks perception of traffic; This lessens pollution exposure; This makes me cooler (1 = strongly dislike/disagree … 7 = strongly like/agree). Differences from the original study: (1) online on a screen instead of 11 × 17 in. prints shown on the cycle track where the person was standing; (2) the participant picks a track or gets one at random instead of rating the track they stood on; (3) pictures are cut from the published figure (417 × 311 px) and shown one per screen in random order.",
+ "author": "Lusk et al.",
+ "year": "2020",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "greenery",
+  "cycling",
+  "trees",
+  "source:paper",
+  "concept:preference",
+  "concept:greenery",
+  "concept:traffic",
+  "concept:thermal_affordance",
+  "concept:bikeability",
+  "scene:street",
+  "modality:rendered",
+  "task:rating",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:500to1000",
+  "country:USA",
+  "city:Boston"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.cities.2018.06.024",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:29:42.637+00:00",
+ "updatedAt": "2026-12-21T11:58:32.053+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "user_type",
+      "type": "radiogroup",
+      "title": "On cycle tracks like these, are you mainly a pedestrian or a cyclist?",
+      "choices": [
+       {
+        "text": "Pedestrian",
+        "value": "pedestrian"
+       },
+       {
+        "text": "Cyclist",
+        "value": "cyclist"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 100,
+      "min": 12,
+      "name": "age",
+      "type": "text",
+      "title": "Age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Other / prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "cycle_track",
+    "elements": [
+     {
+      "name": "track_choice",
+      "type": "radiogroup",
+      "title": "Which cycle track do you use, or which is most like the one you use?",
+      "choices": [
+       {
+        "text": "A · Melnea Cass Boulevard",
+        "value": "A"
+       },
+       {
+        "text": "B · Concord Avenue",
+        "value": "B"
+       },
+       {
+        "text": "C · Western Avenue",
+        "value": "C"
+       },
+       {
+        "text": "D · Southwest Corridor",
+        "value": "D"
+       },
+       {
+        "text": "E · Vassar Street",
+        "value": "E"
+       },
+       {
+        "text": "None of these: give me one at random",
+        "value": "random"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "track_rated",
+      "type": "radiogroup",
+      "title": "Cycle track whose pictures were rated",
+      "choices": [
+       {
+        "text": "A · Melnea Cass Boulevard",
+        "value": "A"
+       },
+       {
+        "text": "B · Concord Avenue",
+        "value": "B"
+       },
+       {
+        "text": "C · Western Avenue",
+        "value": "C"
+       },
+       {
+        "text": "D · Southwest Corridor",
+        "value": "D"
+       },
+       {
+        "text": "E · Vassar Street",
+        "value": "E"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "pictures",
+    "elements": [
+     {
+      "name": "like",
+      "type": "rating",
+      "title": "I like this",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly like / agree",
+      "minRateDescription": "Strongly dislike / disagree"
+     },
+     {
+      "name": "blocks_traffic",
+      "type": "rating",
+      "title": "This blocks perception of traffic",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly like / agree",
+      "minRateDescription": "Strongly dislike / disagree"
+     },
+     {
+      "name": "less_pollution",
+      "type": "rating",
+      "title": "This lessens pollution exposure",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly like / agree",
+      "minRateDescription": "Strongly dislike / disagree"
+     },
+     {
+      "name": "cooler",
+      "type": "rating",
+      "title": "This makes me cooler",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly like / agree",
+      "minRateDescription": "Strongly dislike / disagree"
+     }
+    ]
+   }
+  ],
+  "title": "Trees by Sidewalks and Cycle Tracks",
+  "locale": "en",
+  "spSite": {
+   "id": "site-4f624bef699eec35",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Trees by Sidewalks and Cycle Tracks</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Trees by Sidewalks and Cycle Tracks\",\n    \"description\": \"Faithful replication of the visual preference survey in Lusk, da Silva Filho & Dobbert (2020), Cities 106:102111, with the paper's own photomontages (Fig. 2). As on the clipboard in the field, a participant says whether they are a pedestrian or a cyclist, gives age and gender, and then rates every photomontage of ONE Boston-area cycle track (the existing view plus photoshopped versions with no trees, trees between the sidewalk and the cycle track, trees between the cycle track and the street/parked cars, trees and bushes there, and on Western Avenue trees between parked cars) on four 7-point statements: I like this; This blocks perception of traffic; This lessens pollution exposure; This makes me cooler (1 = strongly dislike/disagree … 7 = strongly like/agree). Differences from the original study: (1) online on a screen instead of 11 × 17 in. prints shown on the cycle track where the person was standing; (2) the participant picks the track they use or is given one at random, instead of rating the track they were standing on; (3) pictures are cut from the published figure (417 × 311 px), not the original prints, and are shown one at a time in random order.\",\n    \"locale\": \"en\",\n    \"mediaFolders\": [\"montages\"],\n    \"imageNote\": \"The page reads the folder montages (21 photomontages from Fig. 2 of the paper). File names start with the cycle track letter (A Melnea Cass Boulevard, B Concord Avenue, C Western Avenue, D Southwest Corridor, E Vassar Street) and the picture's place in the figure row; picture 1 of each track is the existing view. Each participant rates all 4 or 5 pictures of one track (chosen by them or at random), one picture per screen in a random order; no picture is shown twice.\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study and know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"about_you\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"user_type\", \"title\": \"On cycle tracks like these, are you mainly a pedestrian or a cyclist?\", \"isRequired\": true, \"choices\": [ { \"value\": \"pedestrian\", \"text\": \"Pedestrian\" }, { \"value\": \"cyclist\", \"text\": \"Cyclist\" } ] },\n        { \"type\": \"number\", \"name\": \"age\", \"title\": \"Age (years)\", \"isRequired\": true, \"min\": 12, \"max\": 100 },\n        { \"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"isRequired\": true, \"choices\": [ { \"value\": \"female\", \"text\": \"Female\" }, { \"value\": \"male\", \"text\": \"Male\" }, { \"value\": \"other\", \"text\": \"Other / prefer not to say\" } ] }\n      ] },\n      { \"name\": \"cycle_track\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"track_choice\", \"title\": \"Which cycle track do you use, or which is most like the one you use?\", \"isRequired\": true, \"choices\": [ { \"value\": \"A\", \"text\": \"A · Melnea Cass Boulevard\" }, { \"value\": \"B\", \"text\": \"B · Concord Avenue\" }, { \"value\": \"C\", \"text\": \"C · Western Avenue\" }, { \"value\": \"D\", \"text\": \"D · Southwest Corridor\" }, { \"value\": \"E\", \"text\": \"E · Vassar Street\" }, { \"value\": \"random\", \"text\": \"None of these: give me one at random\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"track_rated\", \"title\": \"Cycle track whose pictures were rated\", \"isRequired\": true, \"choices\": [ { \"value\": \"A\", \"text\": \"A · Melnea Cass Boulevard\" }, { \"value\": \"B\", \"text\": \"B · Concord Avenue\" }, { \"value\": \"C\", \"text\": \"C · Western Avenue\" }, { \"value\": \"D\", \"text\": \"D · Southwest Corridor\" }, { \"value\": \"E\", \"text\": \"E · Vassar Street\" } ] }\n      ] },\n      { \"name\": \"pictures\", \"elements\": [\n        { \"type\": \"rating\", \"name\": \"like\", \"title\": \"I like this\", \"isRequired\": true, \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Strongly dislike / disagree\", \"maxRateDescription\": \"Strongly like / agree\" },\n        { \"type\": \"rating\", \"name\": \"blocks_traffic\", \"title\": \"This blocks perception of traffic\", \"isRequired\": true, \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Strongly dislike / disagree\", \"maxRateDescription\": \"Strongly like / agree\" },\n        { \"type\": \"rating\", \"name\": \"less_pollution\", \"title\": \"This lessens pollution exposure\", \"isRequired\": true, \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Strongly dislike / disagree\", \"maxRateDescription\": \"Strongly like / agree\" },\n        { \"type\": \"rating\", \"name\": \"cooler\", \"title\": \"This makes me cooler\", \"isRequired\": true, \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Strongly dislike / disagree\", \"maxRateDescription\": \"Strongly like / agree\" }\n      ] }\n    ]\n  }\n}\n</script>\n\n<style>\n  :root { --bg:#eef2ec; --card:#fff; --ink:#18211b; --muted:#56635a; --line:#cfd8cf; --accent:#2e6b3f; --soft:#e3efe5; --warn:#a1261b; }\n  * { box-sizing:border-box; }\n  html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif; }\n  header.band { background:var(--accent); color:#fff; padding:10px 18px; font-size:.85rem; letter-spacing:.03em; }\n  main { max-width:1040px; margin:0 auto; padding:20px 16px 40px; }\n  h1 { font-size:1.4rem; margin:0 0 10px; line-height:1.25; }\n  p { margin:0 0 10px; } .muted { color:var(--muted); }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:14px; }\n  .narrow { max-width:700px; margin:0 auto; }\n  .q { margin-top:18px; } .q:first-child { margin-top:0; } .q > b { display:block; margin-bottom:6px; } .q.miss > b { color:var(--warn); }\n  label.opt { display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-top:6px; cursor:pointer; }\n  label.opt:has(input:checked) { border-color:var(--accent); background:var(--soft); }\n  input[type=number] { font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:10px; width:140px; }\n  .btn { appearance:none; border:0; border-radius:10px; padding:12px 22px; font:inherit; font-weight:700; cursor:pointer; background:var(--accent); color:#fff; }\n  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--line); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; align-items:center; }\n  .tracks { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin-top:10px; }\n  .tracks label { display:block; border:2px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; background:#fff; }\n  .tracks label:has(input:checked) { border-color:var(--accent); box-shadow:0 0 0 3px var(--soft); }\n  .tracks img { width:100%; aspect-ratio:417/311; object-fit:cover; display:block; }\n  .tracks span { display:flex; gap:8px; align-items:center; padding:8px 10px; font-weight:600; font-size:.92rem; }\n  .tracks .none { display:flex; align-items:center; justify-content:center; aspect-ratio:417/311; background:var(--soft); color:var(--accent); font-size:2rem; }\n  .board { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; align-items:start; margin-top:10px; }\n  .foam { background:#111; padding:12px; border-radius:6px; position:sticky; top:12px; }\n  .foam img { width:100%; display:block; image-rendering:auto; }\n  .foam div { color:#ddd; font-size:.8rem; margin-top:8px; }\n  .clip { background:#fffdf6; border:1px solid #e2dccb; border-radius:10px; padding:16px; }\n  .item { padding:12px 0; border-top:1px dashed #e2dccb; } .item:first-child { border-top:0; padding-top:0; }\n  .item > b { display:block; margin-bottom:6px; } .item.miss > b { color:var(--warn); }\n  .seven { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }\n  .seven label { position:relative; cursor:pointer; }\n  .seven input { position:absolute; opacity:0; pointer-events:none; }\n  .seven span { display:flex; align-items:center; justify-content:center; height:38px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff; }\n  .seven input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; }\n  .seven input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }\n  .ends { display:flex; justify-content:space-between; font-size:.75rem; color:var(--muted); margin-top:3px; gap:10px; }\n  .top { display:flex; gap:12px; align-items:center; color:var(--muted); font-size:.9rem; }\n  .bar { flex:1; max-width:240px; height:5px; background:var(--line); border-radius:3px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--accent); }\n  .err { color:var(--warn); min-height:1.3em; margin-top:8px; } .note { color:var(--accent); font-size:.85rem; }\n  footer { max-width:1040px; margin:0 auto; padding:0 16px 24px; font-size:.75rem; color:var(--muted); }\n  @media (max-width:760px) { .board { grid-template-columns:1fr; } .foam { position:relative; top:0; } }\n</style>\n</head>\n<body>\n<header class=\"band\">Pedestrian &amp; cyclist survey · trees on sidewalks and cycle tracks</header>\n<main id=\"app\"><p>Loading…</p></main>\n<footer>Lusk, A. C., da Silva Filho, D. F., &amp; Dobbert, L. (2020). Pedestrian and cyclist preferences for tree locations by sidewalks and cycle tracks and associated benefits: Worldwide implications from a study in Boston, MA. <i>Cities, 106</i>, 102111. https://doi.org/10.1016/j.cities.2018.06.024 · Pictures: the paper's photomontages (Fig. 2).</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var answers = ctx.answers || {};\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var busy = false;\n  var TRACKS = { A: 'Melnea Cass Boulevard', B: 'Concord Avenue', C: 'Western Avenue', D: 'Southwest Corridor', E: 'Vassar Street' };\n  var ITEMS = ['like', 'blocks_traffic', 'less_pollution', 'cooler'];\n  var files = SPSite.getMedia('montages') || [];\n  var byTrack = {}; files.forEach(function (f) { var k = String(f.name).charAt(0).toUpperCase(); if (TRACKS[k]) (byTrack[k] = byTrack[k] || []).push(f); });\n  Object.keys(byTrack).forEach(function (k) { byTrack[k].sort(function (a, b) { return a.name < b.name ? -1 : 1; }); });\n  var store = {}; try { store = JSON.parse(localStorage.getItem('lusk2020') || '{}'); } catch (e) {}\n  function keep() { try { localStorage.setItem('lusk2020', JSON.stringify(store)); } catch (e) {} }\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function fail(r) { return r && r.ok === false; }\n  function trackOf() { return answers.track_rated ? String(answers.track_rated) : (store.track || null); }\n  // the order of one track's pictures is decided once and kept (refresh, back, language)\n  function order(t) {\n    store.order = store.order || {};\n    var list = byTrack[t] || [];\n    var names = store.order[t];\n    if (!names || names.some(function (n) { return !list.some(function (f) { return f.name === n; }); })) { names = SPSite.shuffle(list.map(function (f) { return f.name; })); store.order[t] = names; keep(); }\n    return names.map(function (n) { return list.filter(function (f) { return f.name === n; })[0]; });\n  }\n  function rated(name) { var a = answers.like; return !!(a && a.trials && a.trials.some(function (x) { return x && x.key === name && x.value != null; })) || !!(store.done && store.done[name]); }\n  function valueOf(q, name) { var a = answers[q], v = null; if (a && a.trials) a.trials.forEach(function (x) { if (x && x.key === name) v = x.value; }); return v; }\n  function notReady() { app.innerHTML = '<div class=\"narrow card\"><p>This survey is not ready yet: its pictures have not been uploaded.</p></div>'; }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    app.innerHTML = '<div class=\"narrow\"><h1>Trees by sidewalks and cycle tracks</h1><div class=\"card\">'\n      + '<p>Cities are adding cycle tracks next to sidewalks, and trees can be planted in different places beside them. We would like to know what you think.</p>'\n      + '<p>You will see 4 or 5 pictures of the same cycle track: the track as it is, and the same view altered to show trees (or no trees) in other places. For each picture, rate four short statements from 1 (strongly dislike / disagree) to 7 (strongly like / agree).</p>'\n      + '<p class=\"muted\">About 4 minutes. Your answers are anonymous and are used for research only.</p>'\n      + '<p><b>' + esc(SPSite.getQuestion('consent').title) + '</b></p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return; busy = true; var b = this; b.disabled = true;\n      SPSite.answer('consent', true).then(function (r) { busy = false; if (fail(r)) { b.disabled = false; app.querySelector('.err').textContent = r.error; return; } answers.consent = true; route(); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { app.innerHTML = '<div class=\"narrow card\" data-end><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); });\n    };\n  }\n\n  function aboutYou() {\n    SPSite.showing('about_you');\n    function radios(n) { var q = SPSite.getQuestion(n); return '<div class=\"q\" data-q=\"' + n + '\"><b>' + esc(q.title) + '</b>' + q.choices.map(function (c) { return '<label class=\"opt\"><input type=\"radio\" name=\"' + n + '\" value=\"' + c.value + '\"' + (String(answers[n]) === c.value ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div>'; }\n    app.innerHTML = '<div class=\"narrow\"><h1>About you</h1><div class=\"card\">' + radios('user_type')\n      + '<div class=\"q\" data-q=\"age\"><b>Age (years)</b><input type=\"number\" name=\"age\" min=\"12\" max=\"100\" inputmode=\"numeric\" value=\"' + (answers.age != null ? esc(answers.age) : '') + '\"></div>'\n      + radios('gender') + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div><div class=\"note\"></div></div></div>';\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var b = this, vals = {}, miss = false;\n      ['user_type', 'gender'].forEach(function (n) { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); vals[n] = x ? x.value : null; });\n      var a = app.querySelector('input[name=age]').value.trim(); vals.age = a === '' ? null : Number(a);\n      if (vals.age != null && (isNaN(vals.age) || vals.age < 12 || vals.age > 100)) vals.age = undefined;\n      Object.keys(vals).forEach(function (n) { var bad = vals[n] == null; app.querySelector('[data-q=\"' + n + '\"]').classList.toggle('miss', bad); if (bad) miss = true; });\n      if (miss && !PREVIEW) { app.querySelector('.err').textContent = vals.age === undefined ? 'Please give an age between 12 and 100.' : 'Please answer the questions marked in red.'; return; }\n      busy = true; b.disabled = true;\n      Promise.all(Object.keys(vals).filter(function (n) { return vals[n] != null; }).map(function (n) { answers[n] = vals[n]; return SPSite.answer(n, vals[n]); })).then(function (rs) {\n        busy = false; var bad = rs.filter(fail)[0];\n        if (bad) { b.disabled = false; app.querySelector('.err').textContent = bad.error; return; }\n        if (miss) app.querySelector('.note').textContent = 'Preview: not checked';\n        setTimeout(chooseTrack, miss ? 500 : 0);\n      });\n    };\n  }\n\n  function chooseTrack() {\n    SPSite.showing('cycle_track'); window.scrollTo(0, 0);\n    if (!files.length) return notReady();\n    var cur = answers.track_choice ? String(answers.track_choice) : null;\n    var cards = Object.keys(TRACKS).filter(function (k) { return byTrack[k]; }).map(function (k) {\n      return '<label><input type=\"radio\" name=\"track\" value=\"' + k + '\"' + (cur === k ? ' checked' : '') + ' style=\"position:absolute;opacity:0\"><img alt=\"Cycle track ' + k + ', ' + esc(TRACKS[k]) + ', as it is\" src=\"' + esc(byTrack[k][0].url) + '\"><span>' + k + ' · ' + esc(TRACKS[k]) + '</span></label>';\n    }).join('') + '<label><input type=\"radio\" name=\"track\" value=\"random\"' + (cur === 'random' ? ' checked' : '') + ' style=\"position:absolute;opacity:0\"><div class=\"none\" aria-hidden=\"true\">?</div><span>None of these: give me one at random</span></label>';\n    app.innerHTML = '<h1>Which cycle track?</h1><p class=\"muted\">In the original study people rated the cycle track they were standing on. Pick the one you use, or the one most like it. You will rate the pictures of that track only.</p>'\n      + '<div class=\"card\" data-q=\"track_choice\"><div class=\"tracks\">' + cards + '</div><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Show the pictures</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var b = this, x = app.querySelector('input[name=track]:checked');\n      var choice = x ? x.value : null;\n      if (!choice && !PREVIEW) { app.querySelector('.err').textContent = 'Please pick a cycle track, or let us pick one at random.'; return; }\n      var t = choice && choice !== 'random' ? choice : SPSite.shuffle(Object.keys(byTrack))[0];\n      busy = true; b.disabled = true;\n      var calls = [SPSite.answer('track_rated', t)]; if (choice) calls.push(SPSite.answer('track_choice', choice));\n      Promise.all(calls).then(function (rs) {\n        busy = false; var bad = rs.filter(fail)[0];\n        if (bad) { b.disabled = false; app.querySelector('.err').textContent = bad.error; return; }\n        answers.track_rated = t; if (choice) answers.track_choice = choice; store.track = t; keep();\n        if (!choice) app.querySelector('.note').textContent = 'Preview: not checked';\n        setTimeout(function () { picture(null); }, choice ? 0 : 500);\n      });\n    };\n  }\n\n  function picture(idx) {\n    SPSite.showing('pictures'); window.scrollTo(0, 0);\n    var t = trackOf() || Object.keys(byTrack)[0];\n    if (!t || !byTrack[t]) return notReady();\n    var list = order(t);\n    if (idx == null) { idx = 0; for (var i = 0; i < list.length; i++) if (!rated(list[i].name)) { idx = i; break; } }\n    var f = list[idx];\n    var rows = ITEMS.map(function (n) {\n      var q = SPSite.getQuestion(n), v = valueOf(n, f.name), h = '<div class=\"item\" data-q=\"' + n + '\"><b>' + esc(q.title) + '</b><div class=\"seven\" role=\"radiogroup\" aria-label=\"' + esc(q.title) + '\">';\n      for (var k = 1; k <= 7; k++) h += '<label><input type=\"radio\" name=\"' + n + '\" value=\"' + k + '\"' + (Number(v) === k ? ' checked' : '') + '><span>' + k + '</span></label>';\n      return h + '</div><div class=\"ends\"><span>Strongly dislike / disagree</span><span>Strongly like / agree</span></div></div>';\n    }).join('');\n    app.innerHTML = '<div class=\"top\"><span>Picture ' + (idx + 1) + ' of ' + list.length + ' · cycle track ' + t + '</span><div class=\"bar\"><i style=\"width:' + Math.round(idx / list.length * 100) + '%\"></i></div></div>'\n      + '<div class=\"board\"><div class=\"foam\"><img data-shot alt=\"Photomontage of cycle track ' + t + ', ' + esc(TRACKS[t]) + '\" src=\"' + esc(f.url) + '\"><div>' + esc(TRACKS[t]) + '</div></div>'\n      + '<div class=\"clip\">' + rows + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>' + (idx + 1 < list.length ? 'Next picture' : 'Finish') + '</button></div><div class=\"err\"></div><div class=\"note\"></div></div></div>';\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var b = this, miss = false, calls = [], got = {};\n      ITEMS.forEach(function (n) { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); app.querySelector('[data-q=\"' + n + '\"]').classList.toggle('miss', !x); if (!x) { miss = true; return; } got[n] = Number(x.value); });\n      if (miss && !PREVIEW) { app.querySelector('.err').textContent = 'Please rate all four statements.'; return; }\n      busy = true; b.disabled = true;\n      Object.keys(got).forEach(function (n) { calls.push(SPSite.answer(n, got[n], { key: f.name, shown: [f] })); });\n      Promise.all(calls).then(function (rs) {\n        busy = false; var bad = rs.filter(fail)[0];\n        if (bad) { b.disabled = false; app.querySelector('.err').textContent = bad.error; return; }\n        store.done = store.done || {}; store.done[f.name] = true; keep();\n        if (miss) app.querySelector('.note').textContent = 'Preview: not checked';\n        setTimeout(function () { if (idx + 1 < list.length) picture(idx + 1); else finish(); }, miss ? 500 : 0);\n      });\n    };\n  }\n\n  function thanks(sending) {\n    SPSite.showing('thanks'); window.scrollTo(0, 0);\n    app.innerHTML = '<div class=\"narrow card\" data-end><h1>Thank you!</h1><p>In the original study 836 pedestrians and cyclists rated these pictures on the five cycle tracks. Pictures with no trees were liked least (mean 2.7 of 7); trees and bushes between the cycle track and the street or parked cars were liked most (6.1), and people felt these also blocked traffic, lessened pollution exposure and made them cooler.</p><p class=\"muted\">' + (sending ? 'Submitting your answers…' : '') + '</p><div class=\"err\"></div></div>';\n  }\n  function finish() {\n    thanks(true);\n    SPSite.complete().then(function (r) { if (fail(r)) { app.querySelector('.err').textContent = 'Some answers are missing. Taking you back…'; store.done = {}; keep(); setTimeout(route, 1500); } });\n  }\n\n  function route() {\n    if (answers.consent !== true) return welcome();\n    if (answers.user_type == null || answers.age == null || answers.gender == null) return aboutYou();\n    if (!trackOf()) return chooseTrack();\n    var t = trackOf(); if (!byTrack[t]) return notReady();\n    if (order(t).some(function (f) { return !rated(f.name); })) return picture(null);\n    finish();\n  }\n\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'about_you', title: 'About you (pedestrian or cyclist, age, gender)' },\n    { id: 'cycle_track', title: 'Which cycle track' },\n    { id: 'pictures', title: 'Photomontages · 4 statements each (one picture per screen)' },\n    { id: 'thanks', title: 'Thank you' }\n  ], function (id) {\n    if (id === 'welcome') return welcome();\n    if (id === 'about_you') return aboutYou();\n    if (id === 'cycle_track') return chooseTrack();\n    if (id === 'pictures') return picture(null);\n    thanks(false);\n  });\n  route();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "The page reads the folder montages (21 photomontages from Fig. 2 of the paper). File names start with the cycle track letter (A Melnea Cass Boulevard, B Concord Avenue, C Western Avenue, D Southwest Corridor, E Vassar Street) and the picture's place in the figure row; picture 1 of each track is the existing view. Each participant rates all 4 or 5 pictures of one track (chosen by them or at random), one picture per screen in a random order; no picture is shown twice.",
+   "importedAt": "2026-12-21T11:58:16.727Z",
+   "mediaFolders": [
+    "montages"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T11:58:16.727Z"
+  },
+  "description": "Faithful replication of the visual preference survey in Lusk, da Silva Filho & Dobbert (2020), Cities 106:102111, with the paper's own photomontages (Fig. 2). As on the clipboard in the field, a participant says whether they are a pedestrian or a cyclist, gives age and gender, and then rates every photomontage of ONE Boston-area cycle track (the existing view plus photoshopped versions with no trees, trees between the sidewalk and the cycle track, trees between the cycle track and the street/parked cars, trees and bushes there, and on Western Avenue trees between parked cars) on four 7-point statements: I like this; This blocks perception of traffic; This lessens pollution exposure; This makes me cooler (1 = strongly dislike/disagree … 7 = strongly like/agree). Differences from the original study: (1) online on a screen instead of 11 × 17 in. prints shown on the cycle track where the person was standing; (2) the participant picks the track they use or is given one at random, instead of rating the track they were standing on; (3) pictures are cut from the published figure (417 × 311 px), not the original prints, and are shown one at a time in random order.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2020-lusk-tree/montages/A_melnea_cass_2__c55466ed-1693-430c-8437-baa82059ca6b.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/A_melnea_cass_2__c55466ed-1693-430c-8437-baa82059ca6b.jpg",
+   "name": "A_melnea_cass_2.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/A_melnea_cass_2__c55466ed-1693-430c-8437-baa82059ca6b.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 28562,
+   "uploaded_bytes": 28562,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/A_melnea_cass_3__c37a7009-cd85-4772-9d6a-f035dd7525ea.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/A_melnea_cass_3__c37a7009-cd85-4772-9d6a-f035dd7525ea.jpg",
+   "name": "A_melnea_cass_3.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/A_melnea_cass_3__c37a7009-cd85-4772-9d6a-f035dd7525ea.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 40090,
+   "uploaded_bytes": 40090,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/A_melnea_cass_4__6f3e7f8b-be5f-49ba-aa1b-829f9cf8fb5e.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/A_melnea_cass_4__6f3e7f8b-be5f-49ba-aa1b-829f9cf8fb5e.jpg",
+   "name": "A_melnea_cass_4.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/A_melnea_cass_4__6f3e7f8b-be5f-49ba-aa1b-829f9cf8fb5e.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 53987,
+   "uploaded_bytes": 53987,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/B_concord_ave_2__77f2b879-22f8-4850-943c-c8e6bc5f8d50.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/B_concord_ave_2__77f2b879-22f8-4850-943c-c8e6bc5f8d50.jpg",
+   "name": "B_concord_ave_2.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/B_concord_ave_2__77f2b879-22f8-4850-943c-c8e6bc5f8d50.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 35332,
+   "uploaded_bytes": 35332,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/B_concord_ave_3__d3710ddd-777a-489b-8e1a-eb7d60209f85.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/B_concord_ave_3__d3710ddd-777a-489b-8e1a-eb7d60209f85.jpg",
+   "name": "B_concord_ave_3.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/B_concord_ave_3__d3710ddd-777a-489b-8e1a-eb7d60209f85.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 59443,
+   "uploaded_bytes": 59443,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/B_concord_ave_4__c3bf87e9-62cc-4cac-bc9e-aab06d3df988.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/B_concord_ave_4__c3bf87e9-62cc-4cac-bc9e-aab06d3df988.jpg",
+   "name": "B_concord_ave_4.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/B_concord_ave_4__c3bf87e9-62cc-4cac-bc9e-aab06d3df988.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 60179,
+   "uploaded_bytes": 60179,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/C_western_ave_2__8183d948-e071-469d-8724-437305798a70.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/C_western_ave_2__8183d948-e071-469d-8724-437305798a70.jpg",
+   "name": "C_western_ave_2.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/C_western_ave_2__8183d948-e071-469d-8724-437305798a70.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 45802,
+   "uploaded_bytes": 45802,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/C_western_ave_3__f996c889-4630-4c2e-be7e-a9a733b6572d.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/C_western_ave_3__f996c889-4630-4c2e-be7e-a9a733b6572d.jpg",
+   "name": "C_western_ave_3.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/C_western_ave_3__f996c889-4630-4c2e-be7e-a9a733b6572d.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 46664,
+   "uploaded_bytes": 46664,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/C_western_ave_4__2515c048-27cd-45db-b52c-10698bc286b5.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/C_western_ave_4__2515c048-27cd-45db-b52c-10698bc286b5.jpg",
+   "name": "C_western_ave_4.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/C_western_ave_4__2515c048-27cd-45db-b52c-10698bc286b5.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 47200,
+   "uploaded_bytes": 47200,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/C_western_ave_5__7008faf2-a6e8-4e0f-a6b4-503449b7fb0e.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/C_western_ave_5__7008faf2-a6e8-4e0f-a6b4-503449b7fb0e.jpg",
+   "name": "C_western_ave_5.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/C_western_ave_5__7008faf2-a6e8-4e0f-a6b4-503449b7fb0e.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 45204,
+   "uploaded_bytes": 45204,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/D_southwest_corridor_2__0c8a00e1-af5f-4ac6-9add-01d3b076194a.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/D_southwest_corridor_2__0c8a00e1-af5f-4ac6-9add-01d3b076194a.jpg",
+   "name": "D_southwest_corridor_2.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/D_southwest_corridor_2__0c8a00e1-af5f-4ac6-9add-01d3b076194a.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 37481,
+   "uploaded_bytes": 37481,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/D_southwest_corridor_3__00c3dc72-9b1c-4e45-a07e-896177fb7645.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/D_southwest_corridor_3__00c3dc72-9b1c-4e45-a07e-896177fb7645.jpg",
+   "name": "D_southwest_corridor_3.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/D_southwest_corridor_3__00c3dc72-9b1c-4e45-a07e-896177fb7645.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 55475,
+   "uploaded_bytes": 55475,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/D_southwest_corridor_4__7461d9c3-a80b-4a60-9bdf-4cdd13705057.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/D_southwest_corridor_4__7461d9c3-a80b-4a60-9bdf-4cdd13705057.jpg",
+   "name": "D_southwest_corridor_4.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/D_southwest_corridor_4__7461d9c3-a80b-4a60-9bdf-4cdd13705057.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 60330,
+   "uploaded_bytes": 60330,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/E_vassar_st_2__3d72f09d-4096-4b1a-9ace-0796eb2f7353.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/E_vassar_st_2__3d72f09d-4096-4b1a-9ace-0796eb2f7353.jpg",
+   "name": "E_vassar_st_2.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/E_vassar_st_2__3d72f09d-4096-4b1a-9ace-0796eb2f7353.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 37226,
+   "uploaded_bytes": 37226,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/E_vassar_st_3__b927b28d-6647-4e48-9b21-c6c4dc205f07.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/E_vassar_st_3__b927b28d-6647-4e48-9b21-c6c4dc205f07.jpg",
+   "name": "E_vassar_st_3.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/E_vassar_st_3__b927b28d-6647-4e48-9b21-c6c4dc205f07.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 45244,
+   "uploaded_bytes": 45244,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/E_vassar_st_4__9620cfa4-b20b-4ebc-bd77-10fad98dc6c8.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/E_vassar_st_4__9620cfa4-b20b-4ebc-bd77-10fad98dc6c8.jpg",
+   "name": "E_vassar_st_4.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/E_vassar_st_4__9620cfa4-b20b-4ebc-bd77-10fad98dc6c8.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 46578,
+   "uploaded_bytes": 46578,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/A_melnea_cass_1__74393558-476a-4642-a704-63aebdf487a9.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/A_melnea_cass_1__74393558-476a-4642-a704-63aebdf487a9.jpg",
+   "name": "A_melnea_cass_1.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/A_melnea_cass_1__74393558-476a-4642-a704-63aebdf487a9.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 70787,
+   "uploaded_bytes": 70787,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/B_concord_ave_1__a0a73eb0-5379-46a1-ab77-f288bcb04f6e.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/B_concord_ave_1__a0a73eb0-5379-46a1-ab77-f288bcb04f6e.jpg",
+   "name": "B_concord_ave_1.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/B_concord_ave_1__a0a73eb0-5379-46a1-ab77-f288bcb04f6e.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 91718,
+   "uploaded_bytes": 91718,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/C_western_ave_1__4967b0ce-2ecc-4209-a219-96e22e831d67.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/C_western_ave_1__4967b0ce-2ecc-4209-a219-96e22e831d67.jpg",
+   "name": "C_western_ave_1.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/C_western_ave_1__4967b0ce-2ecc-4209-a219-96e22e831d67.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 60792,
+   "uploaded_bytes": 60792,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/D_southwest_corridor_1__18c36c71-2fec-4c0d-a2b2-23dd9b362ddc.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/D_southwest_corridor_1__18c36c71-2fec-4c0d-a2b2-23dd9b362ddc.jpg",
+   "name": "D_southwest_corridor_1.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/D_southwest_corridor_1__18c36c71-2fec-4c0d-a2b2-23dd9b362ddc.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 86039,
+   "uploaded_bytes": 86039,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2020-lusk-tree/montages/E_vassar_st_1__cb0a5052-19a9-438d-895d-f83a9b1c4866.jpg",
+   "url": "https://media.sp-survey.org/templates/2020-lusk-tree/montages/E_vassar_st_1__cb0a5052-19a9-438d-895d-f83a9b1c4866.jpg",
+   "name": "E_vassar_st_1.jpg",
+   "type": "image",
+   "folder": "montages",
+   "media_id": "templates/2020-lusk-tree/montages/E_vassar_st_1__cb0a5052-19a9-438d-895d-f83a9b1c4866.jpg",
+   "logicalFolder": "montages",
+   "original_bytes": 67230,
+   "uploaded_bytes": 67230,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Pedestrian and cyclist preferences for tree locations by sidewalks and cycle tracks and associated benefits: Worldwide implications from a study in Boston, MA",
+  "authors": [
+   "Lusk A.C.",
+   "da Silva Filho D.F.",
+   "Dobbert L."
+  ],
+  "year": 2020,
+  "venue": "Cities",
+  "doi": "10.1016/j.cities.2018.06.024",
+  "url": "https://doi.org/10.1016/j.cities.2018.06.024"
+ }
+}

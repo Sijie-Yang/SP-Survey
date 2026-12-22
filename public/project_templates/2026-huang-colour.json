@@ -1,0 +1,429 @@
+{
+ "id": "2026-huang-colour",
+ "name": "Colour Temperature of Indoor Lighting (18 rendered rooms)",
+ "description": "Faithful replication of the subjective evaluation in Huang & Ye (2026, Architectural Science Review): how indoor light colour temperature and the room's own elements together shape how a space looks. Participants view the paper's 18 rendered interiors (living rooms, offices, meeting room, bedroom, classroom, hotel lobby, restaurant; lit at 2700 K, 3500 K, 4200 K or 6000 K) for 10 s each in random order, as in the eye-tracking session, then rate every scene, in a new random order, on the paper's six semantic-differential dimensions (brightness, warmth, uniformity, comfort, contrast, saturation) on its five-point scale from -2 to +2. English and Chinese. Images: the 18 scenes (3ds Max / V-Ray renderings) are cut from the paper's Figure 2, numbered H1–H18 as there. Differences from the original study: (1) no eye tracking, colour-vision screening or lab setting; (2) the paper ran three identical sessions per person, here one; (3) the paper names the six dimensions but not the adjectives at each end of its scales, so the end labels here (e.g. dim/bright, cool/warm, uneven/even) are written from the paper's definitions of each dimension; (4) the paper's background questionnaire (lifestyle and lighting preferences) is not printed, so only gender and age are asked; (5) images are cut from the paper's figure (about 600–900 px wide), and colour accuracy depends on the participant's screen. The template is removed if the authors object.",
+ "author": "Huang et al.",
+ "year": "2026",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "source:paper",
+  "concept:light",
+  "concept:comfort",
+  "concept:color",
+  "scene:indoor",
+  "modality:rendered",
+  "task:rating",
+  "setting:lab",
+  "participants:public",
+  "sample:lt100"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1080/00038628.2026.2627914",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:01:55.776+00:00",
+ "updatedAt": "2026-12-21T09:01:59.042+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "language",
+      "type": "radiogroup",
+      "title": "Language the participant used",
+      "choices": [
+       {
+        "text": "English",
+        "value": "en"
+       },
+       {
+        "text": "中文",
+        "value": "zh"
+       }
+      ]
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Female",
+        "value": "female"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 99,
+      "min": 16,
+      "name": "age",
+      "type": "text",
+      "title": "Age",
+      "inputType": "number",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "view",
+    "elements": [
+     {
+      "name": "viewing",
+      "type": "expression",
+      "title": "View the 18 scenes (10 seconds each, random order)."
+     }
+    ]
+   },
+   {
+    "name": "rate",
+    "elements": [
+     {
+      "name": "sd_brightness",
+      "type": "rating",
+      "title": "Brightness",
+      "rateMax": 2,
+      "rateMin": -2,
+      "isRequired": true,
+      "description": "One record per scene (key = h01 … h18). -2 dim, +2 bright.",
+      "maxRateDescription": "Bright",
+      "minRateDescription": "Dim"
+     },
+     {
+      "name": "sd_warmth",
+      "type": "rating",
+      "title": "Warmth",
+      "rateMax": 2,
+      "rateMin": -2,
+      "isRequired": true,
+      "description": "One record per scene. -2 cool, +2 warm.",
+      "maxRateDescription": "Warm",
+      "minRateDescription": "Cool"
+     },
+     {
+      "name": "sd_uniformity",
+      "type": "rating",
+      "title": "Uniformity",
+      "rateMax": 2,
+      "rateMin": -2,
+      "isRequired": true,
+      "description": "One record per scene. -2 uneven, +2 even.",
+      "maxRateDescription": "Even",
+      "minRateDescription": "Uneven"
+     },
+     {
+      "name": "sd_comfort",
+      "type": "rating",
+      "title": "Comfort",
+      "rateMax": 2,
+      "rateMin": -2,
+      "isRequired": true,
+      "description": "One record per scene. -2 uncomfortable, +2 comfortable.",
+      "maxRateDescription": "Comfortable",
+      "minRateDescription": "Uncomfortable"
+     },
+     {
+      "name": "sd_contrast",
+      "type": "rating",
+      "title": "Contrast",
+      "rateMax": 2,
+      "rateMin": -2,
+      "isRequired": true,
+      "description": "One record per scene. -2 low contrast, +2 high contrast.",
+      "maxRateDescription": "High contrast",
+      "minRateDescription": "Low contrast"
+     },
+     {
+      "name": "sd_saturation",
+      "type": "rating",
+      "title": "Saturation",
+      "rateMax": 2,
+      "rateMin": -2,
+      "isRequired": true,
+      "description": "One record per scene. -2 dull colours, +2 vivid colours.",
+      "maxRateDescription": "Vivid colours",
+      "minRateDescription": "Dull colours"
+     }
+    ]
+   }
+  ],
+  "title": "Light colour temperature in interiors",
+  "locale": "en",
+  "spSite": {
+   "id": "site-13b425d89f64b88c",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Light colour temperature in interiors</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Light colour temperature in interiors\",\n    \"description\": \"Participants view 18 rendered interiors lit at 2700 K, 3500 K, 4200 K or 6000 K (10 s each), then rate every scene on six semantic-differential dimensions (brightness, warmth, uniformity, comfort, contrast, saturation) from -2 to +2. Replicates the subjective evaluation of Huang & Ye (2026, Architectural Science Review).\",\n    \"locale\": \"en\",\n    \"mediaFolders\": [\"scenes\"],\n    \"imageNote\": \"Every participant sees the same 18 rendered scenes from the folder scenes (h01.jpg … h18.jpg, numbered as H1–H18 in the paper's Figure 2): first each for 10 seconds in a random order, then each again, in a new random order, with the six rating scales. The page finds the scenes by these names; keep them if you replace images.\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" },\n        { \"type\": \"radiogroup\", \"name\": \"language\", \"title\": \"Language the participant used\", \"choices\": [ { \"value\": \"en\", \"text\": \"English\" }, { \"value\": \"zh\", \"text\": \"中文\" } ] },\n        { \"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"isRequired\": true, \"choices\": [ { \"value\": \"male\", \"text\": \"Male\" }, { \"value\": \"female\", \"text\": \"Female\" } ] },\n        { \"type\": \"number\", \"name\": \"age\", \"title\": \"Age\", \"min\": 16, \"max\": 99, \"isRequired\": true }\n      ] },\n      { \"name\": \"view\", \"elements\": [\n        { \"type\": \"expression\", \"name\": \"viewing\", \"title\": \"View the 18 scenes (10 seconds each, random order).\" }\n      ] },\n      { \"name\": \"rate\", \"elements\": [\n        { \"type\": \"rating\", \"name\": \"sd_brightness\", \"title\": \"Brightness\", \"description\": \"One record per scene (key = h01 … h18). -2 dim, +2 bright.\", \"rateMin\": -2, \"rateMax\": 2, \"minRateDescription\": \"Dim\", \"maxRateDescription\": \"Bright\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"sd_warmth\", \"title\": \"Warmth\", \"description\": \"One record per scene. -2 cool, +2 warm.\", \"rateMin\": -2, \"rateMax\": 2, \"minRateDescription\": \"Cool\", \"maxRateDescription\": \"Warm\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"sd_uniformity\", \"title\": \"Uniformity\", \"description\": \"One record per scene. -2 uneven, +2 even.\", \"rateMin\": -2, \"rateMax\": 2, \"minRateDescription\": \"Uneven\", \"maxRateDescription\": \"Even\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"sd_comfort\", \"title\": \"Comfort\", \"description\": \"One record per scene. -2 uncomfortable, +2 comfortable.\", \"rateMin\": -2, \"rateMax\": 2, \"minRateDescription\": \"Uncomfortable\", \"maxRateDescription\": \"Comfortable\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"sd_contrast\", \"title\": \"Contrast\", \"description\": \"One record per scene. -2 low contrast, +2 high contrast.\", \"rateMin\": -2, \"rateMax\": 2, \"minRateDescription\": \"Low contrast\", \"maxRateDescription\": \"High contrast\", \"isRequired\": true },\n        { \"type\": \"rating\", \"name\": \"sd_saturation\", \"title\": \"Saturation\", \"description\": \"One record per scene. -2 dull colours, +2 vivid colours.\", \"rateMin\": -2, \"rateMax\": 2, \"minRateDescription\": \"Dull colours\", \"maxRateDescription\": \"Vivid colours\", \"isRequired\": true }\n      ] }\n    ]\n  }\n}\n</script>\n\n<style>\n:root{--bg:#f5f3ef;--card:#fff;--ink:#1d1a16;--muted:#655e55;--line:#e2ddd4;--accent:#7a4f1d;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}\nmain{max-width:1000px;margin:0 auto;padding:18px 16px 36px}\n.narrow{max-width:720px;margin:0 auto}\nh1{font-size:1.35rem;margin:6px 0 10px}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}\n.btn{appearance:none;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}\n.lang{display:flex;justify-content:flex-end;gap:6px}\n.lang button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}\n.lang button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}\n.q{margin-top:14px}.q>b{display:block;margin-bottom:6px;font-weight:600}.q.miss>b{color:var(--warn)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer;background:var(--card)}\nlabel.opt:has(input:checked){border-color:var(--accent)}\ninput[type=number]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;width:140px}\n.stage{background:#111;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}\n.stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}\n.stage .cnt{position:absolute;right:10px;bottom:8px;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 8px;font-size:.8rem;font-variant-numeric:tabular-nums}\n.top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;margin-top:6px}\n.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;max-width:260px}.bar>i{display:block;height:100%;background:var(--accent)}\n.task{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}\n.pic{position:sticky;top:12px;background:#111;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:200px}\n.pic img{max-width:100%;max-height:70vh;display:block}\n.sd{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:center;margin-top:6px}\n.anch{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:3px;gap:8px}\n.sd label{display:block;cursor:pointer;position:relative}\n.sd input{position:absolute;opacity:0;pointer-events:none}\n.sd span{display:flex;align-items:center;justify-content:center;height:36px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:.85rem;background:var(--card);font-variant-numeric:tabular-nums}\n.sd input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}\n.sd input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}\n.dim{font-weight:600;margin-top:14px}.dim.miss{color:var(--warn)}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:8px}\n.credit{max-width:1000px;margin:0 auto;padding:0 16px 24px;font-size:.78rem;color:var(--muted)}\n@media (max-width:760px){.task{grid-template-columns:1fr}.pic{position:relative;top:0}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\" id=\"credit\"></footer>\n<script>\n(function(){\n  var N=18,SECONDS=10,KEY='huang2026cct:';\n  var DIMS=[\n    {n:'sd_brightness',en:['Brightness','Dim','Bright'],zh:['亮度','昏暗','明亮']},\n    {n:'sd_warmth',en:['Warmth','Cool','Warm'],zh:['冷暖感','冷','暖']},\n    {n:'sd_uniformity',en:['Uniformity','Uneven','Even'],zh:['均匀度','不均匀','均匀']},\n    {n:'sd_comfort',en:['Comfort','Uncomfortable','Comfortable'],zh:['舒适度','不舒适','舒适']},\n    {n:'sd_contrast',en:['Contrast','Low contrast','High contrast'],zh:['对比度','对比弱','对比强']},\n    {n:'sd_saturation',en:['Saturation','Dull colours','Vivid colours'],zh:['饱和度','色彩暗淡','色彩鲜艳']}];\n  var T={\n    en:{title:'Light colour temperature in interiors',\n      intro:'This study is about how the colour of indoor lighting (from warm yellowish to cool bluish light) affects how rooms look and feel. You will first view 18 pictures of rooms, each for 10 seconds. Then you will see each room again and rate it on six scales. It takes about 15 minutes. Your answers are anonymous and are used for research only.',\n      consent:'I agree to take part in this study and know I can stop at any time.',agree:'I agree, start',decline:'I do not agree',\n      about:'About you',gender:'Gender',genderC:['Male','Female'],age:'Age',next:'Continue',\n      viewT:'View the scenes',viewP:'Look at each room naturally, as if you were standing in it. Each picture is shown for 10 seconds; the survey goes on by itself after the last one.',start:'Start',scene:'Scene',of:'of',viewed:'All 18 scenes have been shown.',\n      rateT:'How does this space look to you? Rate it on each scale from -2 to +2.',nextScene:'Next scene',last:'Finish',\n      missing:'Please answer every scale.',prev:'Preview: not checked',\n      thanks:'Thank you!',sending:'Submitting your answers…',saved:'Your answers have been saved.',declined:'Thank you for your time. You chose not to take part, so no answers were recorded.',\n      notready:'This survey is not ready yet: its pictures have not been uploaded.',\n      debrief:'The rooms were lit at 2700 K (warm), 3500 K, 4200 K (neutral) or 6000 K (cool). In the original laboratory study (25 participants with eye tracking), warm 2700 K light went with larger pupils, a sign of a more relaxed state, and cool 6000 K light with smaller pupils, a more alert state. The authors recommend warm light with simple walls and few furnishings for bedrooms, hotel rooms and restaurants, and neutral 4200 K light for classrooms, meeting rooms and libraries.',\n      credit:'Scenes and method: Huang, Z., & Ye, L. (2026). Evaluation of indoor lighting colour temperature from an eye-tracking perspective: synergistic effects of colour temperature and spatial elements. Architectural Science Review. https://doi.org/10.1080/00038628.2026.2627914. The 18 rendered scenes (3ds Max / V-Ray) are cut from the paper\\u2019s Figure 2. This template is removed if the authors object.'},\n    zh:{title:'室内照明色温',\n      intro:'本研究关注室内灯光的颜色（从偏黄的暖光到偏蓝的冷光）如何影响房间的观感。你将先观看 18 张房间图片，每张 10 秒；然后再次逐一看到每个房间，并在六个量表上打分。大约需要 15 分钟。你的回答是匿名的，仅用于研究。',\n      consent:'我同意参加本研究，并知道可以随时退出。',agree:'我同意，开始',decline:'我不同意',\n      about:'关于你',gender:'性别',genderC:['男','女'],age:'年龄',next:'继续',\n      viewT:'观看场景',viewP:'请像站在房间里一样自然地观看。每张图片显示 10 秒，最后一张放完后问卷会自动继续。',start:'开始',scene:'场景',of:'/',viewed:'18 个场景已全部显示。',\n      rateT:'这个空间给你什么感觉？请在每个量表上从 -2 到 +2 打分。',nextScene:'下一个场景',last:'完成',\n      missing:'请回答每一个量表。',prev:'预览：未检查',\n      thanks:'谢谢！',sending:'正在提交你的回答…',saved:'你的回答已保存。',declined:'感谢你的时间。你选择不参加，因此没有记录任何回答。',\n      notready:'这份问卷还没准备好：图片尚未上传。',\n      debrief:'这些房间的灯光色温为 2700 K（暖）、3500 K、4200 K（中性）或 6000 K（冷）。在原实验室研究（25 名参与者，配合眼动追踪）中，2700 K 暖光下瞳孔更大，表示更放松；6000 K 冷光下瞳孔更小，表示更警觉。作者建议卧室、酒店客房和餐厅采用暖光配简洁墙面和少量家具，教室、会议室和图书馆采用 4200 K 中性光。',\n      credit:'场景与方法：Huang, Z., & Ye, L. (2026). Evaluation of indoor lighting colour temperature from an eye-tracking perspective: synergistic effects of colour temperature and spatial elements. Architectural Science Review. https://doi.org/10.1080/00038628.2026.2627914。18 个渲染场景（3ds Max / V-Ray）取自论文图 2。作者如有异议即下架。'}\n  };\n  var app=document.getElementById('app'),L='en',st={},files={},answers={},cur='welcome',busy=false,PREVIEW=false,timer=null;\n  function t(k){return T[L][k];}\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function pv(){var n=document.getElementById('pv');if(n)n.textContent=t('prev');}\n  function id(i){return 'h'+(i<10?'0':'')+i;}\n  function langBar(){return '<div class=\"lang\"><button type=\"button\" data-l=\"en\" aria-pressed=\"'+(L==='en')+'\">English</button><button type=\"button\" data-l=\"zh\" aria-pressed=\"'+(L==='zh')+'\">中文</button></div>';}\n  function bindLang(){Array.prototype.forEach.call(app.querySelectorAll('.lang button'),function(b){b.onclick=function(){L=b.getAttribute('data-l');st.lang=L;save();document.documentElement.lang=L;if(st.started)SPSite.answer('language',L);show(cur);};});}\n  function setCredit(){document.getElementById('credit').textContent=t('credit');}\n  function stopTimer(){if(timer){clearTimeout(timer);timer=null;}}\n  function valOf(n,key){var v=null;((answers[n]&&answers[n].trials)||[]).forEach(function(tr){if(tr&&tr.key===key&&tr.value!=null)v=tr.value;});return v;}\n  function sceneDone(key){return DIMS.every(function(d){return valOf(d.n,key)!=null;})||(st.done&&st.done[key]);}\n\n  function welcome(){\n    stopTimer();cur='welcome';SPSite.showing('welcome');setCredit();var a=answers;\n    app.innerHTML='<div class=\"narrow\">'+langBar()+'<h1>'+esc(t('title'))+'</h1><div class=\"card\"><p>'+esc(t('intro'))+'</p><p style=\"color:var(--ink)\">'+esc(t('consent'))+'</p>'+\n      '<div class=\"row\"><button class=\"btn\" id=\"yes\">'+esc(t('agree'))+'</button><button class=\"btn ghost\" id=\"no\">'+esc(t('decline'))+'</button></div><div class=\"err\"></div></div></div>';\n    bindLang();\n    document.getElementById('yes').onclick=function(){\n      if(busy)return;busy=true;var b=this;b.disabled=true;\n      Promise.all([SPSite.answer('consent',true),SPSite.answer('language',L)]).then(function(rs){\n        busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){b.disabled=false;return err(bad.error);}\n        st.started=true;save();go();});\n    };\n    document.getElementById('no').onclick=function(){\n      if(busy)return;busy=true;this.disabled=true;\n      SPSite.answer('consent',false).then(function(){SPSite.showing('thanks');app.innerHTML='<div class=\"narrow\"><h1>'+esc(t('thanks'))+'</h1><div class=\"card\"><p>'+esc(t('declined'))+'</p></div></div>';SPSite.complete({screenedOut:true});});\n    };\n  }\n  function about(){\n    stopTimer();cur='about';SPSite.showing('about');setCredit();var a=answers;\n    app.innerHTML='<div class=\"narrow\">'+langBar()+'<h1>'+esc(t('about'))+'</h1><div class=\"card\">'+\n      '<div class=\"q\" data-q=\"gender\"><b>'+esc(t('gender'))+'</b>'+t('genderC').map(function(o,i){var v=['male','female'][i];return '<label class=\"opt\"><input type=\"radio\" name=\"gender\" value=\"'+v+'\"'+(a.gender===v?' checked':'')+'> '+esc(o)+'</label>';}).join('')+'</div>'+\n      '<div class=\"q\" data-q=\"age\"><b>'+esc(t('age'))+'</b><input type=\"number\" id=\"age\" min=\"16\" max=\"99\" inputmode=\"numeric\" value=\"'+(a.age!=null?esc(a.age):'')+'\"></div>'+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">'+esc(t('next'))+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div></div>';\n    bindLang();\n    document.getElementById('go').onclick=function(){\n      if(busy)return;\n      var calls=[],miss=false,g=app.querySelector('input[name=\"gender\"]:checked'),age=document.getElementById('age').value;\n      app.querySelector('[data-q=\"gender\"]').classList.toggle('miss',!g);if(!g)miss=true;else calls.push(SPSite.answer('gender',g.value));\n      var ageOk=age!==''&&Number(age)>=16&&Number(age)<=99;app.querySelector('[data-q=\"age\"]').classList.toggle('miss',!ageOk);if(!ageOk)miss=true;else calls.push(SPSite.answer('age',Number(age)));\n      if(miss&&!PREVIEW)return err(t('missing'));\n      busy=true;var b=this;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){b.disabled=false;return err(bad.error);}\n        if(miss)pv();st.about=true;save();setTimeout(go,miss?600:0);});\n    };\n  }\n  function view(){\n    stopTimer();cur='view';SPSite.showing('view');setCredit();\n    app.innerHTML='<div class=\"narrow\">'+langBar()+'<h1>'+esc(t('viewT'))+'</h1><div class=\"card\"><p>'+esc(t('viewP'))+'</p><div class=\"stage\" id=\"stage\"></div>'+\n      '<div class=\"row\"><button class=\"btn\" id=\"play\">'+esc(t('start'))+'</button>'+(PREVIEW?'<button class=\"btn ghost\" id=\"go\">'+esc(t('next'))+'</button>':'')+'</div><div class=\"note\" id=\"pv\"></div></div></div>';\n    bindLang();\n    var stage=document.getElementById('stage');\n    function step(k){\n      if(k>=st.viewOrder.length){stage.innerHTML='<p style=\"color:#fff;padding:20px;text-align:center\">'+esc(t('viewed'))+'</p>';st.viewed=true;save();timer=setTimeout(function(){window.scrollTo(0,0);go();},800);return;}\n      var f=files[st.viewOrder[k]+'.jpg'];\n      stage.innerHTML='<img alt=\"'+esc(t('scene'))+' '+(k+1)+'\" src=\"'+esc(f.url)+'\"><span class=\"cnt\">'+esc(t('scene'))+' '+(k+1)+' '+esc(t('of'))+' '+N+'</span>';\n      timer=setTimeout(function(){step(k+1);},SECONDS*1000);\n    }\n    document.getElementById('play').onclick=function(){this.disabled=true;var g=document.getElementById('go');if(g)g.disabled=true;step(0);};\n    var g=document.getElementById('go');\n    if(g)g.onclick=function(){if(this.disabled)return;this.disabled=true;document.getElementById('play').disabled=true;stopTimer();pv();st.viewed=true;save();setTimeout(function(){window.scrollTo(0,0);go();},600);};\n  }\n  function rate(k){\n    stopTimer();cur='rate';SPSite.showing('rate');setCredit();\n    var key=st.rateOrder[k],f=files[key+'.jpg'];\n    var rows=DIMS.map(function(d){var v=valOf(d.n,key),lab=d[L];\n      var h='<div class=\"dim\" data-q=\"'+d.n+'\">'+esc(lab[0])+'</div><div class=\"sd\" role=\"radiogroup\" aria-label=\"'+esc(lab[0])+'\">';\n      for(var x=-2;x<=2;x++)h+='<label><input type=\"radio\" name=\"'+d.n+'\" value=\"'+x+'\"'+(v!=null&&String(v)===String(x)?' checked':'')+'><span>'+(x>0?'+'+x:x)+'</span></label>';\n      return h+'</div><div class=\"anch\"><span>-2 '+esc(lab[1])+'</span><span>'+esc(lab[2])+' +2</span></div>';}).join('');\n    app.innerHTML=langBar()+'<div class=\"top\"><span>'+esc(t('scene'))+' '+(k+1)+' '+esc(t('of'))+' '+N+'</span><div class=\"bar\"><i style=\"width:'+Math.round(k/N*100)+'%\"></i></div></div>'+\n      '<h1>'+esc(t('rateT'))+'</h1><div class=\"task\"><div class=\"pic\"><img alt=\"'+esc(t('scene'))+' '+(k+1)+'\" src=\"'+esc(f.url)+'\"></div><div class=\"card\" style=\"margin-top:0\">'+rows+\n      '<div class=\"row\"><button class=\"btn\" id=\"go\">'+esc(k===N-1?t('last'):t('nextScene'))+'</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div></div>';\n    bindLang();\n    document.getElementById('go').onclick=function(){\n      if(busy)return;\n      var calls=[],miss=false;\n      DIMS.forEach(function(d){var x=app.querySelector('input[name=\"'+d.n+'\"]:checked');app.querySelector('.dim[data-q=\"'+d.n+'\"]').classList.toggle('miss',!x);if(!x)miss=true;else calls.push(SPSite.answer(d.n,Number(x.value),{key:key,shown:[key+'.jpg']}));});\n      if(miss&&!PREVIEW)return err(t('missing'));\n      busy=true;var b=this;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var bad=rs.filter(function(r){return !ok(r);})[0];if(bad){b.disabled=false;return err(bad.error);}\n        if(miss)pv();st.done=st.done||{};st.done[key]=true;save();setTimeout(function(){window.scrollTo(0,0);go();},miss?600:0);});\n    };\n  }\n  function thanks(submit){\n    stopTimer();cur='thanks';SPSite.showing('thanks');setCredit();\n    app.innerHTML='<div class=\"narrow\"><h1>'+esc(t('thanks'))+'</h1><div class=\"card\"><p>'+esc(t('debrief'))+'</p><p style=\"color:var(--ink)\">'+esc(submit?t('sending'):t('saved'))+'</p><div class=\"err\"></div></div></div>';\n    if(!submit)return;\n    SPSite.complete().then(function(r){if(!ok(r)){err(r.error||t('missing'));var m=r.missing||[];setTimeout(function(){\n      if(m.indexOf('consent')>=0)st.started=false;\n      if(m.indexOf('gender')>=0||m.indexOf('age')>=0)st.about=false;\n      if(DIMS.some(function(d){return m.indexOf(d.n)>=0;}))st.done={};\n      save();go();},1800);}});\n  }\n  function firstRate(){for(var k=0;k<N;k++)if(!sceneDone(st.rateOrder[k]))return k;return -1;}\n  function go(){\n    if(!st.started)return welcome();\n    if(!st.about)return about();\n    if(!st.viewed)return view();\n    var k=firstRate();if(k>=0)return rate(k);\n    thanks(true);\n  }\n  function show(sid){\n    if(sid==='welcome')return welcome();\n    if(sid==='about')return about();\n    if(sid==='view')return view();\n    if(sid==='rate'){var k=firstRate();return rate(k<0?0:k);}\n    return thanks(false);\n  }\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!((ctx&&ctx.preview)||(SPSite.isPreview&&SPSite.isPreview()));\n    answers=(ctx&&ctx.answers)||SPSite.getAnswers()||{};\n    st=load();\n    L=st.lang||(answers.language==='zh'?'zh':((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'));\n    document.documentElement.lang=L;\n    (SPSite.getMedia('scenes')||[]).forEach(function(f){files[f.name]=f;});\n    var all=[];for(var i=1;i<=N;i++)all.push(id(i));\n    if(!st.viewOrder)st.viewOrder=SPSite.shuffle(all);\n    if(!st.rateOrder)st.rateOrder=SPSite.shuffle(all);\n    if(answers.consent===true)st.started=true;\n    if(answers.gender!=null&&answers.age!=null)st.about=true;\n    if(st.about&&(answers.sd_brightness&&answers.sd_brightness.trials||[]).length)st.viewed=true;\n    save();\n    SPSite.screens([{id:'welcome',title:'Welcome and consent'},{id:'about',title:'About you'},{id:'view',title:'View 18 scenes · 10 s each'},{id:'rate',title:'Rate each scene · six scales (-2 to +2)'},{id:'thanks',title:'Thank you'}],show);\n    if(all.some(function(k){return !files[k+'.jpg'];})){SPSite.showing('welcome');app.innerHTML='<div class=\"narrow\"><h1>'+esc(t('title'))+'</h1><div class=\"card\"><p>'+esc(t('notready'))+'</p></div></div>';return;}\n    go();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Every participant sees the same 18 rendered scenes from the folder scenes (h01.jpg … h18.jpg, numbered as H1–H18 in the paper's Figure 2): first each for 10 seconds in a random order, then each again, in a new random order, with the six rating scales. The page finds the scenes by these names; keep them if you replace images.",
+   "importedAt": "2026-12-21T08:57:58.341Z",
+   "mediaFolders": [
+    "scenes"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T08:57:58.341Z"
+  },
+  "description": "Participants view 18 rendered interiors lit at 2700 K, 3500 K, 4200 K or 6000 K (10 s each), then rate every scene on six semantic-differential dimensions (brightness, warmth, uniformity, comfort, contrast, saturation) from -2 to +2. Replicates the subjective evaluation of Huang & Ye (2026, Architectural Science Review).",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2026-huang-colour/scenes/h01__95ee472c-bc98-42c2-8a8f-619b54d6f62a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h01__95ee472c-bc98-42c2-8a8f-619b54d6f62a.jpg",
+   "name": "h01.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h01__95ee472c-bc98-42c2-8a8f-619b54d6f62a.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 23176,
+   "uploaded_bytes": 23176,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h02__2aa045dc-f90d-4e42-b3ed-a8bf7b0aaf84.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h02__2aa045dc-f90d-4e42-b3ed-a8bf7b0aaf84.jpg",
+   "name": "h02.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h02__2aa045dc-f90d-4e42-b3ed-a8bf7b0aaf84.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 22519,
+   "uploaded_bytes": 22519,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h03__deec9592-29cd-4096-b446-6ddc916e40af.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h03__deec9592-29cd-4096-b446-6ddc916e40af.jpg",
+   "name": "h03.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h03__deec9592-29cd-4096-b446-6ddc916e40af.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 20716,
+   "uploaded_bytes": 20716,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h04__1db93894-2ec3-4460-a2a2-b0d7fc57842f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h04__1db93894-2ec3-4460-a2a2-b0d7fc57842f.jpg",
+   "name": "h04.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h04__1db93894-2ec3-4460-a2a2-b0d7fc57842f.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 28297,
+   "uploaded_bytes": 28297,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h05__ea2a8548-2336-4a6e-8ff0-55007c548d5e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h05__ea2a8548-2336-4a6e-8ff0-55007c548d5e.jpg",
+   "name": "h05.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h05__ea2a8548-2336-4a6e-8ff0-55007c548d5e.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 27105,
+   "uploaded_bytes": 27105,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h06__c6ced13c-66e9-48dd-8002-40aef315472d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h06__c6ced13c-66e9-48dd-8002-40aef315472d.jpg",
+   "name": "h06.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h06__c6ced13c-66e9-48dd-8002-40aef315472d.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 26986,
+   "uploaded_bytes": 26986,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h07__df2900f6-3e91-4eeb-accf-1d7be70b6758.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h07__df2900f6-3e91-4eeb-accf-1d7be70b6758.jpg",
+   "name": "h07.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h07__df2900f6-3e91-4eeb-accf-1d7be70b6758.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 55430,
+   "uploaded_bytes": 55430,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h08__f9ed4b22-de4a-4301-9c4a-7ecf6610ace6.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h08__f9ed4b22-de4a-4301-9c4a-7ecf6610ace6.jpg",
+   "name": "h08.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h08__f9ed4b22-de4a-4301-9c4a-7ecf6610ace6.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 57117,
+   "uploaded_bytes": 57117,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h09__960fdf7e-366b-4263-b74a-e1b280b2dac2.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h09__960fdf7e-366b-4263-b74a-e1b280b2dac2.jpg",
+   "name": "h09.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h09__960fdf7e-366b-4263-b74a-e1b280b2dac2.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 55651,
+   "uploaded_bytes": 55651,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h10__9ff4146e-47c7-43e7-89b7-25aca643320d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h10__9ff4146e-47c7-43e7-89b7-25aca643320d.jpg",
+   "name": "h10.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h10__9ff4146e-47c7-43e7-89b7-25aca643320d.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 49180,
+   "uploaded_bytes": 49180,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h11__dccdce6e-2e86-46d5-a700-4b07a904c8cc.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h11__dccdce6e-2e86-46d5-a700-4b07a904c8cc.jpg",
+   "name": "h11.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h11__dccdce6e-2e86-46d5-a700-4b07a904c8cc.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 43593,
+   "uploaded_bytes": 43593,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h12__0435bb2a-2776-4a84-a69b-8e37efc2699e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h12__0435bb2a-2776-4a84-a69b-8e37efc2699e.jpg",
+   "name": "h12.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h12__0435bb2a-2776-4a84-a69b-8e37efc2699e.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 42223,
+   "uploaded_bytes": 42223,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h13__8cd47682-5718-4288-8d00-0d37e18bdc4b.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h13__8cd47682-5718-4288-8d00-0d37e18bdc4b.jpg",
+   "name": "h13.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h13__8cd47682-5718-4288-8d00-0d37e18bdc4b.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 82641,
+   "uploaded_bytes": 82641,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h14__53db8554-284d-4e87-a74d-790a40a1e3da.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h14__53db8554-284d-4e87-a74d-790a40a1e3da.jpg",
+   "name": "h14.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h14__53db8554-284d-4e87-a74d-790a40a1e3da.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 85460,
+   "uploaded_bytes": 85460,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h15__ad582bee-34cb-455a-90c6-93ed4140f4f8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h15__ad582bee-34cb-455a-90c6-93ed4140f4f8.jpg",
+   "name": "h15.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h15__ad582bee-34cb-455a-90c6-93ed4140f4f8.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 48597,
+   "uploaded_bytes": 48597,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h16__fc03b035-aa8d-4a3c-be35-123e3f15d1bf.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h16__fc03b035-aa8d-4a3c-be35-123e3f15d1bf.jpg",
+   "name": "h16.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h16__fc03b035-aa8d-4a3c-be35-123e3f15d1bf.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 59097,
+   "uploaded_bytes": 59097,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h17__42200605-c7ca-417b-8a10-66131353d738.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h17__42200605-c7ca-417b-8a10-66131353d738.jpg",
+   "name": "h17.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h17__42200605-c7ca-417b-8a10-66131353d738.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 48687,
+   "uploaded_bytes": 48687,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-huang-colour/scenes/h18__619e34d7-5216-451b-a6df-db63a5f78f16.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-huang-colour/scenes/h18__619e34d7-5216-451b-a6df-db63a5f78f16.jpg",
+   "name": "h18.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2026-huang-colour/scenes/h18__619e34d7-5216-451b-a6df-db63a5f78f16.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 81665,
+   "uploaded_bytes": 81665,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Evaluation of indoor lighting colour temperature from an eye-tracking perspective: synergistic effects of colour temperature and spatial elements",
+  "authors": [
+   "Huang Z.",
+   "Ye L."
+  ],
+  "year": 2026,
+  "venue": "Architectural Science Review",
+  "doi": "10.1080/00038628.2026.2627914",
+  "url": "https://doi.org/10.1080/00038628.2026.2627914"
+ }
+}

@@ -1,0 +1,774 @@
+{
+ "id": "2021-batool-your",
+ "name": "Your Window View – Photo Upload and Perception Survey",
+ "description": "Based on Batool, Rutherford, McGraw, Ledgeway & Altomonte (2021), LEUKOS (Survey 1, questionnaire in Appendix 1). Participants photograph the view out of their own window and upload it, say where and how it was taken (country and city, floor, how long they have used this place, device, month, time of day, facing direction), which window elements are in the photo, whether they control the shading, why they would open the blind and how far they sit from the window. They then rate the view on 0–100 sliders (preference, familiarity, and satisfaction with window size, view, their location and room size relative to the window), pick up to three most positive and most negative things about the window, and say what they like and dislike about the view. Differences from the original study: (1) the two lockdown questions of Survey 2 are left out; (2) the photo is kept on the platform with the answers (the original used SoSciSurvey with a 4 MB limit); (3) the paper's text calls familiarity multiple-choice but Appendix 1 shows a slider, the slider is used; (4) each 'Other' answer gets a short text box.",
+ "author": "Batool et al.",
+ "year": "2021",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "window view",
+  "photo upload",
+  "visual analogue scale",
+  "source:paper",
+  "concept:preference",
+  "concept:satisfaction",
+  "scene:window_view",
+  "modality:scene_photo",
+  "task:rating",
+  "task:questionnaire",
+  "task:open_ended",
+  "setting:online",
+  "setting:in_situ",
+  "participants:public",
+  "sample:500to1000"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1080/15502724.2020.1854780",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:18:33.845+00:00",
+ "updatedAt": "2026-12-21T09:18:41.018+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "first_language",
+      "type": "radiogroup",
+      "title": "What is your first language?",
+      "choices": [
+       {
+        "text": "English",
+        "value": "english"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "first_language_other",
+      "type": "text",
+      "title": "Other first language, please state",
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "photo",
+    "elements": [
+     {
+      "name": "window_photo",
+      "type": "text",
+      "title": "Could you please take a photograph of the view out of your window and upload it here?",
+      "isRequired": true,
+      "description": "Stores the id of the uploaded photo (label window_view); the photo itself is kept on the platform."
+     },
+     {
+      "name": "photo_country",
+      "type": "text",
+      "title": "Where was the photograph taken? Country",
+      "isRequired": true
+     },
+     {
+      "name": "photo_city",
+      "type": "text",
+      "title": "Where was the photograph taken? Nearest town or city",
+      "isRequired": true
+     },
+     {
+      "name": "floor",
+      "type": "radiogroup",
+      "title": "Which floor are you on?",
+      "choices": [
+       {
+        "text": "Underground – below ground",
+        "value": "underground"
+       },
+       {
+        "text": "Ground",
+        "value": "ground"
+       },
+       {
+        "text": "1",
+        "value": "1"
+       },
+       {
+        "text": "2",
+        "value": "2"
+       },
+       {
+        "text": "3",
+        "value": "3"
+       },
+       {
+        "text": "4",
+        "value": "4"
+       },
+       {
+        "text": "5",
+        "value": "5"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "floor_other",
+      "type": "text",
+      "title": "Other floor",
+      "isRequired": false
+     },
+     {
+      "name": "occupancy",
+      "type": "radiogroup",
+      "title": "How long have you occupied the place (e.g., desk) from where the photograph was taken?",
+      "choices": [
+       {
+        "text": "Less than 3 months",
+        "value": "lt3m"
+       },
+       {
+        "text": "3 – 6 months",
+        "value": "3to6m"
+       },
+       {
+        "text": "Between 6 months and 1 year",
+        "value": "6to12m"
+       },
+       {
+        "text": "1-3 years",
+        "value": "1to3y"
+       },
+       {
+        "text": "More than 3 years",
+        "value": "gt3y"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "device",
+      "type": "radiogroup",
+      "title": "Which type of device was used to take the photograph of the window view?",
+      "choices": [
+       {
+        "text": "Camera",
+        "value": "camera"
+       },
+       {
+        "text": "Digital Camera",
+        "value": "digital_camera"
+       },
+       {
+        "text": "Video Recorder",
+        "value": "video"
+       },
+       {
+        "text": "Mobile Phone",
+        "value": "phone"
+       },
+       {
+        "text": "Personal Digital assistance devices (PDA)",
+        "value": "pda"
+       },
+       {
+        "text": "Tablet PC",
+        "value": "tablet"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "device_model",
+      "type": "text",
+      "title": "Can you identify the model or make of the device that was used to take the photograph of the window view?",
+      "isRequired": false
+     },
+     {
+      "name": "photo_month",
+      "type": "dropdown",
+      "title": "When did you take the photograph? Please select a month.",
+      "choices": [
+       {
+        "text": "January",
+        "value": "january"
+       },
+       {
+        "text": "February",
+        "value": "february"
+       },
+       {
+        "text": "March",
+        "value": "march"
+       },
+       {
+        "text": "April",
+        "value": "april"
+       },
+       {
+        "text": "May",
+        "value": "may"
+       },
+       {
+        "text": "June",
+        "value": "june"
+       },
+       {
+        "text": "July",
+        "value": "july"
+       },
+       {
+        "text": "August",
+        "value": "august"
+       },
+       {
+        "text": "September",
+        "value": "september"
+       },
+       {
+        "text": "October",
+        "value": "october"
+       },
+       {
+        "text": "November",
+        "value": "november"
+       },
+       {
+        "text": "December",
+        "value": "december"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "photo_time",
+      "type": "radiogroup",
+      "title": "What time of the day is it?",
+      "choices": [
+       {
+        "text": "Morning",
+        "value": "morning"
+       },
+       {
+        "text": "Mid-day",
+        "value": "midday"
+       },
+       {
+        "text": "Afternoon",
+        "value": "afternoon"
+       },
+       {
+        "text": "Evening",
+        "value": "evening"
+       },
+       {
+        "text": "Night",
+        "value": "night"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "direction",
+      "type": "radiogroup",
+      "title": "Do you know which direction you were facing when you took the photograph?",
+      "choices": [
+       {
+        "text": "North",
+        "value": "n"
+       },
+       {
+        "text": "South",
+        "value": "s"
+       },
+       {
+        "text": "East",
+        "value": "e"
+       },
+       {
+        "text": "West",
+        "value": "w"
+       },
+       {
+        "text": "North West",
+        "value": "nw"
+       },
+       {
+        "text": "North East",
+        "value": "ne"
+       },
+       {
+        "text": "South East",
+        "value": "se"
+       },
+       {
+        "text": "South West",
+        "value": "sw"
+       },
+       {
+        "text": "I don’t know",
+        "value": "unknown"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "window",
+    "elements": [
+     {
+      "name": "window_elements",
+      "rows": [
+       {
+        "text": "Glass",
+        "value": "glass"
+       },
+       {
+        "text": "Wire mesh",
+        "value": "wire_mesh"
+       },
+       {
+        "text": "External Shading (e.g., louvers, overhangs, etc.)",
+        "value": "external_shading"
+       },
+       {
+        "text": "Internal Shading (e.g., blinds, curtains, etc.)",
+        "value": "internal_shading"
+       },
+       {
+        "text": "Any other shading device",
+        "value": "other_shading"
+       }
+      ],
+      "type": "matrix",
+      "title": "Do you know which window elements are present in this photograph?",
+      "columns": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       },
+       {
+        "text": "Maybe",
+        "value": "maybe"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "tinted_glass",
+      "type": "radiogroup",
+      "title": "If the window was closed when the photograph was taken, do you know if the glass is tinted (e.g., coloured, darkened, etc.)?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       },
+       {
+        "text": "Maybe",
+        "value": "maybe"
+       }
+      ],
+      "isRequired": false,
+      "description": "Optional: ignored if the window was open."
+     },
+     {
+      "name": "shading_control",
+      "type": "radiogroup",
+      "title": "In your space, are you able to control the shading (e.g., blind, curtain, etc.)?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       },
+       {
+        "text": "Does not apply",
+        "value": "na"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "open_reasons",
+      "type": "checkbox",
+      "title": "If the blind/curtain on your window is shut, why would you open it? (maximum 3 answers)",
+      "choices": [
+       {
+        "text": "Let daylight in",
+        "value": "daylight"
+       },
+       {
+        "text": "Tell me how the weather is outside",
+        "value": "weather"
+       },
+       {
+        "text": "Tell me the time of day",
+        "value": "time"
+       },
+       {
+        "text": "Increase or decrease the ventilation",
+        "value": "ventilation"
+       },
+       {
+        "text": "Provide light to plants",
+        "value": "plants"
+       },
+       {
+        "text": "Let me observe other people and activities outside",
+        "value": "observe"
+       },
+       {
+        "text": "Provide good lighting in the space",
+        "value": "lighting"
+       },
+       {
+        "text": "Provide a view out",
+        "value": "view"
+       },
+       {
+        "text": "Allows me to look away from my task (e.g., computer screen)",
+        "value": "look_away"
+       },
+       {
+        "text": "Let me interact with something/someone on the other side of the window",
+        "value": "interact"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true,
+      "maxSelectedChoices": 3
+     },
+     {
+      "name": "open_reasons_other",
+      "type": "text",
+      "title": "Other reason",
+      "isRequired": false
+     },
+     {
+      "name": "window_distance",
+      "type": "radiogroup",
+      "title": "Can you estimate the distance to the window from your usual location in this space?",
+      "choices": [
+       {
+        "text": "Adjacent to Window",
+        "value": "adjacent"
+       },
+       {
+        "text": "1 meter (1- 3 feet)",
+        "value": "1m"
+       },
+       {
+        "text": "1-2 meters (4- 6 feet) away",
+        "value": "1to2m"
+       },
+       {
+        "text": "More than 3 meters (7 feet+) away",
+        "value": "gt3m"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "ratings",
+    "elements": [
+     {
+      "name": "preference",
+      "type": "rating",
+      "title": "How much do you prefer this window view?",
+      "rateMax": 100,
+      "rateMin": 0,
+      "isRequired": true,
+      "description": "Visual analogue scale (slider), 0 = left end, 100 = right end.",
+      "maxRateDescription": "Most preferred",
+      "minRateDescription": "Least preferred"
+     },
+     {
+      "name": "familiarity",
+      "type": "rating",
+      "title": "How familiar or known is this window view to you?",
+      "rateMax": 100,
+      "rateMin": 0,
+      "isRequired": true,
+      "description": "Visual analogue scale (slider), 0 = left end, 100 = right end.",
+      "maxRateDescription": "Extremely familiar",
+      "minRateDescription": "Not at all familiar"
+     },
+     {
+      "name": "sat_window_size",
+      "type": "rating",
+      "title": "How satisfied are you with the size of the window?",
+      "rateMax": 100,
+      "rateMin": 0,
+      "isRequired": true,
+      "description": "Visual analogue scale (slider), 0 = left end, 100 = right end.",
+      "maxRateDescription": "Most satisfied",
+      "minRateDescription": "Least satisfied"
+     },
+     {
+      "name": "sat_view",
+      "type": "rating",
+      "title": "How satisfied are you with the view out of the window?",
+      "rateMax": 100,
+      "rateMin": 0,
+      "isRequired": true,
+      "description": "Visual analogue scale (slider), 0 = left end, 100 = right end.",
+      "maxRateDescription": "Most satisfied",
+      "minRateDescription": "Least satisfied"
+     },
+     {
+      "name": "sat_location",
+      "type": "rating",
+      "title": "How satisfied are you with your usual location relative to the window(s)?",
+      "rateMax": 100,
+      "rateMin": 0,
+      "isRequired": true,
+      "description": "Visual analogue scale (slider), 0 = left end, 100 = right end.",
+      "maxRateDescription": "Most satisfied",
+      "minRateDescription": "Least satisfied"
+     },
+     {
+      "name": "sat_room_size",
+      "type": "rating",
+      "title": "How satisfied are you with the size of the room with respect to the window?",
+      "rateMax": 100,
+      "rateMin": 0,
+      "isRequired": true,
+      "description": "Visual analogue scale (slider), 0 = left end, 100 = right end.",
+      "maxRateDescription": "Most satisfied",
+      "minRateDescription": "Least satisfied"
+     }
+    ]
+   },
+   {
+    "name": "features",
+    "elements": [
+     {
+      "name": "positive_features",
+      "type": "checkbox",
+      "title": "Which of the following statements do you find the most positive about the window? (maximum 3 answers)",
+      "choices": [
+       {
+        "text": "None",
+        "value": "none"
+       },
+       {
+        "text": "Tells me the time of day",
+        "value": "time"
+       },
+       {
+        "text": "Lets daylight in",
+        "value": "daylight"
+       },
+       {
+        "text": "Tells me how the weather is outside",
+        "value": "weather"
+       },
+       {
+        "text": "Provides light to plants",
+        "value": "plants"
+       },
+       {
+        "text": "Allows me to look away from my task (e.g., computer screen)",
+        "value": "look_away"
+       },
+       {
+        "text": "Allows fresh air into the space",
+        "value": "fresh_air"
+       },
+       {
+        "text": "Provides good lighting in the space",
+        "value": "lighting"
+       },
+       {
+        "text": "Provides a view out",
+        "value": "view"
+       },
+       {
+        "text": "Lets me observe other people and activities outside",
+        "value": "observe"
+       },
+       {
+        "text": "Lets me interact with something/someone on the other side of the window",
+        "value": "interact"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true,
+      "maxSelectedChoices": 3
+     },
+     {
+      "name": "positive_other",
+      "type": "text",
+      "title": "Other positive aspect",
+      "isRequired": false
+     },
+     {
+      "name": "negative_features",
+      "type": "checkbox",
+      "title": "Which of the following statements do you find the most negative about the window? (maximum 3 answers)",
+      "choices": [
+       {
+        "text": "None",
+        "value": "none"
+       },
+       {
+        "text": "Allows too much heat",
+        "value": "heat"
+       },
+       {
+        "text": "Allows too much sunlight",
+        "value": "sunlight"
+       },
+       {
+        "text": "Provides too much cold draft in winter",
+        "value": "draft"
+       },
+       {
+        "text": "Activities outside distract me",
+        "value": "distract"
+       },
+       {
+        "text": "Allows too much noise from the street",
+        "value": "noise"
+       },
+       {
+        "text": "Causes annoying glare",
+        "value": "glare"
+       },
+       {
+        "text": "Can’t see the ground",
+        "value": "no_ground"
+       },
+       {
+        "text": "Can’t see the sky",
+        "value": "no_sky"
+       },
+       {
+        "text": "Reduces the ability to freely furnish the space",
+        "value": "furnish"
+       },
+       {
+        "text": "Provides poor working light",
+        "value": "poor_light"
+       },
+       {
+        "text": "Allows others to see inside",
+        "value": "privacy"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true,
+      "maxSelectedChoices": 3
+     },
+     {
+      "name": "negative_other",
+      "type": "text",
+      "title": "Other negative aspect",
+      "isRequired": false
+     },
+     {
+      "name": "like_view",
+      "type": "comment",
+      "title": "What is it that you like about this view through the window? What do you especially notice when you look?",
+      "isRequired": true
+     },
+     {
+      "name": "dislike_view",
+      "type": "comment",
+      "title": "What is it that you dislike about this view through the window?",
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Your Window View: Photograph and Perception Survey",
+  "locale": "en",
+  "spSite": {
+   "id": "site-7127c414aaf49aa4",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Your Window View: Photograph and Perception Survey</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Your Window View: Photograph and Perception Survey\",\n  \"description\": \"Based on Batool, Rutherford, McGraw, Ledgeway & Altomonte (2021), LEUKOS, https://doi.org/10.1080/15502724.2020.1854780 (Survey 1, questionnaire in Appendix 1). Participants photograph the view out of the window where they are and upload it, describe where and how it was taken (country and city, floor, how long they have used this place, device, month, time of day, facing direction), which window elements are in the photo, whether they control the shading, why they would open the blind and how far they sit from the window. They then rate the view on visual analogue scales (0–100): preference, familiarity, and satisfaction with the window size, the view, their location relative to the window and the room size relative to the window, choose up to three most positive and most negative things about the window, and say in their own words what they like and dislike about the view. Differences from the original study: (1) the two lockdown questions of Survey 2 (25–26) are left out; (2) the photo is kept on the platform with the answers (the original used SoSciSurvey with a 4 MB limit); (3) the paper's text says familiarity was a multiple-choice question but Appendix 1 shows a slider, the slider is used; (4) the 'Other' answers get a short text box each.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study and know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"first_language\",\n      \"title\": \"What is your first language?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"english\",\n        \"text\": \"English\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"first_language_other\",\n      \"title\": \"Other first language, please state\",\n      \"isRequired\": false\n     }\n    ]\n   },\n   {\n    \"name\": \"photo\",\n    \"elements\": [\n     {\n      \"type\": \"text\",\n      \"name\": \"window_photo\",\n      \"title\": \"Could you please take a photograph of the view out of your window and upload it here?\",\n      \"isRequired\": true,\n      \"description\": \"Stores the id of the uploaded photo (label window_view); the photo itself is kept on the platform.\"\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"photo_country\",\n      \"title\": \"Where was the photograph taken? Country\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"photo_city\",\n      \"title\": \"Where was the photograph taken? Nearest town or city\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"floor\",\n      \"title\": \"Which floor are you on?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"underground\",\n        \"text\": \"Underground – below ground\"\n       },\n       {\n        \"value\": \"ground\",\n        \"text\": \"Ground\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"1\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"4\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"5\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"floor_other\",\n      \"title\": \"Other floor\",\n      \"isRequired\": false\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"occupancy\",\n      \"title\": \"How long have you occupied the place (e.g., desk) from where the photograph was taken?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"lt3m\",\n        \"text\": \"Less than 3 months\"\n       },\n       {\n        \"value\": \"3to6m\",\n        \"text\": \"3 – 6 months\"\n       },\n       {\n        \"value\": \"6to12m\",\n        \"text\": \"Between 6 months and 1 year\"\n       },\n       {\n        \"value\": \"1to3y\",\n        \"text\": \"1-3 years\"\n       },\n       {\n        \"value\": \"gt3y\",\n        \"text\": \"More than 3 years\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"device\",\n      \"title\": \"Which type of device was used to take the photograph of the window view?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"camera\",\n        \"text\": \"Camera\"\n       },\n       {\n        \"value\": \"digital_camera\",\n        \"text\": \"Digital Camera\"\n       },\n       {\n        \"value\": \"video\",\n        \"text\": \"Video Recorder\"\n       },\n       {\n        \"value\": \"phone\",\n        \"text\": \"Mobile Phone\"\n       },\n       {\n        \"value\": \"pda\",\n        \"text\": \"Personal Digital assistance devices (PDA)\"\n       },\n       {\n        \"value\": \"tablet\",\n        \"text\": \"Tablet PC\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"device_model\",\n      \"title\": \"Can you identify the model or make of the device that was used to take the photograph of the window view?\",\n      \"isRequired\": false\n     },\n     {\n      \"type\": \"dropdown\",\n      \"name\": \"photo_month\",\n      \"title\": \"When did you take the photograph? Please select a month.\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"january\",\n        \"text\": \"January\"\n       },\n       {\n        \"value\": \"february\",\n        \"text\": \"February\"\n       },\n       {\n        \"value\": \"march\",\n        \"text\": \"March\"\n       },\n       {\n        \"value\": \"april\",\n        \"text\": \"April\"\n       },\n       {\n        \"value\": \"may\",\n        \"text\": \"May\"\n       },\n       {\n        \"value\": \"june\",\n        \"text\": \"June\"\n       },\n       {\n        \"value\": \"july\",\n        \"text\": \"July\"\n       },\n       {\n        \"value\": \"august\",\n        \"text\": \"August\"\n       },\n       {\n        \"value\": \"september\",\n        \"text\": \"September\"\n       },\n       {\n        \"value\": \"october\",\n        \"text\": \"October\"\n       },\n       {\n        \"value\": \"november\",\n        \"text\": \"November\"\n       },\n       {\n        \"value\": \"december\",\n        \"text\": \"December\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"photo_time\",\n      \"title\": \"What time of the day is it?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"morning\",\n        \"text\": \"Morning\"\n       },\n       {\n        \"value\": \"midday\",\n        \"text\": \"Mid-day\"\n       },\n       {\n        \"value\": \"afternoon\",\n        \"text\": \"Afternoon\"\n       },\n       {\n        \"value\": \"evening\",\n        \"text\": \"Evening\"\n       },\n       {\n        \"value\": \"night\",\n        \"text\": \"Night\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"direction\",\n      \"title\": \"Do you know which direction you were facing when you took the photograph?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"n\",\n        \"text\": \"North\"\n       },\n       {\n        \"value\": \"s\",\n        \"text\": \"South\"\n       },\n       {\n        \"value\": \"e\",\n        \"text\": \"East\"\n       },\n       {\n        \"value\": \"w\",\n        \"text\": \"West\"\n       },\n       {\n        \"value\": \"nw\",\n        \"text\": \"North West\"\n       },\n       {\n        \"value\": \"ne\",\n        \"text\": \"North East\"\n       },\n       {\n        \"value\": \"se\",\n        \"text\": \"South East\"\n       },\n       {\n        \"value\": \"sw\",\n        \"text\": \"South West\"\n       },\n       {\n        \"value\": \"unknown\",\n        \"text\": \"I don’t know\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"window\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"window_elements\",\n      \"title\": \"Do you know which window elements are present in this photograph?\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"glass\",\n        \"text\": \"Glass\"\n       },\n       {\n        \"value\": \"wire_mesh\",\n        \"text\": \"Wire mesh\"\n       },\n       {\n        \"value\": \"external_shading\",\n        \"text\": \"External Shading (e.g., louvers, overhangs, etc.)\"\n       },\n       {\n        \"value\": \"internal_shading\",\n        \"text\": \"Internal Shading (e.g., blinds, curtains, etc.)\"\n       },\n       {\n        \"value\": \"other_shading\",\n        \"text\": \"Any other shading device\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       },\n       {\n        \"value\": \"maybe\",\n        \"text\": \"Maybe\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"tinted_glass\",\n      \"title\": \"If the window was closed when the photograph was taken, do you know if the glass is tinted (e.g., coloured, darkened, etc.)?\",\n      \"isRequired\": false,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       },\n       {\n        \"value\": \"maybe\",\n        \"text\": \"Maybe\"\n       }\n      ],\n      \"description\": \"Optional: ignored if the window was open.\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"shading_control\",\n      \"title\": \"In your space, are you able to control the shading (e.g., blind, curtain, etc.)?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       },\n       {\n        \"value\": \"na\",\n        \"text\": \"Does not apply\"\n       }\n      ]\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"open_reasons\",\n      \"title\": \"If the blind/curtain on your window is shut, why would you open it? (maximum 3 answers)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"daylight\",\n        \"text\": \"Let daylight in\"\n       },\n       {\n        \"value\": \"weather\",\n        \"text\": \"Tell me how the weather is outside\"\n       },\n       {\n        \"value\": \"time\",\n        \"text\": \"Tell me the time of day\"\n       },\n       {\n        \"value\": \"ventilation\",\n        \"text\": \"Increase or decrease the ventilation\"\n       },\n       {\n        \"value\": \"plants\",\n        \"text\": \"Provide light to plants\"\n       },\n       {\n        \"value\": \"observe\",\n        \"text\": \"Let me observe other people and activities outside\"\n       },\n       {\n        \"value\": \"lighting\",\n        \"text\": \"Provide good lighting in the space\"\n       },\n       {\n        \"value\": \"view\",\n        \"text\": \"Provide a view out\"\n       },\n       {\n        \"value\": \"look_away\",\n        \"text\": \"Allows me to look away from my task (e.g., computer screen)\"\n       },\n       {\n        \"value\": \"interact\",\n        \"text\": \"Let me interact with something/someone on the other side of the window\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ],\n      \"maxSelectedChoices\": 3\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"open_reasons_other\",\n      \"title\": \"Other reason\",\n      \"isRequired\": false\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"window_distance\",\n      \"title\": \"Can you estimate the distance to the window from your usual location in this space?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"adjacent\",\n        \"text\": \"Adjacent to Window\"\n       },\n       {\n        \"value\": \"1m\",\n        \"text\": \"1 meter (1- 3 feet)\"\n       },\n       {\n        \"value\": \"1to2m\",\n        \"text\": \"1-2 meters (4- 6 feet) away\"\n       },\n       {\n        \"value\": \"gt3m\",\n        \"text\": \"More than 3 meters (7 feet+) away\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"ratings\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"preference\",\n      \"title\": \"How much do you prefer this window view?\",\n      \"isRequired\": true,\n      \"rateMin\": 0,\n      \"rateMax\": 100,\n      \"minRateDescription\": \"Least preferred\",\n      \"maxRateDescription\": \"Most preferred\",\n      \"description\": \"Visual analogue scale (slider), 0 = left end, 100 = right end.\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"familiarity\",\n      \"title\": \"How familiar or known is this window view to you?\",\n      \"isRequired\": true,\n      \"rateMin\": 0,\n      \"rateMax\": 100,\n      \"minRateDescription\": \"Not at all familiar\",\n      \"maxRateDescription\": \"Extremely familiar\",\n      \"description\": \"Visual analogue scale (slider), 0 = left end, 100 = right end.\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sat_window_size\",\n      \"title\": \"How satisfied are you with the size of the window?\",\n      \"isRequired\": true,\n      \"rateMin\": 0,\n      \"rateMax\": 100,\n      \"minRateDescription\": \"Least satisfied\",\n      \"maxRateDescription\": \"Most satisfied\",\n      \"description\": \"Visual analogue scale (slider), 0 = left end, 100 = right end.\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sat_view\",\n      \"title\": \"How satisfied are you with the view out of the window?\",\n      \"isRequired\": true,\n      \"rateMin\": 0,\n      \"rateMax\": 100,\n      \"minRateDescription\": \"Least satisfied\",\n      \"maxRateDescription\": \"Most satisfied\",\n      \"description\": \"Visual analogue scale (slider), 0 = left end, 100 = right end.\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sat_location\",\n      \"title\": \"How satisfied are you with your usual location relative to the window(s)?\",\n      \"isRequired\": true,\n      \"rateMin\": 0,\n      \"rateMax\": 100,\n      \"minRateDescription\": \"Least satisfied\",\n      \"maxRateDescription\": \"Most satisfied\",\n      \"description\": \"Visual analogue scale (slider), 0 = left end, 100 = right end.\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sat_room_size\",\n      \"title\": \"How satisfied are you with the size of the room with respect to the window?\",\n      \"isRequired\": true,\n      \"rateMin\": 0,\n      \"rateMax\": 100,\n      \"minRateDescription\": \"Least satisfied\",\n      \"maxRateDescription\": \"Most satisfied\",\n      \"description\": \"Visual analogue scale (slider), 0 = left end, 100 = right end.\"\n     }\n    ]\n   },\n   {\n    \"name\": \"features\",\n    \"elements\": [\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"positive_features\",\n      \"title\": \"Which of the following statements do you find the most positive about the window? (maximum 3 answers)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"none\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"time\",\n        \"text\": \"Tells me the time of day\"\n       },\n       {\n        \"value\": \"daylight\",\n        \"text\": \"Lets daylight in\"\n       },\n       {\n        \"value\": \"weather\",\n        \"text\": \"Tells me how the weather is outside\"\n       },\n       {\n        \"value\": \"plants\",\n        \"text\": \"Provides light to plants\"\n       },\n       {\n        \"value\": \"look_away\",\n        \"text\": \"Allows me to look away from my task (e.g., computer screen)\"\n       },\n       {\n        \"value\": \"fresh_air\",\n        \"text\": \"Allows fresh air into the space\"\n       },\n       {\n        \"value\": \"lighting\",\n        \"text\": \"Provides good lighting in the space\"\n       },\n       {\n        \"value\": \"view\",\n        \"text\": \"Provides a view out\"\n       },\n       {\n        \"value\": \"observe\",\n        \"text\": \"Lets me observe other people and activities outside\"\n       },\n       {\n        \"value\": \"interact\",\n        \"text\": \"Lets me interact with something/someone on the other side of the window\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ],\n      \"maxSelectedChoices\": 3\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"positive_other\",\n      \"title\": \"Other positive aspect\",\n      \"isRequired\": false\n     },\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"negative_features\",\n      \"title\": \"Which of the following statements do you find the most negative about the window? (maximum 3 answers)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"none\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"heat\",\n        \"text\": \"Allows too much heat\"\n       },\n       {\n        \"value\": \"sunlight\",\n        \"text\": \"Allows too much sunlight\"\n       },\n       {\n        \"value\": \"draft\",\n        \"text\": \"Provides too much cold draft in winter\"\n       },\n       {\n        \"value\": \"distract\",\n        \"text\": \"Activities outside distract me\"\n       },\n       {\n        \"value\": \"noise\",\n        \"text\": \"Allows too much noise from the street\"\n       },\n       {\n        \"value\": \"glare\",\n        \"text\": \"Causes annoying glare\"\n       },\n       {\n        \"value\": \"no_ground\",\n        \"text\": \"Can’t see the ground\"\n       },\n       {\n        \"value\": \"no_sky\",\n        \"text\": \"Can’t see the sky\"\n       },\n       {\n        \"value\": \"furnish\",\n        \"text\": \"Reduces the ability to freely furnish the space\"\n       },\n       {\n        \"value\": \"poor_light\",\n        \"text\": \"Provides poor working light\"\n       },\n       {\n        \"value\": \"privacy\",\n        \"text\": \"Allows others to see inside\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ],\n      \"maxSelectedChoices\": 3\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"negative_other\",\n      \"title\": \"Other negative aspect\",\n      \"isRequired\": false\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"like_view\",\n      \"title\": \"What is it that you like about this view through the window? What do you especially notice when you look?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"dislike_view\",\n      \"title\": \"What is it that you dislike about this view through the window?\",\n      \"isRequired\": true\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n  :root { --bg:#eef1f5; --card:#fff; --ink:#1c2230; --muted:#5d6678; --line:#d7dde7; --sky:#2f6fb2; --frame:#6b4f35; --bad:#b3261e; }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }\n  main { max-width: 760px; margin: 0 auto; padding: 18px 14px 36px; }\n  h1 { font-size: 1.35rem; line-height: 1.3; margin: 4px 0 10px; }\n  p { margin: 0 0 10px; color: var(--muted); }\n  .panes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 14px; padding: 4px; border: 3px solid var(--frame); border-radius: 6px; background: var(--frame); }\n  .panes i { height: 10px; background: #cfdff0; border-radius: 1px; } .panes i.on { background: var(--sky); }\n  .kicker { font-size: .82rem; font-weight: 700; color: var(--sky); letter-spacing: .04em; text-transform: uppercase; }\n  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 12px; }\n  .btn { appearance: none; border: 0; border-radius: 10px; padding: 12px 22px; font: inherit; font-weight: 600; cursor: pointer; background: var(--sky); color: #fff; }\n  .btn.ghost { background: transparent; color: var(--sky); border: 1px solid var(--line); }\n  .btn.small { padding: 7px 12px; font-size: .9rem; }\n  .btn:disabled { opacity: .45; cursor: not-allowed; }\n  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }\n  .q { margin-top: 18px; } .q > b { display: block; font-weight: 600; margin-bottom: 4px; } .q > small { display: block; color: var(--muted); margin-bottom: 6px; }\n  .q.miss > b { color: var(--bad); }\n  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; margin-top: 5px; cursor: pointer; background: #fff; }\n  .opt input { margin-top: 4px; }\n  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }\n  input[type=text], select, textarea { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; width: 100%; background: #fff; }\n  textarea { min-height: 90px; }\n  .other { margin-top: 6px; }\n  .photo { border: 2px dashed var(--line); border-radius: 12px; padding: 14px; text-align: center; }\n  .photo img { max-width: 100%; max-height: 360px; border-radius: 8px; display: block; margin: 0 auto 10px; }\n  .rules { text-align: left; font-size: .9rem; color: var(--muted); margin: 8px 0 0; padding-left: 20px; }\n  table.mx { width: 100%; border-collapse: collapse; }\n  .mx th, .mx td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: center; }\n  .mx th:first-child, .mx td:first-child { text-align: left; }\n  .mx thead th { font-size: .82rem; color: var(--muted); font-weight: 600; }\n  .mx tr.miss td:first-child { color: var(--bad); }\n  .vas { padding: 6px 2px; }\n  .vas input[type=range] { width: 100%; accent-color: var(--sky); }\n  .vas input.untouched::-webkit-slider-thumb { opacity: .25; }\n  .vas .ends { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); }\n  .cont { background: #f3f7fc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 14px; font-size: .9rem; }\n  .cont code { word-break: break-all; font-size: .82rem; }\n  .err { color: var(--bad); min-height: 1.3em; margin-top: 8px; visibility: hidden; }\n  .credit { max-width: 760px; margin: 0 auto; padding: 0 14px 24px; font-size: .78rem; color: var(--muted); }\n  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Batool, A., Rutherford, P., McGraw, P., Ledgeway, T., &amp; Altomonte, S. (2021). Window views: Difference of perception during the COVID-19 lockdown. <i>LEUKOS</i>. https://doi.org/10.1080/15502724.2020.1854780 · Questions from the paper’s Appendix 1. The only picture is the participant’s own photograph.</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var A = ctx.answers || {};\n  var busy = false, photoFile = null;\n  var store = {};\n  try { store = JSON.parse(localStorage.getItem('window_view_v1') || '{}') || {}; } catch (e) { store = {}; }\n  function keep() { try { localStorage.setItem('window_view_v1', JSON.stringify(store)); } catch (e) {} }\n  function Q(n) { return SPSite.getQuestion(n) || { name: n, title: n, choices: [] }; }\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function err(m) { var e = app.querySelector('.err'); if (e) { e.textContent = m || ''; e.style.visibility = m ? 'visible' : 'hidden'; } }\n  function top() { window.scrollTo(0, 0); }\n  function panes(n) { var h = '<div class=\"panes\" aria-hidden=\"true\">'; for (var i = 0; i < 5; i++) h += '<i class=\"' + (i < n ? 'on' : '') + '\"></i>'; return h + '</div>'; }\n  function cur(n) { return A[n] == null ? null : A[n]; }\n  function radios(n, other) {\n    var q = Q(n), h = '<div class=\"q\" data-q=\"' + n + '\"><b>' + esc(q.title) + '</b>';\n    h += '<div class=\"' + ((q.choices || []).length > 6 ? 'grid2' : '') + '\">' + (q.choices || []).map(function (c) { return '<label class=\"opt\"><input type=\"radio\" name=\"' + n + '\" value=\"' + esc(c.value) + '\"' + (String(cur(n)) === String(c.value) ? ' checked' : '') + '> <span>' + esc(c.text) + '</span></label>'; }).join('') + '</div>';\n    if (other) h += '<input type=\"text\" class=\"other\" id=\"' + other + '\" placeholder=\"Please state\" value=\"' + esc(cur(other) || '') + '\">';\n    return h + '</div>';\n  }\n  function checks(n, other) {\n    var q = Q(n), sel = [].concat(cur(n) || []).map(String), h = '<div class=\"q\" data-q=\"' + n + '\"><b>' + esc(q.title) + '</b><small>Please read all options before checking.</small>';\n    h += (q.choices || []).map(function (c) { return '<label class=\"opt\"><input type=\"checkbox\" name=\"' + n + '\" value=\"' + esc(c.value) + '\"' + (sel.indexOf(String(c.value)) >= 0 ? ' checked' : '') + '> <span>' + esc(c.text) + '</span></label>'; }).join('');\n    if (other) h += '<input type=\"text\" class=\"other\" id=\"' + other + '\" placeholder=\"Other, please state\" value=\"' + esc(cur(other) || '') + '\">';\n    return h + '</div>';\n  }\n  function text(n, label) { return '<div class=\"q\" data-q=\"' + n + '\"><b>' + esc(label || Q(n).title) + '</b><input type=\"text\" id=\"' + n + '\" value=\"' + esc(cur(n) || '') + '\"></div>'; }\n  function picked(n) { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); return x ? x.value : null; }\n  function ticks(n) { var c = [].map.call(app.querySelectorAll('input[name=\"' + n + '\"]:checked'), function (x) { return x.value; }); return c.length ? c : null; }\n  function tv(id) { var x = document.getElementById(id); var v = x ? x.value.trim() : ''; return v || null; }\n  // max 3, and \"None\" alone\n  function limit3(n) {\n    [].forEach.call(app.querySelectorAll('input[name=\"' + n + '\"]'), function (box) {\n      box.addEventListener('change', function () {\n        var all = [].slice.call(app.querySelectorAll('input[name=\"' + n + '\"]'));\n        if (box.checked && box.value === 'none') all.forEach(function (x) { if (x !== box) x.checked = false; });\n        if (box.checked && box.value !== 'none') all.forEach(function (x) { if (x.value === 'none') x.checked = false; });\n        var on = all.filter(function (x) { return x.checked; });\n        if (on.length > 3) { box.checked = false; err('No more than 3 answers.'); } else err('');\n      });\n    });\n  }\n  function contBox() {\n    var link = SPSite.getContinueLink ? SPSite.getContinueLink() : '';\n    if (!link) return '<div class=\"cont\">Your answers are kept as you go. ' + (PREVIEW ? '(Preview: no continue link here.)' : '') + '</div>';\n    return '<div class=\"cont\">To go on later, also on another phone or computer, keep this link: <code id=\"cl\">' + esc(link) + '</code> <button class=\"btn ghost small\" id=\"copy\" type=\"button\">Copy link</button></div>';\n  }\n  function wireCopy() {\n    var b = document.getElementById('copy'); if (!b) return;\n    b.onclick = function () { var t = document.getElementById('cl').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select and copy the link'; }); };\n  }\n  // save named values: spec = { name: value|null }, required names in req\n  function save(vals, req, next) {\n    if (busy) return;\n    var miss = false;\n    req.forEach(function (n) { var box = app.querySelector('[data-q=\"' + n + '\"]'); var bad = vals[n] == null; if (box) box.classList.toggle('miss', bad); if (bad) miss = true; });\n    if (miss && !PREVIEW) return err('Please answer the questions marked in red.');\n    if (miss && PREVIEW) err('Preview: not checked');\n    busy = true; var b = document.getElementById('go'); if (b) b.disabled = true;\n    var calls = []; Object.keys(vals).forEach(function (n) { if (vals[n] != null) { calls.push(SPSite.answer(n, vals[n])); A[n] = vals[n]; } });\n    Promise.all(calls).then(function (rs) {\n      busy = false; var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n      if (bad) { if (b) b.disabled = false; return err(bad.error); }\n      top(); next();\n    });\n  }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    app.innerHTML = panes(0) + '<div class=\"kicker\">Window views</div><h1>The view out of your window</h1>'\n      + '<div class=\"card\"><p>We would like to know how people see the view out of the window where they spend their day. You will take one photograph of the view out of your window and upload it, then answer a few questions about it. It takes about 5 minutes. No identifying information is collected and your answers are used for research only.</p>'\n      + '<p style=\"color:var(--ink)\">I agree to take part in this study and know I can stop at any time.</p>'\n      + radios('first_language', 'first_language_other')\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div>' + contBox() + '</div>';\n    wireCopy();\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var lang = picked('first_language');\n      var p = SPSite.answer('consent', true);\n      p.then(function (r) { if (r && r.ok === false) return err(r.error); A.consent = true; save({ first_language: lang, first_language_other: lang === 'other' ? tv('first_language_other') : null }, ['first_language'], photo); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); });\n    };\n  }\n\n  function photo() {\n    SPSite.showing('photo');\n    var have = A.window_photo != null;\n    app.innerHTML = panes(1) + '<div class=\"kicker\">Your window view</div><div class=\"card\">'\n      + '<div class=\"q\" style=\"margin-top:0\" data-q=\"window_photo\"><b>Could you please take a photograph of the view out of your window and upload it here?</b>'\n      + '<div class=\"photo\"><div id=\"prev\">' + (have ? '<p>\\u2713 Photo uploaded' + (store.photoName ? ' (' + esc(store.photoName) + ')' : '') + '. You can replace it.</p>' : '') + '</div>'\n      + '<label class=\"btn\" for=\"file\" style=\"display:inline-block\">' + (have ? 'Take another photo' : 'Take or choose a photo') + '</label><input id=\"file\" type=\"file\" accept=\"image/*\" capture=\"environment\" hidden>'\n      + '<div id=\"up\" style=\"margin-top:8px;color:var(--muted)\"></div>'\n      + '<ol class=\"rules\"><li>Clear and in focus.</li><li>No person who could be recognised (e.g. a face).</li><li>If possible, as little of the room as possible: just the view while looking out of the window.</li><li>If possible, taken standing square to the window.</li></ol></div></div>'\n      + '<div class=\"grid2\"><div>' + text('photo_country', 'Where was the photograph taken? Country') + '</div><div>' + text('photo_city', 'Nearest town or city') + '</div></div>'\n      + radios('floor', 'floor_other') + radios('occupancy') + radios('device')\n      + text('device_model', 'Can you identify the model or make of the device that was used to take the photograph? (optional)')\n      + '<div class=\"q\" data-q=\"photo_month\"><b>' + esc(Q('photo_month').title) + '</b><select id=\"photo_month\"><option value=\"\">Select a month</option>' + (Q('photo_month').choices || []).map(function (c) { return '<option value=\"' + esc(c.value) + '\"' + (String(cur('photo_month')) === String(c.value) ? ' selected' : '') + '>' + esc(c.text) + '</option>'; }).join('') + '</select></div>'\n      + radios('photo_time') + radios('direction')\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div>' + contBox() + '</div>';\n    wireCopy();\n    var input = document.getElementById('file'), up = document.getElementById('up');\n    input.addEventListener('change', function () {\n      var f = input.files && input.files[0]; if (!f) return;\n      photoFile = f;\n      document.getElementById('prev').innerHTML = '<img alt=\"Your window view\" src=\"' + URL.createObjectURL(f) + '\">';\n      up.textContent = 'Uploading\\u2026'; busy = true;\n      SPSite.saveFile(f, { label: 'window_view' }).then(function (r) {\n        busy = false;\n        if (!r || r.ok === false) { up.textContent = 'The photo did not upload. Please try again.'; return; }\n        SPSite.answer('window_photo', String(r.file.id)).then(function (a) {\n          if (a && a.ok === false) { up.textContent = a.error; return; }\n          A.window_photo = String(r.file.id); store.photoName = f.name; keep();\n          up.textContent = '\\u2713 Uploaded'; app.querySelector('[data-q=window_photo]').classList.remove('miss');\n        });\n      }, function () { busy = false; up.textContent = 'The photo did not upload. Please try again.'; });\n    });\n    document.getElementById('go').onclick = function () {\n      var fl = picked('floor');\n      var vals = { photo_country: tv('photo_country'), photo_city: tv('photo_city'), floor: fl, floor_other: fl === 'other' ? tv('floor_other') : null, occupancy: picked('occupancy'), device: picked('device'), device_model: tv('device_model'), photo_month: (document.getElementById('photo_month').value || null), photo_time: picked('photo_time'), direction: picked('direction') };\n      var box = app.querySelector('[data-q=window_photo]'); box.classList.toggle('miss', A.window_photo == null);\n      if (A.window_photo == null && !PREVIEW) return err('Please upload the photograph of your window view.');\n      save(vals, ['photo_country', 'photo_city', 'floor', 'occupancy', 'device', 'photo_month', 'photo_time', 'direction'], window_);\n    };\n  }\n\n  var ROWS = [['glass', 'Glass'], ['wire_mesh', 'Wire mesh'], ['external_shading', 'External Shading (e.g., louvers, overhangs, etc.)'], ['internal_shading', 'Internal Shading (e.g., blinds, curtains, etc.)'], ['other_shading', 'Any other shading device']];\n  function window_() {\n    SPSite.showing('window');\n    var m = cur('window_elements') || {};\n    app.innerHTML = panes(2) + '<div class=\"kicker\">The window</div><div class=\"card\">'\n      + '<div class=\"q\" style=\"margin-top:0\" data-q=\"window_elements\"><b>Do you know which window elements are present in this photograph?</b><small>Sometimes window elements may be present when we are looking out of a window. These include window glass if the window is shut, wire mesh, blinds, etc.</small>'\n      + '<table class=\"mx\"><thead><tr><th></th><th>Yes</th><th>No</th><th>Maybe</th></tr></thead><tbody>'\n      + ROWS.map(function (r) { return '<tr data-r=\"' + r[0] + '\"><td>' + r[1] + '</td>' + ['yes', 'no', 'maybe'].map(function (c) { return '<td><input type=\"radio\" name=\"el_' + r[0] + '\" value=\"' + c + '\" aria-label=\"' + r[1] + ' ' + c + '\"' + (m[r[0]] === c ? ' checked' : '') + '></td>'; }).join('') + '</tr>'; }).join('')\n      + '</tbody></table></div>'\n      + radios('tinted_glass').replace('</b>', '</b><small>Ignore this question if the window was open at the time of the photograph.</small>')\n      + radios('shading_control') + checks('open_reasons', 'open_reasons_other') + radios('window_distance')\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div></div>';\n    limit3('open_reasons');\n    document.getElementById('go').onclick = function () {\n      var mx = {}, full = true;\n      ROWS.forEach(function (r) { var v = picked('el_' + r[0]); app.querySelector('tr[data-r=' + r[0] + ']').classList.toggle('miss', !v); if (v) mx[r[0]] = v; else full = false; });\n      var orr = ticks('open_reasons');\n      save({ window_elements: full ? mx : (Object.keys(mx).length && PREVIEW ? mx : null), tinted_glass: picked('tinted_glass'), shading_control: picked('shading_control'), open_reasons: orr, open_reasons_other: orr && orr.indexOf('other') >= 0 ? tv('open_reasons_other') : null, window_distance: picked('window_distance') },\n        ['window_elements', 'shading_control', 'open_reasons', 'window_distance'], ratings);\n    };\n  }\n\n  var VAS = [\n    ['preference', 'How much do you prefer this window view?', 'Preference is also known as how much you like the window view, for whatever reasons you may have. Drag the slider from left (least preferred) to right (most preferred).', 'Least preferred', 'Most preferred'],\n    ['familiarity', 'How familiar or known is this window view to you?', 'Familiarity means how much the window view is known to you or how acquainted you are to it. Drag the slider from left (not at all familiar) to right (extremely familiar).', 'Not at all familiar', 'Extremely familiar'],\n    ['sat_window_size', 'The size of the window', null, 'Least satisfied', 'Most satisfied'],\n    ['sat_view', 'View out of the window', null, 'Least satisfied', 'Most satisfied'],\n    ['sat_location', 'Your usual location relative to the window(s)', null, 'Least satisfied', 'Most satisfied'],\n    ['sat_room_size', 'The size of the room with respect to the window', null, 'Least satisfied', 'Most satisfied']\n  ];\n  function ratings() {\n    SPSite.showing('ratings');\n    var h = panes(3) + '<div class=\"kicker\">How you see it</div><div class=\"card\">';\n    VAS.forEach(function (v, i) {\n      if (i === 2) h += '<div class=\"q\"><b>Please indicate how satisfied you are with the following regarding the window.</b><small>Drag the slider from least satisfied (left) to most satisfied (right).</small></div>';\n      var c = cur(v[0]);\n      h += '<div class=\"q vas\" data-q=\"' + v[0] + '\"' + (i === 0 ? ' style=\"margin-top:0\"' : '') + '><b>' + esc(v[1]) + '</b>' + (v[2] ? '<small>' + esc(v[2]) + '</small>' : '')\n        + '<input type=\"range\" min=\"0\" max=\"100\" step=\"1\" id=\"' + v[0] + '\" value=\"' + (c != null ? esc(c) : 50) + '\" class=\"' + (c != null ? '' : 'untouched') + '\" aria-label=\"' + esc(v[1]) + '\"><div class=\"ends\"><span>' + v[3] + '</span><span>' + v[4] + '</span></div></div>';\n    });\n    app.innerHTML = h + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div></div>';\n    VAS.forEach(function (v) { var r = document.getElementById(v[0]); r.addEventListener('input', function () { r.classList.remove('untouched'); r.dataset.moved = '1'; }); if (cur(v[0]) != null) r.dataset.moved = '1'; });\n    document.getElementById('go').onclick = function () {\n      var vals = {}; VAS.forEach(function (v) { var r = document.getElementById(v[0]); vals[v[0]] = r.dataset.moved ? Number(r.value) : null; });\n      if (!PREVIEW && VAS.some(function (v) { return vals[v[0]] == null; })) { VAS.forEach(function (v) { app.querySelector('[data-q=' + v[0] + ']').classList.toggle('miss', vals[v[0]] == null); }); return err('Please move every slider (you can put it back where it was).'); }\n      save(vals, VAS.map(function (v) { return v[0]; }), features);\n    };\n  }\n\n  function features() {\n    SPSite.showing('features');\n    app.innerHTML = panes(4) + '<div class=\"kicker\">Good and bad about the window</div><div class=\"card\">'\n      + checks('positive_features', 'positive_other') + checks('negative_features', 'negative_other')\n      + '<div class=\"q\" data-q=\"like_view\"><b>What is it that you like about this view through the window?</b><small>What do you especially notice when you look?</small><textarea id=\"like_view\" maxlength=\"3000\">' + esc(cur('like_view') || '') + '</textarea></div>'\n      + '<div class=\"q\" data-q=\"dislike_view\"><b>What is it that you dislike about this view through the window?</b><textarea id=\"dislike_view\" maxlength=\"3000\">' + esc(cur('dislike_view') || '') + '</textarea></div>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Finish</button></div><div class=\"err\"></div></div>';\n    limit3('positive_features'); limit3('negative_features');\n    document.getElementById('go').onclick = function () {\n      var p = ticks('positive_features'), n = ticks('negative_features');\n      save({ positive_features: p, positive_other: p && p.indexOf('other') >= 0 ? tv('positive_other') : null, negative_features: n, negative_other: n && n.indexOf('other') >= 0 ? tv('negative_other') : null, like_view: tv('like_view'), dislike_view: tv('dislike_view') },\n        ['positive_features', 'negative_features', 'like_view', 'dislike_view'], function () { thanks(true); });\n    };\n  }\n\n  function thanks(submit) {\n    SPSite.showing('thanks');\n    app.innerHTML = panes(5) + '<div class=\"card\"><h1>Thank you!</h1><p>' + (submit ? 'Submitting your answers\\u2026' : 'End of the survey') + '</p>'\n      + '<p>The original study ran this survey online before (507 people) and during (238 people) the first COVID-19 lockdown in 2020. During the lockdown people rated their view as more familiar, more preferred and more satisfying, and more often valued a view out, fresh air and being able to look away from their task.</p><div class=\"err\"></div></div>';\n    if (!submit) return;\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) {\n        busy = false; err(r.error || 'Some answers are missing.');\n        var m = r.missing || [];\n        var where = function (x) { return ['consent', 'first_language'].indexOf(x) >= 0 ? welcome : ['window_photo', 'photo_country', 'photo_city', 'floor', 'occupancy', 'device', 'photo_month', 'photo_time', 'direction'].indexOf(x) >= 0 ? photo : ['window_elements', 'shading_control', 'open_reasons', 'window_distance'].indexOf(x) >= 0 ? window_ : VAS.some(function (v) { return v[0] === x; }) ? ratings : features; };\n        setTimeout(function () { top(); (m.length ? where(m[0]) : features)(); }, 1600);\n      }\n    });\n  }\n\n  var SHOW = { welcome: welcome, photo: photo, window: window_, ratings: ratings, features: features, thanks: function () { thanks(false); } };\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome, consent, first language' },\n    { id: 'photo', title: 'Upload a photo of your window view + where and how it was taken' },\n    { id: 'window', title: 'Window elements, shading, reasons to open, distance' },\n    { id: 'ratings', title: 'Sliders: preference, familiarity, four satisfactions' },\n    { id: 'features', title: 'Most positive / negative (max 3), like and dislike' },\n    { id: 'thanks', title: 'Thank you' }\n  ], function (sid) { busy = false; top(); (SHOW[sid] || welcome)(); });\n\n  (function start() {\n    if (A.consent !== true || A.first_language == null) return welcome();\n    if (A.window_photo == null || A.direction == null) return photo();\n    if (A.window_elements == null || A.window_distance == null) return window_();\n    if (VAS.some(function (v) { return A[v[0]] == null; })) return ratings();\n    features();\n  })();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T09:17:41.040Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:17:41.040Z"
+  },
+  "description": "Based on Batool, Rutherford, McGraw, Ledgeway & Altomonte (2021), LEUKOS, https://doi.org/10.1080/15502724.2020.1854780 (Survey 1, questionnaire in Appendix 1). Participants photograph the view out of the window where they are and upload it, describe where and how it was taken (country and city, floor, how long they have used this place, device, month, time of day, facing direction), which window elements are in the photo, whether they control the shading, why they would open the blind and how far they sit from the window. They then rate the view on visual analogue scales (0–100): preference, familiarity, and satisfaction with the window size, the view, their location relative to the window and the room size relative to the window, choose up to three most positive and most negative things about the window, and say in their own words what they like and dislike about the view. Differences from the original study: (1) the two lockdown questions of Survey 2 (25–26) are left out; (2) the photo is kept on the platform with the answers (the original used SoSciSurvey with a 4 MB limit); (3) the paper's text says familiarity was a multiple-choice question but Appendix 1 shows a slider, the slider is used; (4) the 'Other' answers get a short text box each.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Window Views: Difference of Perception during the COVID-19 Lockdown",
+  "authors": [
+   "Batool A.",
+   "Rutherford P.",
+   "McGraw P.",
+   "Ledgeway T.",
+   "Altomonte S."
+  ],
+  "year": 2021,
+  "venue": "LEUKOS - Journal of Illuminating Engineering Society of North America",
+  "doi": "10.1080/15502724.2020.1854780",
+  "url": "https://doi.org/10.1080/15502724.2020.1854780"
+ }
+}

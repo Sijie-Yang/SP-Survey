@@ -1,0 +1,510 @@
+{
+ "id": "2025-parajuli-kathmandu",
+ "name": "How safe do you feel as a pedestrian? Kathmandu Valley street situations",
+ "description": "Faithful replication of Parajuli, Cherry, Kazemzadeh & Tiwari (2025), Transportation Research Part F 112, 236–255. Pedestrians in Kathmandu Valley see seven street situations from the paper (walking along multilane roads, narrow streets, crossing roads) and answer per situation: would they feel comfortable (yes/no), how likely a crash is (1–5), and whether a crash would likely cause death or serious injury (yes/no). Also age screening (19+), travel behaviour and socio-demographics in the paper's categories. Differences from the original study: (1) one fixed set (the paper's set 4, shown in its Fig. 3) instead of one of 8 sets assigned at random; (2) the paper showed 10-second looping traffic videos for the multilane and crossing situations; here the stills from Fig. 3 are shown; (3) online only (the paper also ran on-site intercept surveys).",
+ "author": "Parajuli et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "pedestrian",
+  "safety",
+  "Kathmandu",
+  "source:paper",
+  "concept:safety",
+  "concept:comfort",
+  "concept:traffic",
+  "concept:walkability",
+  "scene:street",
+  "modality:rendered",
+  "task:rating",
+  "task:questionnaire",
+  "setting:online",
+  "setting:in_situ",
+  "participants:public",
+  "sample:gt1000",
+  "country:Nepal",
+  "city:Kathmandu"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.trf.2025.04.008",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:24:31.987+00:00",
+ "updatedAt": "2026-12-21T09:33:32.812+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I have read the information above and agree to take part in this survey.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "screening",
+    "elements": [
+     {
+      "name": "age_group",
+      "type": "radiogroup",
+      "title": "Your age",
+      "choices": [
+       {
+        "text": "18 or younger",
+        "value": "18_or_younger"
+       },
+       {
+        "text": "19–30",
+        "value": "19_30"
+       },
+       {
+        "text": "31–40",
+        "value": "31_40"
+       },
+       {
+        "text": "41–50",
+        "value": "41_50"
+       },
+       {
+        "text": "51–60",
+        "value": "51_60"
+       },
+       {
+        "text": "61 and above",
+        "value": "61_plus"
+       }
+      ],
+      "isRequired": true,
+      "description": "Screening: people aged 18 or younger cannot take part (paper Table 1 groups)."
+     }
+    ]
+   },
+   {
+    "name": "travel_behavior",
+    "elements": [
+     {
+      "name": "preferred_mode",
+      "type": "radiogroup",
+      "title": "What is your preferred mode of transportation?",
+      "choices": [
+       {
+        "text": "Public transit (bus)",
+        "value": "public_transit"
+       },
+       {
+        "text": "Walking",
+        "value": "walking"
+       },
+       {
+        "text": "Two-wheeler (motorbike / scooter)",
+        "value": "two_wheeler"
+       },
+       {
+        "text": "Car",
+        "value": "car"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "travel_assistance",
+      "type": "radiogroup",
+      "title": "Do you need any assistance when you travel?",
+      "choices": [
+       {
+        "text": "No assistance needed",
+        "value": "none"
+       },
+       {
+        "text": "Assistance required",
+        "value": "required"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "walking_distance",
+      "type": "radiogroup",
+      "title": "On average, how far do you walk in a day?",
+      "choices": [
+       {
+        "text": "Less than 1 km",
+        "value": "lt1"
+       },
+       {
+        "text": "1–3 km",
+        "value": "1_3"
+       },
+       {
+        "text": "3–6 km",
+        "value": "3_6"
+       },
+       {
+        "text": "More than 6 km",
+        "value": "gt6"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "walking_frequency",
+      "type": "radiogroup",
+      "title": "How often do you walk?",
+      "choices": [
+       {
+        "text": "Every day",
+        "value": "everyday"
+       },
+       {
+        "text": "4–6 days a week",
+        "value": "4_6"
+       },
+       {
+        "text": "1–3 days a week",
+        "value": "1_3"
+       },
+       {
+        "text": "Rarely",
+        "value": "rarely"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "visual_experiment",
+    "elements": [
+     {
+      "name": "comfortable",
+      "type": "radiogroup",
+      "title": "Would you feel comfortable walking or crossing in this setting?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true,
+      "description": "Asked once per image (key = file name)."
+     },
+     {
+      "name": "crash_exposure_risk",
+      "type": "rating",
+      "title": "How likely is it that you would be involved in a crash while walking or crossing in this setting?",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "rateLabels": [
+       "Very unlikely",
+       "Unlikely",
+       "Neither likely nor unlikely",
+       "Likely",
+       "Very likely"
+      ],
+      "description": "5-point Likert scale, asked once per image (key = file name).",
+      "maxRateDescription": "Very likely",
+      "minRateDescription": "Very unlikely"
+     },
+     {
+      "name": "severe_injury_risk",
+      "type": "radiogroup",
+      "title": "If a crash occurred in this setting, would it likely result in death or serious injury?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true,
+      "description": "Asked once per image (key = file name)."
+     }
+    ]
+   },
+   {
+    "name": "socio_demographics",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Prefer not to say",
+        "value": "no_answer"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "Education level",
+      "choices": [
+       {
+        "text": "Limited or none",
+        "value": "limited"
+       },
+       {
+        "text": "High school",
+        "value": "highschool"
+       },
+       {
+        "text": "Bachelor's degree",
+        "value": "bachelors"
+       },
+       {
+        "text": "Postgraduate",
+        "value": "postgraduate"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "household_size",
+      "type": "radiogroup",
+      "title": "Household size",
+      "choices": [
+       {
+        "text": "Three or fewer people",
+        "value": "le3"
+       },
+       {
+        "text": "Four",
+        "value": "four"
+       },
+       {
+        "text": "Five",
+        "value": "five"
+       },
+       {
+        "text": "Six or more",
+        "value": "ge6"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "vehicles",
+      "type": "radiogroup",
+      "title": "How many vehicles does your household own?",
+      "choices": [
+       {
+        "text": "No vehicles",
+        "value": "none"
+       },
+       {
+        "text": "One or two",
+        "value": "1_2"
+       },
+       {
+        "text": "Three or more",
+        "value": "ge3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "household_income",
+      "type": "radiogroup",
+      "title": "Monthly household income",
+      "choices": [
+       {
+        "text": "Less than NRs. 20,000",
+        "value": "lt20k"
+       },
+       {
+        "text": "NRs. 20,000–50,000",
+        "value": "20_50k"
+       },
+       {
+        "text": "NRs. 50,000–100,000",
+        "value": "50_100k"
+       },
+       {
+        "text": "More than NRs. 100,000",
+        "value": "gt100k"
+       },
+       {
+        "text": "Prefer not to say",
+        "value": "no_answer"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "approx_location",
+      "type": "text",
+      "title": "Approximate address location (area / tole and municipality; no house number)",
+      "isRequired": false
+     }
+    ]
+   }
+  ],
+  "title": "How safe do you feel as a pedestrian? Kathmandu Valley street situations",
+  "locale": "en",
+  "spSite": {
+   "id": "site-4efe4acb328bf5d5",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Pedestrian comfort, crash risk and injury risk in Kathmandu (Parajuli et al., 2025)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"How safe do you feel as a pedestrian? Kathmandu Valley street situations\",\n  \"description\": \"A survey on pedestrian comfort and safety in Kathmandu Valley: a few questions about how you travel, seven street images with three short questions each, and some questions about you. About 10 minutes.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\n   \"scenes\"\n  ],\n  \"imageNote\": \"Folder \\\"scenes\\\" holds the seven experiment images printed in Fig. 3 of Parajuli et al. (2025), respondent set 4, built by the authors in Photoshop from real base locations: q1–q3 walking along a multilane road (Setting 1), q4–q5 walking along a narrow street (Setting 2), q6–q7 crossing a multilane road (Setting 3). The page shows every image of the folder in file-name order, one per screen; the situation line comes from the file name (\\\"cross\\\" = crossing the road, \\\"narrow\\\" = narrow street, otherwise multilane road).\",\n  \"exampleFiles\": [\n   \"q1_walk_multilane.jpg\",\n   \"q4_walk_narrow.jpg\",\n   \"q6_cross_road.jpg\"\n  ],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I have read the information above and agree to take part in this survey.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"screening\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"age_group\",\n      \"title\": \"Your age\",\n      \"description\": \"Screening: people aged 18 or younger cannot take part (paper Table 1 groups).\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"18_or_younger\",\n        \"text\": \"18 or younger\"\n       },\n       {\n        \"value\": \"19_30\",\n        \"text\": \"19–30\"\n       },\n       {\n        \"value\": \"31_40\",\n        \"text\": \"31–40\"\n       },\n       {\n        \"value\": \"41_50\",\n        \"text\": \"41–50\"\n       },\n       {\n        \"value\": \"51_60\",\n        \"text\": \"51–60\"\n       },\n       {\n        \"value\": \"61_plus\",\n        \"text\": \"61 and above\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"travel_behavior\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"preferred_mode\",\n      \"title\": \"What is your preferred mode of transportation?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"public_transit\",\n        \"text\": \"Public transit (bus)\"\n       },\n       {\n        \"value\": \"walking\",\n        \"text\": \"Walking\"\n       },\n       {\n        \"value\": \"two_wheeler\",\n        \"text\": \"Two-wheeler (motorbike / scooter)\"\n       },\n       {\n        \"value\": \"car\",\n        \"text\": \"Car\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"travel_assistance\",\n      \"title\": \"Do you need any assistance when you travel?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"none\",\n        \"text\": \"No assistance needed\"\n       },\n       {\n        \"value\": \"required\",\n        \"text\": \"Assistance required\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"walking_distance\",\n      \"title\": \"On average, how far do you walk in a day?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"lt1\",\n        \"text\": \"Less than 1 km\"\n       },\n       {\n        \"value\": \"1_3\",\n        \"text\": \"1–3 km\"\n       },\n       {\n        \"value\": \"3_6\",\n        \"text\": \"3–6 km\"\n       },\n       {\n        \"value\": \"gt6\",\n        \"text\": \"More than 6 km\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"walking_frequency\",\n      \"title\": \"How often do you walk?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"everyday\",\n        \"text\": \"Every day\"\n       },\n       {\n        \"value\": \"4_6\",\n        \"text\": \"4–6 days a week\"\n       },\n       {\n        \"value\": \"1_3\",\n        \"text\": \"1–3 days a week\"\n       },\n       {\n        \"value\": \"rarely\",\n        \"text\": \"Rarely\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"visual_experiment\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"comfortable\",\n      \"title\": \"Would you feel comfortable walking or crossing in this setting?\",\n      \"description\": \"Asked once per image (key = file name).\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"crash_exposure_risk\",\n      \"title\": \"How likely is it that you would be involved in a crash while walking or crossing in this setting?\",\n      \"description\": \"5-point Likert scale, asked once per image (key = file name).\",\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"rateLabels\": [\n       \"Very unlikely\",\n       \"Unlikely\",\n       \"Neither likely nor unlikely\",\n       \"Likely\",\n       \"Very likely\"\n      ],\n      \"minRateDescription\": \"Very unlikely\",\n      \"maxRateDescription\": \"Very likely\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"severe_injury_risk\",\n      \"title\": \"If a crash occurred in this setting, would it likely result in death or serious injury?\",\n      \"description\": \"Asked once per image (key = file name).\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"socio_demographics\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"no_answer\",\n        \"text\": \"Prefer not to say\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"education\",\n      \"title\": \"Education level\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"limited\",\n        \"text\": \"Limited or none\"\n       },\n       {\n        \"value\": \"highschool\",\n        \"text\": \"High school\"\n       },\n       {\n        \"value\": \"bachelors\",\n        \"text\": \"Bachelor's degree\"\n       },\n       {\n        \"value\": \"postgraduate\",\n        \"text\": \"Postgraduate\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"household_size\",\n      \"title\": \"Household size\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"le3\",\n        \"text\": \"Three or fewer people\"\n       },\n       {\n        \"value\": \"four\",\n        \"text\": \"Four\"\n       },\n       {\n        \"value\": \"five\",\n        \"text\": \"Five\"\n       },\n       {\n        \"value\": \"ge6\",\n        \"text\": \"Six or more\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"vehicles\",\n      \"title\": \"How many vehicles does your household own?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"none\",\n        \"text\": \"No vehicles\"\n       },\n       {\n        \"value\": \"1_2\",\n        \"text\": \"One or two\"\n       },\n       {\n        \"value\": \"ge3\",\n        \"text\": \"Three or more\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"household_income\",\n      \"title\": \"Monthly household income\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"lt20k\",\n        \"text\": \"Less than NRs. 20,000\"\n       },\n       {\n        \"value\": \"20_50k\",\n        \"text\": \"NRs. 20,000–50,000\"\n       },\n       {\n        \"value\": \"50_100k\",\n        \"text\": \"NRs. 50,000–100,000\"\n       },\n       {\n        \"value\": \"gt100k\",\n        \"text\": \"More than NRs. 100,000\"\n       },\n       {\n        \"value\": \"no_answer\",\n        \"text\": \"Prefer not to say\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"approx_location\",\n      \"title\": \"Approximate address location (area / tole and municipality; no house number)\",\n      \"isRequired\": false\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n\n<style>\n  :root { --ink: #1e2633; --muted: #5d6674; --line: #dce1e8; --accent: #a23b2a; --bg: #f2f5f8; }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }\n  main { max-width: 780px; margin: 0 auto; padding: 26px 16px 60px; }\n  h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 8px; }\n  h2 { font-size: 1.02rem; margin: 22px 0 6px; }\n  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 14px 0; }\n  .muted { color: var(--muted); font-size: .92rem; }\n  .btn { display: inline-block; margin-top: 16px; padding: 12px 26px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }\n  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }\n  .btn:disabled { opacity: .45; cursor: not-allowed; }\n  .error { color: #a4231b; min-height: 1.3em; margin: 8px 0 0; font-size: .95rem; }\n  label.opt { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin: 6px 0; cursor: pointer; background: #fff; }\n  input[type=number], input[type=text] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }\n  input[type=number] { width: 130px; } input[type=text] { width: 100%; }\n  .block.missing, .item.missing { background: #fff3f1; border-radius: 8px; }\n  .nums { display: flex; gap: 3px; }\n  .nums label { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-weight: 600; }\n  .nums input { accent-color: var(--accent); margin: 0 0 2px; }\n  .ends { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-top: 3px; }\n  .item { padding: 10px 6px; border-top: 1px solid var(--line); }\n  .item:first-of-type { border-top: 0; }\n  .item .q { font-weight: 600; margin-bottom: 6px; }\n  .cols { display: grid; gap: 4px; }\n  .cols label { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: .74rem; line-height: 1.2; color: var(--muted); cursor: pointer; padding: 5px 2px; border: 1px solid var(--line); border-radius: 8px; }\n  .cols input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0 0 3px; }\n  .def { background: #eef4f9; border-radius: 10px; padding: 10px 12px; font-size: .88rem; color: var(--muted); }\n  textarea { font: inherit; width: 100%; min-height: 90px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }\n  main { max-width: 1040px; }\n  .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }\n  .pic { position: sticky; top: 12px; border-radius: 12px; overflow: hidden; background: #e6e3dc; }\n  .pic img { display: block; width: 100%; max-height: 72vh; object-fit: contain; }\n  .sit { padding: 8px 12px; font-weight: 600; background: #fff; border-top: 1px solid var(--line); }\n  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .pic { position: relative; top: 0; } }\n  .cite { margin-top: 26px; font-size: .78rem; color: var(--muted); }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var preview = SPSite.isPreview();\n  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };\n  var answers = ctx.answers || {};\n  var CITE = 'Parajuli, S., Cherry, C. R., Kazemzadeh, K., &amp; Tiwari, H. (2025). Assessing pedestrian safety perceptions in low-income cities. <i>Transportation Research Part F: Psychology and Behaviour, 112</i>, 236–255. https://doi.org/10.1016/j.trf.2025.04.008. Images: the paper\\'s own experiment images (Fig. 3, respondent set 4).';\n\n  var media = (SPSite.getMedia('scenes') || []).slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; });\n  var N = media.length;\n  function situation(name) {\n    var n = name.toLowerCase();\n    if (n.indexOf('cross') >= 0) return 'You are crossing a multilane road.';\n    if (n.indexOf('narrow') >= 0) return 'You are walking along a narrow street.';\n    return 'You are walking along a multilane road.';\n  }\n  var done = {};\n  try { done = JSON.parse(localStorage.getItem('parajuli_done') || '{}') || {}; } catch (e) { done = {}; }\n\n  function lock(btn) { btn.disabled = true; return function () { btn.disabled = false; }; }\n  var list = [{ id: 'welcome', title: 'Introduction and consent' }, { id: 'screening', title: 'Screening (age)' }, { id: 'travel', title: 'Travel behaviour' }, { id: 'intro', title: 'Visual experiment: instructions' }];\n  for (var i = 0; i < Math.max(N, 1); i += 1) list.push({ id: 's' + (i + 1), title: 'Scenario ' + (i + 1) + ' of ' + Math.max(N, 1) + ': comfort, crash risk, injury risk' });\n  list.push({ id: 'about', title: 'Socio-demographics' }, { id: 'done', title: 'Finish and submit' });\n  function show(id) {\n    SPSite.showing(id); window.scrollTo(0, 0);\n    if (id === 'welcome') return welcome();\n    if (id === 'screening') return screening();\n    if (id === 'travel') return travel();\n    if (id === 'intro') return intro();\n    if (id === 'about') return about();\n    if (id === 'done') return finish();\n    return scenario(Number(id.slice(1)) - 1);\n  }\n  SPSite.screens(list, show);\n\n  function save(list) {\n    return Promise.all(list.map(function (a) { return SPSite.answer(a[0], a[1]); })).then(function (rs) {\n      var bad = rs.filter(function (r) { return !r.ok; })[0];\n      answers = SPSite.getAnswers();\n      return bad ? bad.error : null;\n    });\n  }\n  function picked(name) { var el = app.querySelector('input[name=\"' + name + '\"]:checked'); return el ? el.value : null; }\n  // Long option lists as stacked choices, number scales (0–10) as a row of numbers with end labels.\n  function radios(name) {\n    var q = SPSite.getQuestion(name), cur = answers[name];\n    var isScale = q.choices.every(function (c) { return /^\\d+$/.test(String(c.value)); });\n    var head = '<h2>' + esc(q.title) + '</h2>';\n    if (!isScale) return '<div class=\"block\" data-q=\"' + name + '\">' + head + q.choices.map(function (c) {\n      return '<label class=\"opt\"><input type=\"radio\" name=\"' + name + '\" value=\"' + esc(c.value) + '\"' + (cur != null && String(cur) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>';\n    }).join('') + '</div>';\n    var first = q.choices[0].text.replace(/^\\d+\\s*/, ''), last = q.choices[q.choices.length - 1].text.replace(/^\\d+\\s*/, '');\n    return '<div class=\"block\" data-q=\"' + name + '\">' + head + '<div class=\"nums\">' + q.choices.map(function (c) {\n      return '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + c.value + '\"' + (cur != null && String(cur) === String(c.value) ? ' checked' : '') + '>' + c.value + '</label>';\n    }).join('') + '</div>' + (first || last ? '<div class=\"ends\"><span>' + esc(first) + '</span><span>' + esc(last) + '</span></div>' : '') + '</div>';\n  }\n  function matrix(name) {\n    var q = SPSite.getQuestion(name), p = answers[name] && typeof answers[name] === 'object' ? answers[name] : {};\n    return '<div class=\"block\" data-q=\"' + name + '\"><h2>' + esc(q.title) + '</h2>' + q.rows.map(function (r) {\n      return '<div class=\"item\" data-row=\"' + name + '__' + r.value + '\"><div class=\"q\">' + esc(r.text) + '</div><div class=\"cols\" style=\"grid-template-columns:repeat(' + q.columns.length + ',1fr)\">'\n        + q.columns.map(function (c) { return '<label><input type=\"radio\" name=\"' + name + '__' + r.value + '\" value=\"' + esc(c.value) + '\"' + (p[r.value] != null && String(p[r.value]) === String(c.value) ? ' checked' : '') + '>' + esc(c.text) + '</label>'; }).join('')\n        + '</div></div>';\n    }).join('') + '</div>';\n  }\n  function readMatrix(name) {\n    var q = SPSite.getQuestion(name), v = {}, miss = 0;\n    q.rows.forEach(function (r) {\n      var el = app.querySelector('input[name=\"' + name + '__' + r.value + '\"]:checked'), it = app.querySelector('[data-row=\"' + name + '__' + r.value + '\"]');\n      if (el) { v[r.value] = el.value; it.classList.remove('missing'); } else { miss += 1; it.classList.add('missing'); }\n    });\n    return miss ? null : v;\n  }\n  function mark(name, bad) { var b = app.querySelector('[data-q=\"' + name + '\"]'); if (b) b.classList.toggle('missing', !!bad); }\n  // Collects the listed questions, checks them, saves them, then opens the next screen.\n  function submitScreen(btn, items, nextId) {\n    var err = document.getElementById('err'), list = [], missing = 0;\n    items.forEach(function (it) {\n      var v = it.read();\n      if (v == null || v === '') { if (it.required !== false) { missing += 1; mark(it.name, true); } } else { mark(it.name, false); list.push([it.name, v]); }\n    });\n    if (missing) { if (!preview) { err.textContent = 'Please answer every question (' + missing + ' left).'; return; } err.textContent = 'Preview: not checked'; }\n    var undo = lock(btn);\n    save(list).then(function (e) { if (e) { undo(); err.textContent = e; return; } show(nextId); });\n  }\n  function radioItem(name, req) { return { name: name, required: req, read: function () { var v = picked(name); return v == null ? null : (/^\\d+$/.test(String(SPSite.getQuestion(name).choices[0].value)) ? Number(v) : v); } }; }\n  function matrixItem(name) { return { name: name, read: function () { return readMatrix(name); } }; }\n\n  function page(h, introHtml, inner) { return '<h1>' + esc(h) + '</h1>' + (introHtml || '') + '<div class=\"card\">' + inner + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p></div>'; }\n  function screenOut(msg) { return SPSite.complete({ screenedOut: true }).then(function (r) { if (r && r.ok) app.innerHTML = '<div class=\"card\"><p>' + esc(msg) + '</p></div>'; return r; }); }\n\n  function welcome() {\n    app.innerHTML = '<h1>' + esc(ctx.survey.title) + '</h1><div class=\"card\">'\n      + '<p>This survey asks how comfortable and safe you would feel as a pedestrian in different street situations in Kathmandu Valley. You will answer a few questions about how you travel, then see seven street images and answer three short questions about each, and finally a few questions about yourself.</p>'\n      + '<p>You must be older than 18 to take part. It takes about 10 minutes. Taking part is voluntary and your answers are confidential; you can stop at any time.</p>'\n      + '<label class=\"opt\"><input type=\"checkbox\" id=\"agree\"> ' + esc(SPSite.getQuestion('consent').title) + '</label>'\n      + '<button class=\"btn\" id=\"go\">Start</button> <button class=\"btn ghost\" id=\"no\">I do not want to take part</button><p class=\"error\" id=\"err\"></p></div>'\n      + '<p class=\"cite\">' + CITE + '</p>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), agreed = document.getElementById('agree').checked;\n      if (!agreed && !preview) { err.textContent = 'Please tick the box to agree, or choose “I do not want to take part”.'; return; }\n      var undo = lock(this);\n      if (!agreed) { err.textContent = 'Preview: not checked'; show('screening'); return; }\n      save([['consent', true]]).then(function (e) { if (e) { undo(); err.textContent = e; return; } show('screening'); });\n    };\n    document.getElementById('no').onclick = function () {\n      var undo = lock(this);\n      SPSite.answer('consent', false).then(function () { return screenOut('Thank you. You chose not to take part.'); }).then(function (r) { if (!r || !r.ok) undo(); });\n    };\n  }\n\n  function screening() {\n    app.innerHTML = page('Before we start', '', radios('age_group'));\n    document.getElementById('go').onclick = function () {\n      var btn = this, err = document.getElementById('err'), a = picked('age_group');\n      if (!a) { if (!preview) { err.textContent = 'Please choose your age group.'; return; } err.textContent = 'Preview: not checked'; }\n      var undo = lock(btn);\n      save(a ? [['age_group', a]] : []).then(function (e) {\n        if (e) { undo(); err.textContent = e; return; }\n        if (a === '18_or_younger' && !preview) { screenOut('Thank you. This survey is only for people older than 18, so there are no more questions for you.').then(function (r) { if (!r || !r.ok) undo(); }); return; }\n        show('travel');\n      });\n    };\n  }\n\n  var TRAVEL = ['preferred_mode', 'travel_assistance', 'walking_distance', 'walking_frequency'];\n  function travel() {\n    app.innerHTML = page('How you travel', '', TRAVEL.map(function (n) { return radios(n); }).join(''));\n    document.getElementById('go').onclick = function () { submitScreen(this, TRAVEL.map(function (n) { return radioItem(n); }), 'intro'); };\n  }\n\n  function intro() {\n    app.innerHTML = '<h1>Street situations</h1><div class=\"card\"><p>You will now see ' + (N || 'seven') + ' street images from Kathmandu Valley. For each one, <b>imagine you are the pedestrian</b> in the situation described under the image, and answer three questions:</p>'\n      + '<ol><li>whether you would feel comfortable walking or crossing there,</li><li>how likely you would be involved in a crash there,</li><li>whether a crash there would likely cause death or serious injury.</li></ol>'\n      + '<button class=\"btn\" id=\"go\">Start</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () { show(N ? 's1' : 'about'); };\n  }\n\n  function scenario(i) {\n    if (!N) { app.innerHTML = '<div class=\"card\"><p>This survey is not ready yet: the folder “scenes” has no images.</p></div>'; return; }\n    var f = media[i], cr = SPSite.getQuestion('crash_exposure_risk');\n    var scale = '<div class=\"block\" data-q=\"crash_exposure_risk\"><h2>' + esc(cr.title) + '</h2><div class=\"cols\" style=\"grid-template-columns:repeat(5,1fr)\">'\n      + ['Very unlikely','Unlikely','Neither likely nor unlikely','Likely','Very likely'].map(function (l, j) { return '<label><input type=\"radio\" name=\"crash_exposure_risk\" value=\"' + (j + 1) + '\">' + esc(l) + '</label>'; }).join('') + '</div></div>';\n    function yn(name) {\n      var q = SPSite.getQuestion(name);\n      return '<div class=\"block\" data-q=\"' + name + '\"><h2>' + esc(q.title) + '</h2><div class=\"cols\" style=\"grid-template-columns:1fr 1fr\">' + q.choices.map(function (c) { return '<label><input type=\"radio\" name=\"' + name + '\" value=\"' + esc(c.value) + '\">' + esc(c.text) + '</label>'; }).join('') + '</div></div>';\n    }\n    app.innerHTML = '<p class=\"muted\">Scenario ' + (i + 1) + ' of ' + N + '</p><div class=\"layout\"><div class=\"pic\"><img alt=\"Street situation ' + (i + 1) + '\" src=\"' + f.url + '\"><div class=\"sit\">' + esc(situation(f.name)) + '</div></div>'\n      + '<div class=\"card\" style=\"margin-top:0\">' + yn('comfortable') + scale + yn('severe_injury_risk')\n      + '<button class=\"btn\" id=\"go\">' + (i + 1 < N ? 'Next scenario' : 'Continue') + '</button><p class=\"error\" id=\"err\"></p></div></div>';\n    document.getElementById('go').onclick = function () {\n      var err = document.getElementById('err'), names = ['comfortable', 'crash_exposure_risk', 'severe_injury_risk'], vals = {}, miss = 0;\n      names.forEach(function (n) { var v = picked(n); mark(n, !v); if (v) vals[n] = n === 'crash_exposure_risk' ? Number(v) : v; else miss += 1; });\n      if (miss && !preview) { err.textContent = 'Please answer all three questions (' + miss + ' left).'; return; }\n      if (miss) err.textContent = 'Preview: not checked';\n      var opt = { key: f.name, shown: [f.url] }, undo = lock(this);\n      Promise.all(Object.keys(vals).map(function (n) { return SPSite.answer(n, vals[n], opt); })).then(function (rs) {\n        var bad = rs.filter(function (r) { return !r.ok; })[0];\n        if (bad) { undo(); err.textContent = bad.error; return; }\n        done[f.name] = true; localStorage.setItem('parajuli_done', JSON.stringify(done));\n        show(i + 1 < N ? 's' + (i + 2) : 'about');\n      });\n    };\n  }\n\n  var ABOUT = ['gender', 'education', 'household_size', 'vehicles', 'household_income'];\n  function about() {\n    var loc = SPSite.getQuestion('approx_location');\n    app.innerHTML = page('About you', '', ABOUT.map(function (n) { return radios(n); }).join('')\n      + '<div class=\"block\" data-q=\"approx_location\"><h2>' + esc(loc.title) + '</h2><p class=\"muted\">Optional.</p><input type=\"text\" id=\"loc\" maxlength=\"120\" value=\"' + esc(answers.approx_location || '') + '\"></div>');\n    document.getElementById('go').onclick = function () {\n      submitScreen(this, ABOUT.map(function (n) { return radioItem(n); }).concat([{ name: 'approx_location', required: false, read: function () { return document.getElementById('loc').value.trim() || null; } }]), 'done');\n    };\n  }\n\n  function finish() {\n    app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>That was the last question. Press the button to send your answers.</p><button class=\"btn\" id=\"go\">Submit</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var undo = lock(this), err = document.getElementById('err');\n      SPSite.complete().then(function (r) { if (!r.ok) { undo(); err.textContent = r.error || 'Some answers are missing.'; return; } app.innerHTML = '<div class=\"card\"><p>Submitting…</p></div>'; });\n    };\n  }\n\n  function start() {\n    if (answers.consent !== true) return show('welcome');\n    if (answers.age_group == null) return show('screening');\n    if (TRAVEL.some(function (n) { return answers[n] == null; })) return show('travel');\n    for (var i = 0; i < N; i += 1) if (!done[media[i].name]) return show(i === 0 ? 'intro' : 's' + (i + 1));\n    if (answers.household_income == null) return show('about');\n    show('done');\n  }\n  start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Folder \"scenes\" holds the seven experiment images printed in Fig. 3 of Parajuli et al. (2025), respondent set 4, built by the authors in Photoshop from real base locations: q1–q3 walking along a multilane road (Setting 1), q4–q5 walking along a narrow street (Setting 2), q6–q7 crossing a multilane road (Setting 3). The page shows every image of the folder in file-name order, one per screen; the situation line comes from the file name (\"cross\" = crossing the road, \"narrow\" = narrow street, otherwise multilane road).",
+   "importedAt": "2026-12-21T09:32:14.437Z",
+   "exampleFiles": [
+    "q1_walk_multilane.jpg",
+    "q4_walk_narrow.jpg",
+    "q6_cross_road.jpg"
+   ],
+   "mediaFolders": [
+    "scenes"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:32:14.437Z"
+  },
+  "description": "A survey on pedestrian comfort and safety in Kathmandu Valley: a few questions about how you travel, seven street images with three short questions each, and some questions about you. About 10 minutes.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-parajuli-kathmandu/scenes/q1_walk_multilane__726f8445-d0d1-4884-8485-9363dd751277.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-parajuli-kathmandu/scenes/q1_walk_multilane__726f8445-d0d1-4884-8485-9363dd751277.jpg",
+   "name": "q1_walk_multilane.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-parajuli-kathmandu/scenes/q1_walk_multilane__726f8445-d0d1-4884-8485-9363dd751277.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 57836,
+   "uploaded_bytes": 57836,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-parajuli-kathmandu/scenes/q2_walk_multilane__c25cf7fe-5ed3-44f3-b177-746d484e4441.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-parajuli-kathmandu/scenes/q2_walk_multilane__c25cf7fe-5ed3-44f3-b177-746d484e4441.jpg",
+   "name": "q2_walk_multilane.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-parajuli-kathmandu/scenes/q2_walk_multilane__c25cf7fe-5ed3-44f3-b177-746d484e4441.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 59759,
+   "uploaded_bytes": 59759,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-parajuli-kathmandu/scenes/q3_walk_multilane__613da9fe-8eb9-453b-a610-c3b9acc939b5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-parajuli-kathmandu/scenes/q3_walk_multilane__613da9fe-8eb9-453b-a610-c3b9acc939b5.jpg",
+   "name": "q3_walk_multilane.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-parajuli-kathmandu/scenes/q3_walk_multilane__613da9fe-8eb9-453b-a610-c3b9acc939b5.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 62270,
+   "uploaded_bytes": 62270,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-parajuli-kathmandu/scenes/q4_walk_narrow__d4374898-0a78-4a92-8858-9f1d6f913143.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-parajuli-kathmandu/scenes/q4_walk_narrow__d4374898-0a78-4a92-8858-9f1d6f913143.jpg",
+   "name": "q4_walk_narrow.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-parajuli-kathmandu/scenes/q4_walk_narrow__d4374898-0a78-4a92-8858-9f1d6f913143.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 116108,
+   "uploaded_bytes": 116108,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-parajuli-kathmandu/scenes/q5_walk_narrow__1011e32d-b040-4db5-9e4f-7473f5dd971d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-parajuli-kathmandu/scenes/q5_walk_narrow__1011e32d-b040-4db5-9e4f-7473f5dd971d.jpg",
+   "name": "q5_walk_narrow.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-parajuli-kathmandu/scenes/q5_walk_narrow__1011e32d-b040-4db5-9e4f-7473f5dd971d.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 113557,
+   "uploaded_bytes": 113557,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-parajuli-kathmandu/scenes/q6_cross_road__452b1633-fc88-4866-b2c1-66f55db5b99f.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-parajuli-kathmandu/scenes/q6_cross_road__452b1633-fc88-4866-b2c1-66f55db5b99f.jpg",
+   "name": "q6_cross_road.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-parajuli-kathmandu/scenes/q6_cross_road__452b1633-fc88-4866-b2c1-66f55db5b99f.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 92281,
+   "uploaded_bytes": 92281,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-parajuli-kathmandu/scenes/q7_cross_road__b0e6f8da-905e-4041-a2ac-68a06f6bfb42.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-parajuli-kathmandu/scenes/q7_cross_road__b0e6f8da-905e-4041-a2ac-68a06f6bfb42.jpg",
+   "name": "q7_cross_road.jpg",
+   "type": "image",
+   "folder": "scenes",
+   "media_id": "templates/2025-parajuli-kathmandu/scenes/q7_cross_road__b0e6f8da-905e-4041-a2ac-68a06f6bfb42.jpg",
+   "logicalFolder": "scenes",
+   "original_bytes": 92536,
+   "uploaded_bytes": 92536,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Assessing pedestrian safety perceptions in low-income cities",
+  "authors": [
+   "Parajuli S.",
+   "Cherry C.R.",
+   "Kazemzadeh K.",
+   "Tiwari H."
+  ],
+  "year": 2025,
+  "venue": "Transportation Research Part F: Traffic Psychology and Behaviour",
+  "doi": "10.1016/j.trf.2025.04.008",
+  "url": "https://doi.org/10.1016/j.trf.2025.04.008"
+ }
+}

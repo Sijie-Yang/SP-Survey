@@ -1,0 +1,993 @@
+{
+ "id": "2025-yim-neighborhood",
+ "name": "Neighborhood restorativeness and mental health of young adults in Seoul (questionnaire)",
+ "description": "Faithful replication (questionnaire, no images). Rebuilt from Yim & Kwon (2025), 'How residential environments affect depressive mood and stress among young adults in South Korea: The role of restorativeness', Cities 166, 106165. In 2022 a survey company asked 301 young adults (19–34) in five regions of Seoul about their housing (parking, noise, sanitation, light), their neighborhood (parking, street lighting and litter management, streetscape, park access, greenery, air, noise, access to public, cultural, medical and commercial facilities, commercial diversity), the Perceived Restorativeness Scale adapted to the neighborhood (19 items: Being Away, Fascination, Coherence, Compatibility; the paper's Table 1, used here word for word, with 0–3 answers Never, Rarely, Somewhat, Very much), depressive mood (PHQ-9), daily stress (0–3), lifestyle and health, and socio-economic status. Question contents and answer categories follow the paper's Table 2. Items reconstructed from the paper's description (not verbatim): the paper's Table 2 gives each question's content and answer labels, not full sentences; questions here are written from them. The PHQ-9 is copied from its public version (Kroenke, Spitzer & Williams, 2001; no permission required). Working, sleeping and commuting hours are asked so the paper's 'time spent in the neighborhood' (24 − work − sleep − commute) can be computed. Differences from the original study: (1) English instead of Korean. (2) The objective variables (bus and subway stations within 500 m, distance to subway, commercial entropy, adult entertainment venues) come from GIS and are not asked. (3) The paper's PRS scoring line reads 'Never = 0, Rarely = 0, Somewhat = 1, Very much = 3', which looks like a typo; answers here are stored as 0, 1, 2, 3.",
+ "author": "Yim et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "questionnaire",
+  "PRS",
+  "PHQ-9",
+  "Seoul",
+  "neighborhood",
+  "source:paper",
+  "concept:restoration",
+  "concept:wellbeing",
+  "concept:greenery",
+  "concept:sound",
+  "scene:street",
+  "scene:public_space",
+  "task:questionnaire",
+  "setting:online",
+  "participants:locals",
+  "sample:300to500",
+  "country:South Korea",
+  "city:Seoul"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.cities.2025.106165",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:44:37.268+00:00",
+ "updatedAt": "2026-12-21T12:44:43.314+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this anonymous study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Man",
+        "value": "man"
+       },
+       {
+        "text": "Woman",
+        "value": "woman"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 2010,
+      "min": 1950,
+      "name": "birth_year",
+      "type": "text",
+      "title": "Year of birth",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "region",
+      "type": "radiogroup",
+      "title": "Which part of Seoul do you live in?",
+      "choices": [
+       {
+        "text": "East",
+        "value": "east"
+       },
+       {
+        "text": "West",
+        "value": "west"
+       },
+       {
+        "text": "South",
+        "value": "south"
+       },
+       {
+        "text": "North",
+        "value": "north"
+       },
+       {
+        "text": "Central",
+        "value": "central"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "housing_type",
+      "type": "radiogroup",
+      "title": "Type of housing",
+      "choices": [
+       {
+        "text": "Multi-household / multi-unit house",
+        "value": "multi_household"
+       },
+       {
+        "text": "Office-tel",
+        "value": "officetel"
+       },
+       {
+        "text": "Apartment",
+        "value": "apartment"
+       },
+       {
+        "text": "Go-si-won",
+        "value": "gosiwon"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "household_income",
+      "type": "radiogroup",
+      "title": "Average monthly household income after tax",
+      "choices": [
+       {
+        "text": "Below 500,000 won",
+        "value": "1"
+       },
+       {
+        "text": "500,000–1,000,000 won",
+        "value": "2"
+       },
+       {
+        "text": "1,000,000–2,000,000 won",
+        "value": "3"
+       },
+       {
+        "text": "2,000,000–3,000,000 won",
+        "value": "4"
+       },
+       {
+        "text": "3,000,000–4,000,000 won",
+        "value": "5"
+       },
+       {
+        "text": "4,000,000–5,000,000 won",
+        "value": "6"
+       },
+       {
+        "text": "5,000,000–6,000,000 won",
+        "value": "7"
+       },
+       {
+        "text": "6,000,000 won or more",
+        "value": "8"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 20,
+      "min": 1,
+      "name": "household_number",
+      "type": "text",
+      "title": "Number of persons who live together (including you)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 1000,
+      "min": 0,
+      "name": "housing_expense",
+      "type": "text",
+      "title": "Monthly housing expenses on average (rent, mortgage interest, utility fees, etc.), in units of 10,000 won (0 if your parents or relatives pay all of it)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 1000,
+      "min": 0,
+      "name": "family_support",
+      "type": "text",
+      "title": "Monthly financial support for housing from family, in units of 10,000 won (0 if none)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 24,
+      "min": 0,
+      "name": "working_hours",
+      "type": "text",
+      "title": "On a usual weekday, how many hours do you work or study?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 24,
+      "min": 0,
+      "name": "sleeping_hours",
+      "type": "text",
+      "title": "On a usual weekday, how many hours do you sleep?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 24,
+      "min": 0,
+      "name": "commuting_hours",
+      "type": "text",
+      "title": "On a usual weekday, how many hours do you spend commuting?",
+      "inputType": "number",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "housing",
+    "elements": [
+     {
+      "name": "house_parking",
+      "type": "radiogroup",
+      "title": "Where can you park at your house?",
+      "choices": [
+       {
+        "text": "No parking space provided",
+        "value": "0"
+       },
+       {
+        "text": "Parking space provided, but it's impossible to park (landlord's or other tenants' parking, etc.)",
+        "value": "1"
+       },
+       {
+        "text": "Parking space provided, but it's difficult to park due to insufficiency",
+        "value": "2"
+       },
+       {
+        "text": "Parking spaces provided and possible to park",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "inner_noise",
+      "type": "radiogroup",
+      "title": "Inner noise level with walls and floor",
+      "choices": [
+       {
+        "text": "Very bad",
+        "value": "0"
+       },
+       {
+        "text": "Quite bad",
+        "value": "1"
+       },
+       {
+        "text": "Quite good",
+        "value": "2"
+       },
+       {
+        "text": "Very good",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "outer_noise",
+      "type": "radiogroup",
+      "title": "Outer noise level outside of your housing",
+      "choices": [
+       {
+        "text": "Very bad",
+        "value": "0"
+       },
+       {
+        "text": "Quite bad",
+        "value": "1"
+       },
+       {
+        "text": "Quite good",
+        "value": "2"
+       },
+       {
+        "text": "Very good",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "sanitation",
+      "type": "radiogroup",
+      "title": "Housing sanitation level (stink, bugs, etc.)",
+      "choices": [
+       {
+        "text": "Very bad",
+        "value": "0"
+       },
+       {
+        "text": "Quite bad",
+        "value": "1"
+       },
+       {
+        "text": "Quite good",
+        "value": "2"
+       },
+       {
+        "text": "Very good",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "light",
+      "type": "radiogroup",
+      "title": "The light level of your housing",
+      "choices": [
+       {
+        "text": "No windows, no sunlight",
+        "value": "0"
+       },
+       {
+        "text": "A window, insufficient lighting",
+        "value": "1"
+       },
+       {
+        "text": "A window, sufficient lighting",
+        "value": "2"
+       },
+       {
+        "text": "Two or more windows, sufficient lighting",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "neighborhood_management",
+    "elements": [
+     {
+      "name": "neighborhood_parking",
+      "type": "radiogroup",
+      "title": "Where is the parking space in your neighborhood?",
+      "choices": [
+       {
+        "text": "Roadside or alley without designated parking lines",
+        "value": "0"
+       },
+       {
+        "text": "Commercial or building-attached parking lot",
+        "value": "1"
+       },
+       {
+        "text": "On-street designated parking (with marked lines, including residential priority zones)",
+        "value": "2"
+       },
+       {
+        "text": "Parking within residential premises",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "street_lighting",
+      "type": "radiogroup",
+      "title": "Street lighting management status in your neighborhood",
+      "choices": [
+       {
+        "text": "Almost none",
+        "value": "0"
+       },
+       {
+        "text": "Insufficient",
+        "value": "1"
+       },
+       {
+        "text": "Adequate, but some are not working",
+        "value": "2"
+       },
+       {
+        "text": "Adequate and all functioning",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "parking_management",
+      "type": "radiogroup",
+      "title": "Parking management status in your neighborhood",
+      "choices": [
+       {
+        "text": "Completely unmanaged",
+        "value": "0"
+       },
+       {
+        "text": "Not well managed",
+        "value": "1"
+       },
+       {
+        "text": "Moderately managed",
+        "value": "2"
+       },
+       {
+        "text": "Well managed",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "litter_management",
+      "type": "radiogroup",
+      "title": "Litter management status in your neighborhood",
+      "choices": [
+       {
+        "text": "Completely unmanaged",
+        "value": "0"
+       },
+       {
+        "text": "Not well managed",
+        "value": "1"
+       },
+       {
+        "text": "Moderately managed",
+        "value": "2"
+       },
+       {
+        "text": "Well managed",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "streetscape",
+      "rows": [
+       {
+        "text": "Dull",
+        "value": "dull"
+       },
+       {
+        "text": "Monotonous",
+        "value": "monotonous"
+       },
+       {
+        "text": "Complex",
+        "value": "complex"
+       },
+       {
+        "text": "Stuffy",
+        "value": "stuffy"
+       }
+      ],
+      "type": "matrix",
+      "title": "My neighborhood streetscape is …",
+      "columns": [
+       {
+        "text": "Strongly disagree",
+        "value": "0"
+       },
+       {
+        "text": "Disagree",
+        "value": "1"
+       },
+       {
+        "text": "Agree",
+        "value": "2"
+       },
+       {
+        "text": "Strongly agree",
+        "value": "3"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     }
+    ]
+   },
+   {
+    "name": "neighborhood_environment",
+    "elements": [
+     {
+      "name": "park_access",
+      "type": "radiogroup",
+      "title": "Accessibility to the nearest park in your neighborhood",
+      "choices": [
+       {
+        "text": "Very far",
+        "value": "0"
+       },
+       {
+        "text": "A little far",
+        "value": "1"
+       },
+       {
+        "text": "A little close",
+        "value": "2"
+       },
+       {
+        "text": "Very close",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "greenery",
+      "type": "radiogroup",
+      "title": "Amount of greenery and trees in your neighborhood",
+      "choices": [
+       {
+        "text": "Very sparse",
+        "value": "0"
+       },
+       {
+        "text": "Sparse",
+        "value": "1"
+       },
+       {
+        "text": "Abundant",
+        "value": "2"
+       },
+       {
+        "text": "Very abundant",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "air_quality",
+      "type": "radiogroup",
+      "title": "Air quality in your neighborhood",
+      "choices": [
+       {
+        "text": "Very impure",
+        "value": "0"
+       },
+       {
+        "text": "Impure",
+        "value": "1"
+       },
+       {
+        "text": "Pure",
+        "value": "2"
+       },
+       {
+        "text": "Very pure",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "neighborhood_noise",
+      "type": "radiogroup",
+      "title": "Noise status of your neighborhood",
+      "choices": [
+       {
+        "text": "Very noisy",
+        "value": "0"
+       },
+       {
+        "text": "Somewhat noisy",
+        "value": "1"
+       },
+       {
+        "text": "A little quiet",
+        "value": "2"
+       },
+       {
+        "text": "Very quiet",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "facility_access",
+      "rows": [
+       {
+        "text": "Public facilities (post office, district office, borough office, tax office, police office, fire station, etc.)",
+        "value": "public"
+       },
+       {
+        "text": "Cultural facilities (library, art gallery, museum, concert hall, theater, etc.)",
+        "value": "cultural"
+       },
+       {
+        "text": "Medical facilities",
+        "value": "medical"
+       },
+       {
+        "text": "A commercial street in or near your neighborhood",
+        "value": "commercial_street"
+       }
+      ],
+      "type": "matrix",
+      "title": "Accessibility in your neighborhood to …",
+      "columns": [
+       {
+        "text": "Very far",
+        "value": "0"
+       },
+       {
+        "text": "A little far",
+        "value": "1"
+       },
+       {
+        "text": "A little close",
+        "value": "2"
+       },
+       {
+        "text": "Very close",
+        "value": "3"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     },
+     {
+      "max": 300,
+      "min": 0,
+      "name": "time_to_main_street",
+      "type": "text",
+      "title": "How long does it take to go to a main commercial street in or near your neighborhood? (minutes)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "commercial_diversity",
+      "type": "radiogroup",
+      "title": "How diverse are the commercial facilities in your neighborhood?",
+      "choices": [
+       {
+        "text": "Very scarce",
+        "value": "0"
+       },
+       {
+        "text": "A little scarce",
+        "value": "1"
+       },
+       {
+        "text": "Diverse",
+        "value": "2"
+       },
+       {
+        "text": "Very diverse",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "restorativeness",
+    "elements": [
+     {
+      "name": "prs",
+      "rows": [
+       {
+        "text": "I feel that my neighborhood and work environment are physically separate.",
+        "value": "BW1"
+       },
+       {
+        "text": "When I'm in the neighborhood, I feel like I'm getting away from work.",
+        "value": "BW2"
+       },
+       {
+        "text": "When I'm in the neighborhood, I feel rested.",
+        "value": "BW3"
+       },
+       {
+        "text": "To stop thinking about things to do, I like to go somewhere in the neighborhood.",
+        "value": "BW4"
+       },
+       {
+        "text": "Our neighborhood has attractive features.",
+        "value": "FSC1"
+       },
+       {
+        "text": "There are plenty of interesting things to see in the neighborhood.",
+        "value": "FSC2"
+       },
+       {
+        "text": "Neighborhoods have attractive spaces and places.",
+        "value": "FSC3"
+       },
+       {
+        "text": "If I have time, I would like to spend time looking around my neighborhood.",
+        "value": "FSC4"
+       },
+       {
+        "text": "Our neighborhood is boring.",
+        "value": "FSC5"
+       },
+       {
+        "text": "Too many things are happening in my neighborhood.",
+        "value": "COH1"
+       },
+       {
+        "text": "The neighborhood is untidy and chaotic.",
+        "value": "COH2"
+       },
+       {
+        "text": "The neighborhood is distracting.",
+        "value": "COH3"
+       },
+       {
+        "text": "There is a sense of order in the physical arrangement of the neighborhood (buildings, streets, facilities, etc.).",
+        "value": "COH4"
+       },
+       {
+        "text": "Buildings are harmonized together in neighborhood.",
+        "value": "COH5"
+       },
+       {
+        "text": "The neighborhood fits your personality or inclinations.",
+        "value": "CP1"
+       },
+       {
+        "text": "I can do my favorite activities in my neighborhood.",
+        "value": "CP2"
+       },
+       {
+        "text": "I know well about where and what can I do in my neighborhood.",
+        "value": "CP3"
+       },
+       {
+        "text": "I want to introduce my neighborhood to someone as our neighborhood.",
+        "value": "CP4"
+       },
+       {
+        "text": "I have a sense of belonging in my neighborhood.",
+        "value": "CP5"
+       }
+      ],
+      "type": "matrix",
+      "title": "How much does each statement describe your neighborhood?",
+      "columns": [
+       {
+        "text": "Never",
+        "value": "0"
+       },
+       {
+        "text": "Rarely",
+        "value": "1"
+       },
+       {
+        "text": "Somewhat",
+        "value": "2"
+       },
+       {
+        "text": "Very much",
+        "value": "3"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     }
+    ]
+   },
+   {
+    "name": "mood_and_stress",
+    "elements": [
+     {
+      "name": "phq9",
+      "rows": [
+       {
+        "text": "Little interest or pleasure in doing things",
+        "value": "1"
+       },
+       {
+        "text": "Feeling down, depressed, or hopeless",
+        "value": "2"
+       },
+       {
+        "text": "Trouble falling or staying asleep, or sleeping too much",
+        "value": "3"
+       },
+       {
+        "text": "Feeling tired or having little energy",
+        "value": "4"
+       },
+       {
+        "text": "Poor appetite or overeating",
+        "value": "5"
+       },
+       {
+        "text": "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+        "value": "6"
+       },
+       {
+        "text": "Trouble concentrating on things, such as reading the newspaper or watching television",
+        "value": "7"
+       },
+       {
+        "text": "Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual",
+        "value": "8"
+       },
+       {
+        "text": "Thoughts that you would be better off dead or of hurting yourself in some way",
+        "value": "9"
+       }
+      ],
+      "type": "matrix",
+      "title": "Over the last 2 weeks, how often have you been bothered by any of the following problems?",
+      "columns": [
+       {
+        "text": "Not at all",
+        "value": "0"
+       },
+       {
+        "text": "Several days",
+        "value": "1"
+       },
+       {
+        "text": "More than half the days",
+        "value": "2"
+       },
+       {
+        "text": "Nearly every day",
+        "value": "3"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     },
+     {
+      "name": "stress",
+      "type": "radiogroup",
+      "title": "The level of stress in your daily life",
+      "choices": [
+       {
+        "text": "Almost none",
+        "value": "0"
+       },
+       {
+        "text": "Slightly felt",
+        "value": "1"
+       },
+       {
+        "text": "Moderately felt",
+        "value": "2"
+       },
+       {
+        "text": "Severely felt",
+        "value": "3"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "lifestyle",
+    "elements": [
+     {
+      "name": "lifestyle",
+      "rows": [
+       {
+        "text": "engage in high-intensity physical activity (running/jogging, hiking, fast bicycling, fast swimming, soccer, basketball, jumping rope, squash, singles tennis, heavy lifting, or similar) for 3 or more sessions lasting more than 20 minutes?",
+        "value": "high_intensity"
+       },
+       {
+        "text": "engage in moderate-intensity physical activity (leisurely swimming, doubles tennis, volleyball, badminton, table tennis, light lifting, or similar) for 3 or more sessions lasting more than 20 minutes?",
+        "value": "moderate_intensity"
+       },
+       {
+        "text": "walk on 5 or more days for at least 30 minutes each time?",
+        "value": "walking"
+       },
+       {
+        "text": "drink at least 7 glasses (men) or 5 glasses (women) of soju per occasion, at least twice a week?",
+        "value": "high_risk_drinking"
+       },
+       {
+        "text": "have a long-term chronic disease requiring long-term treatment (such as hypertension, diabetes, coronary heart disease or stroke, cancer, asthma)?",
+        "value": "chronic_disease"
+       }
+      ],
+      "type": "matrix",
+      "title": "In a usual week, do you …",
+      "columns": [
+       {
+        "text": "Yes",
+        "value": "1"
+       },
+       {
+        "text": "No",
+        "value": "0"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     },
+     {
+      "name": "ict_disruption",
+      "type": "radiogroup",
+      "title": "Have you experienced disruption in daily life due to excessive use of the internet, gaming, or smartphones for entertainment?",
+      "choices": [
+       {
+        "text": "None",
+        "value": "0"
+       },
+       {
+        "text": "Less than once a month",
+        "value": "1"
+       },
+       {
+        "text": "Around once a month",
+        "value": "2"
+       },
+       {
+        "text": "Around once a week",
+        "value": "3"
+       },
+       {
+        "text": "Every day",
+        "value": "4"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Seoul young adults: housing, neighborhood restorativeness, depressive mood and stress",
+  "locale": "en",
+  "spSite": {
+   "id": "site-1929c790f5ea0202",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Seoul young adults: housing, neighborhood restorativeness, depressive mood and stress</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Seoul young adults: housing, neighborhood restorativeness, depressive mood and stress\",\n  \"description\": \"Faithful replication (questionnaire, no images). Rebuilt from Yim & Kwon (2025), 'How residential environments affect depressive mood and stress among young adults in South Korea: The role of restorativeness', Cities 166, 106165. In 2022 a survey company asked 301 young adults (19–34) in five regions of Seoul about their housing (parking, noise, sanitation, light), their neighborhood (parking, street lighting and litter management, streetscape, park access, greenery, air, noise, access to public, cultural, medical and commercial facilities, commercial diversity), the Perceived Restorativeness Scale adapted to the neighborhood (19 items: Being Away, Fascination, Coherence, Compatibility; the paper's Table 1, used here word for word, with 0–3 answers Never, Rarely, Somewhat, Very much), depressive mood (PHQ-9), daily stress (0–3), lifestyle and health, and socio-economic status. Question contents and answer categories follow the paper's Table 2. Items reconstructed from the paper's description (not verbatim): the paper's Table 2 gives each question's content and answer labels, not full sentences; questions here are written from them. The PHQ-9 is copied from its public version (Kroenke, Spitzer & Williams, 2001; no permission required). Working, sleeping and commuting hours are asked so the paper's 'time spent in the neighborhood' (24 − work − sleep − commute) can be computed. Differences from the original study: (1) English instead of Korean. (2) The objective variables (bus and subway stations within 500 m, distance to subway, commercial entropy, adult entertainment venues) come from GIS and are not asked. (3) The paper's PRS scoring line reads 'Never = 0, Rarely = 0, Somewhat = 1, Very much = 3', which looks like a typo; answers here are stored as 0, 1, 2, 3.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this anonymous study and know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"about_you\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"man\",\n        \"text\": \"Man\"\n       },\n       {\n        \"value\": \"woman\",\n        \"text\": \"Woman\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"birth_year\",\n      \"title\": \"Year of birth\",\n      \"isRequired\": true,\n      \"min\": 1950,\n      \"max\": 2010\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"region\",\n      \"title\": \"Which part of Seoul do you live in?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"east\",\n        \"text\": \"East\"\n       },\n       {\n        \"value\": \"west\",\n        \"text\": \"West\"\n       },\n       {\n        \"value\": \"south\",\n        \"text\": \"South\"\n       },\n       {\n        \"value\": \"north\",\n        \"text\": \"North\"\n       },\n       {\n        \"value\": \"central\",\n        \"text\": \"Central\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"housing_type\",\n      \"title\": \"Type of housing\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"multi_household\",\n        \"text\": \"Multi-household / multi-unit house\"\n       },\n       {\n        \"value\": \"officetel\",\n        \"text\": \"Office-tel\"\n       },\n       {\n        \"value\": \"apartment\",\n        \"text\": \"Apartment\"\n       },\n       {\n        \"value\": \"gosiwon\",\n        \"text\": \"Go-si-won\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"household_income\",\n      \"title\": \"Average monthly household income after tax\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Below 500,000 won\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"500,000–1,000,000 won\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"1,000,000–2,000,000 won\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"2,000,000–3,000,000 won\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"3,000,000–4,000,000 won\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"4,000,000–5,000,000 won\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"5,000,000–6,000,000 won\"\n       },\n       {\n        \"value\": \"8\",\n        \"text\": \"6,000,000 won or more\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"household_number\",\n      \"title\": \"Number of persons who live together (including you)\",\n      \"isRequired\": true,\n      \"min\": 1,\n      \"max\": 20\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"housing_expense\",\n      \"title\": \"Monthly housing expenses on average (rent, mortgage interest, utility fees, etc.), in units of 10,000 won (0 if your parents or relatives pay all of it)\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 1000\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"family_support\",\n      \"title\": \"Monthly financial support for housing from family, in units of 10,000 won (0 if none)\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 1000\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"working_hours\",\n      \"title\": \"On a usual weekday, how many hours do you work or study?\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 24\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"sleeping_hours\",\n      \"title\": \"On a usual weekday, how many hours do you sleep?\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 24\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"commuting_hours\",\n      \"title\": \"On a usual weekday, how many hours do you spend commuting?\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 24\n     }\n    ]\n   },\n   {\n    \"name\": \"housing\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"house_parking\",\n      \"title\": \"Where can you park at your house?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"No parking space provided\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Parking space provided, but it's impossible to park (landlord's or other tenants' parking, etc.)\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Parking space provided, but it's difficult to park due to insufficiency\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Parking spaces provided and possible to park\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"inner_noise\",\n      \"title\": \"Inner noise level with walls and floor\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very bad\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Quite bad\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Quite good\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very good\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"outer_noise\",\n      \"title\": \"Outer noise level outside of your housing\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very bad\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Quite bad\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Quite good\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very good\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"sanitation\",\n      \"title\": \"Housing sanitation level (stink, bugs, etc.)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very bad\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Quite bad\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Quite good\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very good\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"light\",\n      \"title\": \"The light level of your housing\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"No windows, no sunlight\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"A window, insufficient lighting\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"A window, sufficient lighting\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Two or more windows, sufficient lighting\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"neighborhood_management\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"neighborhood_parking\",\n      \"title\": \"Where is the parking space in your neighborhood?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Roadside or alley without designated parking lines\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Commercial or building-attached parking lot\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"On-street designated parking (with marked lines, including residential priority zones)\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Parking within residential premises\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"street_lighting\",\n      \"title\": \"Street lighting management status in your neighborhood\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Almost none\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Insufficient\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Adequate, but some are not working\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Adequate and all functioning\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"parking_management\",\n      \"title\": \"Parking management status in your neighborhood\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Completely unmanaged\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Not well managed\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Moderately managed\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Well managed\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"litter_management\",\n      \"title\": \"Litter management status in your neighborhood\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Completely unmanaged\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Not well managed\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Moderately managed\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Well managed\"\n       }\n      ]\n     },\n     {\n      \"type\": \"matrix\",\n      \"name\": \"streetscape\",\n      \"title\": \"My neighborhood streetscape is …\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"dull\",\n        \"text\": \"Dull\"\n       },\n       {\n        \"value\": \"monotonous\",\n        \"text\": \"Monotonous\"\n       },\n       {\n        \"value\": \"complex\",\n        \"text\": \"Complex\"\n       },\n       {\n        \"value\": \"stuffy\",\n        \"text\": \"Stuffy\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Strongly disagree\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Disagree\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Agree\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Strongly agree\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"neighborhood_environment\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"park_access\",\n      \"title\": \"Accessibility to the nearest park in your neighborhood\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very far\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"A little far\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"A little close\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very close\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"greenery\",\n      \"title\": \"Amount of greenery and trees in your neighborhood\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very sparse\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Sparse\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Abundant\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very abundant\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"air_quality\",\n      \"title\": \"Air quality in your neighborhood\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very impure\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Impure\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Pure\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very pure\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"neighborhood_noise\",\n      \"title\": \"Noise status of your neighborhood\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very noisy\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Somewhat noisy\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"A little quiet\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very quiet\"\n       }\n      ]\n     },\n     {\n      \"type\": \"matrix\",\n      \"name\": \"facility_access\",\n      \"title\": \"Accessibility in your neighborhood to …\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"public\",\n        \"text\": \"Public facilities (post office, district office, borough office, tax office, police office, fire station, etc.)\"\n       },\n       {\n        \"value\": \"cultural\",\n        \"text\": \"Cultural facilities (library, art gallery, museum, concert hall, theater, etc.)\"\n       },\n       {\n        \"value\": \"medical\",\n        \"text\": \"Medical facilities\"\n       },\n       {\n        \"value\": \"commercial_street\",\n        \"text\": \"A commercial street in or near your neighborhood\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very far\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"A little far\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"A little close\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very close\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"time_to_main_street\",\n      \"title\": \"How long does it take to go to a main commercial street in or near your neighborhood? (minutes)\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 300\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"commercial_diversity\",\n      \"title\": \"How diverse are the commercial facilities in your neighborhood?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Very scarce\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"A little scarce\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Diverse\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very diverse\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"restorativeness\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"prs\",\n      \"title\": \"How much does each statement describe your neighborhood?\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"BW1\",\n        \"text\": \"I feel that my neighborhood and work environment are physically separate.\"\n       },\n       {\n        \"value\": \"BW2\",\n        \"text\": \"When I'm in the neighborhood, I feel like I'm getting away from work.\"\n       },\n       {\n        \"value\": \"BW3\",\n        \"text\": \"When I'm in the neighborhood, I feel rested.\"\n       },\n       {\n        \"value\": \"BW4\",\n        \"text\": \"To stop thinking about things to do, I like to go somewhere in the neighborhood.\"\n       },\n       {\n        \"value\": \"FSC1\",\n        \"text\": \"Our neighborhood has attractive features.\"\n       },\n       {\n        \"value\": \"FSC2\",\n        \"text\": \"There are plenty of interesting things to see in the neighborhood.\"\n       },\n       {\n        \"value\": \"FSC3\",\n        \"text\": \"Neighborhoods have attractive spaces and places.\"\n       },\n       {\n        \"value\": \"FSC4\",\n        \"text\": \"If I have time, I would like to spend time looking around my neighborhood.\"\n       },\n       {\n        \"value\": \"FSC5\",\n        \"text\": \"Our neighborhood is boring.\"\n       },\n       {\n        \"value\": \"COH1\",\n        \"text\": \"Too many things are happening in my neighborhood.\"\n       },\n       {\n        \"value\": \"COH2\",\n        \"text\": \"The neighborhood is untidy and chaotic.\"\n       },\n       {\n        \"value\": \"COH3\",\n        \"text\": \"The neighborhood is distracting.\"\n       },\n       {\n        \"value\": \"COH4\",\n        \"text\": \"There is a sense of order in the physical arrangement of the neighborhood (buildings, streets, facilities, etc.).\"\n       },\n       {\n        \"value\": \"COH5\",\n        \"text\": \"Buildings are harmonized together in neighborhood.\"\n       },\n       {\n        \"value\": \"CP1\",\n        \"text\": \"The neighborhood fits your personality or inclinations.\"\n       },\n       {\n        \"value\": \"CP2\",\n        \"text\": \"I can do my favorite activities in my neighborhood.\"\n       },\n       {\n        \"value\": \"CP3\",\n        \"text\": \"I know well about where and what can I do in my neighborhood.\"\n       },\n       {\n        \"value\": \"CP4\",\n        \"text\": \"I want to introduce my neighborhood to someone as our neighborhood.\"\n       },\n       {\n        \"value\": \"CP5\",\n        \"text\": \"I have a sense of belonging in my neighborhood.\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Rarely\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Somewhat\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Very much\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"mood_and_stress\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"phq9\",\n      \"title\": \"Over the last 2 weeks, how often have you been bothered by any of the following problems?\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Little interest or pleasure in doing things\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Feeling down, depressed, or hopeless\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Trouble falling or staying asleep, or sleeping too much\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Feeling tired or having little energy\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Poor appetite or overeating\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"Feeling bad about yourself — or that you are a failure or have let yourself or your family down\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"Trouble concentrating on things, such as reading the newspaper or watching television\"\n       },\n       {\n        \"value\": \"8\",\n        \"text\": \"Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual\"\n       },\n       {\n        \"value\": \"9\",\n        \"text\": \"Thoughts that you would be better off dead or of hurting yourself in some way\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Not at all\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Several days\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"More than half the days\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Nearly every day\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"stress\",\n      \"title\": \"The level of stress in your daily life\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Almost none\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Slightly felt\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Moderately felt\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Severely felt\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"lifestyle\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"lifestyle\",\n      \"title\": \"In a usual week, do you …\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"high_intensity\",\n        \"text\": \"engage in high-intensity physical activity (running/jogging, hiking, fast bicycling, fast swimming, soccer, basketball, jumping rope, squash, singles tennis, heavy lifting, or similar) for 3 or more sessions lasting more than 20 minutes?\"\n       },\n       {\n        \"value\": \"moderate_intensity\",\n        \"text\": \"engage in moderate-intensity physical activity (leisurely swimming, doubles tennis, volleyball, badminton, table tennis, light lifting, or similar) for 3 or more sessions lasting more than 20 minutes?\"\n       },\n       {\n        \"value\": \"walking\",\n        \"text\": \"walk on 5 or more days for at least 30 minutes each time?\"\n       },\n       {\n        \"value\": \"high_risk_drinking\",\n        \"text\": \"drink at least 7 glasses (men) or 5 glasses (women) of soju per occasion, at least twice a week?\"\n       },\n       {\n        \"value\": \"chronic_disease\",\n        \"text\": \"have a long-term chronic disease requiring long-term treatment (such as hypertension, diabetes, coronary heart disease or stroke, cancer, asthma)?\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"0\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"ict_disruption\",\n      \"title\": \"Have you experienced disruption in daily life due to excessive use of the internet, gaming, or smartphones for entertainment?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Less than once a month\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Around once a month\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Around once a week\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Every day\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f5f0;--card:#fff;--ink:#1e2a1e;--muted:#5d6b5d;--line:#d6ddd3;--accent:#2f6f8f;--soft:#e4f0f5;--warn:#a5321f}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:820px;margin:0 auto;padding:14px 14px 28px}\nh1{font-size:1.25rem;margin:4px 0 8px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}\n.top{color:var(--muted);font-size:.88rem;margin-bottom:4px}\n.q{margin-top:14px}.q>b{display:block;margin-bottom:6px}.q.miss>b{color:var(--warn)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.mx{margin-top:8px}\n.mr{padding:9px 0;border-top:1px solid var(--line)}.mr.miss .rl{color:var(--warn)}\n.rl{font-weight:600;margin-bottom:5px;font-size:.95rem}\n.pair{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pair i{font-style:normal;color:var(--muted);font-weight:400}\n.ch{display:grid;gap:4px}\n.ch label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:4px;border:1px solid var(--line);border-radius:7px;font-weight:600;font-size:.86rem;cursor:pointer;color:var(--muted)}\n.ch input{position:absolute;opacity:0;pointer-events:none}\n.ch label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}\n.ch label:has(input:focus-visible){outline:2px solid var(--ink)}\n.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:2px}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px}\n.credit{max-width:820px;margin:0 auto;padding:0 14px 24px;font-size:.78rem;color:var(--muted)}.credit a{color:inherit}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Questionnaire from: Yim, D.-H., &amp; Kwon, Y. (2025). How residential environments affect depressive mood and stress among young adults in South Korea: The role of restorativeness. <i>Cities, 166</i>, 106165. <a href=\"https://doi.org/10.1016/j.cities.2025.106165\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1016/j.cities.2025.106165</a>. PRS items from the paper's Table 1; PHQ-9: Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. (2001), <i>Journal of General Internal Medicine, 16</i>(9), 606–613 (Pfizer; no permission required to reproduce).</footer>\n<script>\n(function(){\n  var KEY='yim2025seoul:';\n  var SCREENS=[{\"id\": \"welcome\", \"title\": \"Welcome and consent\"}, {\"id\": \"about_you\", \"title\": \"About you\"}, {\"id\": \"housing\", \"title\": \"Your housing\"}, {\"id\": \"neighborhood_management\", \"title\": \"Your neighborhood: management and streetscape\"}, {\"id\": \"neighborhood_environment\", \"title\": \"Your neighborhood: environment and access\"}, {\"id\": \"restorativeness\", \"title\": \"Your neighborhood as a place to recover\"}, {\"id\": \"mood_and_stress\", \"title\": \"Mood and stress\"}, {\"id\": \"lifestyle\", \"title\": \"Lifestyle and health\"}, {\"id\": \"thanks\", \"title\": \"Thank you\"}];\n  var QS={\"about_you\": [\"gender\", \"birth_year\", \"region\", \"housing_type\", \"household_income\", \"household_number\", \"housing_expense\", \"family_support\", \"working_hours\", \"sleeping_hours\", \"commuting_hours\"], \"housing\": [\"house_parking\", \"inner_noise\", \"outer_noise\", \"sanitation\", \"light\"], \"neighborhood_management\": [\"neighborhood_parking\", \"street_lighting\", \"parking_management\", \"litter_management\", \"streetscape\"], \"neighborhood_environment\": [\"park_access\", \"greenery\", \"air_quality\", \"neighborhood_noise\", \"facility_access\", \"time_to_main_street\", \"commercial_diversity\"], \"restorativeness\": [\"prs\"], \"mood_and_stress\": [\"phq9\", \"stress\"], \"lifestyle\": [\"lifestyle\", \"ict_disruption\"]};\n  var NUMS={\"birth_year\": [1950, 2010], \"household_number\": [1, 20], \"housing_expense\": [0, 1000], \"family_support\": [0, 1000], \"working_hours\": [0, 24], \"sleeping_hours\": [0, 24], \"commuting_hours\": [0, 24], \"time_to_main_street\": [0, 300]};\n  var ORDER=SCREENS.map(function(s){return s.id;});\n  var app=document.getElementById('app'),answers={},st={},busy=false,PREVIEW=false,SCREEN=0;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function Q(n){return SPSite.getQuestion(n)||{choices:[],rows:[],columns:[],title:n};}\n  function radio(n){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>'+(q.choices||[]).map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(String(v)===c.value?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';}\n  function num(n){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b><input type=\"number\" id=\"n_'+n+'\" min=\"'+NUMS[n][0]+'\" max=\"'+NUMS[n][1]+'\" inputmode=\"numeric\" value=\"'+(v!=null?esc(v):'')+'\"></div>';}\n  function checks(n){var q=Q(n),v=answers[n]||[];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>'+(q.choices||[]).map(function(c){return '<label class=\"opt\"><input type=\"checkbox\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(v.indexOf(c.value)>=0?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';}\n  function matrix(n){var q=Q(n),v=answers[n]||{},cols=q.columns||[],pair=/^pairs_/.test(n);\n    var h='<div class=\"q mx\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>';\n    (q.rows||[]).forEach(function(r){var nm=n+'__'+r.value,lab=esc(r.text);\n      if(pair){var t=String(r.text).split('  |  ');lab='<span class=\"pair\">'+esc(t[0])+' <i>vs</i> '+esc(t[1])+'</span>';}\n      h+='<div class=\"mr\" data-row=\"'+esc(r.value)+'\"><div class=\"rl\">'+lab+'</div><div class=\"ch\" role=\"radiogroup\" style=\"grid-template-columns:repeat('+cols.length+',1fr)\">';\n      cols.forEach(function(c){var txt=c.text;if(pair)txt=c.value==='first'?'Left':c.value==='second'?'Right':'Equal';\n        h+='<label><input type=\"radio\" name=\"'+esc(nm)+'\" value=\"'+esc(c.value)+'\"'+(v[r.value]===c.value?' checked':'')+'>'+esc(txt)+'</label>';});\n      h+='</div>'+''+'</div>';});\n    return h+'</div>';}\n  function readMatrix(n){var q=Q(n),out={},miss=0;(q.rows||[]).forEach(function(r){var x=app.querySelector('input[name=\"'+(n+'__'+r.value).replace(/\"/g,'\\\\\"')+'\"]:checked');\n      var el=app.querySelector('[data-q=\"'+n+'\"] .mr[data-row=\"'+r.value+'\"]');if(el)el.classList.toggle('miss',!x);if(x)out[r.value]=x.value;else miss++;});return {v:out,miss:miss};}\n  function formScreen(id,intro){\n    var me=SCREEN,idx=ORDER.indexOf(id);\n    var h='<div class=\"top\">Part '+(idx)+' of '+(ORDER.length-2)+'</div><h1>'+esc(SCREENS[idx].title)+'</h1><div class=\"card\">'+(intro||'');\n    QS[id].forEach(function(n){var q=Q(n);h+=(q.rows&&q.rows.length)?matrix(n):NUMS[n]?num(n):radio(n);});\n    h+='<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    app.innerHTML=h;\n    app.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(x){x.addEventListener('change',function(){var m=x.closest('.mr');if(m)m.classList.remove('miss');var q=x.closest('.q');if(q&&!m)q.classList.remove('miss');err('');});});\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var b=this,calls=[],miss=0;\n      QS[id].forEach(function(n){var q=Q(n);\n        if(q.rows&&q.rows.length){var r=readMatrix(n);miss+=r.miss;if(!r.miss||PREVIEW){if(Object.keys(r.v).length){answers[n]=r.v;calls.push(SPSite.answer(n,r.v));}}}\n        else if(NUMS[n]){var inp=document.getElementById('n_'+n),t=inp.value.trim(),x=Number(t),good=t!==''&&x>=NUMS[n][0]&&x<=NUMS[n][1];app.querySelector('[data-q=\"'+n+'\"]').classList.toggle('miss',!good);if(!good){miss++;return;}answers[n]=x;calls.push(SPSite.answer(n,x));}\n        else if(n==='visit_purpose'){var cs=[].slice.call(app.querySelectorAll('input[name=\"'+n+'\"]:checked')).map(function(c){return c.value;});app.querySelector('[data-q=\"'+n+'\"]').classList.toggle('miss',!cs.length);if(!cs.length){miss++;return;}answers[n]=cs;calls.push(SPSite.answer(n,cs));}\n        else{var c=app.querySelector('input[name=\"'+n+'\"]:checked');app.querySelector('[data-q=\"'+n+'\"]').classList.toggle('miss',!c);if(!c){miss++;return;}answers[n]=c.value;calls.push(SPSite.answer(n,c.value));}});\n      if(miss&&!PREVIEW){err('Please answer every row marked in red ('+miss+' left).');var f=app.querySelector('.miss');if(f)f.scrollIntoView({block:'center'});return;}\n      busy=true;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];if(e){b.disabled=false;return err(e.error);}\n        if(miss)document.getElementById('pv').textContent='Preview: not checked.';\n        setTimeout(function(){if(me!==SCREEN)return;st.done=st.done||{};st.done[id]=true;save();next();},miss?400:0);});\n    };\n  }\n  var INTRO={about_you:'',housing:'<p>Please think about the home where you live now.</p>',neighborhood_management:'<p>Please think about the neighborhood around your home.</p>',neighborhood_environment:'',restorativeness:'',mood_and_stress:'',lifestyle:''};\n  var PI='<p>For each pair, choose which element is more important for the campus green space, or Equal if both are equally important.</p>';\n  function welcome(){\n    app.innerHTML='<h1>Your home, your neighborhood and how you feel</h1><div class=\"card\"><p>This survey is for young adults (19–34) living in Seoul. It asks about your housing, your neighborhood, how restorative your neighborhood feels, your mood and stress, and your lifestyle. There are no right or wrong answers.</p><p>It takes about 15 minutes. Participation is voluntary and anonymous.</p><p style=\"color:var(--ink)\">'+esc(Q('consent').title)+'</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick=function(){if(busy)return;busy=true;var b=this;b.disabled=true;SPSite.answer('consent',true).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}answers.consent=true;st.done=st.done||{};st.done.welcome=true;save();next();});};\n    document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){SPSite.showing('declined');app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};\n  }\n  function thanks(){app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>In the original study, parks, greenery and a lively, varied streetscape made neighborhoods feel more restorative, and a more restorative neighborhood went with less daily stress.</p><p>If you are feeling low or have thoughts of hurting yourself, please talk to someone you trust or contact a local crisis line or emergency services.</p><p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div>';}\n  function show(id){SCREEN++;SPSite.showing(id);window.scrollTo(0,0);\n    if(id==='welcome')return welcome();if(id==='thanks')return thanks();\n    formScreen(id,/^pairs_/.test(id)?PI:INTRO[id]);}\n  function firstOpen(){for(var i=0;i<ORDER.length-1;i++)if(!(st.done&&st.done[ORDER[i]]))return ORDER[i];return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      Object.keys(QS).forEach(function(s){if(QS[s].some(function(x){return m.indexOf(x)>=0;}))st.done[s]=false;});if(m.indexOf('consent')>=0)st.done.welcome=false;save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    answers=JSON.parse(JSON.stringify((ctx&&ctx.answers)||SPSite.getAnswers()||{}));\n    st=load();st.done=st.done||{};if(answers.consent===true)st.done.welcome=true;\n    Object.keys(QS).forEach(function(s){if(QS[s].every(function(n){return answers[n]!=null;}))st.done[s]=true;});\n    SPSite.screens(SCREENS,show);\n    next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T12:43:43.815Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:43:43.815Z"
+  },
+  "description": "Faithful replication (questionnaire, no images). Rebuilt from Yim & Kwon (2025), 'How residential environments affect depressive mood and stress among young adults in South Korea: The role of restorativeness', Cities 166, 106165. In 2022 a survey company asked 301 young adults (19–34) in five regions of Seoul about their housing (parking, noise, sanitation, light), their neighborhood (parking, street lighting and litter management, streetscape, park access, greenery, air, noise, access to public, cultural, medical and commercial facilities, commercial diversity), the Perceived Restorativeness Scale adapted to the neighborhood (19 items: Being Away, Fascination, Coherence, Compatibility; the paper's Table 1, used here word for word, with 0–3 answers Never, Rarely, Somewhat, Very much), depressive mood (PHQ-9), daily stress (0–3), lifestyle and health, and socio-economic status. Question contents and answer categories follow the paper's Table 2. Items reconstructed from the paper's description (not verbatim): the paper's Table 2 gives each question's content and answer labels, not full sentences; questions here are written from them. The PHQ-9 is copied from its public version (Kroenke, Spitzer & Williams, 2001; no permission required). Working, sleeping and commuting hours are asked so the paper's 'time spent in the neighborhood' (24 − work − sleep − commute) can be computed. Differences from the original study: (1) English instead of Korean. (2) The objective variables (bus and subway stations within 500 m, distance to subway, commercial entropy, adult entertainment venues) come from GIS and are not asked. (3) The paper's PRS scoring line reads 'Never = 0, Rarely = 0, Somewhat = 1, Very much = 3', which looks like a typo; answers here are stored as 0, 1, 2, 3.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "How residential environments affect depressive mood and stress among young adults in South Korea: The role of restorativeness",
+  "authors": [
+   "Yim D.-H.",
+   "Kwon Y."
+  ],
+  "year": 2025,
+  "venue": "Cities",
+  "doi": "10.1016/j.cities.2025.106165",
+  "url": "https://doi.org/10.1016/j.cities.2025.106165"
+ }
+}

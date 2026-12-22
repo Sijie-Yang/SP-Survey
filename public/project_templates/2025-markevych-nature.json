@@ -1,0 +1,355 @@
+{
+ "id": "2025-markevych-nature",
+ "name": "Nature Near Home and Loneliness (Markevych et al. 2025)",
+ "description": "Faithful replication of the self-reported part of the questionnaire. Adults rate how lonely they felt in the last two weeks (single item, 0–6), then report a domestic garden, the quality of green and blue spaces in their neighbourhood, green and blue window views (1–5), and minutes per week spent in green and blue spaces, plus sex, age, education, income difficulty, employment and relationship status. Item wording is quoted from the paper. Differences from the original study: (1) self-completed online instead of a face-to-face interview at home in five Bulgarian cities (Sofia, Plovdiv, Varna, Burgas, Ruse); (2) the paper geocoded home addresses to compute NDVI, tree cover, urban green space and distance to water; this template only asks for the city; (3) the wording of the covariate questions (education, income difficulty, employment, relationship) is not printed in the paper, so these questions use the paper's answer categories with our own question text; (4) English instead of Bulgarian. Source: Markevych, I., Baumbach, C., Helbich, M., Burov, A., Dimitrova, D., Nieuwenhuijsen, M. J., & Dzhambov, A. M. (2025). Does nature make us less lonely? Analysis in Bulgaria’s five largest cities. Health & Place, 95, 103509. https://doi.org/10.1016/j.healthplace.2025.103509",
+ "author": "Markevych et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "loneliness",
+  "green space",
+  "blue space",
+  "questionnaire",
+  "source:paper",
+  "concept:wellbeing",
+  "concept:greenery",
+  "scene:nature",
+  "scene:public_space",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:gt1000",
+  "country:Bulgaria",
+  "city:Sofia",
+  "city:Plovdiv",
+  "city:Varna",
+  "city:Burgas",
+  "city:Ruse"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.healthplace.2025.103509",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:01:30.23+00:00",
+ "updatedAt": "2026-12-21T09:01:33.461+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "adult",
+      "type": "radiogroup",
+      "title": "Are you 18 years or older?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "lived_1yr",
+      "type": "radiogroup",
+      "title": "Have you lived in your current home for at least one year?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "loneliness",
+    "elements": [
+     {
+      "name": "loneliness",
+      "type": "rating",
+      "title": "Thinking of the last two weeks, how much do you agree with the statement “I felt lonely”?",
+      "rateMax": 6,
+      "rateMin": 0,
+      "isRequired": true,
+      "maxRateDescription": "Strongly agree",
+      "minRateDescription": "Strongly disagree"
+     }
+    ]
+   },
+   {
+    "name": "nature",
+    "elements": [
+     {
+      "name": "garden",
+      "type": "radiogroup",
+      "title": "Does your home have a yard or garden with vegetation where you can spend time?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "green_quality",
+      "type": "rating",
+      "title": "The green spaces in my neighbourhood are of high quality (e.g., they are well-maintained, beautiful, peaceful, lack litter).",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Completely agree",
+      "minRateDescription": "Completely disagree"
+     },
+     {
+      "name": "blue_quality",
+      "type": "rating",
+      "title": "The blue spaces in my neighbourhood are of high quality (e.g., they are well-maintained, have clear water, smell good, lack litter).",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Completely agree",
+      "minRateDescription": "Completely disagree"
+     },
+     {
+      "name": "green_window",
+      "type": "rating",
+      "title": "When I am home, I can see a lot of green vegetation from my windows.",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Completely agree",
+      "minRateDescription": "Completely disagree"
+     },
+     {
+      "name": "blue_window",
+      "type": "rating",
+      "title": "When I am home, I can see a lot of blue spaces from my windows.",
+      "rateMax": 5,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Completely agree",
+      "minRateDescription": "Completely disagree"
+     },
+     {
+      "max": 10080,
+      "min": 0,
+      "name": "green_minutes_week",
+      "type": "text",
+      "title": "During a typical week recently, how much overall time per week do you spend in green spaces (e.g., in the park, in nature)? (minutes per week)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "max": 10080,
+      "min": 0,
+      "name": "blue_minutes_week",
+      "type": "text",
+      "title": "During a typical week recently, how much overall time per week do you spend near or in bodies of water (e.g., river, beach, lake)? (minutes per week)",
+      "inputType": "number",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "about",
+    "elements": [
+     {
+      "name": "city",
+      "type": "text",
+      "title": "In which city do you live?",
+      "isRequired": true
+     },
+     {
+      "name": "sex",
+      "type": "radiogroup",
+      "title": "Sex",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 110,
+      "min": 18,
+      "name": "age",
+      "type": "text",
+      "title": "Age (in full years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "Highest attained education",
+      "choices": [
+       {
+        "text": "Primary or lower",
+        "value": "primary_or_lower"
+       },
+       {
+        "text": "Secondary",
+        "value": "secondary"
+       },
+       {
+        "text": "Higher",
+        "value": "higher"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "income_difficulty",
+      "type": "radiogroup",
+      "title": "How difficult is it for your household to get by on its monthly income?",
+      "choices": [
+       {
+        "text": "Difficult",
+        "value": "difficult"
+       },
+       {
+        "text": "Somewhat difficult",
+        "value": "somewhat_difficult"
+       },
+       {
+        "text": "Easy",
+        "value": "easy"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "employment",
+      "type": "radiogroup",
+      "title": "Employment status",
+      "choices": [
+       {
+        "text": "Student",
+        "value": "student"
+       },
+       {
+        "text": "Employed",
+        "value": "employed"
+       },
+       {
+        "text": "Unemployed",
+        "value": "unemployed"
+       },
+       {
+        "text": "Retired",
+        "value": "retired"
+       },
+       {
+        "text": "On maternity leave",
+        "value": "maternity_leave"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "relationship",
+      "type": "radiogroup",
+      "title": "Relationship status",
+      "choices": [
+       {
+        "text": "Married / in a relationship",
+        "value": "married_or_relationship"
+       },
+       {
+        "text": "Single",
+        "value": "single"
+       },
+       {
+        "text": "Divorced",
+        "value": "divorced"
+       },
+       {
+        "text": "Widowed",
+        "value": "widowed"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Nature near home and loneliness",
+  "locale": "en",
+  "spSite": {
+   "id": "site-96fe9d1580ce2407",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Nature near home and loneliness</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Nature near home and loneliness\",\n  \"description\": \"For adults who have lived in their current home for at least a year. About 5 minutes: one question on loneliness, seven on green and blue spaces near your home, and a few about you.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"adult\",\n      \"title\": \"Are you 18 years or older?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"lived_1yr\",\n      \"title\": \"Have you lived in your current home for at least one year?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"loneliness\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"loneliness\",\n      \"title\": \"Thinking of the last two weeks, how much do you agree with the statement “I felt lonely”?\",\n      \"isRequired\": true,\n      \"rateMin\": 0,\n      \"rateMax\": 6,\n      \"minRateDescription\": \"Strongly disagree\",\n      \"maxRateDescription\": \"Strongly agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"nature\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"garden\",\n      \"title\": \"Does your home have a yard or garden with vegetation where you can spend time?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"yes\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"no\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"green_quality\",\n      \"title\": \"The green spaces in my neighbourhood are of high quality (e.g., they are well-maintained, beautiful, peaceful, lack litter).\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Completely disagree\",\n      \"maxRateDescription\": \"Completely agree\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"blue_quality\",\n      \"title\": \"The blue spaces in my neighbourhood are of high quality (e.g., they are well-maintained, have clear water, smell good, lack litter).\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Completely disagree\",\n      \"maxRateDescription\": \"Completely agree\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"green_window\",\n      \"title\": \"When I am home, I can see a lot of green vegetation from my windows.\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Completely disagree\",\n      \"maxRateDescription\": \"Completely agree\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"blue_window\",\n      \"title\": \"When I am home, I can see a lot of blue spaces from my windows.\",\n      \"isRequired\": true,\n      \"rateMin\": 1,\n      \"rateMax\": 5,\n      \"minRateDescription\": \"Completely disagree\",\n      \"maxRateDescription\": \"Completely agree\"\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"green_minutes_week\",\n      \"title\": \"During a typical week recently, how much overall time per week do you spend in green spaces (e.g., in the park, in nature)? (minutes per week)\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 10080\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"blue_minutes_week\",\n      \"title\": \"During a typical week recently, how much overall time per week do you spend near or in bodies of water (e.g., river, beach, lake)? (minutes per week)\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 10080\n     }\n    ]\n   },\n   {\n    \"name\": \"about\",\n    \"elements\": [\n     {\n      \"type\": \"text\",\n      \"name\": \"city\",\n      \"title\": \"In which city do you live?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"sex\",\n      \"title\": \"Sex\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"Age (in full years)\",\n      \"isRequired\": true,\n      \"min\": 18,\n      \"max\": 110\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"education\",\n      \"title\": \"Highest attained education\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"primary_or_lower\",\n        \"text\": \"Primary or lower\"\n       },\n       {\n        \"value\": \"secondary\",\n        \"text\": \"Secondary\"\n       },\n       {\n        \"value\": \"higher\",\n        \"text\": \"Higher\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"income_difficulty\",\n      \"title\": \"How difficult is it for your household to get by on its monthly income?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"difficult\",\n        \"text\": \"Difficult\"\n       },\n       {\n        \"value\": \"somewhat_difficult\",\n        \"text\": \"Somewhat difficult\"\n       },\n       {\n        \"value\": \"easy\",\n        \"text\": \"Easy\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"employment\",\n      \"title\": \"Employment status\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"student\",\n        \"text\": \"Student\"\n       },\n       {\n        \"value\": \"employed\",\n        \"text\": \"Employed\"\n       },\n       {\n        \"value\": \"unemployed\",\n        \"text\": \"Unemployed\"\n       },\n       {\n        \"value\": \"retired\",\n        \"text\": \"Retired\"\n       },\n       {\n        \"value\": \"maternity_leave\",\n        \"text\": \"On maternity leave\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"relationship\",\n      \"title\": \"Relationship status\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"married_or_relationship\",\n        \"text\": \"Married / in a relationship\"\n       },\n       {\n        \"value\": \"single\",\n        \"text\": \"Single\"\n       },\n       {\n        \"value\": \"divorced\",\n        \"text\": \"Divorced\"\n       },\n       {\n        \"value\": \"widowed\",\n        \"text\": \"Widowed\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n\n<style>\n  * { box-sizing:border-box; }\n  body { margin:0; background:#eaf0f2; color:#1f2a2e; font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif; }\n  .wrap { max-width:720px; margin:0 auto; padding:22px 16px 60px; }\n  .card { background:#fff; border-radius:10px; padding:22px 20px; box-shadow:0 1px 6px rgba(0,0,0,.07); }\n  h1 { font-size:1.3rem; margin:0 0 .4em; }\n  .q { font-weight:600; margin:20px 0 6px; }\n  .opts label { display:block; padding:8px 10px; margin:4px 0; border:1px solid #cfdade; border-radius:8px; cursor:pointer; }\n  .opts label:has(input:checked) { background:#e0eff2; border-color:#2f7f8f; }\n  .scale { display:flex; gap:5px; } .scale label { flex:1; text-align:center; padding:8px 0; border:1px solid #cfdade; border-radius:8px; cursor:pointer; font-size:.95rem; }\n  .scale label:has(input:checked) { background:#2f7f8f; color:#fff; border-color:#2f7f8f; }\n  .scale input { display:block; margin:0 auto 2px; }\n  .lab7 { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; font-size:.7rem; color:#5f6f74; text-align:center; margin-top:3px; }\n  .ends { display:flex; justify-content:space-between; font-size:.78rem; color:#5f6f74; margin-top:2px; }\n  input[type=number], input[type=text] { width:200px; padding:8px; border:1px solid #b5c4c9; border-radius:6px; font:inherit; }\n  .unit { color:#5f6f74; font-size:.9rem; margin-left:6px; }\n  .btn { margin-top:24px; padding:12px 26px; border:0; border-radius:8px; background:#246a78; color:#fff; font:600 1rem inherit; cursor:pointer; }\n  .btn[disabled] { background:#a9bcc1; cursor:default; }\n  .err { color:#b3261e; margin-top:10px; visibility:hidden; } .err.on { visibility:visible; }\n  .pv { position:fixed; left:50%; top:8px; transform:translateX(-50%); background:#fff4c2; padding:4px 12px; border-radius:4px; font-size:.85rem; z-index:9; }\n  footer { margin-top:24px; font-size:.75rem; color:#66767b; }\n</style>\n</head>\n<body>\n<div id=\"app\"></div>\n<script>\n(function () {\n  var app = document.getElementById('app');\n  var CREDIT = 'Markevych, I., Baumbach, C., Helbich, M., Burov, A., Dimitrova, D., Nieuwenhuijsen, M. J., &amp; Dzhambov, A. M. (2025). Does nature make us less lonely? Analysis in Bulgaria’s five largest cities. <i>Health &amp; Place, 95</i>, 103509. https://doi.org/10.1016/j.healthplace.2025.103509';\n  var SPEC = JSON.parse(document.getElementById('sp-scheme').textContent).survey;\n  function pg(n) { for (var i = 0; i < SPEC.pages.length; i++) if (SPEC.pages[i].name === n) return SPEC.pages[i]; }\n  var L7 = ['Strongly disagree', 'Disagree', 'Somewhat disagree', 'Neither agree nor disagree', 'Somewhat agree', 'Agree', 'Strongly agree'];\n  var preview = false, answers = {};\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c]; }); }\n  function err(m) { var e = app.querySelector('.err'); if (e) { e.textContent = m; e.classList.add('on'); } }\n  function pv(t) { var d = document.createElement('div'); d.className = 'pv'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }\n  function put(list) {\n    return Promise.all(list.map(function (x) { return SPSite.answer(x[0], x[1]); })).then(function (rs) {\n      for (var i = 0; i < rs.length; i++) if (rs[i] && rs[i].ok === false) throw new Error(rs[i].error || 'Not saved');\n      answers = SPSite.getAnswers();\n    });\n  }\n  function wrap(h) { return '<div class=\"wrap\"><div class=\"card\">' + h + '<footer>Based on: ' + CREDIT + '</footer></div></div>'; }\n  function cur(n) { return answers[n] == null ? '' : answers[n]; }\n\n  // draw one question of the spec\n  function field(e) {\n    var h = '<div class=\"q\">' + esc(e.title) + '</div>';\n    if (e.type === 'radiogroup') return h + '<div class=\"opts\">' + e.choices.map(function (c) { return '<label><input type=\"radio\" name=\"' + e.name + '\" value=\"' + esc(c.value) + '\"' + (String(cur(e.name)) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div>';\n    if (e.type === 'rating') {\n      var n = [], v; for (v = e.rateMin; v <= e.rateMax; v++) n.push(v);\n      h += '<div class=\"scale\">' + n.map(function (v) { return '<label><input type=\"radio\" name=\"' + e.name + '\" value=\"' + v + '\"' + (cur(e.name) !== '' && Number(cur(e.name)) === v ? ' checked' : '') + '>' + v + '</label>'; }).join('') + '</div>';\n      if (n.length === 7) return h + '<div class=\"lab7\">' + L7.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';\n      return h + '<div class=\"ends\"><span>1 = ' + esc(e.minRateDescription) + '</span><span>5 = ' + esc(e.maxRateDescription) + '</span></div>';\n    }\n    if (e.type === 'number') return h + '<input type=\"number\" id=\"f_' + e.name + '\" min=\"' + e.min + '\" max=\"' + e.max + '\" value=\"' + esc(cur(e.name)) + '\">' + (/minutes/.test(e.name) ? '<span class=\"unit\">minutes per week</span>' : '');\n    return h + '<input type=\"text\" id=\"f_' + e.name + '\" maxlength=\"80\" value=\"' + esc(cur(e.name)) + '\">';\n  }\n  function read(e) {\n    if (e.type === 'radiogroup' || e.type === 'rating') { var x = app.querySelector('input[name=\"' + e.name + '\"]:checked'); return x ? (e.type === 'rating' ? Number(x.value) : x.value) : null; }\n    var s = document.getElementById('f_' + e.name).value.trim();\n    if (e.type === 'number') { if (s === '' || isNaN(Number(s))) return null; var n = Number(s); return n >= e.min && n <= e.max ? n : null; }\n    return s || null;\n  }\n  function screen(id, head, next) {\n    SPSite.showing(id);\n    var els = pg(id).elements;\n    app.innerHTML = wrap(head + els.map(field).join('') + '<div class=\"err\"></div><button class=\"btn\" id=\"next\">Continue</button>');\n    document.getElementById('next').onclick = function () {\n      var l = [], miss = false;\n      els.forEach(function (e) { var v = read(e); if (v != null) l.push([e.name, v]); else miss = true; });\n      if (miss && !preview) { err('Please answer every question (numbers within the allowed range).'); return; }\n      var b = this; b.disabled = true;\n      put(l).then(function () { if (miss) pv('Preview: not checked'); next(); }).catch(function (x) { b.disabled = false; err(x.message); });\n    };\n  }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    var els = pg('welcome').elements, c = answers.consent === true ? 'yes' : null;\n    app.innerHTML = wrap('<h1>Nature near home and loneliness</h1>' +\n      '<p>This short questionnaire asks how lonely you have felt recently, about the green spaces (parks, trees, gardens) and blue spaces (rivers, lakes, sea) near your home, and a few questions about you. It is for adults who have lived in their current home for at least one year and takes about 5 minutes.</p>' +\n      '<p style=\"font-size:.9rem;color:#5f6f74\">Your answers are anonymous and are sent to the research team. You can stop at any time.</p>' +\n      field(els[1]) + field(els[2]) +\n      '<div class=\"q\">Do you agree to take part?</div><div class=\"opts\"><label><input type=\"radio\" name=\"consent\" value=\"yes\"' + (c ? ' checked' : '') + '> I agree</label><label><input type=\"radio\" name=\"consent\" value=\"no\"> I do not agree</label></div>' +\n      '<div class=\"err\"></div><button class=\"btn\" id=\"next\">Continue</button>');\n    document.getElementById('next').onclick = function () {\n      var c = (app.querySelector('input[name=\"consent\"]:checked') || {}).value, a = read(els[1]), y = read(els[2]);\n      if (c === 'no') { put([['consent', false]]).catch(function () {}).then(function () { end('You chose not to take part. Thank you.', true); }); return; }\n      if ((!c || !a || !y) && !preview) { err('Please answer all three questions.'); return; }\n      var l = []; if (c) l.push(['consent', true]); if (a) l.push(['adult', a]); if (y) l.push(['lived_1yr', y]);\n      var b = this; b.disabled = true;\n      put(l).then(function () {\n        if ((a === 'no' || y === 'no') && !preview) { end('Thank you. This questionnaire is for adults who have lived in their current home for at least one year, so there is nothing more to answer.', true); return; }\n        if (!c || !a || !y || a === 'no' || y === 'no') pv('Preview: not checked');\n        lonely();\n      }).catch(function (x) { b.disabled = false; err(x.message); });\n    };\n  }\n  function lonely() { screen('loneliness', '<h1>How you have felt</h1>', nature); }\n  function nature() { screen('nature', '<h1>Green and blue spaces near your home</h1><p>Green spaces are parks, trees, gardens and other vegetation; blue spaces are rivers, lakes, the sea and other bodies of water.</p>', about); }\n  function about() { screen('about', '<h1>About you</h1>', finish); }\n  function end(msg, screened) { SPSite.showing('end'); app.innerHTML = wrap('<h1>Thank you</h1><p>' + esc(msg) + '</p>'); if (screened) SPSite.complete({ screenedOut: true }); }\n  function finish() {\n    SPSite.showing('end');\n    app.innerHTML = wrap('<h1>Submitting…</h1><p>Thank you for taking part.</p>');\n    SPSite.complete().then(function (r) { if (r && r.ok === false && !preview) resume(); });\n  }\n  function missing(id) { return pg(id).elements.some(function (e) { return answers[e.name] == null; }); }\n  function resume() {\n    if (answers.consent !== true || answers.adult !== 'yes' || answers.lived_1yr !== 'yes') return welcome();\n    if (missing('loneliness')) return lonely();\n    if (missing('nature')) return nature();\n    if (missing('about')) return about();\n    finish();\n  }\n\n  SPSite.onReady(function (ctx) {\n    preview = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n    answers = ctx.answers || {};\n    SPSite.screens([\n      { id: 'welcome', title: 'Welcome, eligibility (18+, lived in home ≥1 year), consent' },\n      { id: 'loneliness', title: 'Loneliness: “I felt lonely” (0–6)' },\n      { id: 'nature', title: 'Garden, green/blue space quality, window views, time per week' },\n      { id: 'about', title: 'City, sex, age, education, income, employment, relationship' },\n      { id: 'end', title: 'Thank you' }\n    ], function (id) {\n      if (id === 'welcome') welcome(); else if (id === 'loneliness') lonely(); else if (id === 'nature') nature(); else if (id === 'about') about();\n      else { SPSite.showing('end'); app.innerHTML = wrap('<h1>Thank you</h1><p>The answers are sent after the last screen.</p>'); }\n    });\n    resume();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T09:01:06.438Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:01:06.438Z"
+  },
+  "description": "For adults who have lived in their current home for at least a year. About 5 minutes: one question on loneliness, seven on green and blue spaces near your home, and a few about you.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Does nature make us less lonely? Analysis in Bulgaria's five largest cities",
+  "authors": [
+   "Markevych I.",
+   "Baumbach C.",
+   "Helbich M.",
+   "Burov A.",
+   "Dimitrova D.",
+   "Nieuwenhuijsen M.J.",
+   "Dzhambov A.M."
+  ],
+  "year": 2025,
+  "venue": "Health and Place",
+  "doi": "10.1016/j.healthplace.2025.103509",
+  "url": "https://doi.org/10.1016/j.healthplace.2025.103509"
+ }
+}

@@ -1,0 +1,755 @@
+{
+ "id": "2025-stark-childrens",
+ "name": "Children's Street Preferences for Walking and Cycling: Best-Worst Choices",
+ "description": "Method replication: images are not the paper's stimuli. Based on Stark et al. (2025), Transportation Research Part A 201, 104674: adolescents (12–14) complete two image-based best-worst scaling tasks, as pedestrians and as cyclists, each with 15 sets of 4 street images, marking where they would feel best and worst; half start with walking. The paper's 36 Photoshop-edited images of one Vienna street (six designed attributes) are not published, so 36 real Google Street View views of Vienna streets are used and sets are drawn at random per participant. Items reconstructed from the paper's description (not verbatim): travel-mode frequency for school and leisure trips and the five ex-post statements (does not apply … applies).",
+ "author": "Stark et al.",
+ "year": "2025",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "best-worst scaling",
+  "children",
+  "active mobility",
+  "source:paper",
+  "concept:safety",
+  "concept:comfort",
+  "concept:walkability",
+  "concept:bikeability",
+  "scene:street",
+  "modality:street_view",
+  "task:choose_from_set",
+  "task:questionnaire",
+  "setting:lab",
+  "participants:specific",
+  "sample:lt100",
+  "country:Austria",
+  "city:Vienna",
+  "city:Korneuburg"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.tra.2025.104674",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:43:37.386+00:00",
+ "updatedAt": "2026-12-21T12:43:40.913+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about",
+    "elements": [
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Are you a girl or a boy?",
+      "choices": [
+       {
+        "text": "Girl",
+        "value": "girl"
+       },
+       {
+        "text": "Boy",
+        "value": "boy"
+       },
+       {
+        "text": "Other / prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 19,
+      "min": 8,
+      "name": "age",
+      "type": "text",
+      "title": "How old are you?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "mode_frequency_school",
+      "rows": [
+       {
+        "text": "Walking",
+        "value": "walk"
+       },
+       {
+        "text": "Bicycle",
+        "value": "bike"
+       },
+       {
+        "text": "Scooter",
+        "value": "scooter"
+       },
+       {
+        "text": "Bus, tram or underground",
+        "value": "public_transport"
+       },
+       {
+        "text": "Being driven by car",
+        "value": "car"
+       }
+      ],
+      "type": "matrix",
+      "title": "How often do you use these on your way to school?",
+      "columns": [
+       {
+        "text": "Never",
+        "value": "1"
+       },
+       {
+        "text": "Rarely",
+        "value": "2"
+       },
+       {
+        "text": "1–2 days a week",
+        "value": "3"
+       },
+       {
+        "text": "3–4 days a week",
+        "value": "4"
+       },
+       {
+        "text": "(Almost) every day",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "mode_frequency_leisure",
+      "rows": [
+       {
+        "text": "Walking",
+        "value": "walk"
+       },
+       {
+        "text": "Bicycle",
+        "value": "bike"
+       },
+       {
+        "text": "Scooter",
+        "value": "scooter"
+       },
+       {
+        "text": "Bus, tram or underground",
+        "value": "public_transport"
+       },
+       {
+        "text": "Being driven by car",
+        "value": "car"
+       }
+      ],
+      "type": "matrix",
+      "title": "How often do you use these in your free time (for example to visit friends or go to sports)?",
+      "columns": [
+       {
+        "text": "Never",
+        "value": "1"
+       },
+       {
+        "text": "Rarely",
+        "value": "2"
+       },
+       {
+        "text": "1–2 days a week",
+        "value": "3"
+       },
+       {
+        "text": "3–4 days a week",
+        "value": "4"
+       },
+       {
+        "text": "(Almost) every day",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "walking",
+    "elements": [
+     {
+      "name": "bws_walking",
+      "type": "custom",
+      "title": "Walking: in each set of four streets, where would you feel best and where worst as a pedestrian?",
+      "isRequired": true,
+      "description": "One record per set (15 sets). value = {set: 1–15, photos: the four file names in screen order, best: file name, worst: file name}. Count per image: times best minus times worst."
+     }
+    ]
+   },
+   {
+    "name": "cycling",
+    "elements": [
+     {
+      "name": "bws_cycling",
+      "type": "custom",
+      "title": "Cycling: in each set of four streets, where would you feel best and where worst as a cyclist?",
+      "isRequired": true,
+      "description": "One record per set (15 sets). value = {set: 1–15, photos: the four file names in screen order, best: file name, worst: file name}. Count per image: times best minus times worst."
+     }
+    ]
+   },
+   {
+    "name": "after",
+    "elements": [
+     {
+      "name": "expost",
+      "rows": [
+       {
+        "text": "When I walk, I pay attention to my surroundings.",
+        "value": "attention_walking"
+       },
+       {
+        "text": "When I cycle, I pay attention to my surroundings.",
+        "value": "attention_cycling"
+       },
+       {
+        "text": "I would walk a longer way if the street there makes me feel safer and more comfortable.",
+        "value": "longer_walk"
+       },
+       {
+        "text": "I would cycle a longer way if the street there makes me feel safer and more comfortable.",
+        "value": "longer_cycle"
+       },
+       {
+        "text": "How a street looks affects whether I walk or cycle.",
+        "value": "street_matters"
+       }
+      ],
+      "type": "matrix",
+      "title": "Think of typical trips that you take! These could be, for example, trips to friends, to school or trips home. How much does each statement apply to you?",
+      "columns": [
+       {
+        "text": "Does not apply",
+        "value": "1"
+       },
+       {
+        "text": "Rather does not apply",
+        "value": "2"
+       },
+       {
+        "text": "Partly",
+        "value": "3"
+       },
+       {
+        "text": "Rather applies",
+        "value": "4"
+       },
+       {
+        "text": "Applies",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Children's Street Preferences for Walking and Cycling: Best-Worst Choices",
+  "locale": "en",
+  "spSite": {
+   "id": "site-9133b8b9be253c89",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Children's Street Preferences for Walking and Cycling: Best-Worst Choices</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Children's Street Preferences for Walking and Cycling: Best-Worst Choices\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Based on Stark, Punz, Werner, Wedenig, Su & Hössinger (2025), Transportation Research Part A 201, 104674. Adolescents aged 12–14 complete two image-based best-worst scaling experiments, one as a pedestrian and one as a cyclist, each with 15 sets of 4 street images: in each set they mark the street where they would feel best (safest and most comfortable) and the one where they would feel worst. Half of the participants start with walking, half with cycling. The paper used 36 Photoshop-edited versions of one Vienna street that varied six attributes (greenery, sidewalk or cycle path width, distance from car lane, car traffic, other pedestrians or cyclists, litter and graffiti) in a balanced incomplete block design; those images are not published (only Fig. 2 shows examples). Here the 36 images are real Google Street View views of different streets in Vienna (2018–2026), so the attributes vary naturally rather than by design, and the 15 sets per mode are drawn at random for each participant (each image appears once or twice per mode, never twice in one set). Items reconstructed from the paper's description (not verbatim): the cover-sheet questions on how often participants walk, cycle or use other modes for school and leisure trips, and the five ex-post statements (5-point scale, does not apply to applies) on attention to surroundings and accepting longer routes for a safer, more comfortable environment. The group discussion is omitted.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\"streets\"],\n  \"imageNote\": \"Folder streets holds the street images. For each participant the page draws 15 walking sets and 15 cycling sets of 4 images from the whole folder, so each image is used about equally often and never twice in one set. Use at least 8 images; 36 gives the paper's design size. Images taken at eye level along a street work best.\",\n  \"exampleFiles\": [\"streets/vienna_01.jpg\", \"streets/vienna_05.jpg\", \"streets/vienna_12.jpg\", \"streets/vienna_30.jpg\"],\n  \"pages\": [\n   {\"name\": \"welcome\", \"elements\": [\n     {\"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\"}\n   ]},\n   {\"name\": \"about\", \"elements\": [\n     {\"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Are you a girl or a boy?\", \"isRequired\": true, \"choices\": [{\"value\": \"girl\", \"text\": \"Girl\"}, {\"value\": \"boy\", \"text\": \"Boy\"}, {\"value\": \"other\", \"text\": \"Other / prefer not to say\"}]},\n     {\"type\": \"number\", \"name\": \"age\", \"title\": \"How old are you?\", \"isRequired\": true, \"min\": 8, \"max\": 19},\n     {\"type\": \"matrix\", \"name\": \"mode_frequency_school\", \"title\": \"How often do you use these on your way to school?\", \"isRequired\": true,\n      \"rows\": [{\"value\": \"walk\", \"text\": \"Walking\"}, {\"value\": \"bike\", \"text\": \"Bicycle\"}, {\"value\": \"scooter\", \"text\": \"Scooter\"}, {\"value\": \"public_transport\", \"text\": \"Bus, tram or underground\"}, {\"value\": \"car\", \"text\": \"Being driven by car\"}],\n      \"columns\": [{\"value\": \"1\", \"text\": \"Never\"}, {\"value\": \"2\", \"text\": \"Rarely\"}, {\"value\": \"3\", \"text\": \"1–2 days a week\"}, {\"value\": \"4\", \"text\": \"3–4 days a week\"}, {\"value\": \"5\", \"text\": \"(Almost) every day\"}]},\n     {\"type\": \"matrix\", \"name\": \"mode_frequency_leisure\", \"title\": \"How often do you use these in your free time (for example to visit friends or go to sports)?\", \"isRequired\": true,\n      \"rows\": [{\"value\": \"walk\", \"text\": \"Walking\"}, {\"value\": \"bike\", \"text\": \"Bicycle\"}, {\"value\": \"scooter\", \"text\": \"Scooter\"}, {\"value\": \"public_transport\", \"text\": \"Bus, tram or underground\"}, {\"value\": \"car\", \"text\": \"Being driven by car\"}],\n      \"columns\": [{\"value\": \"1\", \"text\": \"Never\"}, {\"value\": \"2\", \"text\": \"Rarely\"}, {\"value\": \"3\", \"text\": \"1–2 days a week\"}, {\"value\": \"4\", \"text\": \"3–4 days a week\"}, {\"value\": \"5\", \"text\": \"(Almost) every day\"}]}\n   ]},\n   {\"name\": \"walking\", \"elements\": [\n     {\"type\": \"custom\", \"name\": \"bws_walking\", \"title\": \"Walking: in each set of four streets, where would you feel best and where worst as a pedestrian?\", \"isRequired\": true, \"description\": \"One record per set (15 sets). value = {set: 1–15, photos: the four file names in screen order, best: file name, worst: file name}. Count per image: times best minus times worst.\"}\n   ]},\n   {\"name\": \"cycling\", \"elements\": [\n     {\"type\": \"custom\", \"name\": \"bws_cycling\", \"title\": \"Cycling: in each set of four streets, where would you feel best and where worst as a cyclist?\", \"isRequired\": true, \"description\": \"One record per set (15 sets). value = {set: 1–15, photos: the four file names in screen order, best: file name, worst: file name}. Count per image: times best minus times worst.\"}\n   ]},\n   {\"name\": \"after\", \"elements\": [\n     {\"type\": \"matrix\", \"name\": \"expost\", \"title\": \"Think of typical trips that you take! These could be, for example, trips to friends, to school or trips home. How much does each statement apply to you?\", \"isRequired\": true,\n      \"rows\": [\n       {\"value\": \"attention_walking\", \"text\": \"When I walk, I pay attention to my surroundings.\"},\n       {\"value\": \"attention_cycling\", \"text\": \"When I cycle, I pay attention to my surroundings.\"},\n       {\"value\": \"longer_walk\", \"text\": \"I would walk a longer way if the street there makes me feel safer and more comfortable.\"},\n       {\"value\": \"longer_cycle\", \"text\": \"I would cycle a longer way if the street there makes me feel safer and more comfortable.\"},\n       {\"value\": \"street_matters\", \"text\": \"How a street looks affects whether I walk or cycle.\"}\n      ],\n      \"columns\": [{\"value\": \"1\", \"text\": \"Does not apply\"}, {\"value\": \"2\", \"text\": \"Rather does not apply\"}, {\"value\": \"3\", \"text\": \"Partly\"}, {\"value\": \"4\", \"text\": \"Rather applies\"}, {\"value\": \"5\", \"text\": \"Applies\"}]}\n   ]}\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#eef1f5;--card:#fff;--ink:#1a1f26;--muted:#56606c;--line:#d6dce4;--accent:#2457a6;--best:#1f7a3d;--worst:#b3261e;--soft:#e7eef9;--warn:#a1261b}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:1000px;margin:0 auto;padding:16px 14px 40px}\n.narrow{max-width:680px;margin:0 auto}\nh1{font-size:1.3rem;line-height:1.3;margin:4px 0 8px}\np{margin:0 0 10px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}\n.btn{appearance:none;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:default}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}\n.err{color:var(--warn);min-height:1.3em;margin-top:8px}\n.note{color:var(--accent);font-size:.86rem}\n.q{margin-top:20px}.q:first-child{margin-top:0}.q>b{display:block;margin-bottom:4px}.q.miss>b{color:var(--warn)}\nlabel.opt{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 6px 0 0;cursor:pointer;background:#fff}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\ninput[type=number]{width:110px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px}\n.mrow{padding:8px 0;border-top:1px solid var(--line)}.mrow.miss .mt{color:var(--warn)}\n.mt{font-size:.95rem;margin-bottom:5px}\n.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}\n.scale label{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.72rem;line-height:1.15;text-align:center;background:#fff}\n.scale label:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.top{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted)}\n.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--accent)}\n.mode{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:var(--accent);padding:2px 10px;border-radius:12px;margin-bottom:6px}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.tile{background:#fff;border:3px solid var(--line);border-radius:12px;overflow:hidden}\n.tile.best{border-color:var(--best)}.tile.worst{border-color:var(--worst)}\n.tile img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#ccd}\n.tile .btns{display:flex;gap:6px;padding:8px}\n.tile .btns button{flex:1;appearance:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 4px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}\n.tile .btns button.b.on{background:var(--best);border-color:var(--best);color:#fff}\n.tile .btns button.w.on{background:var(--worst);border-color:var(--worst);color:#fff}\n.tile .tag{font-size:.78rem;color:var(--muted);padding:6px 8px 0}\nfooter{max-width:1000px;margin:0 auto;padding:0 14px 24px;font-size:.75rem;color:var(--muted)}\n@media (max-width:600px){.grid{grid-template-columns:1fr}.scale label{font-size:.64rem}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer>Study: Stark, J., Punz, T., Werner, L., Wedenig, R., Su, S., &amp; Hössinger, R. (2025). Children’s preferences in urban street design: An image-based best-worst scaling experiment. <i>Transportation Research Part A: Policy and Practice, 201</i>, 104674. https://doi.org/10.1016/j.tra.2025.104674. Images: Google Street View, Vienna (2018–2026); not the paper's images.</footer>\n<script>\nvar SETS = 15, PER = 4;\nvar FREQ = [['1', 'Never'], ['2', 'Rarely'], ['3', '1–2 days a week'], ['4', '3–4 days a week'], ['5', '(Almost) every day']];\nvar MODES = [['walk', 'Walking'], ['bike', 'Bicycle'], ['scooter', 'Scooter'], ['public_transport', 'Bus, tram or underground'], ['car', 'Being driven by car']];\nvar APPLY = [['1', 'Does not apply'], ['2', 'Rather does not apply'], ['3', 'Partly'], ['4', 'Rather applies'], ['5', 'Applies']];\nvar EXPOST = [\n  ['attention_walking', 'When I walk, I pay attention to my surroundings.'],\n  ['attention_cycling', 'When I cycle, I pay attention to my surroundings.'],\n  ['longer_walk', 'I would walk a longer way if the street there makes me feel safer and more comfortable.'],\n  ['longer_cycle', 'I would cycle a longer way if the street there makes me feel safer and more comfortable.'],\n  ['street_matters', 'How a street looks affects whether I walk or cycle.']\n];\nvar TASK = {\n  walking: { q: 'bws_walking', label: 'Walking', title: 'Imagine you are walking along these streets.', ask: 'Where would you feel best (safest and most comfortable) as a pedestrian, and where worst?' },\n  cycling: { q: 'bws_cycling', label: 'Cycling', title: 'Imagine you are cycling along these streets.', ask: 'Where would you feel best (safest and most comfortable) on your bike, and where worst?' }\n};\n(function () {\n  var app = document.getElementById('app');\n  var answers = {}, preview = false, busy = false, imgs = [], byName = {}, plan = null, screenNo = 0, KEY = 'stark_bws_' + location.pathname + location.search;\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  function err(m) { var e = app.querySelector('.err'); if (e) e.textContent = m || ''; }\n  function top() { window.scrollTo(0, 0); }\n  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }\n  function done(q) { var a = answers[q], o = {}; if (a && a.trials) a.trials.forEach(function (t) { if (t && t.key != null) o[t.key] = t.value; }); return o; }\n\n  // 15 sets of 4 per mode: images dealt from repeated shuffles so each is used about equally, never twice in a set.\n  function deal() {\n    var names = imgs.map(function (f) { return f.name; }), deck = [], sets = [];\n    for (var s = 0; s < SETS; s++) {\n      var set = [];\n      var guard = 0;\n      while (set.length < PER && guard++ < 1000) {\n        if (!deck.length) deck = shuffle(names.slice());\n        var k = -1; for (var i = 0; i < deck.length; i++) if (set.indexOf(deck[i]) < 0) { k = i; break; }\n        if (k < 0) { deck = shuffle(names.slice()); continue; }\n        set.push(deck.splice(k, 1)[0]);\n      }\n      sets.push(set);\n    }\n    return sets;\n  }\n  function makePlan() {\n    try { var p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.walking && p.cycling && p.first && [].concat.apply([], p.walking.concat(p.cycling)).every(function (n) { return byName[n]; })) return p; } catch (e) {}\n    var p2 = { first: Math.random() < 0.5 ? 'walking' : 'cycling', walking: deal(), cycling: deal() };\n    try { localStorage.setItem(KEY, JSON.stringify(p2)); } catch (e) {}\n    return p2;\n  }\n  function modes() { return plan.first === 'walking' ? ['walking', 'cycling'] : ['cycling', 'walking']; }\n  function nextOpen(m) { var d = done(TASK[m].q); for (var i = 0; i < SETS; i++) if (!d['set' + (i + 1)]) return i; return SETS; }\n  function notReady() { app.innerHTML = '<div class=\"narrow\"><h1>This survey is not ready yet</h1><div class=\"card\"><p>The street images have not been added yet. Please come back later.</p></div></div>'; }\n\n  function welcome() {\n    screenNo++; SPSite.showing('welcome');\n    app.innerHTML = '<div class=\"narrow\"><h1>Which streets do you like to walk and cycle in?</h1><div class=\"card\">' +\n      '<p>You will see sets of four street pictures. First imagine you are walking (or cycling) there, then the other way round.</p>' +\n      '<p>In each set, mark the street where you would feel <b>best</b> (safe and comfortable) and the street where you would feel <b>worst</b>. There are 15 sets for walking and 15 for cycling.</p>' +\n      '<p>There are no right or wrong answers. It takes about 15 minutes. Your answers are anonymous and used only for research.</p>' +\n      '<p style=\"color:var(--ink)\">I agree to take part in this study.</p>' +\n      '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return; busy = true; var b = this; b.disabled = true;\n      SPSite.answer('consent', true).then(function (r) { busy = false; if (r && r.ok === false) { b.disabled = false; return err(r.error); } answers.consent = true; top(); about(); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () {\n        SPSite.showing('end');\n        app.innerHTML = '<div class=\"narrow\"><h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div></div>';\n        SPSite.complete({ screenedOut: true });\n      });\n    };\n  }\n\n  function radios(q, t, opts) {\n    return '<div class=\"q\" data-q=\"' + q + '\"><b>' + esc(t) + '</b><div>' + opts.map(function (o) { return '<label class=\"opt\"><input type=\"radio\" name=\"' + q + '\" value=\"' + o[0] + '\"' + (answers[q] === o[0] ? ' checked' : '') + '> ' + esc(o[1]) + '</label>'; }).join('') + '</div></div>';\n  }\n  function matrix(q, t, rows, cols) {\n    var cur = answers[q] || {};\n    return '<div class=\"q\" data-q=\"' + q + '\"><b>' + esc(t) + '</b>' + rows.map(function (r) {\n      return '<div class=\"mrow\" data-row=\"' + q + '.' + r[0] + '\"><div class=\"mt\">' + esc(r[1]) + '</div><div class=\"scale\">' + cols.map(function (c) {\n        return '<label><input type=\"radio\" name=\"' + q + '.' + r[0] + '\" value=\"' + c[0] + '\"' + (cur[r[0]] === c[0] ? ' checked' : '') + '>' + esc(c[1]) + '</label>';\n      }).join('') + '</div></div>';\n    }).join('') + '</div>';\n  }\n  function readMatrix(q, rows) { var o = {}, miss = 0; rows.forEach(function (r) { var x = app.querySelector('input[name=\"' + q + '.' + r[0] + '\"]:checked'); app.querySelector('[data-row=\"' + q + '.' + r[0] + '\"]').classList.toggle('miss', !x); if (x) o[r[0]] = x.value; else miss++; }); return { v: o, miss: miss }; }\n  function save(vals, after) {\n    Promise.all(Object.keys(vals).map(function (k) { return SPSite.answer(k, vals[k]); })).then(function (rs) {\n      busy = false; var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n      if (bad) { var b = document.getElementById('go'); if (b) b.disabled = false; return err(bad.error); }\n      Object.keys(vals).forEach(function (k) { answers[k] = vals[k]; }); after();\n    });\n  }\n\n  function about() {\n    screenNo++; SPSite.showing('about');\n    app.innerHTML = '<div class=\"narrow\"><h1>About you</h1><div class=\"card\">' + radios('gender', 'Are you a girl or a boy?', [['girl', 'Girl'], ['boy', 'Boy'], ['other', 'Other / prefer not to say']]) +\n      '<div class=\"q\" data-q=\"age\"><b>How old are you?</b><input type=\"number\" id=\"age\" min=\"8\" max=\"19\" value=\"' + (answers.age != null ? esc(answers.age) : '') + '\"></div>' +\n      matrix('mode_frequency_school', 'How often do you use these on your way to school?', MODES, FREQ) +\n      matrix('mode_frequency_leisure', 'How often do you use these in your free time (for example to visit friends or go to sports)?', MODES, FREQ) +\n      '<div class=\"row\"><button class=\"btn ghost\" id=\"back\">Back</button><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div><div class=\"note\"></div></div></div>';\n    document.getElementById('back').onclick = welcome;\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var vals = {}, miss = 0, g = app.querySelector('input[name=gender]:checked');\n      app.querySelector('[data-q=gender]').classList.toggle('miss', !g); if (g) vals.gender = g.value; else miss++;\n      var a = document.getElementById('age').value.trim(), aok = a !== '' && +a >= 8 && +a <= 19;\n      app.querySelector('[data-q=age]').classList.toggle('miss', !aok); if (aok) vals.age = Math.round(+a); else miss++;\n      ['mode_frequency_school', 'mode_frequency_leisure'].forEach(function (q) {\n        var r = readMatrix(q, MODES); miss += r.miss;\n        if (r.miss && preview) MODES.forEach(function (m) { if (!r.v[m[0]]) r.v[m[0]] = '3'; });\n        if (!r.miss || preview) vals[q] = r.v;\n      });\n      if (miss && !preview) return err('Please answer every question (age 8–19).');\n      if (miss) { app.querySelector('.note').textContent = 'Preview: not checked'; if (vals.gender == null) vals.gender = 'girl'; if (vals.age == null) vals.age = 13; }\n      busy = true; this.disabled = true; var my = screenNo;\n      save(vals, function () { if (my === screenNo) { top(); var m = modes()[0]; task(m, nextOpen(m) < SETS ? nextOpen(m) : 0); } });\n    };\n  }\n\n  function task(m, i) {\n    if (i >= SETS) { var ms = modes(), k = ms.indexOf(m); if (k === 0) { var m2 = ms[1]; return task(m2, nextOpen(m2) < SETS ? nextOpen(m2) : 0); } return after(); }\n    screenNo++; var my = screenNo, T = TASK[m], set = plan[m][i], prev = done(T.q)['set' + (i + 1)] || {}, cur = { best: prev.best || null, worst: prev.worst || null };\n    SPSite.showing(m);\n    var pos = modes().indexOf(m) * SETS + i;\n    app.innerHTML = '<div class=\"top\"><span>' + T.label + ' · set ' + (i + 1) + ' of ' + SETS + '</span></div><div class=\"bar\"><i style=\"width:' + (100 * pos / (2 * SETS)) + '%\"></i></div>' +\n      '<span class=\"mode\">' + T.label + '</span><h1>' + esc(T.title) + '</h1><p>' + esc(T.ask) + '</p>' +\n      '<div class=\"grid\">' + set.map(function (n, j) {\n        return '<div class=\"tile\" data-n=\"' + esc(n) + '\"><img src=\"' + esc(byName[n].url) + '\" alt=\"Street ' + 'ABCD'[j] + '\"><div class=\"tag\">Street ' + 'ABCD'[j] + '</div><div class=\"btns\"><button type=\"button\" class=\"b\" data-pick>Best</button><button type=\"button\" class=\"w\" data-pick>Worst</button></div></div>';\n      }).join('') + '</div>' +\n      '<div class=\"card\"><div class=\"row\" style=\"margin-top:0\"><button class=\"btn ghost\" id=\"back\">Back</button><button class=\"btn\" id=\"go\" data-next>' + (i + 1 < SETS ? 'Next set' : 'Continue') + '</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    function paint() {\n      [].forEach.call(app.querySelectorAll('.tile'), function (t) {\n        var n = t.getAttribute('data-n');\n        t.classList.toggle('best', cur.best === n); t.classList.toggle('worst', cur.worst === n);\n        t.querySelector('.b').classList.toggle('on', cur.best === n); t.querySelector('.w').classList.toggle('on', cur.worst === n);\n      });\n    }\n    [].forEach.call(app.querySelectorAll('.tile'), function (t) {\n      var n = t.getAttribute('data-n');\n      t.querySelector('.b').onclick = function () { cur.best = n; if (cur.worst === n) cur.worst = null; paint(); err(''); };\n      t.querySelector('.w').onclick = function () { cur.worst = n; if (cur.best === n) cur.best = null; paint(); err(''); };\n    });\n    paint();\n    document.getElementById('back').onclick = function () {\n      top(); var ms = modes();\n      if (i > 0) return task(m, i - 1);\n      if (ms.indexOf(m) === 1) return task(ms[0], SETS - 1);\n      about();\n    };\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      if ((!cur.best || !cur.worst) && !preview) return err(!cur.best && !cur.worst ? 'Please mark one street \"Best\" and another \"Worst\".' : (!cur.best ? 'Please also mark the street where you would feel best.' : 'Please also mark the street where you would feel worst.'));\n      if (!cur.best || !cur.worst) {\n        app.querySelector('.note').textContent = 'Preview: not checked';\n        if (!cur.best) cur.best = set.filter(function (n) { return n !== cur.worst; })[0];\n        if (!cur.worst) cur.worst = set.filter(function (n) { return n !== cur.best; })[set.length - 2];\n      }\n      var val = { set: i + 1, photos: set.slice(), best: cur.best, worst: cur.worst }, b = this; busy = true; b.disabled = true;\n      SPSite.answer(T.q, val, { key: 'set' + (i + 1), shown: set.slice() }).then(function (r) {\n        busy = false; if (r && r.ok === false) { b.disabled = false; return err(r.error); }\n        var a = answers[T.q] = answers[T.q] && answers[T.q].trials ? answers[T.q] : { trials: [] };\n        a.trials = a.trials.filter(function (t) { return t.key !== 'set' + (i + 1); }); a.trials.push({ key: 'set' + (i + 1), value: val });\n        if (my === screenNo) { top(); task(m, i + 1); }\n      });\n    };\n  }\n\n  function after() {\n    screenNo++; SPSite.showing('after');\n    app.innerHTML = '<div class=\"narrow\"><h1>Your typical trips</h1><div class=\"card\">' +\n      matrix('expost', 'Think of typical trips that you take! These could be, for example, trips to friends, to school or trips home. How much does each statement apply to you?', EXPOST, APPLY) +\n      '<div class=\"row\"><button class=\"btn ghost\" id=\"back\">Back</button><button class=\"btn\" id=\"go\" data-next>Finish</button></div><div class=\"err\"></div><div class=\"note\"></div></div></div>';\n    document.getElementById('back').onclick = function () { top(); task(modes()[1], SETS - 1); };\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var r = readMatrix('expost', EXPOST);\n      if (r.miss && !preview) return err('Please answer all five statements.');\n      if (r.miss) { app.querySelector('.note').textContent = 'Preview: not checked'; EXPOST.forEach(function (x) { if (!r.v[x[0]]) r.v[x[0]] = '3'; }); }\n      busy = true; this.disabled = true; var my = screenNo;\n      save({ expost: r.v }, function () { if (my === screenNo) { top(); thanks(true); } });\n    };\n  }\n\n  function thanks(submit) {\n    screenNo++; SPSite.showing('end');\n    app.innerHTML = '<div class=\"narrow\"><h1>Thank you!</h1><div class=\"card\"><p>In the original study, 67 children aged 12–14 from Vienna and Korneuburg made these choices with edited images of one street. Separation from car lanes, less car traffic and more greenery made them feel safer and better; litter and crowded sidewalks mattered most when walking, distance from the car lane when cycling.</p>' +\n      '<p style=\"color:var(--ink)\">' + (submit ? 'Submitting your answers…' : '') + '</p><div class=\"err\"></div></div></div>';\n    if (!submit) return;\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) {\n        err(r.error); var m = r.missing || [];\n        setTimeout(function () {\n          if (m.indexOf('consent') >= 0) return welcome();\n          if (['gender', 'age', 'mode_frequency_school', 'mode_frequency_leisure'].some(function (k) { return m.indexOf(k) >= 0; })) return about();\n          var ms = modes(); for (var k = 0; k < 2; k++) if (nextOpen(ms[k]) < SETS) return task(ms[k], nextOpen(ms[k]));\n          after();\n        }, 1500);\n      }\n    });\n  }\n\n  function show(id) {\n    if (imgs.length < PER * 2) { SPSite.showing(id); return notReady(); }\n    if (id === 'welcome') return welcome();\n    if (id === 'about') return about();\n    if (id === 'walking' || id === 'cycling') { var k = nextOpen(id); return task(id, k < SETS ? k : 0); }\n    if (id === 'after') return after();\n    if (id === 'end') return thanks(false);\n  }\n\n  SPSite.onReady(function (ctx) {\n    preview = !!((ctx && ctx.preview) || (SPSite.isPreview && SPSite.isPreview()));\n    answers = (ctx && ctx.answers) || SPSite.getAnswers() || {};\n    imgs = (SPSite.getMedia('streets') || []).map(function (f) { return { name: f.name, url: f.url }; });\n    imgs.forEach(function (f) { byName[f.name] = f; });\n    SPSite.screens([\n      { id: 'welcome', title: 'Welcome and consent' },\n      { id: 'about', title: 'About you and how you travel' },\n      { id: 'walking', title: 'Walking: 15 sets, best and worst street' },\n      { id: 'cycling', title: 'Cycling: 15 sets, best and worst street' },\n      { id: 'after', title: 'Your typical trips (5 statements)' },\n      { id: 'end', title: 'Thank you' }\n    ], show);\n    if (imgs.length < PER * 2) { SPSite.showing('welcome'); return notReady(); }\n    plan = makePlan();\n    if (answers.consent !== true) return welcome();\n    if (['gender', 'age', 'mode_frequency_school', 'mode_frequency_leisure'].some(function (k) { return answers[k] == null; })) return about();\n    var ms = modes(); for (var k = 0; k < 2; k++) if (nextOpen(ms[k]) < SETS) return task(ms[k], nextOpen(ms[k]));\n    if (!answers.expost) return after();\n    thanks(true);\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Folder streets holds the street images. For each participant the page draws 15 walking sets and 15 cycling sets of 4 images from the whole folder, so each image is used about equally often and never twice in one set. Use at least 8 images; 36 gives the paper's design size. Images taken at eye level along a street work best.",
+   "importedAt": "2026-12-21T12:41:28.000Z",
+   "exampleFiles": [
+    "vienna_01.jpg",
+    "vienna_05.jpg",
+    "vienna_12.jpg",
+    "vienna_30.jpg"
+   ],
+   "mediaFolders": [
+    "streets"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:41:28.000Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Based on Stark, Punz, Werner, Wedenig, Su & Hössinger (2025), Transportation Research Part A 201, 104674. Adolescents aged 12–14 complete two image-based best-worst scaling experiments, one as a pedestrian and one as a cyclist, each with 15 sets of 4 street images: in each set they mark the street where they would feel best (safest and most comfortable) and the one where they would feel worst. Half of the participants start with walking, half with cycling. The paper used 36 Photoshop-edited versions of one Vienna street that varied six attributes (greenery, sidewalk or cycle path width, distance from car lane, car traffic, other pedestrians or cyclists, litter and graffiti) in a balanced incomplete block design; those images are not published (only Fig. 2 shows examples). Here the 36 images are real Google Street View views of different streets in Vienna (2018–2026), so the attributes vary naturally rather than by design, and the 15 sets per mode are drawn at random for each participant (each image appears once or twice per mode, never twice in one set). Items reconstructed from the paper's description (not verbatim): the cover-sheet questions on how often participants walk, cycle or use other modes for school and leisure trips, and the five ex-post statements (5-point scale, does not apply to applies) on attention to surroundings and accepting longer routes for a safer, more comfortable environment. The group discussion is omitted.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_01__ef487340-2099-4ab1-82b1-9be4da99f5ac.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_01__ef487340-2099-4ab1-82b1-9be4da99f5ac.jpg",
+   "name": "vienna_01.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_01__ef487340-2099-4ab1-82b1-9be4da99f5ac.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 167086,
+   "uploaded_bytes": 167086,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_02__51ca82ad-0e0e-4a66-9869-05396a7c83a5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_02__51ca82ad-0e0e-4a66-9869-05396a7c83a5.jpg",
+   "name": "vienna_02.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_02__51ca82ad-0e0e-4a66-9869-05396a7c83a5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 129072,
+   "uploaded_bytes": 129072,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_03__aad4d2b2-225d-48b8-a352-6eda586d704a.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_03__aad4d2b2-225d-48b8-a352-6eda586d704a.jpg",
+   "name": "vienna_03.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_03__aad4d2b2-225d-48b8-a352-6eda586d704a.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 177565,
+   "uploaded_bytes": 177565,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_04__9afb5c8f-4619-4263-91c5-557f6eeb4631.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_04__9afb5c8f-4619-4263-91c5-557f6eeb4631.jpg",
+   "name": "vienna_04.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_04__9afb5c8f-4619-4263-91c5-557f6eeb4631.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 136765,
+   "uploaded_bytes": 136765,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_05__3a32f309-0acf-4a1e-94ea-b0270f2267c3.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_05__3a32f309-0acf-4a1e-94ea-b0270f2267c3.jpg",
+   "name": "vienna_05.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_05__3a32f309-0acf-4a1e-94ea-b0270f2267c3.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 211926,
+   "uploaded_bytes": 211926,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_06__c3a89c4a-84da-41e4-80f9-60ac94c798ff.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_06__c3a89c4a-84da-41e4-80f9-60ac94c798ff.jpg",
+   "name": "vienna_06.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_06__c3a89c4a-84da-41e4-80f9-60ac94c798ff.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 153971,
+   "uploaded_bytes": 153971,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_07__e1bb0cf7-bf21-4434-8491-c13b0cab557d.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_07__e1bb0cf7-bf21-4434-8491-c13b0cab557d.jpg",
+   "name": "vienna_07.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_07__e1bb0cf7-bf21-4434-8491-c13b0cab557d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 131451,
+   "uploaded_bytes": 131451,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_08__1148375b-4444-4f30-8ae8-1c92674cb9f5.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_08__1148375b-4444-4f30-8ae8-1c92674cb9f5.jpg",
+   "name": "vienna_08.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_08__1148375b-4444-4f30-8ae8-1c92674cb9f5.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 145323,
+   "uploaded_bytes": 145323,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_09__71fe494d-4bb3-494b-86ca-6238b9b84e1b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_09__71fe494d-4bb3-494b-86ca-6238b9b84e1b.jpg",
+   "name": "vienna_09.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_09__71fe494d-4bb3-494b-86ca-6238b9b84e1b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 150145,
+   "uploaded_bytes": 150145,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_10__0a689f88-065b-4017-8c53-30290b898a23.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_10__0a689f88-065b-4017-8c53-30290b898a23.jpg",
+   "name": "vienna_10.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_10__0a689f88-065b-4017-8c53-30290b898a23.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 170558,
+   "uploaded_bytes": 170558,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_11__bac8f0f5-395b-4f7a-9c53-b30b01d2cbb0.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_11__bac8f0f5-395b-4f7a-9c53-b30b01d2cbb0.jpg",
+   "name": "vienna_11.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_11__bac8f0f5-395b-4f7a-9c53-b30b01d2cbb0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 196645,
+   "uploaded_bytes": 196645,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_12__c12f107a-c154-4730-86cf-6b52fa8dcea7.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_12__c12f107a-c154-4730-86cf-6b52fa8dcea7.jpg",
+   "name": "vienna_12.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_12__c12f107a-c154-4730-86cf-6b52fa8dcea7.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 185314,
+   "uploaded_bytes": 185314,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_13__18052ad3-face-4146-85eb-7bf9aaca4045.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_13__18052ad3-face-4146-85eb-7bf9aaca4045.jpg",
+   "name": "vienna_13.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_13__18052ad3-face-4146-85eb-7bf9aaca4045.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 171617,
+   "uploaded_bytes": 171617,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_14__930e0cd8-dcf3-4b6b-b541-c857f3c00896.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_14__930e0cd8-dcf3-4b6b-b541-c857f3c00896.jpg",
+   "name": "vienna_14.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_14__930e0cd8-dcf3-4b6b-b541-c857f3c00896.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 213410,
+   "uploaded_bytes": 213410,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_15__50792455-2bae-48fc-889f-4792486d73a8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_15__50792455-2bae-48fc-889f-4792486d73a8.jpg",
+   "name": "vienna_15.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_15__50792455-2bae-48fc-889f-4792486d73a8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 162147,
+   "uploaded_bytes": 162147,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_16__b44ef7ea-6949-45bf-9600-46abba926305.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_16__b44ef7ea-6949-45bf-9600-46abba926305.jpg",
+   "name": "vienna_16.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_16__b44ef7ea-6949-45bf-9600-46abba926305.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 166272,
+   "uploaded_bytes": 166272,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_17__1ba8448d-234e-4f0e-a13e-ea35b93d83de.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_17__1ba8448d-234e-4f0e-a13e-ea35b93d83de.jpg",
+   "name": "vienna_17.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_17__1ba8448d-234e-4f0e-a13e-ea35b93d83de.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 150667,
+   "uploaded_bytes": 150667,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_18__07182879-8139-4d98-af4f-fb13e415f33e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_18__07182879-8139-4d98-af4f-fb13e415f33e.jpg",
+   "name": "vienna_18.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_18__07182879-8139-4d98-af4f-fb13e415f33e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 171900,
+   "uploaded_bytes": 171900,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_19__be95b3a7-97bc-4a29-9763-0cd43012a00e.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_19__be95b3a7-97bc-4a29-9763-0cd43012a00e.jpg",
+   "name": "vienna_19.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_19__be95b3a7-97bc-4a29-9763-0cd43012a00e.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 162067,
+   "uploaded_bytes": 162067,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_21__67f9b4a5-ebd9-4f88-9e31-c5b103e0e651.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_21__67f9b4a5-ebd9-4f88-9e31-c5b103e0e651.jpg",
+   "name": "vienna_21.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_21__67f9b4a5-ebd9-4f88-9e31-c5b103e0e651.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 163737,
+   "uploaded_bytes": 163737,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_22__69eb38d8-4418-4054-b877-655414eb5aba.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_22__69eb38d8-4418-4054-b877-655414eb5aba.jpg",
+   "name": "vienna_22.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_22__69eb38d8-4418-4054-b877-655414eb5aba.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 212950,
+   "uploaded_bytes": 212950,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_23__fd94ebaf-c93a-4424-bfe5-bb8ca787d95c.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_23__fd94ebaf-c93a-4424-bfe5-bb8ca787d95c.jpg",
+   "name": "vienna_23.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_23__fd94ebaf-c93a-4424-bfe5-bb8ca787d95c.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 169864,
+   "uploaded_bytes": 169864,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_24__886bce72-8c85-4bc2-86c3-b73b3fbd1fb0.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_24__886bce72-8c85-4bc2-86c3-b73b3fbd1fb0.jpg",
+   "name": "vienna_24.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_24__886bce72-8c85-4bc2-86c3-b73b3fbd1fb0.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 200117,
+   "uploaded_bytes": 200117,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_25__883dc00a-d9c7-49d0-a68c-5f0c73655ded.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_25__883dc00a-d9c7-49d0-a68c-5f0c73655ded.jpg",
+   "name": "vienna_25.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_25__883dc00a-d9c7-49d0-a68c-5f0c73655ded.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 169375,
+   "uploaded_bytes": 169375,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_26__8d0fdcbf-57f8-4bba-833f-16a1708574ae.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_26__8d0fdcbf-57f8-4bba-833f-16a1708574ae.jpg",
+   "name": "vienna_26.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_26__8d0fdcbf-57f8-4bba-833f-16a1708574ae.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 191956,
+   "uploaded_bytes": 191956,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_27__91168e09-927a-48c2-97f5-01f44059813b.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_27__91168e09-927a-48c2-97f5-01f44059813b.jpg",
+   "name": "vienna_27.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_27__91168e09-927a-48c2-97f5-01f44059813b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 119831,
+   "uploaded_bytes": 119831,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_28__58ce24c2-99aa-4e64-aeea-27a8414217a8.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_28__58ce24c2-99aa-4e64-aeea-27a8414217a8.jpg",
+   "name": "vienna_28.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_28__58ce24c2-99aa-4e64-aeea-27a8414217a8.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 151592,
+   "uploaded_bytes": 151592,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_29__fb537f05-ff6b-4513-8cb8-017503f172a9.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_29__fb537f05-ff6b-4513-8cb8-017503f172a9.jpg",
+   "name": "vienna_29.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_29__fb537f05-ff6b-4513-8cb8-017503f172a9.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 158142,
+   "uploaded_bytes": 158142,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_30__4eab900e-d37c-4cc7-bf00-a0ec8a5ec4b4.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_30__4eab900e-d37c-4cc7-bf00-a0ec8a5ec4b4.jpg",
+   "name": "vienna_30.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_30__4eab900e-d37c-4cc7-bf00-a0ec8a5ec4b4.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 186960,
+   "uploaded_bytes": 186960,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_31__e16eb42d-3ed9-4f02-992f-a2c7eb71bc60.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_31__e16eb42d-3ed9-4f02-992f-a2c7eb71bc60.jpg",
+   "name": "vienna_31.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_31__e16eb42d-3ed9-4f02-992f-a2c7eb71bc60.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 176599,
+   "uploaded_bytes": 176599,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_32__1d8cc5b8-5594-4324-a2ff-e0d8888ace24.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_32__1d8cc5b8-5594-4324-a2ff-e0d8888ace24.jpg",
+   "name": "vienna_32.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_32__1d8cc5b8-5594-4324-a2ff-e0d8888ace24.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 173170,
+   "uploaded_bytes": 173170,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_33__d28ee153-3e10-4d75-b2b7-c83f2f48acbe.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_33__d28ee153-3e10-4d75-b2b7-c83f2f48acbe.jpg",
+   "name": "vienna_33.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_33__d28ee153-3e10-4d75-b2b7-c83f2f48acbe.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 170799,
+   "uploaded_bytes": 170799,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_34__eef3e9a1-b32d-4cef-a879-1d4a8dc222db.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_34__eef3e9a1-b32d-4cef-a879-1d4a8dc222db.jpg",
+   "name": "vienna_34.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_34__eef3e9a1-b32d-4cef-a879-1d4a8dc222db.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 164495,
+   "uploaded_bytes": 164495,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_35__d62a6a2d-66bc-4f37-a049-755743131378.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_35__d62a6a2d-66bc-4f37-a049-755743131378.jpg",
+   "name": "vienna_35.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_35__d62a6a2d-66bc-4f37-a049-755743131378.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 223292,
+   "uploaded_bytes": 223292,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_36__ed53cd9e-2be4-4b51-8b18-d8e0e75265ed.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_36__ed53cd9e-2be4-4b51-8b18-d8e0e75265ed.jpg",
+   "name": "vienna_36.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_36__ed53cd9e-2be4-4b51-8b18-d8e0e75265ed.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 163967,
+   "uploaded_bytes": 163967,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2025-stark-childrens/streets/vienna_37__1328f944-f3f3-4ee2-8f06-390874fb2463.jpg",
+   "url": "https://media.sp-survey.org/templates/2025-stark-childrens/streets/vienna_37__1328f944-f3f3-4ee2-8f06-390874fb2463.jpg",
+   "name": "vienna_37.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2025-stark-childrens/streets/vienna_37__1328f944-f3f3-4ee2-8f06-390874fb2463.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 136348,
+   "uploaded_bytes": 136348,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Children’s preferences in urban street design: an image-based best-worst scaling experiment",
+  "authors": [
+   "Juliane Stark",
+   "Tanja Punz",
+   "Lisa Werner",
+   "Rahel Wedenig",
+   "Shun Su",
+   "Reinhard Hössinger"
+  ],
+  "year": 2025,
+  "venue": "Transportation Research Part A: Policy and Practice",
+  "doi": "10.1016/j.tra.2025.104674",
+  "url": "https://doi.org/10.1016/j.tra.2025.104674"
+ }
+}

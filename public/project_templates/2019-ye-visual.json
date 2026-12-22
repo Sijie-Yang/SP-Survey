@@ -1,0 +1,667 @@
+{
+ "id": "2019-ye-visual",
+ "name": "Visual Quality of Streets: Which Street View Looks Better? (Shanghai)",
+ "description": "Method replication: images are not the paper's stimuli. Based on Ye, Zeng, Shen, Zhang & Lu (2019), Environment and Planning B 46(8):1439-1457. As in the paper's expert rating program, two Baidu street views of Shanghai are shown side by side and the participant chooses which one looks better, that is, has the higher visual quality (left or right; no tie option). The paper converted the choices into scores with the Elo algorithm for 500 representative images and trained a machine learning model to measure the visual quality of every street in central Shanghai. Differences from the original study: (1) The images are 42 new Baidu street views inside the middle ring road of Shanghai (2017-2023 captures), taken outside winter and mostly facing along the street, as in the paper, but not the paper's 500 images (1,500 candidates chosen for representativeness in a grid). (2) Each participant judges 20 pairs; the paper does not say how many pairs each expert judged. (3) The paper's panel was ten urban design experts with professional degrees in architecture or urban planning who had lived in Shanghai; the page asks about background and Shanghai experience but does not screen anyone out. (4) The paper used a Java program; this is a web page.",
+ "author": "Ye et al.",
+ "year": "2019",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "street view",
+  "pairwise",
+  "visual quality",
+  "SP-Scheme",
+  "source:paper",
+  "concept:overall_quality",
+  "concept:beauty",
+  "scene:street",
+  "modality:street_view",
+  "task:pairwise",
+  "participants:experts",
+  "sample:lt100"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1177/2399808319828734",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T18:52:31.112+00:00",
+ "updatedAt": "2026-12-21T18:52:39.187+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "background",
+      "type": "radiogroup",
+      "title": "Do you have a professional degree in architecture or urban planning?",
+      "choices": [
+       {
+        "text": "Yes, and I work in urban design or planning",
+        "value": "urban_design_expert"
+       },
+       {
+        "text": "Yes",
+        "value": "degree"
+       },
+       {
+        "text": "I am studying for one",
+        "value": "student"
+       },
+       {
+        "text": "No",
+        "value": "none"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "lived_shanghai",
+      "type": "radiogroup",
+      "title": "Have you lived in Shanghai?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "yes"
+       },
+       {
+        "text": "No",
+        "value": "no"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "pairs",
+    "elements": [
+     {
+      "name": "looks_better",
+      "type": "imagepicker",
+      "title": "Which street view looks better?",
+      "choices": [],
+      "imageCount": 2,
+      "isRequired": true,
+      "trialCount": 20,
+      "description": "Choose the street view with the higher visual quality.",
+      "mediaFolders": [
+       "images"
+      ],
+      "imageSelectionMode": "huggingface_random",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": true
+     }
+    ]
+   }
+  ],
+  "title": "Visual Quality of Streets: Which Street View Looks Better? (Shanghai)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-edb8d6570bebdc23",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Visual Quality of Streets: Which Street View Looks Better? (Shanghai)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Visual Quality of Streets: Which Street View Looks Better? (Shanghai)\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Based on Ye, Zeng, Shen, Zhang & Lu (2019), Environment and Planning B 46(8):1439-1457. As in the paper's expert rating program, two Baidu street views of Shanghai are shown side by side and the participant chooses which one looks better, that is, has the higher visual quality (left or right; no tie option). The paper converted the choices into scores with the Elo algorithm for 500 representative images and trained a machine learning model to measure the visual quality of every street in central Shanghai. Differences from the original study: (1) The images are 42 new Baidu street views inside the middle ring road of Shanghai (2017-2023 captures), taken outside winter and facing along the street, as in the paper, but not the paper's 500 images (1,500 candidates chosen for representativeness in a grid). (2) Each participant judges 20 pairs; the paper does not say how many pairs each expert judged. (3) The paper's panel was ten urban design experts with professional degrees in architecture or urban planning who had lived in Shanghai; the page asks about background and Shanghai experience but does not screen anyone out. (4) The paper used a Java program; this is a web page.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\"images\"],\n  \"imageNote\": \"Each of the 20 rounds draws 2 images at random from the media library and shows them side by side; images do not repeat for a participant until the library runs out. The library holds 42 Baidu street views from inside Shanghai's middle ring road. Upload at least 40 street images of your own to use another city.\",\n  \"pages\": [\n   {\"name\": \"welcome\", \"elements\": [\n    {\"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study and know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\"}\n   ]},\n   {\"name\": \"about_you\", \"elements\": [\n    {\"type\": \"radiogroup\", \"name\": \"background\", \"title\": \"Do you have a professional degree in architecture or urban planning?\", \"isRequired\": true, \"choices\": [\n     {\"value\": \"urban_design_expert\", \"text\": \"Yes, and I work in urban design or planning\"},\n     {\"value\": \"degree\", \"text\": \"Yes\"},\n     {\"value\": \"student\", \"text\": \"I am studying for one\"},\n     {\"value\": \"none\", \"text\": \"No\"}]},\n    {\"type\": \"radiogroup\", \"name\": \"lived_shanghai\", \"title\": \"Have you lived in Shanghai?\", \"isRequired\": true, \"choices\": [\n     {\"value\": \"yes\", \"text\": \"Yes\"},\n     {\"value\": \"no\", \"text\": \"No\"}]}\n   ]},\n   {\"name\": \"pairs\", \"elements\": [\n    {\"type\": \"imagepicker\", \"name\": \"looks_better\", \"title\": \"Which street view looks better?\", \"description\": \"Choose the street view with the higher visual quality.\", \"isRequired\": true,\n     \"imageCount\": 2, \"trialCount\": 20, \"choices\": [], \"mediaFolders\": [\"images\"], \"imageSelectionMode\": \"huggingface_random\", \"randomImageSelection\": true, \"excludePreviouslyUsedImages\": true}\n   ]}\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f4f5;--card:#fff;--ink:#1c2128;--muted:#5e6873;--line:#d6dbe1;--accent:#2a6b4f;--warn:#a1261b}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",sans-serif}\nmain{max-width:1060px;margin:0 auto;padding:14px 14px 24px}\nh1{font-size:1.35rem;margin:6px 0 10px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:22px;padding:11px 28px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:10px}\n.btn:disabled{background:#b9c0c8;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}\n.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent)}\n.meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin:5px 0 8px}\n.ask{text-align:center;font-size:1.15rem;font-weight:700;margin:6px 0 10px}\n.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.duel button{appearance:none;border:3px solid transparent;border-radius:8px;padding:0;background:#dde2e7;cursor:pointer;overflow:hidden;display:block;width:100%}\n.duel button:hover{border-color:#9cc3b1}\n.duel button.on{border-color:var(--accent)}\n.duel button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}\n.duel img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}\n.duel span{display:block;padding:7px;background:#fff;font-weight:600;color:var(--accent)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}\nlabel.opt:has(input:checked){border-color:var(--accent);background:#e7f2ec}\n.q{margin-top:14px}.q:first-child{margin-top:0}.q>b{display:block;margin-bottom:4px}.q.miss>b{color:var(--warn)}\n.err{color:var(--warn);margin-top:8px;min-height:1.2em;visibility:hidden;text-align:center}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px;text-align:center}\n.skip{display:flex;justify-content:center;margin-top:10px}\n.credit{max-width:1060px;margin:0 auto;padding:0 14px 24px;font-size:.76rem;color:var(--muted)}\n@media (max-width:620px){.duel{grid-template-columns:1fr}}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Method: Ye, Y., Zeng, W., Shen, Q., Zhang, X., &amp; Lu, Y. (2019). The visual quality of streets: A human-centred continuous measurement based on machine learning algorithms and street view images. <i>Environment and Planning B: Urban Analytics and City Science, 46</i>(8), 1439–1457. https://doi.org/10.1177/2399808319828734. Street images: Baidu Maps street view (© Baidu), central Shanghai; not the paper's images.</footer>\n<script>\n(function(){\n  var Q='looks_better',NT=20;\n  var SCREENS=[{id:'welcome',title:'Welcome and consent'},{id:'about_you',title:'Your background'}];\n  for(var k=1;k<=NT;k++)SCREENS.push({id:'pair_'+k,title:'Pair '+k+' of '+NT});\n  SCREENS.push({id:'thanks',title:'Thank you'});\n  var KEY='ye2019sh:';\n  var app=document.getElementById('app'),answers={},st={},busy=false,PREVIEW=false,cur=0;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function G(n){return SPSite.getQuestion(n)||{choices:[],title:n};}\n  function trial(i){var q=G(Q);var t=(q.trials&&q.trials[i])||{media:q.media||[],choices:q.choices||[]};return t;}\n  function pairView(k){\n    var my=++cur,t=trial(k-1),ch=(t.choices||[]).slice(0,2);\n    if(ch.length<2){app.innerHTML='<div class=\"card\"><p>This survey is not ready yet: its street images have not been uploaded.</p></div>';return;}\n    app.innerHTML='<div class=\"prog\"><i style=\"width:'+Math.round(100*(k-1)/NT)+'%\"></i></div><div class=\"meta\"><span>Pair '+k+' of '+NT+'</span><span>Tap the street view that looks better</span></div>'+\n      '<div class=\"ask\">Which street view looks better?</div>'+\n      '<div class=\"duel\">'+ch.map(function(c,i){return '<button data-pick=\"'+esc(c.value)+'\" aria-label=\"'+(i?'Right':'Left')+' street view\"><img alt=\"\" src=\"'+esc(c.imageUrl)+'\"><span>'+(i?'Right':'Left')+' looks better</span></button>';}).join('')+'</div>'+\n      '<div class=\"err\"></div><div class=\"note\" id=\"pv\"></div>'+(PREVIEW?'<div class=\"skip\"><button class=\"btn ghost\" id=\"skip\" data-next>Skip (preview)</button></div>':'');\n    function advance(){if(my!==cur)return;st['pair_'+k]=true;save();next();}\n    app.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){\n      if(busy)return;busy=true;b.classList.add('on');\n      SPSite.answer(Q,b.getAttribute('data-pick'),{trial:k-1}).then(function(r){busy=false;\n        if(!ok(r)){b.classList.remove('on');return err(r.error);}\n        setTimeout(advance,250);});};});\n    var s=document.getElementById('skip');if(s)s.onclick=function(){document.getElementById('pv').textContent='Preview: not checked.';setTimeout(advance,300);};\n  }\n  function radio(n){var q=G(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>'+q.choices.map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(v===c.value?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';}\n  var VIEWS={\n    welcome:function(){cur++;\n      app.innerHTML='<h1>Which street view looks better?</h1><div class=\"card\"><p>You will see '+NT+' pairs of street views from central Shanghai. For each pair, tap the one that looks better to you, that is, the street with the higher visual quality. There is no \"equal\" option: if they seem close, go with your first impression. It takes about 5 minutes.</p><p>Your answers are anonymous and used for research only. You can stop at any time.</p><p style=\"color:var(--ink)\">I agree to take part in this study and know I can stop at any time.</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n      document.getElementById('yes').onclick=function(){if(busy)return;busy=true;var b=this;b.disabled=true;SPSite.answer('consent',true).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}answers.consent=true;st.welcome=true;save();next();});};\n      document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){SPSite.showing('thanks');app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};\n    },\n    about_you:function(){var my=++cur;\n      app.innerHTML='<h1>About you</h1><div class=\"card\">'+radio('background')+radio('lived_shanghai')+'<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Start</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n      document.getElementById('go').onclick=function(){if(busy)return;var b=this,calls=[],miss=[];\n        ['background','lived_shanghai'].forEach(function(n){var x=app.querySelector('input[name=\"'+n+'\"]:checked');app.querySelector('[data-q=\"'+n+'\"]').classList.toggle('miss',!x);if(!x){miss.push(n);return;}answers[n]=x.value;calls.push(SPSite.answer(n,x.value));});\n        if(miss.length&&!PREVIEW)return err('Please answer both questions.');\n        busy=true;b.disabled=true;Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];if(e){b.disabled=false;return err(e.error);}\n          if(miss.length)document.getElementById('pv').textContent='Preview: not checked.';\n          setTimeout(function(){if(my!==cur)return;st.about_you=true;save();next();},miss.length?400:0);});};\n    },\n    thanks:function(){cur++;app.innerHTML='<h1>Thank you!</h1><div class=\"card\"><p>In the original study, ten urban design experts compared Shanghai street views in pairs. A model trained on their choices rated about 140,000 street views. Street greenery mattered most for high visual quality, followed by diversity and sky view, while motorisation lowered it.</p><p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div>';}\n  };\n  for(var j=1;j<=NT;j++)(function(k){VIEWS['pair_'+k]=function(){pairView(k);};})(j);\n  function show(id){SPSite.showing(id);window.scrollTo(0,0);VIEWS[id]();}\n  function firstOpen(){for(var i=0;i<SCREENS.length-1;i++){if(!st[SCREENS[i].id])return SCREENS[i].id;}return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      if(m.indexOf('consent')>=0)st.welcome=false;if(m.indexOf('background')>=0||m.indexOf('lived_shanghai')>=0)st.about_you=false;\n      if(m.indexOf(Q)>=0){for(var q=1;q<=NT;q++)st['pair_'+q]=false;}save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    answers=JSON.parse(JSON.stringify((ctx&&ctx.answers)||{}));\n    st=load();if(answers.consent===true)st.welcome=true;if(answers.background&&answers.lived_shanghai)st.about_you=true;\n    SPSite.screens(SCREENS,show);next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each of the 20 rounds draws 2 images at random from the media library and shows them side by side; images do not repeat for a participant until the library runs out. The library holds 42 Baidu street views from inside Shanghai's middle ring road. Upload at least 40 street images of your own to use another city.",
+   "importedAt": "2026-12-21T18:51:18.054Z",
+   "mediaFolders": [
+    "images"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T18:51:18.054Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Based on Ye, Zeng, Shen, Zhang & Lu (2019), Environment and Planning B 46(8):1439-1457. As in the paper's expert rating program, two Baidu street views of Shanghai are shown side by side and the participant chooses which one looks better, that is, has the higher visual quality (left or right; no tie option). The paper converted the choices into scores with the Elo algorithm for 500 representative images and trained a machine learning model to measure the visual quality of every street in central Shanghai. Differences from the original study: (1) The images are 42 new Baidu street views inside the middle ring road of Shanghai (2017-2023 captures), taken outside winter and facing along the street, as in the paper, but not the paper's 500 images (1,500 candidates chosen for representativeness in a grid). (2) Each participant judges 20 pairs; the paper does not say how many pairs each expert judged. (3) The paper's panel was ten urban design experts with professional degrees in architecture or urban planning who had lived in Shanghai; the page asks about background and Shanghai experience but does not screen anyone out. (4) The paper used a Java program; this is a web page.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2019-ye-visual/images/sh_ya005__f2fe9005-bed4-463f-abe5-6df2bc0d563d.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ya005__f2fe9005-bed4-463f-abe5-6df2bc0d563d.jpg",
+   "name": "sh_ya005.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ya005__f2fe9005-bed4-463f-abe5-6df2bc0d563d.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 92087,
+   "uploaded_bytes": 92087,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_ya015__a0cc6688-877f-4d64-9c8f-5cb036e3d9f7.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ya015__a0cc6688-877f-4d64-9c8f-5cb036e3d9f7.jpg",
+   "name": "sh_ya015.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ya015__a0cc6688-877f-4d64-9c8f-5cb036e3d9f7.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 73446,
+   "uploaded_bytes": 73446,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yb003__4154e378-7a72-4234-b442-b83889012cdb.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yb003__4154e378-7a72-4234-b442-b83889012cdb.jpg",
+   "name": "sh_yb003.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yb003__4154e378-7a72-4234-b442-b83889012cdb.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 131805,
+   "uploaded_bytes": 131805,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yb007__d7abb61d-87c5-4532-9774-3be69d859171.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yb007__d7abb61d-87c5-4532-9774-3be69d859171.jpg",
+   "name": "sh_yb007.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yb007__d7abb61d-87c5-4532-9774-3be69d859171.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 121508,
+   "uploaded_bytes": 121508,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yb009__00150824-f8e4-4389-935d-5ebcded127c5.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yb009__00150824-f8e4-4389-935d-5ebcded127c5.jpg",
+   "name": "sh_yb009.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yb009__00150824-f8e4-4389-935d-5ebcded127c5.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 159306,
+   "uploaded_bytes": 159306,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yb010__381c5dbf-44d0-4ba9-8d28-4c880f133c03.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yb010__381c5dbf-44d0-4ba9-8d28-4c880f133c03.jpg",
+   "name": "sh_yb010.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yb010__381c5dbf-44d0-4ba9-8d28-4c880f133c03.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 97204,
+   "uploaded_bytes": 97204,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yc007__f16f7c8f-68cc-4d22-b1a5-73f54484c2ff.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yc007__f16f7c8f-68cc-4d22-b1a5-73f54484c2ff.jpg",
+   "name": "sh_yc007.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yc007__f16f7c8f-68cc-4d22-b1a5-73f54484c2ff.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 139281,
+   "uploaded_bytes": 139281,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yd001__50154717-0ea6-478a-a164-f0e66d446ffa.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yd001__50154717-0ea6-478a-a164-f0e66d446ffa.jpg",
+   "name": "sh_yd001.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yd001__50154717-0ea6-478a-a164-f0e66d446ffa.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 114464,
+   "uploaded_bytes": 114464,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yd003__eadd1c98-7e7b-4c42-988f-0a6877581ca0.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yd003__eadd1c98-7e7b-4c42-988f-0a6877581ca0.jpg",
+   "name": "sh_yd003.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yd003__eadd1c98-7e7b-4c42-988f-0a6877581ca0.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 112626,
+   "uploaded_bytes": 112626,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yd004__f3aba46b-7564-42c5-a2a1-afb73aab506e.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yd004__f3aba46b-7564-42c5-a2a1-afb73aab506e.jpg",
+   "name": "sh_yd004.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yd004__f3aba46b-7564-42c5-a2a1-afb73aab506e.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 99276,
+   "uploaded_bytes": 99276,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yd005__aae5d371-42ff-4a3d-8316-40e74e4b9344.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yd005__aae5d371-42ff-4a3d-8316-40e74e4b9344.jpg",
+   "name": "sh_yd005.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yd005__aae5d371-42ff-4a3d-8316-40e74e4b9344.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 103381,
+   "uploaded_bytes": 103381,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yd012__6be54de0-0874-4370-9332-5aadea5f9748.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yd012__6be54de0-0874-4370-9332-5aadea5f9748.jpg",
+   "name": "sh_yd012.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yd012__6be54de0-0874-4370-9332-5aadea5f9748.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 151248,
+   "uploaded_bytes": 151248,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yd013__dbb3d380-d342-4ec7-8d69-b9e6b37c28fe.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yd013__dbb3d380-d342-4ec7-8d69-b9e6b37c28fe.jpg",
+   "name": "sh_yd013.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yd013__dbb3d380-d342-4ec7-8d69-b9e6b37c28fe.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 101631,
+   "uploaded_bytes": 101631,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_ye003__65871a9b-3158-40b0-9972-8ff420102f3a.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ye003__65871a9b-3158-40b0-9972-8ff420102f3a.jpg",
+   "name": "sh_ye003.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ye003__65871a9b-3158-40b0-9972-8ff420102f3a.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 165997,
+   "uploaded_bytes": 165997,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_ye004__17d8b781-2c8d-4148-8c32-346002dfd870.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ye004__17d8b781-2c8d-4148-8c32-346002dfd870.jpg",
+   "name": "sh_ye004.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ye004__17d8b781-2c8d-4148-8c32-346002dfd870.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 150054,
+   "uploaded_bytes": 150054,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_ye005__a0b8a30f-f63e-44d9-a2cf-1063a90e0034.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ye005__a0b8a30f-f63e-44d9-a2cf-1063a90e0034.jpg",
+   "name": "sh_ye005.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ye005__a0b8a30f-f63e-44d9-a2cf-1063a90e0034.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 125538,
+   "uploaded_bytes": 125538,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_ye007__26602879-e218-42e9-a6ed-e0e42add32eb.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ye007__26602879-e218-42e9-a6ed-e0e42add32eb.jpg",
+   "name": "sh_ye007.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ye007__26602879-e218-42e9-a6ed-e0e42add32eb.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 82977,
+   "uploaded_bytes": 82977,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_ye008__fcc25c1f-231b-4e75-9b2e-182fdc547be3.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ye008__fcc25c1f-231b-4e75-9b2e-182fdc547be3.jpg",
+   "name": "sh_ye008.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ye008__fcc25c1f-231b-4e75-9b2e-182fdc547be3.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 108534,
+   "uploaded_bytes": 108534,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_ye012__18aded5f-1103-4017-b2ff-e9bddd3e2f32.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_ye012__18aded5f-1103-4017-b2ff-e9bddd3e2f32.jpg",
+   "name": "sh_ye012.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_ye012__18aded5f-1103-4017-b2ff-e9bddd3e2f32.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 119268,
+   "uploaded_bytes": 119268,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yf001__5f75fdd0-be74-4398-8f3f-325e219c9968.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yf001__5f75fdd0-be74-4398-8f3f-325e219c9968.jpg",
+   "name": "sh_yf001.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yf001__5f75fdd0-be74-4398-8f3f-325e219c9968.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 76770,
+   "uploaded_bytes": 76770,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yf003__02276bb0-a647-4b29-9876-e0c3bbc616d6.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yf003__02276bb0-a647-4b29-9876-e0c3bbc616d6.jpg",
+   "name": "sh_yf003.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yf003__02276bb0-a647-4b29-9876-e0c3bbc616d6.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 121958,
+   "uploaded_bytes": 121958,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yf005__b24ecd86-5205-4788-8347-55a8f1e8de99.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yf005__b24ecd86-5205-4788-8347-55a8f1e8de99.jpg",
+   "name": "sh_yf005.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yf005__b24ecd86-5205-4788-8347-55a8f1e8de99.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 104517,
+   "uploaded_bytes": 104517,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yf006__66f45740-c32f-4d7d-af4b-cdcc126a578d.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yf006__66f45740-c32f-4d7d-af4b-cdcc126a578d.jpg",
+   "name": "sh_yf006.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yf006__66f45740-c32f-4d7d-af4b-cdcc126a578d.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 138847,
+   "uploaded_bytes": 138847,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yf007__0e36f055-6823-46d6-a78c-3a96d994cf08.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yf007__0e36f055-6823-46d6-a78c-3a96d994cf08.jpg",
+   "name": "sh_yf007.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yf007__0e36f055-6823-46d6-a78c-3a96d994cf08.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 125235,
+   "uploaded_bytes": 125235,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yf010__8f94d3a8-0794-42ba-9350-32f56bd22063.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yf010__8f94d3a8-0794-42ba-9350-32f56bd22063.jpg",
+   "name": "sh_yf010.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yf010__8f94d3a8-0794-42ba-9350-32f56bd22063.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 87288,
+   "uploaded_bytes": 87288,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yf012__13651a43-3e73-4afe-8350-b4ed422da814.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yf012__13651a43-3e73-4afe-8350-b4ed422da814.jpg",
+   "name": "sh_yf012.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yf012__13651a43-3e73-4afe-8350-b4ed422da814.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 138391,
+   "uploaded_bytes": 138391,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg001__475d6ac8-74c0-4ef2-933b-b4a91db9053b.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg001__475d6ac8-74c0-4ef2-933b-b4a91db9053b.jpg",
+   "name": "sh_yg001.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg001__475d6ac8-74c0-4ef2-933b-b4a91db9053b.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 56865,
+   "uploaded_bytes": 56865,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg002__72f0c246-7dfa-414a-8b47-787b8319d339.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg002__72f0c246-7dfa-414a-8b47-787b8319d339.jpg",
+   "name": "sh_yg002.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg002__72f0c246-7dfa-414a-8b47-787b8319d339.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 139323,
+   "uploaded_bytes": 139323,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg003__dd2b4f4d-b071-497b-8cad-56641d97e8ea.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg003__dd2b4f4d-b071-497b-8cad-56641d97e8ea.jpg",
+   "name": "sh_yg003.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg003__dd2b4f4d-b071-497b-8cad-56641d97e8ea.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 177222,
+   "uploaded_bytes": 177222,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg004__7634088f-012d-49f7-a0c1-f663394a3711.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg004__7634088f-012d-49f7-a0c1-f663394a3711.jpg",
+   "name": "sh_yg004.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg004__7634088f-012d-49f7-a0c1-f663394a3711.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 95236,
+   "uploaded_bytes": 95236,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg005__7d98fdff-2e3a-4de1-a504-4d97fe43d9bb.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg005__7d98fdff-2e3a-4de1-a504-4d97fe43d9bb.jpg",
+   "name": "sh_yg005.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg005__7d98fdff-2e3a-4de1-a504-4d97fe43d9bb.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 132120,
+   "uploaded_bytes": 132120,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg006__df56cb93-1cbb-490e-a6b1-9f44a441ea2f.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg006__df56cb93-1cbb-490e-a6b1-9f44a441ea2f.jpg",
+   "name": "sh_yg006.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg006__df56cb93-1cbb-490e-a6b1-9f44a441ea2f.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 105618,
+   "uploaded_bytes": 105618,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg007__92c6f8c2-63f2-4398-953f-9174384e64ed.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg007__92c6f8c2-63f2-4398-953f-9174384e64ed.jpg",
+   "name": "sh_yg007.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg007__92c6f8c2-63f2-4398-953f-9174384e64ed.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 112262,
+   "uploaded_bytes": 112262,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg008__0be16875-76f3-427f-988c-b187702482b6.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg008__0be16875-76f3-427f-988c-b187702482b6.jpg",
+   "name": "sh_yg008.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg008__0be16875-76f3-427f-988c-b187702482b6.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 118284,
+   "uploaded_bytes": 118284,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg009__e5416074-6d0b-456b-bb04-655d485c824b.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg009__e5416074-6d0b-456b-bb04-655d485c824b.jpg",
+   "name": "sh_yg009.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg009__e5416074-6d0b-456b-bb04-655d485c824b.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 164804,
+   "uploaded_bytes": 164804,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yg010__7ccf7ca2-38ff-4f06-9c19-d3f791a4114d.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yg010__7ccf7ca2-38ff-4f06-9c19-d3f791a4114d.jpg",
+   "name": "sh_yg010.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yg010__7ccf7ca2-38ff-4f06-9c19-d3f791a4114d.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 99045,
+   "uploaded_bytes": 99045,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yh004__00a00039-6444-4da4-9eb9-5a32a18b7a46.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yh004__00a00039-6444-4da4-9eb9-5a32a18b7a46.jpg",
+   "name": "sh_yh004.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yh004__00a00039-6444-4da4-9eb9-5a32a18b7a46.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 105792,
+   "uploaded_bytes": 105792,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yh005__c4125cae-4290-4e51-96df-4a2fc1b948ba.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yh005__c4125cae-4290-4e51-96df-4a2fc1b948ba.jpg",
+   "name": "sh_yh005.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yh005__c4125cae-4290-4e51-96df-4a2fc1b948ba.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 154386,
+   "uploaded_bytes": 154386,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yh006__bce1efa1-2bbd-402a-a58f-764dd59764ac.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yh006__bce1efa1-2bbd-402a-a58f-764dd59764ac.jpg",
+   "name": "sh_yh006.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yh006__bce1efa1-2bbd-402a-a58f-764dd59764ac.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 100581,
+   "uploaded_bytes": 100581,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yh007__67fd2851-358e-4b64-81ca-70edd2562bb5.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yh007__67fd2851-358e-4b64-81ca-70edd2562bb5.jpg",
+   "name": "sh_yh007.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yh007__67fd2851-358e-4b64-81ca-70edd2562bb5.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 133392,
+   "uploaded_bytes": 133392,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yh011__bcb92674-cb3f-4700-84f5-c11f6a84b494.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yh011__bcb92674-cb3f-4700-84f5-c11f6a84b494.jpg",
+   "name": "sh_yh011.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yh011__bcb92674-cb3f-4700-84f5-c11f6a84b494.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 138809,
+   "uploaded_bytes": 138809,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2019-ye-visual/images/sh_yh012__8e61783d-0bad-4e63-accf-3b02e1439303.jpg",
+   "url": "https://media.sp-survey.org/templates/2019-ye-visual/images/sh_yh012__8e61783d-0bad-4e63-accf-3b02e1439303.jpg",
+   "name": "sh_yh012.jpg",
+   "type": "image",
+   "folder": "images",
+   "media_id": "templates/2019-ye-visual/images/sh_yh012__8e61783d-0bad-4e63-accf-3b02e1439303.jpg",
+   "logicalFolder": "images",
+   "original_bytes": 124577,
+   "uploaded_bytes": 124577,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "The visual quality of streets: A human-centred continuous measurement based on machine learning algorithms and street view images",
+  "authors": [
+   "Ye Y.",
+   "Zeng W.",
+   "Shen Q.",
+   "Zhang X.",
+   "Lu Y."
+  ],
+  "year": 2019,
+  "venue": "Environment and Planning B: Urban Analytics and City Science",
+  "doi": "10.1177/2399808319828734",
+  "url": "https://doi.org/10.1177/2399808319828734"
+ }
+}

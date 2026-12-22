@@ -1,0 +1,573 @@
+{
+ "id": "2020-kruize-green",
+ "name": "Green and blue spaces near home: perception, use and neighbours (PHENOTYPE)",
+ "description": "Faithful replication of the printed questionnaire items of the PHENOTYPE study in Kruize et al. (2020), Environment International 134:105173, on the natural outdoor environment (NOE: all public and private outdoor spaces with green or blue elements such as street trees, forests, city parks, nature reserves and all kinds of water) near home. Adults answer: perceived greenness of the view from home, the street and the neighbourhood (not at all … very, 0–4, sum 0–12); how often in the last 4 weeks they visited green spaces close to home, in the city and close to the city on purpose, and how long per visit; satisfaction with the quality, amount, maintenance and safety of the NOE (1–5, sum 4–20); how important green/blue space near home is for physical activity, social activities, relaxation and green walking/biking paths (1–5, sum 4–20); frequency of contact with neighbours; the five social-cohesion statements (rows ending _r are negatively worded); and age, gender and education. In the paper 3,947 adults in Barcelona, Stoke-on-Trent, Doetinchem and Kaunas answered, and these measures were related to physical activity, social contacts and mental well-being. Differences from the original study: (1) online self-completion instead of a 30–60 min oral interview; (2) the SQUASH physical-activity questions and the MHI-5 mental well-being scale are not included (their items are not printed in the paper; MHI-5 is licensed); (3) the wording of the neighbour-contact question and the education categories are ours (the paper gives only the answer options or none); (4) the per-visit duration question is asked only for places visited; (5) no GIS greenness (NDVI) or streetscape audit: add them yourself from participants' locations.",
+ "author": "Kruize et al.",
+ "year": "2020",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "green-space",
+  "blue-space",
+  "social-cohesion",
+  "source:paper",
+  "concept:greenery",
+  "concept:wellbeing",
+  "concept:satisfaction",
+  "scene:nature",
+  "scene:public_space",
+  "task:questionnaire",
+  "setting:in_situ",
+  "participants:locals",
+  "sample:gt1000",
+  "country:Spain",
+  "country:UK",
+  "country:Netherlands",
+  "country:Lithuania",
+  "city:Barcelona",
+  "city:Stoke-on-Trent",
+  "city:Doetinchem",
+  "city:Kaunas"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.envint.2019.105173",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T09:01:11.069+00:00",
+ "updatedAt": "2026-12-21T09:01:17.316+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this questionnaire about green and blue spaces near my home. I know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "perceived_greenness",
+    "elements": [
+     {
+      "name": "perceived_greenness",
+      "rows": [
+       {
+        "text": "The view from your home",
+        "value": "view_from_home"
+       },
+       {
+        "text": "Your street",
+        "value": "street"
+       },
+       {
+        "text": "Your neighbourhood",
+        "value": "neighbourhood"
+       }
+      ],
+      "type": "matrix",
+      "title": "How would you describe your living environment in terms of green and blue?",
+      "columns": [
+       {
+        "text": "Not at all",
+        "value": "0"
+       },
+       {
+        "text": "Little",
+        "value": "1"
+       },
+       {
+        "text": "Neutral",
+        "value": "2"
+       },
+       {
+        "text": "Fairly",
+        "value": "3"
+       },
+       {
+        "text": "Very",
+        "value": "4"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "visits",
+    "elements": [
+     {
+      "name": "visit_freq_home",
+      "type": "radiogroup",
+      "title": "How often in the last 4 weeks did you visit on purpose green spaces close to your home (less than 15 min by foot or bike)?",
+      "choices": [
+       {
+        "text": "Never",
+        "value": "never"
+       },
+       {
+        "text": "1 time or less in past month",
+        "value": "monthly_or_less"
+       },
+       {
+        "text": "2–3 times in past month",
+        "value": "2_3_month"
+       },
+       {
+        "text": "1–4 times weekly",
+        "value": "1_4_week"
+       },
+       {
+        "text": "(Almost) daily",
+        "value": "daily"
+       },
+       {
+        "text": "Not applicable",
+        "value": "not_applicable"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "visit_dur_home",
+      "type": "radiogroup",
+      "title": "How much time did you spend in these green spaces close to your home in the last four weeks (per visit)?",
+      "choices": [
+       {
+        "text": "< 1 h",
+        "value": "lt1h"
+       },
+       {
+        "text": "1–2 h",
+        "value": "1_2h"
+       },
+       {
+        "text": "3–5 h",
+        "value": "3_5h"
+       },
+       {
+        "text": "6–10 h",
+        "value": "6_10h"
+       }
+      ],
+      "isRequired": false
+     },
+     {
+      "name": "visit_freq_city",
+      "type": "radiogroup",
+      "title": "How often in the last 4 weeks did you visit on purpose green spaces in your city or town (more than 15 min by foot or bike)?",
+      "choices": [
+       {
+        "text": "Never",
+        "value": "never"
+       },
+       {
+        "text": "1 time or less in past month",
+        "value": "monthly_or_less"
+       },
+       {
+        "text": "2–3 times in past month",
+        "value": "2_3_month"
+       },
+       {
+        "text": "1–4 times weekly",
+        "value": "1_4_week"
+       },
+       {
+        "text": "(Almost) daily",
+        "value": "daily"
+       },
+       {
+        "text": "Not applicable",
+        "value": "not_applicable"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "visit_dur_city",
+      "type": "radiogroup",
+      "title": "How much time did you spend in these green spaces in your city or town in the last four weeks (per visit)?",
+      "choices": [
+       {
+        "text": "< 1 h",
+        "value": "lt1h"
+       },
+       {
+        "text": "1–2 h",
+        "value": "1_2h"
+       },
+       {
+        "text": "3–5 h",
+        "value": "3_5h"
+       },
+       {
+        "text": "6–10 h",
+        "value": "6_10h"
+       }
+      ],
+      "isRequired": false
+     },
+     {
+      "name": "visit_freq_near_city",
+      "type": "radiogroup",
+      "title": "How often in the last 4 weeks did you visit on purpose green spaces close to your city or town?",
+      "choices": [
+       {
+        "text": "Never",
+        "value": "never"
+       },
+       {
+        "text": "1 time or less in past month",
+        "value": "monthly_or_less"
+       },
+       {
+        "text": "2–3 times in past month",
+        "value": "2_3_month"
+       },
+       {
+        "text": "1–4 times weekly",
+        "value": "1_4_week"
+       },
+       {
+        "text": "(Almost) daily",
+        "value": "daily"
+       },
+       {
+        "text": "Not applicable",
+        "value": "not_applicable"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "visit_dur_near_city",
+      "type": "radiogroup",
+      "title": "How much time did you spend in these green spaces close to your city or town in the last four weeks (per visit)?",
+      "choices": [
+       {
+        "text": "< 1 h",
+        "value": "lt1h"
+       },
+       {
+        "text": "1–2 h",
+        "value": "1_2h"
+       },
+       {
+        "text": "3–5 h",
+        "value": "3_5h"
+       },
+       {
+        "text": "6–10 h",
+        "value": "6_10h"
+       }
+      ],
+      "isRequired": false
+     }
+    ]
+   },
+   {
+    "name": "satisfaction",
+    "elements": [
+     {
+      "name": "noe_satisfaction",
+      "rows": [
+       {
+        "text": "Quality of the green/blue environment",
+        "value": "quality"
+       },
+       {
+        "text": "Amount of the green/blue environment",
+        "value": "amount"
+       },
+       {
+        "text": "Maintenance of the green/blue environment",
+        "value": "maintenance"
+       },
+       {
+        "text": "Safety of the green/blue environment",
+        "value": "safety"
+       }
+      ],
+      "type": "matrix",
+      "title": "Overall, in your neighbourhood, how satisfied are you with the following aspects?",
+      "columns": [
+       {
+        "text": "Very dissatisfied",
+        "value": "1"
+       },
+       {
+        "text": "Dissatisfied",
+        "value": "2"
+       },
+       {
+        "text": "Neutral",
+        "value": "3"
+       },
+       {
+        "text": "Satisfied",
+        "value": "4"
+       },
+       {
+        "text": "Very satisfied",
+        "value": "5"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "importance",
+    "elements": [
+     {
+      "name": "noe_importance",
+      "rows": [
+       {
+        "text": "a) physical activity",
+        "value": "physical_activity"
+       },
+       {
+        "text": "b) social activities (picnic, BBQ, meet people, play with children)",
+        "value": "social_activities"
+       },
+       {
+        "text": "c) relaxation",
+        "value": "relaxation"
+       },
+       {
+        "text": "d) there are green walking and biking paths to go to work, school and other destinations",
+        "value": "green_paths"
+       }
+      ],
+      "type": "matrix",
+      "title": "How important is it for you that near your home there is green/blue space for…",
+      "columns": [
+       {
+        "text": "Very important",
+        "value": "5"
+       },
+       {
+        "text": "Important",
+        "value": "4"
+       },
+       {
+        "text": "Somewhat important",
+        "value": "3"
+       },
+       {
+        "text": "Not important",
+        "value": "2"
+       },
+       {
+        "text": "Not important at all",
+        "value": "1"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "neighbours",
+    "elements": [
+     {
+      "name": "neighbour_contact",
+      "type": "radiogroup",
+      "title": "How often do you have contact with your neighbours?",
+      "choices": [
+       {
+        "text": "(Almost) daily",
+        "value": "daily"
+       },
+       {
+        "text": "Once a week or less",
+        "value": "weekly_or_less"
+       },
+       {
+        "text": "1–3 times a month",
+        "value": "1_3_month"
+       },
+       {
+        "text": "Less than once a month",
+        "value": "lt_monthly"
+       },
+       {
+        "text": "Seldom or never",
+        "value": "seldom_never"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "social_cohesion",
+      "rows": [
+       {
+        "text": "People are willing to help their neighbours",
+        "value": "help"
+       },
+       {
+        "text": "This is a close-knit neighbourhood",
+        "value": "close_knit"
+       },
+       {
+        "text": "People in this neighbourhood can be trusted",
+        "value": "trust"
+       },
+       {
+        "text": "People in this neighbourhood generally don't get along with each other",
+        "value": "not_get_along_r"
+       },
+       {
+        "text": "People in this neighbourhood do not share the same values",
+        "value": "not_share_values_r"
+       }
+      ],
+      "type": "matrix",
+      "title": "How strongly do you agree or disagree with the following statements about your neighbourhood?",
+      "columns": [
+       {
+        "text": "Strongly agree",
+        "value": "5"
+       },
+       {
+        "text": "Agree",
+        "value": "4"
+       },
+       {
+        "text": "Neutral",
+        "value": "3"
+       },
+       {
+        "text": "Disagree",
+        "value": "2"
+       },
+       {
+        "text": "Strongly disagree",
+        "value": "1"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "max": 110,
+      "min": 18,
+      "name": "age",
+      "type": "text",
+      "title": "Your age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Other or prefer not to say",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "education",
+      "type": "radiogroup",
+      "title": "Highest level of education completed",
+      "choices": [
+       {
+        "text": "Primary school or less",
+        "value": "low"
+       },
+       {
+        "text": "Secondary school or vocational training",
+        "value": "middle"
+       },
+       {
+        "text": "College or university degree",
+        "value": "high"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Green and Blue Spaces Near Your Home (PHENOTYPE)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-14082ac2dc1cef88",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Green and Blue Spaces Near Your Home (PHENOTYPE)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Green and Blue Spaces Near Your Home (PHENOTYPE)\",\n  \"description\": \"Faithful replication of the printed questionnaire items of the PHENOTYPE study in Kruize et al. (2020), Environment International 134:105173, on the natural outdoor environment (NOE: all public and private outdoor spaces with green or blue elements such as street trees, forests, city parks, nature reserves and all kinds of water) near home. Adults answer: perceived greenness of the view from home, the street and the neighbourhood (not at all … very, 0–4, sum 0–12); how often in the last 4 weeks they visited green spaces close to home, in the city and close to the city on purpose, and how long per visit; satisfaction with the quality, amount, maintenance and safety of the NOE (1–5, sum 4–20); how important green/blue space near home is for physical activity, social activities, relaxation and green walking/biking paths (1–5, sum 4–20); frequency of contact with neighbours; the five social-cohesion statements (rows ending _r are negatively worded); and age, gender and education. In the paper 3,947 adults in Barcelona, Stoke-on-Trent, Doetinchem and Kaunas answered, and these measures were related to physical activity, social contacts and mental well-being. Differences from the original study: (1) online self-completion instead of a 30–60 min oral interview; (2) the SQUASH physical-activity questions and the MHI-5 mental well-being scale are not included (their items are not printed in the paper; MHI-5 is licensed); (3) the wording of the neighbour-contact question and the education categories are ours (the paper gives only the answer options or none); (4) the per-visit duration question is asked only for places visited; (5) no GIS greenness (NDVI) or streetscape audit: add them yourself from participants' locations.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this questionnaire about green and blue spaces near my home. I know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"perceived_greenness\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"perceived_greenness\",\n      \"title\": \"How would you describe your living environment in terms of green and blue?\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"view_from_home\",\n        \"text\": \"The view from your home\"\n       },\n       {\n        \"value\": \"street\",\n        \"text\": \"Your street\"\n       },\n       {\n        \"value\": \"neighbourhood\",\n        \"text\": \"Your neighbourhood\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"Not at all\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Little\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Fairly\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Very\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"visits\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"visit_freq_home\",\n      \"title\": \"How often in the last 4 weeks did you visit on purpose green spaces close to your home (less than 15 min by foot or bike)?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"never\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"monthly_or_less\",\n        \"text\": \"1 time or less in past month\"\n       },\n       {\n        \"value\": \"2_3_month\",\n        \"text\": \"2–3 times in past month\"\n       },\n       {\n        \"value\": \"1_4_week\",\n        \"text\": \"1–4 times weekly\"\n       },\n       {\n        \"value\": \"daily\",\n        \"text\": \"(Almost) daily\"\n       },\n       {\n        \"value\": \"not_applicable\",\n        \"text\": \"Not applicable\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"visit_dur_home\",\n      \"title\": \"How much time did you spend in these green spaces close to your home in the last four weeks (per visit)?\",\n      \"isRequired\": false,\n      \"choices\": [\n       {\n        \"value\": \"lt1h\",\n        \"text\": \"< 1 h\"\n       },\n       {\n        \"value\": \"1_2h\",\n        \"text\": \"1–2 h\"\n       },\n       {\n        \"value\": \"3_5h\",\n        \"text\": \"3–5 h\"\n       },\n       {\n        \"value\": \"6_10h\",\n        \"text\": \"6–10 h\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"visit_freq_city\",\n      \"title\": \"How often in the last 4 weeks did you visit on purpose green spaces in your city or town (more than 15 min by foot or bike)?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"never\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"monthly_or_less\",\n        \"text\": \"1 time or less in past month\"\n       },\n       {\n        \"value\": \"2_3_month\",\n        \"text\": \"2–3 times in past month\"\n       },\n       {\n        \"value\": \"1_4_week\",\n        \"text\": \"1–4 times weekly\"\n       },\n       {\n        \"value\": \"daily\",\n        \"text\": \"(Almost) daily\"\n       },\n       {\n        \"value\": \"not_applicable\",\n        \"text\": \"Not applicable\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"visit_dur_city\",\n      \"title\": \"How much time did you spend in these green spaces in your city or town in the last four weeks (per visit)?\",\n      \"isRequired\": false,\n      \"choices\": [\n       {\n        \"value\": \"lt1h\",\n        \"text\": \"< 1 h\"\n       },\n       {\n        \"value\": \"1_2h\",\n        \"text\": \"1–2 h\"\n       },\n       {\n        \"value\": \"3_5h\",\n        \"text\": \"3–5 h\"\n       },\n       {\n        \"value\": \"6_10h\",\n        \"text\": \"6–10 h\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"visit_freq_near_city\",\n      \"title\": \"How often in the last 4 weeks did you visit on purpose green spaces close to your city or town?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"never\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"monthly_or_less\",\n        \"text\": \"1 time or less in past month\"\n       },\n       {\n        \"value\": \"2_3_month\",\n        \"text\": \"2–3 times in past month\"\n       },\n       {\n        \"value\": \"1_4_week\",\n        \"text\": \"1–4 times weekly\"\n       },\n       {\n        \"value\": \"daily\",\n        \"text\": \"(Almost) daily\"\n       },\n       {\n        \"value\": \"not_applicable\",\n        \"text\": \"Not applicable\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"visit_dur_near_city\",\n      \"title\": \"How much time did you spend in these green spaces close to your city or town in the last four weeks (per visit)?\",\n      \"isRequired\": false,\n      \"choices\": [\n       {\n        \"value\": \"lt1h\",\n        \"text\": \"< 1 h\"\n       },\n       {\n        \"value\": \"1_2h\",\n        \"text\": \"1–2 h\"\n       },\n       {\n        \"value\": \"3_5h\",\n        \"text\": \"3–5 h\"\n       },\n       {\n        \"value\": \"6_10h\",\n        \"text\": \"6–10 h\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"satisfaction\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"noe_satisfaction\",\n      \"title\": \"Overall, in your neighbourhood, how satisfied are you with the following aspects?\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"quality\",\n        \"text\": \"Quality of the green/blue environment\"\n       },\n       {\n        \"value\": \"amount\",\n        \"text\": \"Amount of the green/blue environment\"\n       },\n       {\n        \"value\": \"maintenance\",\n        \"text\": \"Maintenance of the green/blue environment\"\n       },\n       {\n        \"value\": \"safety\",\n        \"text\": \"Safety of the green/blue environment\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Very dissatisfied\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Dissatisfied\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Satisfied\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Very satisfied\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"importance\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"noe_importance\",\n      \"title\": \"How important is it for you that near your home there is green/blue space for…\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"physical_activity\",\n        \"text\": \"a) physical activity\"\n       },\n       {\n        \"value\": \"social_activities\",\n        \"text\": \"b) social activities (picnic, BBQ, meet people, play with children)\"\n       },\n       {\n        \"value\": \"relaxation\",\n        \"text\": \"c) relaxation\"\n       },\n       {\n        \"value\": \"green_paths\",\n        \"text\": \"d) there are green walking and biking paths to go to work, school and other destinations\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"5\",\n        \"text\": \"Very important\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Important\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Somewhat important\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Not important\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Not important at all\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"neighbours\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"neighbour_contact\",\n      \"title\": \"How often do you have contact with your neighbours?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"daily\",\n        \"text\": \"(Almost) daily\"\n       },\n       {\n        \"value\": \"weekly_or_less\",\n        \"text\": \"Once a week or less\"\n       },\n       {\n        \"value\": \"1_3_month\",\n        \"text\": \"1–3 times a month\"\n       },\n       {\n        \"value\": \"lt_monthly\",\n        \"text\": \"Less than once a month\"\n       },\n       {\n        \"value\": \"seldom_never\",\n        \"text\": \"Seldom or never\"\n       }\n      ]\n     },\n     {\n      \"type\": \"matrix\",\n      \"name\": \"social_cohesion\",\n      \"title\": \"How strongly do you agree or disagree with the following statements about your neighbourhood?\",\n      \"isRequired\": true,\n      \"rows\": [\n       {\n        \"value\": \"help\",\n        \"text\": \"People are willing to help their neighbours\"\n       },\n       {\n        \"value\": \"close_knit\",\n        \"text\": \"This is a close-knit neighbourhood\"\n       },\n       {\n        \"value\": \"trust\",\n        \"text\": \"People in this neighbourhood can be trusted\"\n       },\n       {\n        \"value\": \"not_get_along_r\",\n        \"text\": \"People in this neighbourhood generally don't get along with each other\"\n       },\n       {\n        \"value\": \"not_share_values_r\",\n        \"text\": \"People in this neighbourhood do not share the same values\"\n       }\n      ],\n      \"columns\": [\n       {\n        \"value\": \"5\",\n        \"text\": \"Strongly agree\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Agree\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Neutral\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Disagree\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Strongly disagree\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"about_you\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"Your age (years)\",\n      \"isRequired\": true,\n      \"min\": 18,\n      \"max\": 110\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other or prefer not to say\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"education\",\n      \"title\": \"Highest level of education completed\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"low\",\n        \"text\": \"Primary school or less\"\n       },\n       {\n        \"value\": \"middle\",\n        \"text\": \"Secondary school or vocational training\"\n       },\n       {\n        \"value\": \"high\",\n        \"text\": \"College or university degree\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n  :root { --bg:#f7f4ee; --card:#fff; --ink:#1d1b18; --muted:#575249; --line:#d9d2c5; --accent:#1f6a73; --soft:#dff0f1; --warn:#a1261b; }\n  * { box-sizing:border-box; }\n  html,body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif; }\n  main { max-width:720px; margin:0 auto; padding:22px 18px 48px; }\n  h1 { font-size:1.55rem; line-height:1.25; margin:0 0 14px; }\n  h2 { font-size:1.15rem; margin:0 0 10px; }\n  p { margin:0 0 12px; }\n  .muted { color:var(--muted); }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:16px; }\n  .steps { display:flex; gap:6px; margin-bottom:16px; }\n  .steps i { flex:1; height:8px; border-radius:4px; background:var(--line); }\n  .steps i.on { background:var(--accent); }\n  .q { margin-top:22px; } .q:first-child { margin-top:0; }\n  .q > b { display:block; margin-bottom:8px; }\n  .q.miss > b { color:var(--warn); }\n  label.opt { display:flex; gap:12px; align-items:center; min-height:54px; padding:10px 14px; border:2px solid var(--line); border-radius:12px; margin-top:8px; cursor:pointer; background:#fff; }\n  label.opt input { width:22px; height:22px; accent-color:var(--accent); }\n  label.opt:has(input:checked) { border-color:var(--accent); background:var(--soft); }\n  input[type=text] { font:inherit; width:100%; padding:12px 14px; border:2px solid var(--line); border-radius:12px; }\n  .btn { appearance:none; border:0; border-radius:12px; padding:15px 26px; font:inherit; font-weight:700; cursor:pointer; background:var(--accent); color:#fff; min-height:56px; }\n  .btn.ghost { background:#fff; color:var(--accent); border:2px solid var(--line); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }\n  .statement { font-size:1.45rem; line-height:1.35; font-weight:700; margin:6px 0 20px; }\n  .tag { display:inline-block; font-size:.85rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }\n  .answers { display:grid; gap:10px; }\n  .answers button { appearance:none; text-align:left; font:inherit; font-weight:600; padding:16px 18px; min-height:60px; border:2px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; display:flex; gap:14px; align-items:center; }\n  .answers button span { display:inline-flex; width:34px; height:34px; border-radius:50%; background:var(--soft); color:var(--accent); align-items:center; justify-content:center; font-weight:800; flex:none; }\n  .answers button:hover,.answers button:focus-visible { border-color:var(--accent); outline:none; }\n  .answers button.on { border-color:var(--accent); background:var(--soft); }\n  .back { appearance:none; background:none; border:0; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer; padding:8px 0; margin-top:14px; }\n  .err { color:var(--warn); min-height:1.4em; margin-top:10px; }\n  .note { color:var(--accent); font-size:.9rem; }\n  footer { max-width:720px; margin:0 auto; padding:0 18px 28px; font-size:.78rem; color:var(--muted); }\n  input[type=number] { font:inherit; width:100%; max-width:220px; padding:12px 14px; border:2px solid var(--line); border-radius:12px; }\n  .ten { display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }\n  .ten .cell { position:relative; }\n  .ten .cell input { position:absolute; opacity:0; inset:0; }\n  .ten .cell span { display:flex; align-items:center; justify-content:center; height:50px; border:2px solid var(--line); border-radius:10px; font-weight:700; background:#fff; cursor:pointer; }\n  .ten .cell input:checked + span { border-color:var(--accent); background:var(--soft); color:var(--accent); }\n  .ten .cell input:focus-visible + span { outline:3px solid var(--accent); }\n  .ends { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin-top:6px; gap:10px; }\n  textarea { font:inherit; width:100%; min-height:84px; padding:12px 14px; border:2px solid var(--line); border-radius:12px; resize:vertical; }\n  .opt-label { font-weight:400; color:var(--muted); font-size:.85rem; }\n  .sec { font-size:.8rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }\n  .follow { margin-left:18px; padding-left:14px; border-left:3px solid var(--soft); }\n  .follow[hidden] { display:none; }\n  .mrow { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }\n  .mrow:first-of-type { border-top:0; padding-top:0; }\n  .mrow.miss > p { color:var(--warn); }\n  .mrow > p { margin:0 0 6px; font-weight:600; }\n  .chips { display:flex; flex-wrap:wrap; gap:6px; }\n  .chips label { position:relative; }\n  .chips input { position:absolute; opacity:0; inset:0; }\n  .chips span { display:inline-block; padding:9px 12px; border:2px solid var(--line); border-radius:999px; background:#fff; cursor:pointer; font-size:.92rem; }\n  .chips input:checked + span { border-color:var(--accent); background:var(--soft); color:var(--accent); font-weight:700; }\n  .chips input:focus-visible + span { outline:3px solid var(--accent); }\n  .def { background:var(--soft); border-radius:12px; padding:12px 14px; font-size:.92rem; }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<footer>Questionnaire items: Kruize, H., van Kamp, I., van den Berg, M., van Kempen, E., Wendel-Vos, W., Ruijsbroek, A., Swart, W., Maas, J., Gidlow, C., Smith, G., Ellis, N., Hurst, G., Masterson, D., Triguero-Mas, M., Cirach, M., Gražulevičienė, R., van den Hazel, P., &amp; Nieuwenhuijsen, M. (2020). Exploring mechanisms underlying the relationship between the natural outdoor environment and health and well-being – Results from the PHENOTYPE project. <i>Environment International, 134</i>, 105173. https://doi.org/10.1016/j.envint.2019.105173</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var answers = ctx.answers || {};\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var busy = false;\n  var NOT_VISITED = { never: true, not_applicable: true };\n  // a per-visit duration question is shown under its frequency question once a visit is given\n  var FOLLOW = { visit_dur_home: 'visit_freq_home', visit_dur_city: 'visit_freq_city', visit_dur_near_city: 'visit_freq_near_city' };\n  var SECTIONS = [\n    { id: 'perceived_greenness', title: 'How green and blue is it around you?', names: ['perceived_greenness'] },\n    { id: 'visits', title: 'Visits to green spaces', names: ['visit_freq_home', 'visit_dur_home', 'visit_freq_city', 'visit_dur_city', 'visit_freq_near_city', 'visit_dur_near_city'] },\n    { id: 'satisfaction', title: 'Satisfaction', names: ['noe_satisfaction'] },\n    { id: 'importance', title: 'Importance', names: ['noe_importance'] },\n    { id: 'neighbours', title: 'Your neighbours', names: ['neighbour_contact', 'social_cohesion'] },\n    { id: 'about_you', title: 'About you', names: ['age', 'gender', 'education'] }\n  ];\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function has(n) { var v = answers[n]; return v != null && v !== ''; }\n  function steps(k) { var h = '<div class=\"steps\" aria-hidden=\"true\">'; for (var i = 0; i < SECTIONS.length; i++) h += '<i class=\"' + (i <= k ? 'on' : '') + '\"></i>'; return h + '</div>'; }\n  function followShown(n) { var f = FOLLOW[n]; return !f || (has(f) && !NOT_VISITED[answers[f]]); }\n  function block(n) {\n    var q = SPSite.getQuestion(n), cur = answers[n];\n    if (q.rows && q.rows.length) {\n      return '<div class=\"q\" data-q=\"' + n + '\"><b>' + esc(q.title) + '</b>' + q.rows.map(function (r) {\n        var v = cur && cur[r.value];\n        return '<div class=\"mrow\" data-row=\"' + esc(r.value) + '\"><p>' + esc(r.text) + '</p><div class=\"chips\" role=\"radiogroup\" aria-label=\"' + esc(r.text) + '\">' + q.columns.map(function (c) {\n          return '<label><input type=\"radio\" name=\"' + n + '__' + esc(r.value) + '\" value=\"' + esc(c.value) + '\"' + (String(v) === String(c.value) ? ' checked' : '') + '><span>' + esc(c.text) + '</span></label>';\n        }).join('') + '</div></div>';\n      }).join('') + '</div>';\n    }\n    if (q.choices && q.choices.length) {\n      return '<div class=\"q' + (FOLLOW[n] ? ' follow' : '') + '\" data-q=\"' + n + '\"' + (followShown(n) ? '' : ' hidden') + '><b>' + esc(q.title) + '</b>' + q.choices.map(function (c) {\n        return '<label class=\"opt\"><input type=\"radio\" name=\"' + n + '\" value=\"' + esc(c.value) + '\"' + (String(cur) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>';\n      }).join('') + '</div>';\n    }\n    return '<div class=\"q\" data-q=\"' + n + '\"><b>' + esc(q.title) + '</b><input type=\"number\" inputmode=\"numeric\" name=\"' + n + '\" min=\"' + q.min + '\" max=\"' + q.max + '\" value=\"' + esc(has(n) ? cur : '') + '\"></div>';\n  }\n  function wire() {\n    Object.keys(FOLLOW).forEach(function (n) {\n      Array.prototype.forEach.call(app.querySelectorAll('input[name=\"' + FOLLOW[n] + '\"]'), function (r) {\n        r.addEventListener('change', function () { var box = app.querySelector('[data-q=\"' + n + '\"]'); if (box) box.hidden = !!NOT_VISITED[r.value]; });\n      });\n    });\n  }\n  function read(n) {\n    var q = SPSite.getQuestion(n), box = app.querySelector('[data-q=\"' + n + '\"]');\n    if (!box || box.hidden) return { skip: true };\n    if (q.rows && q.rows.length) {\n      var v = {}, all = true;\n      q.rows.forEach(function (r) { var x = app.querySelector('input[name=\"' + n + '__' + r.value + '\"]:checked'), row = box.querySelector('[data-row=\"' + r.value + '\"]'); if (x) v[r.value] = x.value; else all = false; row.classList.toggle('miss', !x); });\n      return { value: all ? v : null, missing: !all };\n    }\n    if (q.choices && q.choices.length) { var c = app.querySelector('input[name=\"' + n + '\"]:checked'); return { value: c ? c.value : null, missing: !c }; }\n    var raw = (app.querySelector('[name=\"' + n + '\"]').value || '').trim(), num = raw === '' ? NaN : Number(raw);\n    var ok = isFinite(num) && num >= q.min && num <= q.max; return { value: ok ? num : null, missing: !ok };\n  }\n  function saveSection(sec, btn, next) {\n    if (busy) return;\n    var miss = false, calls = [], err = app.querySelector('.err');\n    sec.names.forEach(function (n) {\n      var r = read(n); if (r.skip) return;\n      var box = app.querySelector('[data-q=\"' + n + '\"]'), q = SPSite.getQuestion(n);\n      var required = q.required || !!FOLLOW[n];\n      var bad = r.missing && required; box.classList.toggle('miss', bad); if (bad) miss = true;\n      if (r.value != null) { answers[n] = r.value; calls.push(SPSite.answer(n, r.value)); }\n    });\n    if (miss && !PREVIEW) { err.textContent = 'Please answer the questions marked in red.'; return; }\n    busy = true; btn.disabled = true;\n    Promise.all(calls).then(function (rs) {\n      busy = false;\n      var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n      if (bad) { btn.disabled = false; err.textContent = bad.error; return; }\n      var go = function () { window.scrollTo(0, 0); next(); };\n      if (miss) { app.querySelector('.note').textContent = 'Preview: not checked'; setTimeout(go, 600); } else go();\n    });\n  }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    var q = SPSite.getQuestion('consent');\n    app.innerHTML = '<h1>Green and blue spaces near your home</h1>'\n      + '<div class=\"card\"><p>This questionnaire asks how green your surroundings are, how often you visit green spaces, how satisfied you are with them and what they mean to you, and a few questions about your neighbours.</p>'\n      + '<p class=\"def\"><b>Green and blue spaces</b> are all public and private outdoor spaces with “green” or “blue” natural elements, such as street trees, forests, city parks and natural parks or reserves, including all types of water (rivers, lakes, the sea).</p>'\n      + '<p class=\"muted\">It takes about 6 minutes. There are no right or wrong answers.</p><p><b>' + esc(q.title) + '</b></p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return; busy = true; var b = this; b.disabled = true;\n      SPSite.answer('consent', true).then(function (r) { busy = false; if (r && r.ok === false) { b.disabled = false; app.querySelector('.err').textContent = r.error; return; } answers.consent = true; route(); });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () {\n        app.innerHTML = '<h1>Thank you</h1><div class=\"card\" data-end><p>You chose not to take part, so no answers were recorded.</p></div>';\n        SPSite.complete({ screenedOut: true });\n      });\n    };\n  }\n  function section(k) {\n    var sec = SECTIONS[k];\n    SPSite.showing(sec.id);\n    app.innerHTML = steps(k) + '<h1>' + esc(sec.title) + '</h1><div class=\"card\">' + sec.names.map(block).join('')\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>' + (k < SECTIONS.length - 1 ? 'Continue' : 'Submit') + '</button></div><div class=\"err\"></div><div class=\"note\"></div></div>';\n    wire();\n    document.getElementById('go').onclick = function () { saveSection(sec, this, function () { if (k < SECTIONS.length - 1) section(k + 1); else finish(); }); };\n  }\n  function thanksScreen(sending) {\n    SPSite.showing('thanks');\n    app.innerHTML = '<h1>Thank you!</h1><div class=\"card\" data-end><p>In the original study almost 4,000 adults in Barcelona, Stoke-on-Trent, Doetinchem and Kaunas answered these questions. People who saw their surroundings as greener, were more satisfied with them, valued them more and spent more time in them were more physically active, had more contact with neighbours and reported better mental well-being.</p>'\n      + '<p class=\"muted\">' + (sending ? 'Submitting your answers…' : '') + '</p><div class=\"err\"></div></div>';\n  }\n  function finish() {\n    thanksScreen(true);\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) { app.querySelector('.err').textContent = 'Some answers are missing. Taking you back…'; setTimeout(route, 1500); }\n    });\n  }\n  function done(sec) { return sec.names.every(function (n) { if (FOLLOW[n]) return !followShown(n) || has(n); return !SPSite.getQuestion(n).required || has(n); }); }\n  function route() {\n    window.scrollTo(0, 0);\n    if (answers.consent !== true) return welcome();\n    for (var k = 0; k < SECTIONS.length; k++) if (!done(SECTIONS[k])) return section(k);\n    finish();\n  }\n  var LIST = [{ id: 'welcome', title: 'Welcome, consent and what green/blue space means' }];\n  SECTIONS.forEach(function (s) { LIST.push({ id: s.id, title: s.title }); });\n  LIST.push({ id: 'thanks', title: 'Thank you' });\n  SPSite.screens(LIST, function (id) {\n    if (id === 'welcome') return welcome();\n    if (id === 'thanks') return thanksScreen(false);\n    section(Math.max(0, SECTIONS.findIndex(function (s) { return s.id === id; })));\n  });\n  route();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T09:00:16.953Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T09:00:16.953Z"
+  },
+  "description": "Faithful replication of the printed questionnaire items of the PHENOTYPE study in Kruize et al. (2020), Environment International 134:105173, on the natural outdoor environment (NOE: all public and private outdoor spaces with green or blue elements such as street trees, forests, city parks, nature reserves and all kinds of water) near home. Adults answer: perceived greenness of the view from home, the street and the neighbourhood (not at all … very, 0–4, sum 0–12); how often in the last 4 weeks they visited green spaces close to home, in the city and close to the city on purpose, and how long per visit; satisfaction with the quality, amount, maintenance and safety of the NOE (1–5, sum 4–20); how important green/blue space near home is for physical activity, social activities, relaxation and green walking/biking paths (1–5, sum 4–20); frequency of contact with neighbours; the five social-cohesion statements (rows ending _r are negatively worded); and age, gender and education. In the paper 3,947 adults in Barcelona, Stoke-on-Trent, Doetinchem and Kaunas answered, and these measures were related to physical activity, social contacts and mental well-being. Differences from the original study: (1) online self-completion instead of a 30–60 min oral interview; (2) the SQUASH physical-activity questions and the MHI-5 mental well-being scale are not included (their items are not printed in the paper; MHI-5 is licensed); (3) the wording of the neighbour-contact question and the education categories are ours (the paper gives only the answer options or none); (4) the per-visit duration question is asked only for places visited; (5) no GIS greenness (NDVI) or streetscape audit: add them yourself from participants' locations.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Exploring mechanisms underlying the relationship between the natural outdoor environment and health and well-being – Results from the PHENOTYPE project",
+  "authors": [
+   "Kruize H.",
+   "van Kamp I.",
+   "van den Berg M.",
+   "van Kempen E.",
+   "Wendel-Vos W.",
+   "Ruijsbroek A.",
+   "Swart W.",
+   "Maas J.",
+   "Gidlow C.",
+   "Smith G.",
+   "Ellis N.",
+   "Hurst G.",
+   "Masterson D.",
+   "Triguero-Mas M.",
+   "Cirach M.",
+   "Gražulevičienė R.",
+   "van den Hazel P.",
+   "Nieuwenhuijsen M."
+  ],
+  "year": 2020,
+  "venue": "Environment International",
+  "doi": "10.1016/j.envint.2019.105173",
+  "url": "https://doi.org/10.1016/j.envint.2019.105173"
+ }
+}

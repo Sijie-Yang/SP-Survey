@@ -1,0 +1,146 @@
+{
+ "id": "2026-spsurvey-book",
+ "name": "Book a Shared Device, Then Come Back Over Several Days",
+ "description": "Shows booking and multi-visit studies. The lab has one portable sensor to lend: participants book a pick-up time from a list, and the platform makes sure two people can never take the same time (a time just taken by someone else is greyed out, and the participant is told and can pick another). They can change their booking later. Then they come back several times with their own personal link (it works on any phone): visit 1 to pick up the sensor and type its number, an evening diary on day 1 and day 2, and visit 2 to return it. A progress list shows which steps are done. Results shows everyone who started, how far each person got and who holds which time, and the researcher can free a booked time there. Change the times, place and diary questions to your own (or ask the AI in Studio). Works for any shared thing: a lab room, a VR headset, a bike with sensors.",
+ "author": "SP-Survey",
+ "year": "2026",
+ "category": "AI Template",
+ "tags": [
+  "booking",
+  "scheduling",
+  "shared device",
+  "multi-visit",
+  "diary",
+  "longitudinal",
+  "continue later",
+  "capability demo",
+  "source:ai",
+  "concept:comfort",
+  "concept:thermal_comfort",
+  "concept:sound",
+  "scene:public_space",
+  "task:questionnaire",
+  "task:measures",
+  "setting:in_situ"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": null,
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T15:56:07.357+00:00",
+ "updatedAt": "2026-12-21T15:56:16.488+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part, to carry the sensor for two days and to return it.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "visit1",
+    "elements": [
+     {
+      "name": "pickup_slot",
+      "type": "text",
+      "title": "Booked pick-up time",
+      "isRequired": true
+     },
+     {
+      "name": "sensor_number",
+      "type": "text",
+      "title": "Sensor number (printed on the sensor's label)",
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "diary",
+    "elements": [
+     {
+      "name": "day1_comfort",
+      "type": "rating",
+      "title": "Day 1: how comfortable were the places you spent time outdoors today?",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very comfortable",
+      "minRateDescription": "Very uncomfortable"
+     },
+     {
+      "name": "day1_note",
+      "rows": 2,
+      "type": "comment",
+      "title": "Day 1: where were you outdoors the longest? (optional)"
+     },
+     {
+      "name": "day2_comfort",
+      "type": "rating",
+      "title": "Day 2: how comfortable were the places you spent time outdoors today?",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Very comfortable",
+      "minRateDescription": "Very uncomfortable"
+     },
+     {
+      "name": "day2_note",
+      "rows": 2,
+      "type": "comment",
+      "title": "Day 2: where were you outdoors the longest? (optional)"
+     }
+    ]
+   },
+   {
+    "name": "visit2",
+    "elements": [
+     {
+      "name": "sensor_returned",
+      "type": "custom",
+      "title": "Sensor returned: time and sensor number",
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Book a shared sensor and come back over several days",
+  "locale": "en",
+  "spSite": {
+   "id": "site-1e3fe4beed89d73c",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Book a shared sensor and come back over several days</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Book a shared sensor and come back over several days\",\n    \"description\": \"The lab has one portable heat-and-noise sensor to lend. You book a pick-up time (two people can never get the same time), carry the sensor for two days with a short diary each evening, then return it. One personal link takes you back to where you stopped, on any phone.\",\n    \"locale\": \"en\",\n    \"imageNote\": \"This study shows no images. The booking table, each participant's steps and their diary answers are shown on the Results page, where the researcher can also free a booked time.\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part, to carry the sensor for two days and to return it.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"visit1\", \"elements\": [\n        { \"type\": \"text\", \"name\": \"pickup_slot\", \"title\": \"Booked pick-up time\", \"isRequired\": true },\n        { \"type\": \"text\", \"name\": \"sensor_number\", \"title\": \"Sensor number (printed on the sensor's label)\", \"isRequired\": true }\n      ] },\n      { \"name\": \"diary\", \"elements\": [\n        { \"type\": \"rating\", \"name\": \"day1_comfort\", \"title\": \"Day 1: how comfortable were the places you spent time outdoors today?\", \"isRequired\": true, \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Very uncomfortable\", \"maxRateDescription\": \"Very comfortable\" },\n        { \"type\": \"comment\", \"name\": \"day1_note\", \"title\": \"Day 1: where were you outdoors the longest? (optional)\", \"rows\": 2 },\n        { \"type\": \"rating\", \"name\": \"day2_comfort\", \"title\": \"Day 2: how comfortable were the places you spent time outdoors today?\", \"isRequired\": true, \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Very uncomfortable\", \"maxRateDescription\": \"Very comfortable\" },\n        { \"type\": \"comment\", \"name\": \"day2_note\", \"title\": \"Day 2: where were you outdoors the longest? (optional)\", \"rows\": 2 }\n      ] },\n      { \"name\": \"visit2\", \"elements\": [\n        { \"type\": \"custom\", \"name\": \"sensor_returned\", \"title\": \"Sensor returned: time and sensor number\", \"isRequired\": true }\n      ] }\n    ]\n  }\n}\n</script>\n\n\n<style>\n  :root { --bg:#f5f4f0; --card:#fff; --ink:#1d2125; --muted:#5b6168; --line:#dcd9d2; --accent:#1f5f8b; --ok:#2e7d4f; --warn:#a4501c; }\n  * { box-sizing:border-box; }\n  body { margin:0; font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif; background:var(--bg); color:var(--ink); }\n  main { max-width:900px; margin:0 auto; padding:22px 16px 48px; }\n  h1 { font-size:1.45rem; line-height:1.25; margin:0 0 10px; }\n  h2 { font-size:1.1rem; margin:0 0 8px; }\n  p { margin:0 0 10px; }\n  .muted { color:var(--muted); }\n  .small { font-size:.88rem; }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:14px; }\n  .tag { display:inline-block; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px; }\n  .row { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; margin-top:8px; }\n  .btn { display:inline-block; margin-top:14px; padding:12px 22px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .btns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }\n  .error { color:#b3261e; min-height:1.2em; margin:8px 0 0; }\n  .note { color:var(--warn); font-size:.9rem; min-height:1.2em; margin:8px 0 0; }\n  .okline { color:var(--ok); font-weight:600; }\n  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:6px 0 14px; }\n  .bar i { display:block; height:100%; background:var(--accent); transition:width .2s; }\n  .scale { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:10px; }\n  .scale button { padding:10px 0; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .scale button.on { background:var(--accent); color:#fff; border-color:var(--accent); }\n  .ends { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin-top:4px; }\n  .linkbox { display:flex; gap:8px; margin-top:8px; }\n  .linkbox input { flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:.85rem; background:#fafafa; }\n  input[type=text], textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }\n  textarea { min-height:90px; }\n  .steps { list-style:none; padding:0; margin:10px 0 0; }\n  .steps li { padding:8px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }\n  .steps li:last-child { border-bottom:0; }\n  .done { color:var(--ok); font-weight:600; }\n  @media (max-width:560px) { .scale { gap:4px; } .scale button { padding:9px 0; } h1 { font-size:1.25rem; } }\n\n  .slots { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; margin-top:10px; }\n  .slot { position:relative; display:block; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; }\n  .slot input { margin-right:8px; }\n  .slot.full { color:#9aa0a6; background:#f1f0ec; cursor:not-allowed; text-decoration:line-through; }\n  .slot.mine { border-color:var(--accent); background:#eef3f8; }\n  .scale .pick { position:relative; display:block; text-align:center; padding:10px 0; border:1px solid var(--line); border-radius:8px; background:#fff; font-weight:600; cursor:pointer; }\n  .scale .pick input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }\n  .scale .pick.on { background:var(--accent); color:#fff; border-color:var(--accent); }\n  .scale .pick:focus-within { outline:2px solid var(--accent); outline-offset:2px; }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<script>\n// The pick-up times offered. Each time can be taken by one person only (capacity 1).\n// Change the list to your own dates and times (or ask the AI in Studio to do it).\nvar TABLE = 'sensor_pickup';\nvar SLOTS = [\n  { id: 'mon-1000', label: 'Monday 10:00\\u201310:30' },\n  { id: 'mon-1400', label: 'Monday 14:00\\u201314:30' },\n  { id: 'tue-1000', label: 'Tuesday 10:00\\u201310:30' },\n  { id: 'tue-1400', label: 'Tuesday 14:00\\u201314:30' },\n  { id: 'wed-1000', label: 'Wednesday 10:00\\u201310:30' },\n  { id: 'wed-1400', label: 'Wednesday 14:00\\u201314:30' }\n];\nvar PLACE = 'Room 3-01, the lab building';\n\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };\n  var preview = SPSite.isPreview();\n  var mine = null;   // the cell this participant holds\n  function labelOf(id) { var s = SLOTS.filter(function (x) { return x.id === id; })[0]; return s ? s.label : id; }\n  function A() { return SPSite.getAnswers(); }\n  function has(n) { var v = A()[n]; return v !== undefined && v !== null && v !== ''; }\n\n  function linkBox() {\n    var link = SPSite.getContinueLink();\n    if (!link) return '<p class=\"muted small\">Your own link to come back appears here on the real survey link (not in the preview).</p>';\n    return '<p class=\"small\"><strong>Keep this link.</strong> Open it for every next step, on this or another phone:</p>'\n      + '<div class=\"linkbox\"><input readonly id=\"clink\" value=\"' + esc(link) + '\"><button class=\"btn ghost\" id=\"copy\" style=\"margin-top:0\">Copy</button></div>';\n  }\n  function wireLink() {\n    var b = document.getElementById('copy');\n    if (b) b.onclick = function () {\n      var i = document.getElementById('clink'); i.select();\n      try { (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).catch(function () { document.execCommand('copy'); }); } catch (e) { document.execCommand('copy'); }\n      b.textContent = 'Copied';\n    };\n  }\n  function progress(active) {\n    var steps = [\n      ['book', 'Book a pick-up time', has('pickup_slot')],\n      ['pickup', 'Visit 1: pick up the sensor', has('sensor_number')],\n      ['day1', 'Diary, day 1', has('day1_comfort')],\n      ['day2', 'Diary, day 2', has('day2_comfort')],\n      ['return', 'Visit 2: return the sensor', has('sensor_returned')]\n    ];\n    return '<ul class=\"steps\">' + steps.map(function (s) {\n      return '<li><span>' + (s[0] === active ? '<strong>' + esc(s[1]) + '</strong>' : esc(s[1])) + '</span>' + (s[2] ? '<span class=\"done\">done</span>' : (s[0] === active ? '<span class=\"muted\">now</span>' : '<span class=\"muted\">\\u2013</span>')) + '</li>';\n    }).join('') + '</ul>';\n  }\n  function scaleHtml(group, current) {\n    return '<div class=\"scale\">' + [1, 2, 3, 4, 5, 6, 7].map(function (v) {\n      return '<label class=\"pick' + (current === v ? ' on' : '') + '\"><input type=\"radio\" name=\"' + group + '\" value=\"' + v + '\"' + (current === v ? ' checked' : '') + '><span>' + v + '</span></label>';\n    }).join('') + '</div><div class=\"ends\"><span>Very uncomfortable</span><span>Very comfortable</span></div>';\n  }\n\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome, consent and your personal link' },\n    { id: 'book', title: 'Book (or change) a pick-up time' },\n    { id: 'pickup', title: 'Visit 1: pick up the sensor' },\n    { id: 'day1', title: 'Diary, day 1' },\n    { id: 'day2', title: 'Diary, day 2' },\n    { id: 'return', title: 'Visit 2: return the sensor and submit' }\n  ], function (id) {\n    ({ welcome: welcome, book: book, pickup: pickup, day1: function () { diary(1); }, day2: function () { diary(2); }, 'return': giveBack })[id]();\n  });\n\n  function welcome() {\n    SPSite.showing('welcome');\n    app.innerHTML = '<span class=\"tag\">Booking + several visits</span><h1>' + esc(ctx.survey.title) + '</h1>'\n      + '<p class=\"muted\">' + esc(ctx.survey.description) + '</p>'\n      + '<div class=\"card\"><h2>What you will do</h2>' + progress('') + '</div>'\n      + '<div class=\"card\"><label class=\"row\"><input type=\"checkbox\" id=\"agree\"' + (A().consent === true ? ' checked' : '') + '> <span>' + esc(SPSite.getQuestion('consent').title) + '</span></label>'\n      + linkBox() + '<button class=\"btn\" id=\"go\">Continue</button><p class=\"error\" id=\"err\"></p></div>';\n    wireLink();\n    document.getElementById('go').onclick = function () {\n      var go = this;\n      if (!document.getElementById('agree').checked && !preview) { document.getElementById('err').textContent = 'Please tick the box to agree.'; return; }\n      go.disabled = true;\n      (document.getElementById('agree').checked ? SPSite.answer('consent', true) : Promise.resolve({ ok: true })).then(function (r) {\n        if (!r.ok) { go.disabled = false; document.getElementById('err').textContent = r.error; return; }\n        start();\n      });\n    };\n  }\n\n  function book(message) {\n    SPSite.showing('book');\n    app.innerHTML = '<span class=\"tag\">Step 1</span><h1>Book a time to pick up the sensor</h1>'\n      + '<p class=\"muted\">Pick-up at ' + esc(PLACE) + '. Each time can be booked by one person only. Greyed-out times are taken.</p>'\n      + '<div class=\"card\"><div class=\"slots\" id=\"slots\"><p class=\"muted\">Loading free times\\u2026</p></div>'\n      + (message ? '<p class=\"error\">' + esc(message) + '</p>' : '')\n      + '<div class=\"btns\"><button class=\"btn\" id=\"go\">Book this time</button></div><p class=\"error\" id=\"err\"></p><p class=\"note\" id=\"note\"></p></div>';\n    SPSite.shared.list(TABLE).then(function (st) {\n      var cells = (st && st.cells) || {}, held = (st && st.mine) || [];\n      mine = held[0] || null;\n      document.getElementById('slots').innerHTML = SLOTS.map(function (s) {\n        var isMine = mine === s.id, full = !isMine && (cells[s.id] || 0) >= 1;\n        return '<label class=\"slot' + (full ? ' full' : '') + (isMine ? ' mine' : '') + '\"><input type=\"radio\" name=\"slot\" value=\"' + s.id + '\"' + (full ? ' disabled' : '') + (isMine ? ' checked' : '') + '>' + esc(s.label) + (isMine ? ' <span class=\"small\">(yours)</span>' : (full ? ' <span class=\"small\">(taken)</span>' : '')) + '</label>';\n      }).join('');\n      if (mine) document.getElementById('go').textContent = 'Change to this time';\n    });\n    document.getElementById('go').onclick = function () {\n      var go = this, pick = app.querySelector('input[name=slot]:checked');\n      if (!pick) { document.getElementById('err').textContent = 'Choose a time first.'; return; }\n      if (pick.value === mine) { pickup(); return; }\n      go.disabled = true;\n      var opts = mine ? { capacity: 1, maxPerPerson: 1, from: mine } : { capacity: 1, maxPerPerson: 1 };\n      SPSite.shared.claim(TABLE, pick.value, opts).then(function (r) {\n        if (!r || !r.ok) {\n          book(r && r.reason === 'full' ? 'Sorry, ' + labelOf(pick.value) + ' was just taken by someone else. Please choose another time.' : 'That did not work (' + (r && (r.reason || r.error) || 'error') + '). Please try again.');\n          return;\n        }\n        mine = pick.value;\n        SPSite.answer('pickup_slot', pick.value).then(function () { booked(); });\n      });\n    };\n  }\n\n  function booked() {\n    SPSite.showing('book');\n    app.innerHTML = '<span class=\"tag\">Step 1 \\u00b7 booked</span><h1>You are booked</h1>'\n      + '<div class=\"card\"><p class=\"okline\">' + esc(labelOf(mine || A().pickup_slot)) + ' at ' + esc(PLACE) + '</p>'\n      + '<p>Come at that time. When you have the sensor, open your link again and go on.</p>' + linkBox()\n      + '<div class=\"btns\"><button class=\"btn\" id=\"go\">I have the sensor now</button><button class=\"btn ghost\" id=\"change\">Change the time</button></div></div>';\n    wireLink();\n    document.getElementById('go').onclick = pickup;\n    document.getElementById('change').onclick = function () { book(); };\n  }\n\n  function pickup() {\n    SPSite.showing('pickup');\n    app.innerHTML = '<span class=\"tag\">Visit 1</span><h1>Pick up the sensor</h1>' + progress('pickup')\n      + '<div class=\"card\"><p>Clip the sensor to your bag strap, facing outwards. It records temperature and noise by itself.</p>'\n      + '<p><label for=\"sn\"><strong>' + esc(SPSite.getQuestion('sensor_number').title) + '</strong></label></p>'\n      + '<input type=\"text\" id=\"sn\" autocomplete=\"off\" placeholder=\"e.g. S-03\" value=\"' + esc(A().sensor_number || '') + '\">'\n      + '<button class=\"btn\" id=\"go\">Save</button><p class=\"error\" id=\"err\"></p><p class=\"note\" id=\"note\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var go = this, v = document.getElementById('sn').value.trim();\n      if (!v && !preview) { document.getElementById('err').textContent = 'Type the sensor number first.'; return; }\n      go.disabled = true;\n      (v ? SPSite.answer('sensor_number', v) : Promise.resolve({ ok: true })).then(function (r) {\n        if (!r.ok) { go.disabled = false; document.getElementById('err').textContent = r.error; return; }\n        if (!v) document.getElementById('note').textContent = 'Preview: not checked (no sensor number).';\n        comeBack('Carry the sensor today. This evening, open your link and fill in the first diary.', function () { diary(1); }, 'Fill in day 1 now');\n      });\n    };\n  }\n\n  function comeBack(text, next, label) {\n    app.innerHTML = '<span class=\"tag\">Saved</span><h1>See you later</h1><div class=\"card\"><p>' + esc(text) + '</p>' + linkBox()\n      + '<button class=\"btn\" id=\"go\">' + esc(label) + '</button></div>';\n    wireLink();\n    document.getElementById('go').onclick = next;\n  }\n\n  function diary(day) {\n    var n = 'day' + day;\n    SPSite.showing(n);\n    var cur = A()[n + '_comfort']; cur = cur != null ? Number(cur) : null;\n    app.innerHTML = '<span class=\"tag\">Diary \\u00b7 day ' + day + ' of 2</span><h1>This evening\\u2019s diary</h1>' + progress(n)\n      + '<div class=\"card\"><h2>' + esc(SPSite.getQuestion(n + '_comfort').title) + '</h2>' + scaleHtml(n, cur)\n      + '<p style=\"margin-top:14px\"><label for=\"note-in\"><strong>' + esc(SPSite.getQuestion(n + '_note').title) + '</strong></label></p>'\n      + '<textarea id=\"note-in\">' + esc(A()[n + '_note'] || '') + '</textarea>'\n      + '<button class=\"btn\" id=\"go\">Save day ' + day + '</button><p class=\"error\" id=\"err\"></p><p class=\"note\" id=\"note\"></p></div>';\n    app.querySelectorAll('.scale input').forEach(function (r) {\n      r.onchange = function () { cur = Number(r.value); app.querySelectorAll('.scale .pick').forEach(function (l) { l.classList.toggle('on', l.contains(r)); }); };\n    });\n    document.getElementById('go').onclick = function () {\n      var go = this, text = document.getElementById('note-in').value.trim();\n      if (cur == null && !preview) { document.getElementById('err').textContent = 'Please choose a number first.'; return; }\n      go.disabled = true;\n      var jobs = [];\n      if (cur != null) jobs.push(SPSite.answer(n + '_comfort', cur));\n      if (text) jobs.push(SPSite.answer(n + '_note', text));\n      Promise.all(jobs).then(function (rs) {\n        var bad = rs.filter(function (r) { return !r.ok; })[0];\n        if (bad) { go.disabled = false; document.getElementById('err').textContent = bad.error; return; }\n        if (day === 1) comeBack('Thank you. Carry the sensor again tomorrow, then fill in day 2 in the evening.', function () { diary(2); }, 'Fill in day 2 now');\n        else comeBack('Thank you. Bring the sensor back to ' + PLACE + ' tomorrow, then open your link to finish.', giveBack, 'I am returning the sensor now');\n      });\n    };\n  }\n\n  function giveBack() {\n    SPSite.showing('return');\n    app.innerHTML = '<span class=\"tag\">Visit 2</span><h1>Return the sensor</h1>' + progress('return')\n      + '<div class=\"card\"><p>Hand the sensor to the researcher at ' + esc(PLACE) + ', then press the button.</p>'\n      + '<button class=\"btn\" id=\"go\">I have returned the sensor \\u00b7 submit</button><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var go = this; go.disabled = true;\n      SPSite.answer('sensor_returned', { at: new Date().toISOString(), sensor: A().sensor_number || null, slot: A().pickup_slot || null })\n        .then(function () { return SPSite.complete(); })\n        .then(function (r) {\n          if (r.ok) { app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>Submitting\\u2026</p></div>'; return; }\n          go.disabled = false;\n          document.getElementById('err').textContent = r.missing && r.missing.length ? 'Some steps are not done yet: going back to them.' : (r.error || 'Could not submit.');\n          if (r.missing && r.missing.length) setTimeout(start, 1500);\n        });\n    };\n  }\n\n  function start() {\n    if (A().consent !== true) { welcome(); return; }\n    if (!has('pickup_slot')) { book(); return; }\n    if (!has('sensor_number')) { mine = A().pickup_slot; booked(); return; }\n    if (!has('day1_comfort')) { diary(1); return; }\n    if (!has('day2_comfort')) { diary(2); return; }\n    giveBack();\n  }\n  start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "This study shows no images. The booking table, each participant's steps and their diary answers are shown on the Results page, where the researcher can also free a booked time.",
+   "importedAt": "2026-12-21T15:53:32.290Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T15:53:32.290Z"
+  },
+  "description": "The lab has one portable heat-and-noise sensor to lend. You book a pick-up time (two people can never get the same time), carry the sensor for two days with a short diary each evening, then return it. One personal link takes you back to where you stopped, on any phone.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": null
+}

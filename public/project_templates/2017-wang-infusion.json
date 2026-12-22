@@ -1,0 +1,356 @@
+{
+ "id": "2017-wang-infusion",
+ "name": "Infusion treatment environments: patient preferences and needs",
+ "description": "Replication of the patient questionnaire in Wang & Pukszta (2017, Journal of Interior Design). In 2011, 166 infusion patients at a US academic cancer center answered a 12-question paper questionnaire at their treatment: which treatment environment they prefer (private room, semi-open area with screens, or open area) and why, which environment they received that day, the three most important amenities from a list (food or beverages, books or magazines, personal television, computer or wireless access, phone access, nap blankets, sunshine, window views, decoration such as art, other), agreement on a 6-point scale (strongly disagree to strongly agree) with access to window views and sunshine, stress and hope for successful treatment, and age, gender, race and number of previous treatments. This template asks the same in the same order. No images. Items reconstructed from the paper's description (not verbatim): all question wordings; the single stress item stands in for the paper's stress items adapted from Fliege et al. (2005), which are not printed; answer options, amenity list, scale and demographic groups follow the paper. Differences from the original study: (1) can be run on a tablet or online instead of on paper; (2) stress measured with one reconstructed item; (3) race options beyond White/Other added.",
+ "author": "Wang et al.",
+ "year": "2017",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "healthcare",
+  "interior",
+  "window view",
+  "questionnaire",
+  "source:paper",
+  "concept:preference",
+  "concept:wellbeing",
+  "concept:comfort",
+  "scene:indoor",
+  "scene:window_view",
+  "task:choose_from_set",
+  "task:questionnaire",
+  "task:open_ended",
+  "setting:in_situ",
+  "participants:specific",
+  "sample:100to300",
+  "country:United States"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1111/joid.12096",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:37:54.132+00:00",
+ "updatedAt": "2026-12-21T12:37:57.889+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "start",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "preference",
+    "elements": [
+     {
+      "name": "preferred_environment",
+      "type": "radiogroup",
+      "title": "Which type of treatment environment do you prefer for your infusion treatment?",
+      "choices": [
+       {
+        "text": "A private room (single-patient room with a door)",
+        "value": "private"
+       },
+       {
+        "text": "A semi-open area (treatment station with screens you can open or close)",
+        "value": "semiopen"
+       },
+       {
+        "text": "An open area (treatment stations shared with other patients)",
+        "value": "open"
+       },
+       {
+        "text": "No preference",
+        "value": "no_preference"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "preference_reason",
+      "type": "comment",
+      "title": "Why do you prefer this type of environment?",
+      "isRequired": true
+     },
+     {
+      "name": "received_environment",
+      "type": "radiogroup",
+      "title": "In which type of environment did you receive treatment today?",
+      "choices": [
+       {
+        "text": "A private room (single-patient room with a door)",
+        "value": "private"
+       },
+       {
+        "text": "A semi-open area (treatment station with screens you can open or close)",
+        "value": "semiopen"
+       },
+       {
+        "text": "An open area (treatment stations shared with other patients)",
+        "value": "open"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "amenities",
+    "elements": [
+     {
+      "name": "important_amenities",
+      "type": "checkbox",
+      "title": "Which three of these items are the most important to you during your treatment?",
+      "choices": [
+       {
+        "text": "Food or beverages",
+        "value": "food_beverages"
+       },
+       {
+        "text": "Books or magazines",
+        "value": "books_magazines"
+       },
+       {
+        "text": "Personal television",
+        "value": "personal_tv"
+       },
+       {
+        "text": "Computer or wireless access",
+        "value": "computer_wireless"
+       },
+       {
+        "text": "Phone access",
+        "value": "phone"
+       },
+       {
+        "text": "Nap blankets",
+        "value": "nap_blankets"
+       },
+       {
+        "text": "Sunshine",
+        "value": "sunshine"
+       },
+       {
+        "text": "Window views",
+        "value": "window_views"
+       },
+       {
+        "text": "Decoration features such as art on walls",
+        "value": "decoration"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true,
+      "description": "Choose three.",
+      "maxSelectedChoices": 3,
+      "minSelectedChoices": 3
+     },
+     {
+      "name": "other_amenity",
+      "type": "text",
+      "title": "If other, which item?"
+     }
+    ]
+   },
+   {
+    "name": "experience",
+    "elements": [
+     {
+      "name": "window_view_access",
+      "type": "rating",
+      "title": "Today I have access to positive window views during my treatment.",
+      "rateMax": 6,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly agree",
+      "minRateDescription": "Strongly disagree"
+     },
+     {
+      "name": "sunshine_access",
+      "type": "rating",
+      "title": "Today I have access to sunshine during my treatment.",
+      "rateMax": 6,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly agree",
+      "minRateDescription": "Strongly disagree"
+     },
+     {
+      "name": "stress",
+      "type": "rating",
+      "title": "I feel stressed during my treatment here.",
+      "rateMax": 6,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly agree",
+      "minRateDescription": "Strongly disagree"
+     },
+     {
+      "name": "hope",
+      "type": "rating",
+      "title": "I feel hopeful for successful treatment.",
+      "rateMax": 6,
+      "rateMin": 1,
+      "isRequired": true,
+      "maxRateDescription": "Strongly agree",
+      "minRateDescription": "Strongly disagree"
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "age_group",
+      "type": "radiogroup",
+      "title": "Age",
+      "choices": [
+       {
+        "text": "20–29",
+        "value": "20s"
+       },
+       {
+        "text": "30–39",
+        "value": "30s"
+       },
+       {
+        "text": "40–49",
+        "value": "40s"
+       },
+       {
+        "text": "50–59",
+        "value": "50s"
+       },
+       {
+        "text": "60–69",
+        "value": "60s"
+       },
+       {
+        "text": "70 or older",
+        "value": "70+"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "race",
+      "type": "radiogroup",
+      "title": "Race",
+      "choices": [
+       {
+        "text": "White",
+        "value": "white"
+       },
+       {
+        "text": "Black or African American",
+        "value": "black"
+       },
+       {
+        "text": "Asian",
+        "value": "asian"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "previous_treatments",
+      "type": "radiogroup",
+      "title": "How many infusion treatments have you had before today?",
+      "choices": [
+       {
+        "text": "2 or fewer",
+        "value": "0-2"
+       },
+       {
+        "text": "3 to 8",
+        "value": "3-8"
+       },
+       {
+        "text": "9 to 30",
+        "value": "9-30"
+       },
+       {
+        "text": "More than 30",
+        "value": "30+"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "Patient needs and environments for infusion treatment",
+  "locale": "en",
+  "spSite": {
+   "id": "site-eb7b8837a23ebcf9",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Patient needs and environments for cancer infusion treatment (Wang & Pukszta, 2017)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Patient needs and environments for infusion treatment\",\n  \"description\": \"Replication of the patient questionnaire in Wang & Pukszta (2017, Journal of Interior Design): preferred infusion treatment environment (private, semi-open or open) and why, the environment received today, the three most important amenities, access to window views and sunshine, stress and hope (6-point agreement), and demographics. About 5 minutes. Items are reconstructed from the paper's description.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [],\n  \"pages\": [\n   {\n    \"name\": \"start\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"preference\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"preferred_environment\",\n      \"title\": \"Which type of treatment environment do you prefer for your infusion treatment?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"private\",\n        \"text\": \"A private room (single-patient room with a door)\"\n       },\n       {\n        \"value\": \"semiopen\",\n        \"text\": \"A semi-open area (treatment station with screens you can open or close)\"\n       },\n       {\n        \"value\": \"open\",\n        \"text\": \"An open area (treatment stations shared with other patients)\"\n       },\n       {\n        \"value\": \"no_preference\",\n        \"text\": \"No preference\"\n       }\n      ]\n     },\n     {\n      \"type\": \"comment\",\n      \"name\": \"preference_reason\",\n      \"title\": \"Why do you prefer this type of environment?\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"received_environment\",\n      \"title\": \"In which type of environment did you receive treatment today?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"private\",\n        \"text\": \"A private room (single-patient room with a door)\"\n       },\n       {\n        \"value\": \"semiopen\",\n        \"text\": \"A semi-open area (treatment station with screens you can open or close)\"\n       },\n       {\n        \"value\": \"open\",\n        \"text\": \"An open area (treatment stations shared with other patients)\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"amenities\",\n    \"elements\": [\n     {\n      \"type\": \"checkbox\",\n      \"name\": \"important_amenities\",\n      \"title\": \"Which three of these items are the most important to you during your treatment?\",\n      \"description\": \"Choose three.\",\n      \"isRequired\": true,\n      \"minSelectedChoices\": 3,\n      \"maxSelectedChoices\": 3,\n      \"choices\": [\n       {\n        \"value\": \"food_beverages\",\n        \"text\": \"Food or beverages\"\n       },\n       {\n        \"value\": \"books_magazines\",\n        \"text\": \"Books or magazines\"\n       },\n       {\n        \"value\": \"personal_tv\",\n        \"text\": \"Personal television\"\n       },\n       {\n        \"value\": \"computer_wireless\",\n        \"text\": \"Computer or wireless access\"\n       },\n       {\n        \"value\": \"phone\",\n        \"text\": \"Phone access\"\n       },\n       {\n        \"value\": \"nap_blankets\",\n        \"text\": \"Nap blankets\"\n       },\n       {\n        \"value\": \"sunshine\",\n        \"text\": \"Sunshine\"\n       },\n       {\n        \"value\": \"window_views\",\n        \"text\": \"Window views\"\n       },\n       {\n        \"value\": \"decoration\",\n        \"text\": \"Decoration features such as art on walls\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"text\",\n      \"name\": \"other_amenity\",\n      \"title\": \"If other, which item?\"\n     }\n    ]\n   },\n   {\n    \"name\": \"experience\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"window_view_access\",\n      \"title\": \"Today I have access to positive window views during my treatment.\",\n      \"rateMin\": 1,\n      \"rateMax\": 6,\n      \"minRateDescription\": \"Strongly disagree\",\n      \"maxRateDescription\": \"Strongly agree\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"sunshine_access\",\n      \"title\": \"Today I have access to sunshine during my treatment.\",\n      \"rateMin\": 1,\n      \"rateMax\": 6,\n      \"minRateDescription\": \"Strongly disagree\",\n      \"maxRateDescription\": \"Strongly agree\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"stress\",\n      \"title\": \"I feel stressed during my treatment here.\",\n      \"rateMin\": 1,\n      \"rateMax\": 6,\n      \"minRateDescription\": \"Strongly disagree\",\n      \"maxRateDescription\": \"Strongly agree\",\n      \"isRequired\": true\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"hope\",\n      \"title\": \"I feel hopeful for successful treatment.\",\n      \"rateMin\": 1,\n      \"rateMax\": 6,\n      \"minRateDescription\": \"Strongly disagree\",\n      \"maxRateDescription\": \"Strongly agree\",\n      \"isRequired\": true\n     }\n    ]\n   },\n   {\n    \"name\": \"about_you\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"age_group\",\n      \"title\": \"Age\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"20s\",\n        \"text\": \"20–29\"\n       },\n       {\n        \"value\": \"30s\",\n        \"text\": \"30–39\"\n       },\n       {\n        \"value\": \"40s\",\n        \"text\": \"40–49\"\n       },\n       {\n        \"value\": \"50s\",\n        \"text\": \"50–59\"\n       },\n       {\n        \"value\": \"60s\",\n        \"text\": \"60–69\"\n       },\n       {\n        \"value\": \"70+\",\n        \"text\": \"70 or older\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"gender\",\n      \"title\": \"Gender\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"race\",\n      \"title\": \"Race\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"white\",\n        \"text\": \"White\"\n       },\n       {\n        \"value\": \"black\",\n        \"text\": \"Black or African American\"\n       },\n       {\n        \"value\": \"asian\",\n        \"text\": \"Asian\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"previous_treatments\",\n      \"title\": \"How many infusion treatments have you had before today?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0-2\",\n        \"text\": \"2 or fewer\"\n       },\n       {\n        \"value\": \"3-8\",\n        \"text\": \"3 to 8\"\n       },\n       {\n        \"value\": \"9-30\",\n        \"text\": \"9 to 30\"\n       },\n       {\n        \"value\": \"30+\",\n        \"text\": \"More than 30\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root { --ink:#1d2430; --muted:#5d6675; --line:#d9dee6; --accent:#2f5d8a; --bg:#f4f6f9; }\n* { box-sizing: border-box; }\nbody { margin:0; font-family: -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; color:var(--ink); background:var(--bg); }\n#app { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }\nheader.top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:12px; }\n.bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; flex:1; margin-left:14px; max-width:320px; }\n.bar i { display:block; height:100%; background:var(--accent); width:0; transition:width .3s; }\n.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; }\nh1 { font-size:22px; margin:0 0 12px; } h2 { font-size:18px; margin:0 0 10px; }\np, li { line-height:1.55; }\n.intro { margin-bottom:10px; } .intro p { margin:6px 0; }\n.field { margin:16px 0; } .qt { font-weight:600; margin-bottom:6px; line-height:1.45; }\n.hint { font-size:13px; color:var(--muted); margin:2px 0 6px; }\n.req { color:#b3261e; }\n.opts label { display:block; padding:4px 0; cursor:pointer; }\n.opts.inline label { display:inline-block; margin-right:22px; }\n.rrow { display:flex; gap:6px; flex-wrap:wrap; }\n.rb { display:flex; flex-direction:column; align-items:center; font-size:12px; color:var(--muted); min-width:40px; cursor:pointer; }\n.ends { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); max-width:360px; margin-top:2px; }\n.ends.wide { max-width:none; margin-bottom:4px; }\n.mwrap { overflow-x:auto; margin:10px 0 16px; }\ntable.mx { width:100%; border-collapse:collapse; }\ntable.mx th, table.mx td { padding:8px 4px; border-bottom:1px solid #eef1f4; text-align:center; font-size:14px; }\ntable.mx th.it { text-align:left; font-weight:500; width:55%; line-height:1.4; }\ntable.mx thead th { font-size:12px; color:var(--muted); font-weight:600; }\ntable.mx input[type=radio] { width:19px; height:19px; accent-color:var(--accent); cursor:pointer; }\nselect, input[type=text], input[type=number], textarea { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; min-width:240px; max-width:100%; }\ntextarea { width:100%; }\n.nav { display:flex; justify-content:space-between; align-items:center; margin-top:20px; gap:10px; }\nbutton.btn { font:inherit; border-radius:6px; padding:10px 20px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }\nbutton.btn.ghost { background:#fff; color:var(--accent); }\nbutton.btn:disabled { opacity:.4; cursor:not-allowed; }\n.err { color:#b3261e; font-size:13px; min-height:18px; }\nfooter { font-size:12px; color:var(--muted); margin-top:18px; line-height:1.5; }\n@media (max-width:600px) { .card { padding:14px; } table.mx th.it { width:40%; font-size:13px; } table.mx th, table.mx td { padding:6px 2px; } }\n\n</style>\n</head>\n<body>\n<div id=\"app\" role=\"main\"></div>\n<script>\nwindow.QCONF = {\n  key: 'wang2017infusion',\n  brand: 'Infusion treatment environment survey',\n  footer: 'Replication of: Wang, Z., &amp; Pukszta, M. (2017). Patient needs and environments for cancer infusion treatment. <i>Journal of Interior Design, 42</i>(2), 13–25. https://doi.org/10.1111/joid.12096 · Items reconstructed from the paper\\'s description, not the original wording (the stress item stands in for the paper\\'s items adapted from Fliege et al., 2005).',\n  consentHtml: '<h1>Your infusion treatment environment</h1><p>This short survey is for patients receiving infusion treatment (for example chemotherapy). It asks which kind of treatment space you prefer and why, which items matter to you during treatment, and how you feel today. It takes about 5 minutes. Please answer at the start of your treatment and hand it in, or submit it, at the end.</p><p>Participation is voluntary and anonymous: we do not ask for your name or contact details, and your answers will not affect your care. You may stop at any time.</p>',\n  sections: [\n    { id: 'preference', title: 'Preferred treatment environment and why', heading: 'Where you prefer to have your treatment', items: ['preferred_environment', 'preference_reason', 'received_environment'] },\n    { id: 'amenities', title: 'The three most important items during treatment', heading: 'What matters to you during treatment', items: ['important_amenities', 'other_amenity'] },\n    { id: 'experience', title: 'Window views, sunshine, stress and hope (6-point)', heading: 'Today', intro: '<p>How much do you agree with each statement?</p>', items: ['window_view_access', 'sunshine_access', 'stress', 'hope'] },\n    { id: 'about_you', title: 'About you', heading: 'About you', items: ['age_group', 'gender', 'race', 'previous_treatments'] }\n  ]\n};\n\n</script>\n<script>\n(function () {\n  'use strict';\n  // Questionnaire screens drawn from the survey's own questions (SPSite.getQuestion).\n  var C = window.QCONF;\n  var app = document.getElementById('app');\n  var PREVIEW = false, answers = {}, step = 0, extra = {};\n  var SCREENS = [{ id: 'consent', title: 'Information and consent' }].concat(C.sections.map(function (s) { return { id: s.id, title: s.title }; }));\n\n  function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }\n  var RAW = {};\n  try {\n    JSON.parse(document.getElementById('sp-scheme').textContent).survey.pages.forEach(function (pg) { (pg.elements || []).forEach(function (q) { RAW[q.name] = q; }); });\n  } catch (e) { /* fall back to SPSite.getQuestion */ }\n  function Q(n) { return RAW[n] || SPSite.getQuestion(n) || { name: n, title: n }; }\n  function has(n) { var v = answers[n]; return v != null && v !== '' && !(Array.isArray(v) && !v.length); }\n  function save() { try { localStorage.setItem(C.key, JSON.stringify({ step: step })); } catch (e) {} }\n  function send(name, value, errEl) {\n    return SPSite.answer(name, value).then(function (r) {\n      if (r && r.ok === false) { if (errEl) errEl.textContent = r.error || 'Could not save this answer.'; }\n      else { answers[name] = value; if (errEl) errEl.textContent = ''; }\n      return r;\n    });\n  }\n  function frame(inner) {\n    var pct = Math.round(100 * step / (SCREENS.length - 1));\n    return '<header class=\"top\"><span>' + esc(C.brand) + '</span><div class=\"bar\"><i style=\"width:' + pct + '%\"></i></div></header>' +\n      '<div class=\"card\">' + inner + '</div><footer>' + C.footer + '</footer>';\n  }\n  function go(i) { step = Math.max(0, Math.min(SCREENS.length - 1, i)); save(); draw(); window.scrollTo(0, 0); }\n  function visibleItems(sec) { return sec.items.filter(function (n) { var c = (C.showIf || {})[n]; return !c || c(answers); }); }\n  function missing(sec) { return visibleItems(sec).filter(function (n) { return Q(n).isRequired && !has(n); }); }\n  function choiceList(q) { return (q.choices || []).map(function (c) { return typeof c === 'object' ? c : { value: c, text: String(c) }; }); }\n\n  function ratingRow(q) {\n    var min = q.rateMin || 1, max = q.rateMax || 5, cells = '';\n    for (var v = min; v <= max; v += 1) cells += '<label class=\"rb\"><input type=\"radio\" name=\"' + q.name + '\" value=\"' + v + '\"' + (Number(answers[q.name]) === v ? ' checked' : '') + '><span>' + v + '</span></label>';\n    return '<div class=\"rrow\">' + cells + '</div><div class=\"ends\"><span>' + esc(q.minRateDescription || '') + '</span><span>' + esc(q.maxRateDescription || '') + '</span></div>';\n  }\n  function field(n) {\n    var q = Q(n), body = '', req = q.isRequired ? ' <span class=\"req\">*</span>' : '';\n    if (q.type === 'radiogroup' || q.type === 'boolean') {\n      var ch = q.type === 'boolean' ? [{ value: true, text: q.labelTrue || 'Yes' }, { value: false, text: q.labelFalse || 'No' }] : choiceList(q);\n      body = '<div class=\"opts' + (ch.length <= 3 && C.inlineShort !== false ? ' inline' : '') + '\">' + ch.map(function (c) { return '<label><input type=\"radio\" name=\"' + n + '\" value=\"' + esc(c.value) + '\"' + (String(answers[n]) === String(c.value) ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div>';\n    } else if (q.type === 'checkbox') {\n      var cur = Array.isArray(answers[n]) ? answers[n] : [];\n      body = '<div class=\"opts\">' + choiceList(q).map(function (c) { return '<label><input type=\"checkbox\" name=\"' + n + '\" value=\"' + esc(c.value) + '\"' + (cur.indexOf(c.value) >= 0 ? ' checked' : '') + '> ' + esc(c.text) + '</label>'; }).join('') + '</div>' +\n        (q.maxSelectedChoices ? '<div class=\"hint\">Choose up to ' + q.maxSelectedChoices + '.</div>' : '');\n    } else if (q.type === 'rating') {\n      body = ratingRow(q);\n    } else if (q.type === 'dropdown') {\n      body = '<select name=\"' + n + '\"><option value=\"\">Choose…</option>' + choiceList(q).map(function (c) { return '<option value=\"' + esc(c.value) + '\"' + (String(answers[n]) === String(c.value) ? ' selected' : '') + '>' + esc(c.text) + '</option>'; }).join('') + '</select>';\n    } else if (q.type === 'comment') {\n      body = '<textarea name=\"' + n + '\" rows=\"3\" maxlength=\"1000\">' + esc(answers[n] || '') + '</textarea>';\n    } else {\n      var num = q.inputType === 'number';\n      body = '<input type=\"' + (num ? 'number' : 'text') + '\" name=\"' + n + '\"' + (num && q.min != null ? ' min=\"' + q.min + '\"' : '') + (num && q.max != null ? ' max=\"' + q.max + '\"' : '') + ' maxlength=\"200\" value=\"' + esc(answers[n] == null ? '' : answers[n]) + '\">';\n    }\n    return '<div class=\"field\" data-q=\"' + n + '\"><div class=\"qt\">' + esc(q.title) + req + '</div>' + (q.description ? '<div class=\"hint\">' + esc(q.description) + '</div>' : '') + body + '</div>';\n  }\n  // Items that share one rating scale are drawn as one table (columns = scale points).\n  function matrix(sec, names) {\n    var q0 = Q(names[0]), min = q0.rateMin || 1, max = q0.rateMax || 5, head = '';\n    for (var v = min; v <= max; v += 1) head += '<th>' + v + '</th>';\n    var rows = names.map(function (n) {\n      var q = Q(n), cells = '';\n      for (var v2 = min; v2 <= max; v2 += 1) cells += '<td><input type=\"radio\" name=\"' + n + '\" value=\"' + v2 + '\" aria-label=\"' + esc(q.title + ': ' + v2) + '\"' + (Number(answers[n]) === v2 ? ' checked' : '') + '></td>';\n      return '<tr data-q=\"' + n + '\"><th class=\"it\">' + esc(q.title) + (q.isRequired ? ' <span class=\"req\">*</span>' : '') + '</th>' + cells + '</tr>';\n    }).join('');\n    return '<div class=\"mwrap\"><div class=\"ends wide\"><span>' + min + ' = ' + esc(q0.minRateDescription || '') + '</span><span>' + max + ' = ' + esc(q0.maxRateDescription || '') + '</span></div>' +\n      '<table class=\"mx\"><thead><tr><th></th>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';\n  }\n\n  function drawConsent() {\n    app.innerHTML = frame(C.consentHtml +\n      '<div class=\"field opts\"><label><input type=\"radio\" name=\"consent\" value=\"yes\"' + (answers.consent === true ? ' checked' : '') + '> ' + esc(C.agreeText || 'I agree to take part in this study.') + '</label>' +\n      '<label><input type=\"radio\" name=\"consent\" value=\"no\"> I do not agree</label></div>' +\n      '<div class=\"err\" id=\"err\"></div><div class=\"nav\"><span></span><button class=\"btn\" data-next id=\"nx\" disabled>Continue</button></div>');\n    var nx = document.getElementById('nx'), choice = answers.consent === true ? 'yes' : null;\n    app.querySelectorAll('input[name=consent]').forEach(function (i) { i.addEventListener('change', function () { choice = i.value; nx.disabled = false; }); });\n    if (choice || PREVIEW) nx.disabled = false;\n    nx.addEventListener('click', function () {\n      var err = document.getElementById('err');\n      if (choice === 'no') {\n        send('consent', false).then(function () { app.innerHTML = frame('<h2>Thank you</h2><p>You chose not to take part. You can close this page.</p>'); SPSite.complete({ screenedOut: true }); });\n        return;\n      }\n      if (choice !== 'yes') { if (PREVIEW) { err.textContent = 'Preview: not checked'; go(1); } return; }\n      send('consent', true, err).then(function (r) { if (!(r && r.ok === false)) go(1); });\n    });\n  }\n\n  function drawSection(sec) {\n    var items = visibleItems(sec), html = '', run = [];\n    function flush() { if (!run.length) return; html += run.length > 1 ? matrix(sec, run) : field(run[0]); run = []; }\n    items.forEach(function (n) {\n      var q = Q(n);\n      if (q.type === 'rating' && sec.matrix !== false) {\n        if (run.length && (Q(run[0]).rateMax !== q.rateMax || Q(run[0]).minRateDescription !== q.minRateDescription)) flush();\n        run.push(n);\n      } else { flush(); html += field(n); }\n    });\n    flush();\n    var last = step === SCREENS.length - 1;\n    app.innerHTML = frame('<h2>' + esc(sec.heading || sec.title) + '</h2>' + (sec.intro ? '<div class=\"intro\">' + sec.intro + '</div>' : '') + html +\n      '<div class=\"err\" id=\"err\"></div><div class=\"nav\"><button class=\"btn ghost\" id=\"bk\">Back</button><button class=\"btn\" data-next id=\"nx\">' + (last ? 'Finish' : 'Continue') + '</button></div>');\n    var err = document.getElementById('err'), nx = document.getElementById('nx');\n    function upd() { nx.disabled = missing(sec).length > 0 && !PREVIEW; }\n    function redrawIfDepends() { if (C.showIf && items.join() !== visibleItems(sec).join()) drawSection(sec); else upd(); }\n    function commit(n, el) {\n      var q = Q(n), v;\n      if (q.type === 'checkbox') {\n        v = Array.prototype.filter.call(app.querySelectorAll('input[name=\"' + n + '\"]'), function (x) { return x.checked; }).map(function (x) { return x.value; });\n        if (q.maxSelectedChoices && v.length > q.maxSelectedChoices) { el.checked = false; err.textContent = 'Please choose at most ' + q.maxSelectedChoices + '.'; return Promise.resolve(); }\n      } else if (q.type === 'rating') v = Number(el.value);\n      else if (q.type === 'boolean') v = el.value === 'true';\n      else if (q.inputType === 'number') {\n        v = String(el.value).trim() === '' ? null : Number(el.value);\n        if (v != null && (isNaN(v) || (q.min != null && v < q.min) || (q.max != null && v > q.max))) { err.textContent = 'Please enter a number from ' + q.min + ' to ' + q.max + '.'; answers[n] = null; upd(); return Promise.resolve(); }\n      } else v = String(el.value).trim() || null;\n      if (v === null || (Array.isArray(v) && !v.length)) { answers[n] = null; upd(); return Promise.resolve(); }\n      if (JSON.stringify(answers[n]) === JSON.stringify(v)) return Promise.resolve();\n      return send(n, v, err).then(redrawIfDepends);\n    }\n    items.forEach(function (n) {\n      app.querySelectorAll('[name=\"' + n + '\"]').forEach(function (el) {\n        el.addEventListener('change', function () { commit(n, el); });\n        if (el.tagName === 'TEXTAREA' || el.type === 'text' || el.type === 'number') {\n          var t = null;\n          el.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { commit(n, el); }, 400); });\n        }\n      });\n    });\n    upd();\n    document.getElementById('bk').addEventListener('click', function () { go(step - 1); });\n    nx.addEventListener('click', function () {\n      // text boxes typed in but not yet left\n      var typed = Array.prototype.map.call(app.querySelectorAll('input[type=text],input[type=number],textarea'), function (el) { return commit(el.name, el); });\n      Promise.all(typed).then(function () {\n        var m = missing(sec);\n        if (m.length && !PREVIEW) { err.textContent = 'Please answer every question marked *.'; return; }\n        if (m.length) err.textContent = 'Preview: not checked';\n        if (!last) { go(step + 1); return; }\n        nx.disabled = true; err.textContent = 'Submitting…';\n        Promise.resolve(SPSite.complete()).then(function (r) {\n          if (r && r.ok === false) {\n            nx.disabled = false; err.textContent = 'Some answers are missing. Taking you back to the first unanswered part.';\n            setTimeout(function () { go(firstOpen()); }, 1200);\n          }\n        });\n      });\n    });\n  }\n\n  function firstOpen() {\n    if (answers.consent !== true) return 0;\n    for (var i = 0; i < C.sections.length; i += 1) if (missing(C.sections[i]).length) return i + 1;\n    return SCREENS.length - 1;\n  }\n  function draw() {\n    SPSite.showing(SCREENS[step].id);\n    if (step === 0) drawConsent(); else drawSection(C.sections[step - 1]);\n  }\n  SPSite.onReady(function (ctx) {\n    PREVIEW = !!(ctx && ctx.preview) || !!(SPSite.isPreview && SPSite.isPreview());\n    answers = (SPSite.getAnswers ? SPSite.getAnswers() : (ctx && ctx.answers)) || {};\n    SPSite.screens(SCREENS, function (id) { var i = SCREENS.findIndex(function (s) { return s.id === id; }); go(i < 0 ? 0 : i); });\n    step = answers.consent === true ? Math.max(1, firstOpen()) : 0;\n    draw();\n  });\n})();\n\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T12:37:35.080Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:37:35.080Z"
+  },
+  "description": "Replication of the patient questionnaire in Wang & Pukszta (2017, Journal of Interior Design): preferred infusion treatment environment (private, semi-open or open) and why, the environment received today, the three most important amenities, access to window views and sunshine, stress and hope (6-point agreement), and demographics. About 5 minutes. Items are reconstructed from the paper's description.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "Patient Needs and Environments for Cancer Infusion Treatment",
+  "authors": [
+   "Wang Z.",
+   "Pukszta M."
+  ],
+  "year": 2017,
+  "venue": "Journal of Interior Design",
+  "doi": "10.1111/joid.12096",
+  "url": "https://doi.org/10.1111/joid.12096"
+ }
+}

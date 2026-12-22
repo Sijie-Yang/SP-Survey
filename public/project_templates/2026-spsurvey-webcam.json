@@ -1,0 +1,300 @@
+{
+ "id": "2026-spsurvey-webcam",
+ "name": "Webcam Eye Tracking: Where Do People Look on a Street?",
+ "description": "Shows the platform's webcam eye tracking (no lab eye tracker needed). Participants use their own laptop camera: the platform runs a one-minute calibration (look at 9 dots, then 4 check dots), then each street photo is shown for 5 seconds while the page records where on the photo they look, about 10 points a second, and they rate how safe the street feels. No video is recorded or sent. If the camera is refused or calibration is too rough, the participant can go on without eye tracking and the reason is recorded. You get gaze points per photo (gaze.csv, drawn on the picture in Results), calibration accuracy and the safety ratings. Accuracy is about a fist's width on the screen: good for which part of a picture people look at, not small details. Computers only, not phones. Comes with 12 Singapore street views (Google Street View, © Google); replace them with your own photos in the folder streets (at least 6).",
+ "author": "SP-Survey",
+ "year": "2026",
+ "category": "AI Template",
+ "tags": [
+  "webcam eye tracking",
+  "gaze",
+  "attention",
+  "heatmap",
+  "calibration",
+  "street view",
+  "safety",
+  "capability demo",
+  "source:ai",
+  "concept:safety",
+  "scene:street",
+  "modality:street_view",
+  "task:rating",
+  "task:measures",
+  "setting:online"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": null,
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T15:55:43.115+00:00",
+ "updatedAt": "2026-12-21T15:56:33.554+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part. I understand the webcam is used only to estimate where on the screen I look, and no video is recorded or sent.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "camera",
+    "elements": [
+     {
+      "name": "eye_tracking_setup",
+      "type": "radiogroup",
+      "title": "Did the webcam eye-tracking set-up work?",
+      "choices": [
+       {
+        "text": "Yes, set up",
+        "value": "ok"
+       },
+       {
+        "text": "Camera not allowed",
+        "value": "denied"
+       },
+       {
+        "text": "No camera found",
+        "value": "no_camera"
+       },
+       {
+        "text": "Face not found",
+        "value": "no_face"
+       },
+       {
+        "text": "Accuracy too low",
+        "value": "poor"
+       },
+       {
+        "text": "Went on without eye tracking",
+        "value": "skipped"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "streets",
+    "elements": [
+     {
+      "name": "street_safety",
+      "type": "imagerating",
+      "title": "How safe would you feel walking along this street?",
+      "choices": [],
+      "rateMax": 7,
+      "rateMin": 1,
+      "imageCount": 1,
+      "isRequired": true,
+      "trialCount": 6,
+      "mediaFolders": [
+       "streets"
+      ],
+      "imageSelectionMode": "huggingface_random",
+      "maxRateDescription": "Very safe",
+      "minRateDescription": "Very unsafe",
+      "randomImageSelection": true,
+      "excludePreviouslyUsedImages": true
+     }
+    ]
+   },
+   {
+    "name": "end",
+    "elements": [
+     {
+      "name": "what_caught_eye",
+      "rows": 3,
+      "type": "comment",
+      "title": "What caught your eye first on these streets? (optional)"
+     }
+    ]
+   }
+  ],
+  "title": "Webcam eye tracking: where do people look on a street?",
+  "locale": "en",
+  "spSite": {
+   "id": "site-8a24e0656b263c6b",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Webcam eye tracking: where do people look on a street?</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n  \"format\": \"sp-scheme-package\",\n  \"spScheme\": \"2.0\",\n  \"survey\": {\n    \"title\": \"Webcam eye tracking: where do people look on a street?\",\n    \"description\": \"You look at 6 street photos for 5 seconds each while your webcam estimates where on the photo you look, then rate how safe each street feels. About 4 minutes. Please use a computer with a webcam.\",\n    \"locale\": \"en\",\n    \"imageNote\": \"Each participant sees 6 street photos, drawn at random from the folder streets, one photo per round, and no photo is shown twice to the same person. While a photo is on screen the webcam records where on it the participant looks. Upload at least 6 street photos to the folder streets (12 or more gives a better spread).\",\n    \"pages\": [\n      { \"name\": \"welcome\", \"elements\": [\n        { \"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part. I understand the webcam is used only to estimate where on the screen I look, and no video is recorded or sent.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\" }\n      ] },\n      { \"name\": \"camera\", \"elements\": [\n        { \"type\": \"radiogroup\", \"name\": \"eye_tracking_setup\", \"title\": \"Did the webcam eye-tracking set-up work?\", \"isRequired\": true,\n          \"choices\": [\n            { \"value\": \"ok\", \"text\": \"Yes, set up\" },\n            { \"value\": \"denied\", \"text\": \"Camera not allowed\" },\n            { \"value\": \"no_camera\", \"text\": \"No camera found\" },\n            { \"value\": \"no_face\", \"text\": \"Face not found\" },\n            { \"value\": \"poor\", \"text\": \"Accuracy too low\" },\n            { \"value\": \"skipped\", \"text\": \"Went on without eye tracking\" }\n          ] }\n      ] },\n      { \"name\": \"streets\", \"elements\": [\n        { \"type\": \"imagerating\", \"name\": \"street_safety\", \"title\": \"How safe would you feel walking along this street?\", \"isRequired\": true,\n          \"imageCount\": 1, \"trialCount\": 6, \"rateMin\": 1, \"rateMax\": 7,\n          \"minRateDescription\": \"Very unsafe\", \"maxRateDescription\": \"Very safe\",\n          \"mediaFolders\": [\"streets\"],\n          \"imageSelectionMode\": \"huggingface_random\", \"randomImageSelection\": true, \"excludePreviouslyUsedImages\": true, \"choices\": [] }\n      ] },\n      { \"name\": \"end\", \"elements\": [\n        { \"type\": \"comment\", \"name\": \"what_caught_eye\", \"title\": \"What caught your eye first on these streets? (optional)\", \"rows\": 3 }\n      ] }\n    ]\n  }\n}\n</script>\n\n\n<style>\n  :root { --bg:#f5f4f0; --card:#fff; --ink:#1d2125; --muted:#5b6168; --line:#dcd9d2; --accent:#1f5f8b; --ok:#2e7d4f; --warn:#a4501c; }\n  * { box-sizing:border-box; }\n  body { margin:0; font:16px/1.55 system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif; background:var(--bg); color:var(--ink); }\n  main { max-width:900px; margin:0 auto; padding:22px 16px 48px; }\n  h1 { font-size:1.45rem; line-height:1.25; margin:0 0 10px; }\n  h2 { font-size:1.1rem; margin:0 0 8px; }\n  p { margin:0 0 10px; }\n  .muted { color:var(--muted); }\n  .small { font-size:.88rem; }\n  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:14px; }\n  .tag { display:inline-block; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px; }\n  .row { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; margin-top:8px; }\n  .btn { display:inline-block; margin-top:14px; padding:12px 22px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }\n  .btn:disabled { opacity:.45; cursor:not-allowed; }\n  .btns { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }\n  .error { color:#b3261e; min-height:1.2em; margin:8px 0 0; }\n  .note { color:var(--warn); font-size:.9rem; min-height:1.2em; margin:8px 0 0; }\n  .okline { color:var(--ok); font-weight:600; }\n  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:6px 0 14px; }\n  .bar i { display:block; height:100%; background:var(--accent); transition:width .2s; }\n  .scale { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:10px; }\n  .scale button { padding:10px 0; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-weight:600; cursor:pointer; }\n  .scale button.on { background:var(--accent); color:#fff; border-color:var(--accent); }\n  .ends { display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted); margin-top:4px; }\n  .linkbox { display:flex; gap:8px; margin-top:8px; }\n  .linkbox input { flex:1; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:.85rem; background:#fafafa; }\n  input[type=text], textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }\n  textarea { min-height:90px; }\n  .steps { list-style:none; padding:0; margin:10px 0 0; }\n  .steps li { padding:8px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }\n  .steps li:last-child { border-bottom:0; }\n  .done { color:var(--ok); font-weight:600; }\n  @media (max-width:560px) { .scale { gap:4px; } .scale button { padding:9px 0; } h1 { font-size:1.25rem; } }\n\n  .stage { position:relative; width:100%; max-width:860px; margin:0 auto; aspect-ratio:3/2; background:#111; border-radius:12px; overflow:hidden; }\n  .stage img { width:100%; height:100%; object-fit:cover; display:block; }\n  .timer { position:absolute; left:0; bottom:0; height:5px; background:#ffd54a; width:0; }\n  .live { position:absolute; right:10px; top:10px; background:rgba(0,0,0,.55); color:#fff; font-size:.8rem; border-radius:6px; padding:2px 8px; }\n  .thumb { width:100%; max-width:520px; display:block; margin:0 auto; border-radius:10px; }\n  .checks li { margin:4px 0; }\n</style>\n</head>\n<body>\n<main id=\"app\"><p>Loading…</p></main>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var VIEW_MS = 5000;\n  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };\n  var rateQ = SPSite.getQuestion('street_safety');\n  var setupQ = SPSite.getQuestion('eye_tracking_setup');\n  var rounds = rateQ.trials || [{ media: rateQ.media }];\n  var tracking = false;      // eye tracking is on for this participant\n  var trial = 0;\n  var preview = SPSite.isPreview();\n\n  SPSite.screens([\n    { id: 'welcome', title: 'Welcome and consent' },\n    { id: 'camera', title: 'Webcam set-up (calibration)' },\n    { id: 'view', title: 'Look at the street, then rate it (6 rounds)' },\n    { id: 'end', title: 'Last question and finish' }\n  ], function (id) { trial = firstOpenRound(); ({ welcome: welcome, camera: camera, view: view, end: end })[id](); });\n\n  function answered(name) { var a = SPSite.getAnswers()[name]; return a !== undefined && a !== null; }\n  function firstOpenRound() {\n    var a = SPSite.getAnswers().street_safety, t = a && a.trials ? a.trials : [];\n    for (var i = 0; i < rounds.length; i += 1) if (!t[i] || t[i].value == null) return i;\n    return 0;\n  }\n  function roundsDone() {\n    var a = SPSite.getAnswers().street_safety, t = a && a.trials ? a.trials : [];\n    return t.filter(function (x) { return x && x.value != null; }).length >= rounds.length;\n  }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    app.innerHTML = '<span class=\"tag\">Webcam eye tracking</span><h1>' + esc(ctx.survey.title) + '</h1>'\n      + '<p class=\"muted\">' + esc(ctx.survey.description) + '</p>'\n      + '<div class=\"card\"><h2>Before you start</h2><ul class=\"checks\">'\n      + '<li>Use a laptop or desktop computer with a webcam. Phones and tablets are not suited.</li>'\n      + '<li>Sit facing the screen, about an arm\\u2019s length away, with light on your face.</li>'\n      + '<li>The camera is used only inside this page to estimate where you look. No video is recorded or sent.</li></ul>'\n      + '<label class=\"row\"><input type=\"checkbox\" id=\"agree\"> <span>' + esc(SPSite.getQuestion('consent').title) + '</span></label>'\n      + '<div class=\"btns\"><button class=\"btn\" id=\"go\">Continue</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><p class=\"error\" id=\"err\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var go = this;\n      if (!document.getElementById('agree').checked) {\n        if (!preview) { document.getElementById('err').textContent = 'Please tick the box to agree, or press \\u201cI do not agree\\u201d.'; return; }\n      }\n      go.disabled = true;\n      var p = document.getElementById('agree').checked ? SPSite.answer('consent', true) : Promise.resolve({ ok: true });\n      p.then(function (r) { if (r.ok) camera(); else { go.disabled = false; document.getElementById('err').textContent = r.error; } });\n    };\n    document.getElementById('no').onclick = function () {\n      SPSite.answer('consent', false).then(function () { return SPSite.complete({ screenedOut: true }); });\n      app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part. Nothing else is recorded.</p></div>';\n    };\n  }\n\n  function camera(message) {\n    SPSite.showing('camera');\n    app.innerHTML = '<span class=\"tag\">Step 1 of 3 \\u00b7 set-up</span><h1>Set up eye tracking</h1>'\n      + '<div class=\"card\"><p>When you press the button, your browser asks to use the camera. Then dots appear one by one: look at each dot until it moves on. It takes about one minute.</p>'\n      + '<p class=\"muted small\">Keep your head still and only move your eyes. Glasses are fine; avoid a bright window behind you.</p>'\n      + (message ? '<p class=\"error\">' + esc(message) + '</p>' : '')\n      + '<div class=\"btns\"><button class=\"btn\" id=\"go\">' + (message ? 'Try again' : 'Start the camera set-up') + '</button>'\n      + (message ? '<button class=\"btn ghost\" id=\"skip\">Go on without eye tracking</button>' : '') + '</div><p class=\"note\" id=\"note\"></p></div>';\n    document.getElementById('go').onclick = function () {\n      var go = this; go.disabled = true;\n      SPSite.gaze.calibrate().then(function (r) {\n        if (r && r.ok) {\n          tracking = true;\n          SPSite.answer('eye_tracking_setup', 'ok').then(function () { calibrated(r); });\n          return;\n        }\n        var why = {\n          denied: 'The camera was not allowed. Allow the camera for this site in your browser (the camera icon in the address bar), then try again.',\n          no_camera: 'No camera was found on this computer.',\n          no_face: 'Your face was not found. Sit facing the screen with light on your face, then try again.',\n          poor: 'The check dots were missed by too much. Sit still, keep your head steady and try again.',\n          skipped: 'The set-up was closed before it finished.'\n        }[r && r.error] || 'The set-up did not work on this computer.';\n        camera(why);\n        var reason = (r && setupQ.choices.some(function (c) { return c.value === r.error; })) ? r.error : 'skipped';\n        document.getElementById('skip').dataset.reason = reason;\n      });\n    };\n    var skip = document.getElementById('skip');\n    if (skip) skip.onclick = function () {\n      skip.disabled = true; tracking = false;\n      SPSite.answer('eye_tracking_setup', skip.dataset.reason || 'skipped').then(function () { trial = firstOpenRound(); view(); });\n    };\n  }\n\n  function calibrated(r) {\n    SPSite.showing('camera');\n    var acc = r && r.accuracy != null ? Math.round(r.accuracy * 100) : null;\n    app.innerHTML = '<span class=\"tag\">Step 1 of 3 \\u00b7 set-up</span><h1>Eye tracking is ready</h1>'\n      + '<div class=\"card\"><p class=\"okline\">Set-up finished' + (acc != null ? ' \\u00b7 typical error about ' + acc + '% of the screen width' : '') + '.</p>'\n      + '<p>You will now see 6 street photos. Look at each one naturally for 5 seconds, as if you were standing there. Then rate it.</p>'\n      + '<button class=\"btn\" id=\"go\">Show the first street</button></div>';\n    document.getElementById('go').onclick = function () { trial = firstOpenRound(); view(); };\n  }\n\n  function view() {\n    SPSite.showing('view');\n    var file = rounds[trial].media[0];\n    app.innerHTML = '<span class=\"tag\">Step 2 of 3 \\u00b7 street ' + (trial + 1) + ' of ' + rounds.length + '</span>'\n      + '<div class=\"bar\"><i style=\"width:' + (100 * trial / rounds.length) + '%\"></i></div>'\n      + '<h1>Look at this street</h1>'\n      + '<div class=\"stage\"><img id=\"pic\" alt=\"Street photo ' + (trial + 1) + '\" src=\"' + esc(file.url) + '\"><div class=\"timer\" id=\"timer\"></div>'\n      + (tracking ? '<span class=\"live\">eye tracking on</span>' : '') + '</div>'\n      + '<div id=\"rate\"></div>';\n    var img = document.getElementById('pic');\n    var started = false;\n    function begin() {\n      if (started) return; started = true;\n      var g = tracking ? SPSite.gaze.track(img, { name: file.name }) : null;\n      var timer = document.getElementById('timer');\n      // The bar fills over the viewing time; the screen moves on by a timer.\n      requestAnimationFrame(function () { if (timer) { timer.style.transition = 'width ' + VIEW_MS + 'ms linear'; timer.style.width = '100%'; } });\n      setTimeout(function () {\n        (g ? g.stop() : Promise.resolve()).then(function () { rate(file); });\n      }, VIEW_MS);\n    }\n    if (img.complete) begin(); else { img.onload = begin; img.onerror = begin; }\n  }\n\n  function rate(file) {\n    var box = document.getElementById('rate');\n    if (!box) return;\n    var chosen = null;\n    var html = '<div class=\"card\"><h2>' + esc(rateQ.title) + '</h2><div class=\"scale\">';\n    for (var v = rateQ.rateMin; v <= rateQ.rateMax; v += 1) html += '<button type=\"button\" data-v=\"' + v + '\">' + v + '</button>';\n    html += '</div><div class=\"ends\"><span>Very unsafe</span><span>Very safe</span></div>'\n      + '<button class=\"btn\" id=\"go\" disabled>' + (trial + 1 < rounds.length ? 'Next street' : 'Continue') + '</button><p class=\"error\" id=\"err\"></p></div>';\n    box.innerHTML = html;\n    var go = document.getElementById('go');\n    box.querySelectorAll('.scale button').forEach(function (b) {\n      b.onclick = function () {\n        chosen = Number(b.dataset.v);\n        box.querySelectorAll('.scale button').forEach(function (x) { x.classList.toggle('on', x === b); });\n        go.disabled = false;\n      };\n    });\n    go.onclick = function () {\n      go.disabled = true;\n      SPSite.answer('street_safety', chosen, { trial: trial }).then(function (r) {\n        if (!r.ok) { go.disabled = false; document.getElementById('err').textContent = r.error; return; }\n        trial += 1;\n        if (trial < rounds.length) view(); else end();\n      });\n    };\n  }\n\n  function end() {\n    SPSite.showing('end');\n    if (tracking) SPSite.gaze.end();\n    app.innerHTML = '<span class=\"tag\">Step 3 of 3</span><h1>Almost done</h1>'\n      + '<div class=\"card\"><p class=\"muted\">The camera is off now.</p><label for=\"c\"><strong>' + esc(SPSite.getQuestion('what_caught_eye').title) + '</strong></label>'\n      + '<textarea id=\"c\"></textarea><button class=\"btn\" id=\"go\">Finish</button><p class=\"error\" id=\"err\"></p></div>';\n    var prev = SPSite.getAnswers().what_caught_eye;\n    if (prev) document.getElementById('c').value = prev;\n    document.getElementById('go').onclick = function () {\n      var go = this; go.disabled = true;\n      var text = document.getElementById('c').value.trim();\n      (text ? SPSite.answer('what_caught_eye', text) : Promise.resolve({ ok: true }))\n        .then(function () { return SPSite.complete(); })\n        .then(function (r) {\n          if (r.ok) { app.innerHTML = '<h1>Thank you</h1><div class=\"card\"><p>Submitting your answers\\u2026</p></div>'; return; }\n          go.disabled = false;\n          document.getElementById('err').textContent = r.missing && r.missing.length ? 'Some answers are missing. Going back to them.' : (r.error || 'Could not submit.');\n          if (r.missing && r.missing.length) setTimeout(start, 1200);\n        });\n    };\n  }\n\n  function start() {\n    var a = SPSite.getAnswers();\n    if (a.consent !== true) { welcome(); return; }\n    if (!answered('eye_tracking_setup')) { camera(); return; }\n    // After a refresh the camera is off: ask for the set-up again before more photos.\n    if (!roundsDone()) { if (a.eye_tracking_setup === 'ok') { camera(); return; } trial = firstOpenRound(); view(); return; }\n    end();\n  }\n  start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant sees 6 street photos, drawn at random from the folder streets, one photo per round, and no photo is shown twice to the same person. While a photo is on screen the webcam records where on it the participant looks. Upload at least 6 street photos to the folder streets (12 or more gives a better spread).",
+   "importedAt": "2026-12-21T15:36:40.311Z",
+   "mediaFolders": [
+    "streets"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T15:36:40.311Z"
+  },
+  "description": "You look at 6 street photos for 5 seconds each while your webcam estimates where on the photo you look, then rate how safe each street feels. About 4 minutes. Please use a computer with a webcam.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_01__acca267e-96df-4b9d-8343-28a63c0d064d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_01__acca267e-96df-4b9d-8343-28a63c0d064d.jpg",
+   "name": "sg_street_01.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_01__acca267e-96df-4b9d-8343-28a63c0d064d.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 165945,
+   "uploaded_bytes": 165945,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_02__14c2bbc1-74f2-42a0-a5c0-ee6ddb8629c1.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_02__14c2bbc1-74f2-42a0-a5c0-ee6ddb8629c1.jpg",
+   "name": "sg_street_02.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_02__14c2bbc1-74f2-42a0-a5c0-ee6ddb8629c1.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 200032,
+   "uploaded_bytes": 200032,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_03__0bee8a31-c667-41f4-9fba-e6dcad565b93.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_03__0bee8a31-c667-41f4-9fba-e6dcad565b93.jpg",
+   "name": "sg_street_03.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_03__0bee8a31-c667-41f4-9fba-e6dcad565b93.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139014,
+   "uploaded_bytes": 139014,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_04__20985d54-87d7-4053-8691-3f67d50d274b.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_04__20985d54-87d7-4053-8691-3f67d50d274b.jpg",
+   "name": "sg_street_04.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_04__20985d54-87d7-4053-8691-3f67d50d274b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 154118,
+   "uploaded_bytes": 154118,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_05__f6a7c0e1-8e48-4b87-8f10-37ccd1c9b604.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_05__f6a7c0e1-8e48-4b87-8f10-37ccd1c9b604.jpg",
+   "name": "sg_street_05.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_05__f6a7c0e1-8e48-4b87-8f10-37ccd1c9b604.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139767,
+   "uploaded_bytes": 139767,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_06__6147a196-43dd-4c30-b6a6-39c5bd952440.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_06__6147a196-43dd-4c30-b6a6-39c5bd952440.jpg",
+   "name": "sg_street_06.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_06__6147a196-43dd-4c30-b6a6-39c5bd952440.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 126129,
+   "uploaded_bytes": 126129,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_07__27909c42-b266-4042-a38b-b899da499f32.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_07__27909c42-b266-4042-a38b-b899da499f32.jpg",
+   "name": "sg_street_07.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_07__27909c42-b266-4042-a38b-b899da499f32.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 177139,
+   "uploaded_bytes": 177139,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_08__9f31fcd6-9972-4650-96dc-b77994b4a651.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_08__9f31fcd6-9972-4650-96dc-b77994b4a651.jpg",
+   "name": "sg_street_08.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_08__9f31fcd6-9972-4650-96dc-b77994b4a651.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 139612,
+   "uploaded_bytes": 139612,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_09__fb1b8efd-9995-40ad-8c51-5433698d581b.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_09__fb1b8efd-9995-40ad-8c51-5433698d581b.jpg",
+   "name": "sg_street_09.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_09__fb1b8efd-9995-40ad-8c51-5433698d581b.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 175117,
+   "uploaded_bytes": 175117,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_10__c801909a-43e0-423b-9745-0786e1d4f448.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_10__c801909a-43e0-423b-9745-0786e1d4f448.jpg",
+   "name": "sg_street_10.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_10__c801909a-43e0-423b-9745-0786e1d4f448.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 175977,
+   "uploaded_bytes": 175977,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_11__c6bf1493-8ebb-44e9-80ba-027ecb8355a6.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_11__c6bf1493-8ebb-44e9-80ba-027ecb8355a6.jpg",
+   "name": "sg_street_11.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_11__c6bf1493-8ebb-44e9-80ba-027ecb8355a6.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 161862,
+   "uploaded_bytes": 161862,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-spsurvey-webcam/streets/sg_street_12__dc23e08b-e87e-4a40-851b-6ef1503a897f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-spsurvey-webcam/streets/sg_street_12__dc23e08b-e87e-4a40-851b-6ef1503a897f.jpg",
+   "name": "sg_street_12.jpg",
+   "type": "image",
+   "folder": "streets",
+   "media_id": "templates/2026-spsurvey-webcam/streets/sg_street_12__dc23e08b-e87e-4a40-851b-6ef1503a897f.jpg",
+   "logicalFolder": "streets",
+   "original_bytes": 169240,
+   "uploaded_bytes": 169240,
+   "image_compressed": false
+  }
+ ],
+ "paper": null
+}

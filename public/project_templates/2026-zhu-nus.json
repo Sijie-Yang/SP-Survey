@@ -1,0 +1,855 @@
+{
+ "id": "2026-zhu-nus",
+ "name": "NUS Campus – Visual Thermal Sensation and Comfort",
+ "description": "Method replication: images are not the paper's stimuli. Based on Zhu, Samuelson, Biljecki, Tan, Wong & Ang (2026), Building and Environment 293:114322. Participants are asked to take the survey outdoors in a sunny spot, then see 9 pictures of the NUS Kent Ridge campus drawn at random from 50 and answer the paper's three questions for each (Fig. 4): thermal sensation (Slightly cool … Very hot, −1 to 4), thermal comfort (Very uncomfortable … Very comfortable, −2 to 2), and whether they would prefer to see less, no change or more greenery, building, sky and pavement. Differences from the original study: (1) the 50 pictures are new Google Street View views of NUS campus roads (2018–2023), not the authors' 50 phone photographs of pedestrian routes chosen by image-dissimilarity analysis; (2) one extra question asks where the participant takes the survey (outdoors in sun, outdoors in shade, indoors); the paper only asked people to be outdoors.",
+ "author": "Zhu et al.",
+ "year": "2026",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "thermal comfort",
+  "tropical",
+  "campus",
+  "source:paper",
+  "concept:thermal_comfort",
+  "concept:preference",
+  "scene:street",
+  "scene:public_space",
+  "modality:street_view",
+  "task:rating",
+  "task:questionnaire",
+  "setting:in_situ",
+  "setting:online",
+  "participants:students",
+  "sample:300to500",
+  "country:Singapore",
+  "city:Singapore"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1016/j.buildenv.2026.114322",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T08:59:30.916+00:00",
+ "updatedAt": "2026-12-21T11:49:48.179+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "location_now",
+      "type": "radiogroup",
+      "title": "Where are you taking this survey right now?",
+      "choices": [
+       {
+        "text": "Outdoors, in the sun",
+        "value": "outdoor_sun"
+       },
+       {
+        "text": "Outdoors, in the shade",
+        "value": "outdoor_shade"
+       },
+       {
+        "text": "Indoors",
+        "value": "indoor"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "pictures",
+    "elements": [
+     {
+      "name": "tsv",
+      "type": "rating",
+      "title": "Imagine yourself in this environment. How do you think you will feel?",
+      "rateMax": 4,
+      "rateMin": -1,
+      "isRequired": true,
+      "rateLabels": [
+       "Slightly cool",
+       "Neutral",
+       "Slightly warm",
+       "Warm",
+       "Hot",
+       "Very hot"
+      ],
+      "description": "Thermal sensation vote. One record per picture (key = file name), 9 pictures.",
+      "maxRateDescription": "Very hot",
+      "minRateDescription": "Slightly cool"
+     },
+     {
+      "name": "tcv",
+      "type": "rating",
+      "title": "Imagine yourself in this environment. How would you rate your thermal comfort level?",
+      "rateMax": 2,
+      "rateMin": -2,
+      "isRequired": true,
+      "rateLabels": [
+       "Very uncomfortable",
+       "Moderately uncomfortable",
+       "Neutral",
+       "Moderately comfortable",
+       "Very comfortable"
+      ],
+      "description": "Thermal comfort vote. One record per picture (key = file name), 9 pictures.",
+      "maxRateDescription": "Very comfortable",
+      "minRateDescription": "Very uncomfortable"
+     },
+     {
+      "name": "pref_greenery",
+      "type": "radiogroup",
+      "title": "Would you prefer to see less, no change or more greenery?",
+      "choices": [
+       {
+        "text": "Less",
+        "value": "less"
+       },
+       {
+        "text": "No change",
+        "value": "no_change"
+       },
+       {
+        "text": "More",
+        "value": "more"
+       }
+      ],
+      "isRequired": true,
+      "description": "One record per picture (key = file name), 9 pictures."
+     },
+     {
+      "name": "pref_building",
+      "type": "radiogroup",
+      "title": "Would you prefer to see less, no change or more building?",
+      "choices": [
+       {
+        "text": "Less",
+        "value": "less"
+       },
+       {
+        "text": "No change",
+        "value": "no_change"
+       },
+       {
+        "text": "More",
+        "value": "more"
+       }
+      ],
+      "isRequired": true,
+      "description": "One record per picture (key = file name), 9 pictures."
+     },
+     {
+      "name": "pref_sky",
+      "type": "radiogroup",
+      "title": "Would you prefer to see less, no change or more sky?",
+      "choices": [
+       {
+        "text": "Less",
+        "value": "less"
+       },
+       {
+        "text": "No change",
+        "value": "no_change"
+       },
+       {
+        "text": "More",
+        "value": "more"
+       }
+      ],
+      "isRequired": true,
+      "description": "One record per picture (key = file name), 9 pictures."
+     },
+     {
+      "name": "pref_pavement",
+      "type": "radiogroup",
+      "title": "Would you prefer to see less, no change or more pavement?",
+      "choices": [
+       {
+        "text": "Less",
+        "value": "less"
+       },
+       {
+        "text": "No change",
+        "value": "no_change"
+       },
+       {
+        "text": "More",
+        "value": "more"
+       }
+      ],
+      "isRequired": true,
+      "description": "One record per picture (key = file name), 9 pictures."
+     }
+    ]
+   }
+  ],
+  "title": "Visual Thermal Comfort on a Tropical Campus (NUS, Singapore)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-33d4ec845419fea2",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Visual Thermal Comfort on a Tropical Campus (NUS, Singapore)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Visual Thermal Comfort on a Tropical Campus (NUS, Singapore)\",\n  \"description\": \"Method replication: images are not the paper's stimuli. Based on Zhu, Samuelson, Biljecki, Tan, Wong & Ang (2026), Building and Environment 293:114322. Participants are asked to take the survey outdoors in a sunny spot. They see 9 pictures of the NUS Kent Ridge campus drawn at random from 50, one at a time, and answer the paper's three questions for each (Fig. 4): (1) Imagine yourself in this environment. How do you think you will feel? (6-point thermal sensation vote, Slightly cool … Very hot, coded −1 to 4); (2) Imagine yourself in this environment. How would you rate your thermal comfort level? (5-point thermal comfort vote, Very uncomfortable … Very comfortable, coded −2 to 2); (3) For greenery, building, sky and pavement: would you prefer to see less, no change or more? Differences from the original study: (1) the 50 pictures are new Google Street View views of NUS campus roads (2018–2023), not the authors' 50 phone photographs of pedestrian routes chosen by image-dissimilarity analysis; (2) one extra question asks where the participant is taking the survey (outdoors in sun, outdoors in shade, indoors), the paper only asked people to be outdoors.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\n   \"places\"\n  ],\n  \"imageNote\": \"Each participant gets 9 pictures drawn at random from folder places, shown one at a time in random order, never the same picture twice. Every picture gets the three questions. Upload at least 9 pictures (the original study used 50).\",\n  \"exampleFiles\": [\n   \"campus_01.jpg\",\n   \"campus_02.jpg\",\n   \"campus_03.jpg\",\n   \"campus_04.jpg\"\n  ],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this study and know I can stop at any time.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"location_now\",\n      \"title\": \"Where are you taking this survey right now?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"outdoor_sun\",\n        \"text\": \"Outdoors, in the sun\"\n       },\n       {\n        \"value\": \"outdoor_shade\",\n        \"text\": \"Outdoors, in the shade\"\n       },\n       {\n        \"value\": \"indoor\",\n        \"text\": \"Indoors\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"pictures\",\n    \"elements\": [\n     {\n      \"type\": \"rating\",\n      \"name\": \"tsv\",\n      \"title\": \"Imagine yourself in this environment. How do you think you will feel?\",\n      \"isRequired\": true,\n      \"description\": \"Thermal sensation vote. One record per picture (key = file name), 9 pictures.\",\n      \"rateMin\": -1,\n      \"rateMax\": 4,\n      \"rateLabels\": [\n       \"Slightly cool\",\n       \"Neutral\",\n       \"Slightly warm\",\n       \"Warm\",\n       \"Hot\",\n       \"Very hot\"\n      ],\n      \"minRateDescription\": \"Slightly cool\",\n      \"maxRateDescription\": \"Very hot\"\n     },\n     {\n      \"type\": \"rating\",\n      \"name\": \"tcv\",\n      \"title\": \"Imagine yourself in this environment. How would you rate your thermal comfort level?\",\n      \"isRequired\": true,\n      \"description\": \"Thermal comfort vote. One record per picture (key = file name), 9 pictures.\",\n      \"rateMin\": -2,\n      \"rateMax\": 2,\n      \"rateLabels\": [\n       \"Very uncomfortable\",\n       \"Moderately uncomfortable\",\n       \"Neutral\",\n       \"Moderately comfortable\",\n       \"Very comfortable\"\n      ],\n      \"minRateDescription\": \"Very uncomfortable\",\n      \"maxRateDescription\": \"Very comfortable\"\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"pref_greenery\",\n      \"title\": \"Would you prefer to see less, no change or more greenery?\",\n      \"isRequired\": true,\n      \"description\": \"One record per picture (key = file name), 9 pictures.\",\n      \"choices\": [\n       {\n        \"value\": \"less\",\n        \"text\": \"Less\"\n       },\n       {\n        \"value\": \"no_change\",\n        \"text\": \"No change\"\n       },\n       {\n        \"value\": \"more\",\n        \"text\": \"More\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"pref_building\",\n      \"title\": \"Would you prefer to see less, no change or more building?\",\n      \"isRequired\": true,\n      \"description\": \"One record per picture (key = file name), 9 pictures.\",\n      \"choices\": [\n       {\n        \"value\": \"less\",\n        \"text\": \"Less\"\n       },\n       {\n        \"value\": \"no_change\",\n        \"text\": \"No change\"\n       },\n       {\n        \"value\": \"more\",\n        \"text\": \"More\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"pref_sky\",\n      \"title\": \"Would you prefer to see less, no change or more sky?\",\n      \"isRequired\": true,\n      \"description\": \"One record per picture (key = file name), 9 pictures.\",\n      \"choices\": [\n       {\n        \"value\": \"less\",\n        \"text\": \"Less\"\n       },\n       {\n        \"value\": \"no_change\",\n        \"text\": \"No change\"\n       },\n       {\n        \"value\": \"more\",\n        \"text\": \"More\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"pref_pavement\",\n      \"title\": \"Would you prefer to see less, no change or more pavement?\",\n      \"isRequired\": true,\n      \"description\": \"One record per picture (key = file name), 9 pictures.\",\n      \"choices\": [\n       {\n        \"value\": \"less\",\n        \"text\": \"Less\"\n       },\n       {\n        \"value\": \"no_change\",\n        \"text\": \"No change\"\n       },\n       {\n        \"value\": \"more\",\n        \"text\": \"More\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n  :root { --bg:#f4f6f3; --card:#fff; --ink:#1b2220; --muted:#5d6865; --line:#d9dfdb; --nus:#003d7c; --sun:#ef7c00; --bad:#b3261e; }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }\n  main { max-width: 860px; margin: 0 auto; padding: 16px 14px 36px; }\n  h1 { font-size: 1.3rem; line-height: 1.3; margin: 4px 0 10px; }\n  p { margin: 0 0 10px; color: var(--muted); }\n  .kicker { font-size: .8rem; font-weight: 700; color: var(--sun); letter-spacing: .05em; text-transform: uppercase; }\n  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 12px; }\n  .note { border-left: 5px solid var(--sun); background: #fff7ec; padding: 12px 14px; border-radius: 10px; color: var(--ink); }\n  .note mark { background: #cfe3fb; padding: 0 3px; }\n  .btn { appearance: none; border: 0; border-radius: 10px; padding: 12px 22px; font: inherit; font-weight: 600; cursor: pointer; background: var(--nus); color: #fff; }\n  .btn.ghost { background: transparent; color: var(--nus); border: 1px solid var(--line); }\n  .btn:disabled { opacity: .45; cursor: not-allowed; }\n  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }\n  .prog { display: flex; gap: 4px; margin-bottom: 10px; }\n  .prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }\n  .prog i.done { background: var(--nus); } .prog i.now { background: var(--sun); }\n  .pic { display: block; width: 100%; height: auto; border-radius: 12px; background: #dfe5e1; aspect-ratio: 4 / 3; object-fit: cover; }\n  .q { margin-top: 16px; } .q > b { display: block; margin-bottom: 6px; }\n  .q > b .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8rem; align-items: center; justify-content: center; margin-right: 6px; }\n  .q.miss > b { color: var(--bad); }\n  .tsv { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }\n  .tsv label { cursor: pointer; position: relative; }\n  .tsv input { position: absolute; opacity: 0; pointer-events: none; }\n  .tsv span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 58px; padding: 4px 4px 12px; border: 1px solid var(--line); border-radius: 9px; font-size: .86rem; font-weight: 600; line-height: 1.2; background: linear-gradient(180deg, #fff 84%, var(--c) 84%); }\n  .tsv input:checked + span { background: var(--c); color: #fff; border-color: var(--c); }\n  .opt { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; margin-top: 5px; cursor: pointer; background: #f7f8f7; }\n  table.mx { width: 100%; border-collapse: collapse; }\n  .mx th, .mx td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: center; }\n  .mx th:first-child, .mx td:first-child { text-align: left; font-weight: 600; }\n  .mx thead th { font-size: .82rem; color: var(--muted); font-weight: 600; }\n  .mx tr.miss td:first-child { color: var(--bad); }\n  .mx input { width: 20px; height: 20px; cursor: pointer; }\n  .err { color: var(--bad); min-height: 1.3em; margin-top: 8px; visibility: hidden; }\n  .credit { max-width: 860px; margin: 0 auto; padding: 0 14px 24px; font-size: .78rem; color: var(--muted); }\n  @media (min-width: 760px) { .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } .split .q:first-child { margin-top: 0; } }\n  @media (max-width: 520px) { .tsv { grid-template-columns: repeat(3, 1fr); } }\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Zhu, L., Samuelson, H. W., Biljecki, F., Tan, C. L., Wong, N. H., &amp; Ang, Y. Q. (2026). Visual determinants of outdoor thermal comfort: integrating explainable AI and perceptual assessments. <i>Building and Environment, 293</i>, 114322. https://doi.org/10.1016/j.buildenv.2026.114322 · Method replication: pictures are Google Street View views of NUS Kent Ridge campus (2018–2023), not the paper’s photographs.</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var A = ctx.answers || {};\n  var busy = false, N = 9;\n  var TSV = [[-1, 'Slightly cool', '#3e8fc9'], [0, 'Neutral', '#4f9d69'], [1, 'Slightly warm', '#b9b32b'], [2, 'Warm', '#e5a12a'], [3, 'Hot', '#e2662a'], [4, 'Very hot', '#c3272b']];\n  var TCV = [[2, 'Very comfortable'], [1, 'Moderately comfortable'], [0, 'Neutral'], [-1, 'Moderately uncomfortable'], [-2, 'Very uncomfortable']];\n  var EL = [['pref_greenery', 'Greenery'], ['pref_building', 'Building'], ['pref_sky', 'Sky'], ['pref_pavement', 'Pavement']];\n  var ALL = ['tsv', 'tcv'].concat(EL.map(function (e) { return e[0]; }));\n  var store = {};\n  try { store = JSON.parse(localStorage.getItem('nus_visual_thermal_v1') || '{}') || {}; } catch (e) { store = {}; }\n  function keep() { try { localStorage.setItem('nus_visual_thermal_v1', JSON.stringify(store)); } catch (e) {} }\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function err(m) { var e = app.querySelector('.err'); if (e) { e.textContent = m || ''; e.style.visibility = m ? 'visible' : 'hidden'; } }\n  function top() { window.scrollTo(0, 0); }\n  function rec(name, key) { var a = A[name]; if (!a || !a.trials) return null; for (var i = 0; i < a.trials.length; i++) if (a.trials[i] && a.trials[i].key === key && a.trials[i].value != null) return a.trials[i].value; return null; }\n  function remember(name, key, value) { var a = A[name] && A[name].trials ? A[name] : (A[name] = { trials: [] }); a.trials = a.trials.filter(function (t) { return t.key !== key; }); a.trials.push({ key: key, value: value }); }\n\n  // 9 pictures, drawn once per participant and kept across reloads\n  function plan() {\n    var lib = SPSite.getMedia('places') || [], byName = {};\n    lib.forEach(function (f) { byName[f.name] = f; });\n    if (store.plan && store.plan.length && store.plan.every(function (n) { return byName[n]; })) return store.plan.map(function (n) { return byName[n]; });\n    var d = SPSite.draw('places', Math.min(N, lib.length)) || [];\n    store.plan = d.map(function (f) { return f.name; }); keep();\n    return d;\n  }\n  var pics = plan();\n  function done(f) { return ALL.every(function (n) { return rec(n, f.name) != null; }); }\n  function firstOpen() { for (var i = 0; i < pics.length; i++) if (!done(pics[i])) return i; return -1; }\n\n  function welcome() {\n    SPSite.showing('welcome');\n    var cur = A.location_now;\n    app.innerHTML = '<div class=\"kicker\">Visual thermal comfort</div><h1>How hot does this place look?</h1>'\n      + '<div class=\"card\"><div class=\"note\"><b>Important note.</b> Please <mark>complete this survey in an outdoor, sunny environment.</mark> This would help us get the most accurate results. If it\\u2019s convenient for you, try to find a nice spot outside on a sunny day before you start.</div>'\n      + '<p style=\"margin-top:12px\">You will see 9 pictures of places on a university campus in Singapore. For each one, imagine yourself there and answer three short questions. It takes about 5 minutes. Your answers are anonymous and used for research only.</p>'\n      + '<div class=\"q\" data-q=\"location_now\"><b>Where are you taking this survey right now?</b>'\n      + [['outdoor_sun', 'Outdoors, in the sun'], ['outdoor_shade', 'Outdoors, in the shade'], ['indoor', 'Indoors']].map(function (o) { return '<label class=\"opt\"><input type=\"radio\" name=\"location_now\" value=\"' + o[0] + '\"' + (String(cur) === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div>'\n      + '<p style=\"color:var(--ink);margin-top:14px\">I agree to take part in this study and know I can stop at any time.</p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return;\n      var x = app.querySelector('input[name=location_now]:checked');\n      app.querySelector('[data-q=location_now]').classList.toggle('miss', !x);\n      if (!x && !PREVIEW) return err('Please say where you are taking the survey.');\n      busy = true; var b = this; b.disabled = true;\n      var calls = [SPSite.answer('consent', true)]; if (x) calls.push(SPSite.answer('location_now', x.value));\n      Promise.all(calls).then(function (rs) {\n        busy = false; var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n        if (bad) { b.disabled = false; return err(bad.error); }\n        A.consent = true; if (x) A.location_now = x.value; top(); picture();\n      });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>'; SPSite.complete({ screenedOut: true }); });\n    };\n  }\n\n  function picture(i) {\n    SPSite.showing('pictures');\n    if (i == null) { i = firstOpen(); if (i < 0) i = 0; }\n    if (!pics.length) {\n      app.innerHTML = '<div class=\"card\"><p>' + (PREVIEW ? 'Preview: the campus pictures come from the media library (folder places).' : 'The pictures could not be loaded.') + '</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div></div>';\n      document.getElementById('go').onclick = function () { if (PREVIEW) thanks(false); };\n      return;\n    }\n    var f = pics[i], k = f.name, prog = '<div class=\"prog\">';\n    for (var j = 0; j < pics.length; j++) prog += '<i class=\"' + (j < i ? 'done' : j === i ? 'now' : '') + '\"></i>';\n    prog += '</div>';\n    var t = rec('tsv', k), c = rec('tcv', k);\n    var h = prog + '<div class=\"kicker\">Picture ' + (i + 1) + ' of ' + pics.length + '</div><div class=\"split\"><div><img class=\"pic\" src=\"' + esc(f.url) + '\" alt=\"Campus place ' + (i + 1) + '\"></div><div>'\n      + '<div class=\"q\" data-q=\"tsv\"><b><span class=\"n\">1</span>Imagine yourself in this environment. How do you think you will feel?</b><div class=\"tsv\" role=\"radiogroup\">'\n      + TSV.map(function (o) { return '<label style=\"--c:' + o[2] + '\"><input type=\"radio\" name=\"tsv\" value=\"' + o[0] + '\"' + (t != null && Number(t) === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span></label>'; }).join('') + '</div></div>'\n      + '<div class=\"q\" data-q=\"tcv\"><b><span class=\"n\">2</span>Imagine yourself in this environment. How would you rate your thermal comfort level?</b>'\n      + TCV.map(function (o) { return '<label class=\"opt\"><input type=\"radio\" name=\"tcv\" value=\"' + o[0] + '\"' + (c != null && Number(c) === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div></div></div>'\n      + '<div class=\"q card\" data-q=\"pref\"><b><span class=\"n\">3</span>For each of the following elements in the environment, indicate whether you would prefer to see\\u2026</b><table class=\"mx\"><thead><tr><th></th><th>Less</th><th>No change</th><th>More</th></tr></thead><tbody>'\n      + EL.map(function (e) { var v = rec(e[0], k); return '<tr data-r=\"' + e[0] + '\"><td>' + e[1] + '</td>' + ['less', 'no_change', 'more'].map(function (o) { return '<td><input type=\"radio\" name=\"' + e[0] + '\" value=\"' + o + '\" aria-label=\"' + e[1] + ' ' + o.replace('_', ' ') + '\"' + (String(v) === o ? ' checked' : '') + '></td>'; }).join('') + '</tr>'; }).join('')\n      + '</tbody></table></div><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>' + (i < pics.length - 1 ? 'Next picture' : 'Finish') + '</button></div><div class=\"err\"></div>';\n    app.innerHTML = h;\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var vals = {}, miss = false;\n      ALL.forEach(function (n) { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); vals[n] = x ? (n === 'tsv' || n === 'tcv' ? Number(x.value) : x.value) : null; if (vals[n] == null) miss = true; });\n      app.querySelector('[data-q=tsv]').classList.toggle('miss', vals.tsv == null);\n      app.querySelector('[data-q=tcv]').classList.toggle('miss', vals.tcv == null);\n      EL.forEach(function (e) { app.querySelector('tr[data-r=' + e[0] + ']').classList.toggle('miss', vals[e[0]] == null); });\n      if (miss && !PREVIEW) return err('Please answer all three questions (every row of question 3).');\n      busy = true; var b = this; b.disabled = true;\n      var calls = [];\n      ALL.forEach(function (n) { if (vals[n] != null) { calls.push(SPSite.answer(n, vals[n], { key: k, shown: [f.name] })); remember(n, k, vals[n]); } });\n      Promise.all(calls).then(function (rs) {\n        busy = false; var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n        if (bad) { b.disabled = false; return err(bad.error); }\n        top();\n        if (i < pics.length - 1) picture(i + 1); else thanks(true);\n      });\n    };\n  }\n\n  function thanks(submit) {\n    SPSite.showing('thanks');\n    app.innerHTML = '<div class=\"card\"><h1>Thank you!</h1><p>' + (submit ? 'Submitting your answers\\u2026' : 'End of the survey') + '</p>'\n      + '<p>In the original study 317 students on the NUS campus gave 2,854 answers. Places that looked hotter were also rated less comfortable. Greenery was the element people most wanted more of, especially in places that felt warm, although how green a place looked predicted thermal feelings less well than its colours did.</p><div class=\"err\"></div></div>';\n    if (!submit) return;\n    SPSite.complete().then(function (r) {\n      if (r && r.ok === false) {\n        busy = false; err(r.error || 'Some answers are missing.');\n        var m = r.missing || [];\n        setTimeout(function () { top(); if (m.indexOf('consent') >= 0 || m.indexOf('location_now') >= 0) welcome(); else picture(); }, 1600);\n      }\n    });\n  }\n\n  var SHOW = { welcome: welcome, pictures: function () { picture(); }, thanks: function () { thanks(false); } };\n  SPSite.screens([\n    { id: 'welcome', title: 'Important note (take it outdoors), where you are, consent' },\n    { id: 'pictures', title: '9 campus pictures: thermal sensation, thermal comfort, element preference' },\n    { id: 'thanks', title: 'Thank you' }\n  ], function (sid) { busy = false; top(); (SHOW[sid] || welcome)(); });\n\n  (function start() {\n    if (A.consent !== true || A.location_now == null) return welcome();\n    if (firstOpen() >= 0) return picture();\n    thanks(true);\n  })();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant gets 9 pictures drawn at random from folder places, shown one at a time in random order, never the same picture twice. Every picture gets the three questions. Upload at least 9 pictures (the original study used 50).",
+   "importedAt": "2026-12-21T11:49:28.179Z",
+   "exampleFiles": [
+    "campus_01.jpg",
+    "campus_02.jpg",
+    "campus_03.jpg",
+    "campus_04.jpg"
+   ],
+   "mediaFolders": [
+    "places"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T11:49:28.179Z"
+  },
+  "description": "Method replication: images are not the paper's stimuli. Based on Zhu, Samuelson, Biljecki, Tan, Wong & Ang (2026), Building and Environment 293:114322. Participants are asked to take the survey outdoors in a sunny spot. They see 9 pictures of the NUS Kent Ridge campus drawn at random from 50, one at a time, and answer the paper's three questions for each (Fig. 4): (1) Imagine yourself in this environment. How do you think you will feel? (6-point thermal sensation vote, Slightly cool … Very hot, coded −1 to 4); (2) Imagine yourself in this environment. How would you rate your thermal comfort level? (5-point thermal comfort vote, Very uncomfortable … Very comfortable, coded −2 to 2); (3) For greenery, building, sky and pavement: would you prefer to see less, no change or more? Differences from the original study: (1) the 50 pictures are new Google Street View views of NUS campus roads (2018–2023), not the authors' 50 phone photographs of pedestrian routes chosen by image-dissimilarity analysis; (2) one extra question asks where the participant is taking the survey (outdoors in sun, outdoors in shade, indoors), the paper only asked people to be outdoors.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2026-zhu-nus/places/campus_01__e5ea6052-fc63-47c4-b59b-7c457be95327.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_01__e5ea6052-fc63-47c4-b59b-7c457be95327.jpg",
+   "name": "campus_01.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_01__e5ea6052-fc63-47c4-b59b-7c457be95327.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 190073,
+   "uploaded_bytes": 190073,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_02__453339ff-8c7a-4817-aac1-848a3d0412c7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_02__453339ff-8c7a-4817-aac1-848a3d0412c7.jpg",
+   "name": "campus_02.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_02__453339ff-8c7a-4817-aac1-848a3d0412c7.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 261742,
+   "uploaded_bytes": 261742,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_03__ba6bbf74-6dd2-4b8e-9f25-0a24113fb960.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_03__ba6bbf74-6dd2-4b8e-9f25-0a24113fb960.jpg",
+   "name": "campus_03.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_03__ba6bbf74-6dd2-4b8e-9f25-0a24113fb960.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 296425,
+   "uploaded_bytes": 296425,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_04__a72fedad-47e5-4270-9bdf-4a931f967940.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_04__a72fedad-47e5-4270-9bdf-4a931f967940.jpg",
+   "name": "campus_04.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_04__a72fedad-47e5-4270-9bdf-4a931f967940.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 271995,
+   "uploaded_bytes": 271995,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_05__4b4a4bbf-4f10-48f3-9590-0ed65439fc13.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_05__4b4a4bbf-4f10-48f3-9590-0ed65439fc13.jpg",
+   "name": "campus_05.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_05__4b4a4bbf-4f10-48f3-9590-0ed65439fc13.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 270008,
+   "uploaded_bytes": 270008,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_06__3ccccb76-a30b-4a0a-a19a-f00924875046.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_06__3ccccb76-a30b-4a0a-a19a-f00924875046.jpg",
+   "name": "campus_06.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_06__3ccccb76-a30b-4a0a-a19a-f00924875046.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 157907,
+   "uploaded_bytes": 157907,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_07__f6fce47e-cd8c-4cef-912e-92c1224db04f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_07__f6fce47e-cd8c-4cef-912e-92c1224db04f.jpg",
+   "name": "campus_07.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_07__f6fce47e-cd8c-4cef-912e-92c1224db04f.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 252938,
+   "uploaded_bytes": 252938,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_08__6d6b89f0-22b0-41a6-9dfa-d8f26ed58f8a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_08__6d6b89f0-22b0-41a6-9dfa-d8f26ed58f8a.jpg",
+   "name": "campus_08.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_08__6d6b89f0-22b0-41a6-9dfa-d8f26ed58f8a.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 255956,
+   "uploaded_bytes": 255956,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_09__4601c13a-6089-4146-b918-030ac4884a8e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_09__4601c13a-6089-4146-b918-030ac4884a8e.jpg",
+   "name": "campus_09.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_09__4601c13a-6089-4146-b918-030ac4884a8e.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 319899,
+   "uploaded_bytes": 319899,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_10__984c8942-d3a8-4547-b4f4-63007e758562.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_10__984c8942-d3a8-4547-b4f4-63007e758562.jpg",
+   "name": "campus_10.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_10__984c8942-d3a8-4547-b4f4-63007e758562.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 243980,
+   "uploaded_bytes": 243980,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_11__e33e8620-ec08-4d5c-b08d-a5cda48da5c9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_11__e33e8620-ec08-4d5c-b08d-a5cda48da5c9.jpg",
+   "name": "campus_11.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_11__e33e8620-ec08-4d5c-b08d-a5cda48da5c9.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 192811,
+   "uploaded_bytes": 192811,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_12__f02adcc8-1979-40cf-aea0-d6d97f7b7f73.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_12__f02adcc8-1979-40cf-aea0-d6d97f7b7f73.jpg",
+   "name": "campus_12.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_12__f02adcc8-1979-40cf-aea0-d6d97f7b7f73.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 323554,
+   "uploaded_bytes": 323554,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_13__fa354ba2-3d42-432f-b5ab-39105a4899a1.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_13__fa354ba2-3d42-432f-b5ab-39105a4899a1.jpg",
+   "name": "campus_13.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_13__fa354ba2-3d42-432f-b5ab-39105a4899a1.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 223797,
+   "uploaded_bytes": 223797,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_14__54b1c41b-d577-47d8-9b3d-b7bbbb36f577.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_14__54b1c41b-d577-47d8-9b3d-b7bbbb36f577.jpg",
+   "name": "campus_14.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_14__54b1c41b-d577-47d8-9b3d-b7bbbb36f577.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 201842,
+   "uploaded_bytes": 201842,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_15__8b980b37-2072-4d2c-9e20-d73124abc2e2.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_15__8b980b37-2072-4d2c-9e20-d73124abc2e2.jpg",
+   "name": "campus_15.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_15__8b980b37-2072-4d2c-9e20-d73124abc2e2.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 210996,
+   "uploaded_bytes": 210996,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_16__fef55d46-0618-4e16-b76c-fcf3f2a25a67.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_16__fef55d46-0618-4e16-b76c-fcf3f2a25a67.jpg",
+   "name": "campus_16.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_16__fef55d46-0618-4e16-b76c-fcf3f2a25a67.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 194093,
+   "uploaded_bytes": 194093,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_17__6f122878-dd72-4f44-b8c2-2c867774c00c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_17__6f122878-dd72-4f44-b8c2-2c867774c00c.jpg",
+   "name": "campus_17.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_17__6f122878-dd72-4f44-b8c2-2c867774c00c.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 236146,
+   "uploaded_bytes": 236146,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_18__08ff866e-8d77-4c09-adb7-bda7060889e8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_18__08ff866e-8d77-4c09-adb7-bda7060889e8.jpg",
+   "name": "campus_18.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_18__08ff866e-8d77-4c09-adb7-bda7060889e8.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 196091,
+   "uploaded_bytes": 196091,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_19__42a869da-84af-4bb7-839a-1511ab9de79c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_19__42a869da-84af-4bb7-839a-1511ab9de79c.jpg",
+   "name": "campus_19.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_19__42a869da-84af-4bb7-839a-1511ab9de79c.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 247110,
+   "uploaded_bytes": 247110,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_20__8facd787-a932-4e85-a67b-cccbcdda519c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_20__8facd787-a932-4e85-a67b-cccbcdda519c.jpg",
+   "name": "campus_20.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_20__8facd787-a932-4e85-a67b-cccbcdda519c.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 288769,
+   "uploaded_bytes": 288769,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_21__dc912b0e-d3aa-472b-8b51-2a0bbef28ba2.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_21__dc912b0e-d3aa-472b-8b51-2a0bbef28ba2.jpg",
+   "name": "campus_21.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_21__dc912b0e-d3aa-472b-8b51-2a0bbef28ba2.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 292475,
+   "uploaded_bytes": 292475,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_22__eb53fc00-a5ee-47b1-ae28-a2ad4212259e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_22__eb53fc00-a5ee-47b1-ae28-a2ad4212259e.jpg",
+   "name": "campus_22.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_22__eb53fc00-a5ee-47b1-ae28-a2ad4212259e.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 171668,
+   "uploaded_bytes": 171668,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_23__e8478094-aeab-4d2c-af68-e60eeca01cb6.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_23__e8478094-aeab-4d2c-af68-e60eeca01cb6.jpg",
+   "name": "campus_23.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_23__e8478094-aeab-4d2c-af68-e60eeca01cb6.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 220210,
+   "uploaded_bytes": 220210,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_24__a480d3db-d066-4a81-9e52-992d81f3d6bf.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_24__a480d3db-d066-4a81-9e52-992d81f3d6bf.jpg",
+   "name": "campus_24.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_24__a480d3db-d066-4a81-9e52-992d81f3d6bf.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 276404,
+   "uploaded_bytes": 276404,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_26__3155c919-5f73-48ad-94b6-13137cd271ab.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_26__3155c919-5f73-48ad-94b6-13137cd271ab.jpg",
+   "name": "campus_26.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_26__3155c919-5f73-48ad-94b6-13137cd271ab.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 210780,
+   "uploaded_bytes": 210780,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_27__30091306-a4d6-47fb-8b76-43465b2d6bc9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_27__30091306-a4d6-47fb-8b76-43465b2d6bc9.jpg",
+   "name": "campus_27.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_27__30091306-a4d6-47fb-8b76-43465b2d6bc9.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 195547,
+   "uploaded_bytes": 195547,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_28__d233b9d2-2362-4e43-9797-eca2e83b6872.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_28__d233b9d2-2362-4e43-9797-eca2e83b6872.jpg",
+   "name": "campus_28.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_28__d233b9d2-2362-4e43-9797-eca2e83b6872.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 198358,
+   "uploaded_bytes": 198358,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_29__4c346d2d-cd5d-4b92-a013-d7c5b2b7d284.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_29__4c346d2d-cd5d-4b92-a013-d7c5b2b7d284.jpg",
+   "name": "campus_29.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_29__4c346d2d-cd5d-4b92-a013-d7c5b2b7d284.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 215362,
+   "uploaded_bytes": 215362,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_30__07a35ac1-f035-4ac7-83a9-8f27d707e3df.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_30__07a35ac1-f035-4ac7-83a9-8f27d707e3df.jpg",
+   "name": "campus_30.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_30__07a35ac1-f035-4ac7-83a9-8f27d707e3df.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 267529,
+   "uploaded_bytes": 267529,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_31__8e30e612-77fe-4698-8b36-e551fdeadefb.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_31__8e30e612-77fe-4698-8b36-e551fdeadefb.jpg",
+   "name": "campus_31.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_31__8e30e612-77fe-4698-8b36-e551fdeadefb.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 226919,
+   "uploaded_bytes": 226919,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_32__1bc73995-d064-43b6-9e31-328966e1e8c4.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_32__1bc73995-d064-43b6-9e31-328966e1e8c4.jpg",
+   "name": "campus_32.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_32__1bc73995-d064-43b6-9e31-328966e1e8c4.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 195825,
+   "uploaded_bytes": 195825,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_33__1f956a4b-21d1-4f1a-98ea-44d32f3e79dd.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_33__1f956a4b-21d1-4f1a-98ea-44d32f3e79dd.jpg",
+   "name": "campus_33.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_33__1f956a4b-21d1-4f1a-98ea-44d32f3e79dd.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 298276,
+   "uploaded_bytes": 298276,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_34__aa08f336-c9bb-41ed-bb80-7f05cd120721.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_34__aa08f336-c9bb-41ed-bb80-7f05cd120721.jpg",
+   "name": "campus_34.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_34__aa08f336-c9bb-41ed-bb80-7f05cd120721.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 251372,
+   "uploaded_bytes": 251372,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_35__e0245b54-5b87-40c1-b7ad-a027fdb81c6a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_35__e0245b54-5b87-40c1-b7ad-a027fdb81c6a.jpg",
+   "name": "campus_35.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_35__e0245b54-5b87-40c1-b7ad-a027fdb81c6a.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 280030,
+   "uploaded_bytes": 280030,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_36__598453a8-87f0-482c-87ef-e08244472338.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_36__598453a8-87f0-482c-87ef-e08244472338.jpg",
+   "name": "campus_36.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_36__598453a8-87f0-482c-87ef-e08244472338.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 150544,
+   "uploaded_bytes": 150544,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_37__df70e4fa-5077-46b0-89df-1c1db2b23232.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_37__df70e4fa-5077-46b0-89df-1c1db2b23232.jpg",
+   "name": "campus_37.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_37__df70e4fa-5077-46b0-89df-1c1db2b23232.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 300089,
+   "uploaded_bytes": 300089,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_38__a08868c3-dc49-4610-abfe-1f5321fc8337.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_38__a08868c3-dc49-4610-abfe-1f5321fc8337.jpg",
+   "name": "campus_38.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_38__a08868c3-dc49-4610-abfe-1f5321fc8337.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 255330,
+   "uploaded_bytes": 255330,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_39__65ecf6a6-dad3-46d2-aa45-5d419d1f2e0c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_39__65ecf6a6-dad3-46d2-aa45-5d419d1f2e0c.jpg",
+   "name": "campus_39.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_39__65ecf6a6-dad3-46d2-aa45-5d419d1f2e0c.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 252397,
+   "uploaded_bytes": 252397,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_40__42afec00-25d2-4c99-96cc-9eb24e216c2e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_40__42afec00-25d2-4c99-96cc-9eb24e216c2e.jpg",
+   "name": "campus_40.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_40__42afec00-25d2-4c99-96cc-9eb24e216c2e.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 308431,
+   "uploaded_bytes": 308431,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_41__b6f29070-5a61-440b-8248-cc16b53ce00d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_41__b6f29070-5a61-440b-8248-cc16b53ce00d.jpg",
+   "name": "campus_41.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_41__b6f29070-5a61-440b-8248-cc16b53ce00d.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 210382,
+   "uploaded_bytes": 210382,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_42__57500803-6051-4384-9e0d-8237fe6dac63.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_42__57500803-6051-4384-9e0d-8237fe6dac63.jpg",
+   "name": "campus_42.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_42__57500803-6051-4384-9e0d-8237fe6dac63.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 165992,
+   "uploaded_bytes": 165992,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_43__c13b3586-4bea-4ad1-a792-4e42cbfa343b.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_43__c13b3586-4bea-4ad1-a792-4e42cbfa343b.jpg",
+   "name": "campus_43.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_43__c13b3586-4bea-4ad1-a792-4e42cbfa343b.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 292377,
+   "uploaded_bytes": 292377,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_44__97293cf1-6c00-493d-93b1-cbadb2480826.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_44__97293cf1-6c00-493d-93b1-cbadb2480826.jpg",
+   "name": "campus_44.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_44__97293cf1-6c00-493d-93b1-cbadb2480826.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 206236,
+   "uploaded_bytes": 206236,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_45__e27245f9-adc6-43b6-ba7f-8e70f2188157.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_45__e27245f9-adc6-43b6-ba7f-8e70f2188157.jpg",
+   "name": "campus_45.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_45__e27245f9-adc6-43b6-ba7f-8e70f2188157.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 225540,
+   "uploaded_bytes": 225540,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_46__30615bb2-975d-4598-b4c3-fb3bdd0d2451.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_46__30615bb2-975d-4598-b4c3-fb3bdd0d2451.jpg",
+   "name": "campus_46.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_46__30615bb2-975d-4598-b4c3-fb3bdd0d2451.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 230318,
+   "uploaded_bytes": 230318,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_47__c21291c0-a46e-4c5d-be45-df144a7c6cbf.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_47__c21291c0-a46e-4c5d-be45-df144a7c6cbf.jpg",
+   "name": "campus_47.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_47__c21291c0-a46e-4c5d-be45-df144a7c6cbf.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 176635,
+   "uploaded_bytes": 176635,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_48__6a878c9f-f7fa-49cf-8e75-49ab18914f76.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_48__6a878c9f-f7fa-49cf-8e75-49ab18914f76.jpg",
+   "name": "campus_48.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_48__6a878c9f-f7fa-49cf-8e75-49ab18914f76.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 239182,
+   "uploaded_bytes": 239182,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_49__e9adcc9c-b605-41dc-9770-77af00f51ce8.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_49__e9adcc9c-b605-41dc-9770-77af00f51ce8.jpg",
+   "name": "campus_49.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_49__e9adcc9c-b605-41dc-9770-77af00f51ce8.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 212751,
+   "uploaded_bytes": 212751,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_50__17f50cd4-3543-4007-a5f8-0c3ae1bef23a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_50__17f50cd4-3543-4007-a5f8-0c3ae1bef23a.jpg",
+   "name": "campus_50.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_50__17f50cd4-3543-4007-a5f8-0c3ae1bef23a.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 228173,
+   "uploaded_bytes": 228173,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-zhu-nus/places/campus_25__9348930b-c476-4fd4-af3b-0525b5404158.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-zhu-nus/places/campus_25__9348930b-c476-4fd4-af3b-0525b5404158.jpg",
+   "name": "campus_25.jpg",
+   "type": "image",
+   "folder": "places",
+   "media_id": "templates/2026-zhu-nus/places/campus_25__9348930b-c476-4fd4-af3b-0525b5404158.jpg",
+   "logicalFolder": "places",
+   "original_bytes": 299600,
+   "uploaded_bytes": 299600,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Visual determinants of outdoor thermal comfort: integrating explainable AI and perceptual assessments",
+  "authors": [
+   "Zhu L.",
+   "Samuelson H.W.",
+   "Biljecki F.",
+   "Tan C.L.",
+   "Wong N.H.",
+   "Ang Y.Q."
+  ],
+  "year": 2026,
+  "venue": "Building and Environment",
+  "doi": "10.1016/j.buildenv.2026.114322",
+  "url": "https://doi.org/10.1016/j.buildenv.2026.114322"
+ }
+}

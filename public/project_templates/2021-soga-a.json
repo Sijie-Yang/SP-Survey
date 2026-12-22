@@ -1,0 +1,804 @@
+{
+ "id": "2021-soga-a",
+ "name": "A room with a green view: nearby nature and mental health (Tokyo, COVID-19)",
+ "description": "Faithful replication (questionnaire, no images). Rebuilt from Soga, Evans, Tsuchiya & Fukano (2021), 'A room with a green view: the importance of nearby nature for mental health during the COVID-19 pandemic', Ecological Applications 31(2), e02248. In 2020, during Japan's COVID-19 state of emergency, 3,000 adults in Tokyo answered an online survey (~20 min). Verbatim from the paper: the three nature-experience questions of Table 2 (days visiting neighborhood greenspace in the last month, 0–31; average weekly time in greenspace, 'no time' … 'over 12 h'; 'In your house do you have a green view from the room in which you spend most of your time at home?', green views including roadside trees, garden trees, parks, woodlands), and all lifestyle and sociodemographic questions of Table 3 with their answer scales (smoking and alcohol frequency 0–7, working days, pet, children, sex, age, household income in yen, housing type, income change due to COVID-19). Standard public scales copied from their source: Rosenberg Self-Esteem Scale (Rosenberg 1965; 10 items, 4-point agreement), Subjective Happiness Scale (Lyubomirsky & Lepper 1999; 4 items, 7-point), UCLA Loneliness Scale Version 3 (Russell 1996; 20 items, never … often). Life Satisfaction Index A (Liang 1984 version, 11 items, agree / ? / disagree): only the two items printed in the paper ('This is the dreariest time of my life', 'I would not change my past life even if I could do') are included; the other nine could not be checked against the source and are left out — add them from Liang (1984) before use. Not included (licensed): the 12-item General Health Questionnaire (GHQ-12, Goldberg & Williams 1988; GL Assessment) used for depression and anxiety — obtain a licence and add it if needed. Differences from the original study: (1) English instead of Japanese, and 'the last month' is asked generally instead of 'May'. (2) Postcode is not asked, so neighbourhood NDVI (250 m buffer, Sentinel-2) cannot be computed. (3) LSI-A is incomplete and GHQ-12 is left out as described above.",
+ "author": "Soga et al.",
+ "year": "2021",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "faithful-replication",
+  "questionnaire",
+  "window-view",
+  "green-space",
+  "mental-health",
+  "source:paper",
+  "concept:wellbeing",
+  "concept:greenery",
+  "scene:window_view",
+  "scene:nature",
+  "task:questionnaire",
+  "setting:online",
+  "participants:locals",
+  "sample:gt1000",
+  "country:Japan",
+  "city:Tokyo"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.1002/eap.2248",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-21T12:59:24.754+00:00",
+ "updatedAt": "2026-12-21T12:59:30.171+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this anonymous study and know I can stop at any time. Some questions ask about my mood and feelings.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     }
+    ]
+   },
+   {
+    "name": "nature",
+    "elements": [
+     {
+      "max": 31,
+      "min": 0,
+      "name": "greenspace_days",
+      "type": "text",
+      "title": "During the last month, how many days in total did you visit neighborhood greenspace (e.g., parks, woodlands, grasslands)?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "greenspace_hours",
+      "type": "radiogroup",
+      "title": "During the last month, how much time did you spend in neighborhood greenspace on an average week?",
+      "choices": [
+       {
+        "text": "No time",
+        "value": "h0"
+       },
+       {
+        "text": "Less than 1 h",
+        "value": "lt1"
+       },
+       {
+        "text": "1–2 h",
+        "value": "h1_2"
+       },
+       {
+        "text": "2–4 h",
+        "value": "h2_4"
+       },
+       {
+        "text": "4–6 h",
+        "value": "h4_6"
+       },
+       {
+        "text": "6–8 h",
+        "value": "h6_8"
+       },
+       {
+        "text": "8–10 h",
+        "value": "h8_10"
+       },
+       {
+        "text": "10–12 h",
+        "value": "h10_12"
+       },
+       {
+        "text": "Over 12 h",
+        "value": "gt12"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "green_view",
+      "type": "radiogroup",
+      "title": "In your house do you have a green view from the room in which you spend most of your time at home? (Green views include roadside trees, garden trees, parks, woodlands.)",
+      "choices": [
+       {
+        "text": "Green view",
+        "value": "green"
+       },
+       {
+        "text": "No green view",
+        "value": "no_green"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "self_esteem",
+    "elements": [
+     {
+      "name": "rses",
+      "rows": [
+       {
+        "text": "On the whole, I am satisfied with myself.",
+        "value": "r1"
+       },
+       {
+        "text": "At times I think I am no good at all.",
+        "value": "r2"
+       },
+       {
+        "text": "I feel that I have a number of good qualities.",
+        "value": "r3"
+       },
+       {
+        "text": "I am able to do things as well as most other people.",
+        "value": "r4"
+       },
+       {
+        "text": "I feel I do not have much to be proud of.",
+        "value": "r5"
+       },
+       {
+        "text": "I certainly feel useless at times.",
+        "value": "r6"
+       },
+       {
+        "text": "I feel that I'm a person of worth, at least on an equal plane with others.",
+        "value": "r7"
+       },
+       {
+        "text": "I wish I could have more respect for myself.",
+        "value": "r8"
+       },
+       {
+        "text": "All in all, I am inclined to feel that I am a failure.",
+        "value": "r9"
+       },
+       {
+        "text": "I take a positive attitude toward myself.",
+        "value": "r10"
+       }
+      ],
+      "type": "matrix",
+      "title": "Rosenberg Self-Esteem Scale",
+      "columns": [
+       {
+        "text": "Strongly disagree",
+        "value": "1"
+       },
+       {
+        "text": "Disagree",
+        "value": "2"
+       },
+       {
+        "text": "Agree",
+        "value": "3"
+       },
+       {
+        "text": "Strongly agree",
+        "value": "4"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     }
+    ]
+   },
+   {
+    "name": "life_happiness",
+    "elements": [
+     {
+      "name": "lsia_printed",
+      "rows": [
+       {
+        "text": "This is the dreariest time of my life.",
+        "value": "dreariest"
+       },
+       {
+        "text": "I would not change my past life even if I could do.",
+        "value": "not_change"
+       }
+      ],
+      "type": "matrix",
+      "title": "Do you agree or disagree?",
+      "columns": [
+       {
+        "text": "Agree",
+        "value": "agree"
+       },
+       {
+        "text": "?",
+        "value": "unsure"
+       },
+       {
+        "text": "Disagree",
+        "value": "disagree"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     },
+     {
+      "name": "shs1",
+      "type": "radiogroup",
+      "title": "In general, I consider myself:",
+      "choices": [
+       {
+        "text": "1 – not a very happy person",
+        "value": "1"
+       },
+       {
+        "text": "2",
+        "value": "2"
+       },
+       {
+        "text": "3",
+        "value": "3"
+       },
+       {
+        "text": "4",
+        "value": "4"
+       },
+       {
+        "text": "5",
+        "value": "5"
+       },
+       {
+        "text": "6",
+        "value": "6"
+       },
+       {
+        "text": "7 – a very happy person",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "shs2",
+      "type": "radiogroup",
+      "title": "Compared with most of my peers, I consider myself:",
+      "choices": [
+       {
+        "text": "1 – less happy",
+        "value": "1"
+       },
+       {
+        "text": "2",
+        "value": "2"
+       },
+       {
+        "text": "3",
+        "value": "3"
+       },
+       {
+        "text": "4",
+        "value": "4"
+       },
+       {
+        "text": "5",
+        "value": "5"
+       },
+       {
+        "text": "6",
+        "value": "6"
+       },
+       {
+        "text": "7 – more happy",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "shs3",
+      "type": "radiogroup",
+      "title": "Some people are generally very happy. They enjoy life regardless of what is going on, getting the most out of everything. To what extent does this characterization describe you?",
+      "choices": [
+       {
+        "text": "1 – not at all",
+        "value": "1"
+       },
+       {
+        "text": "2",
+        "value": "2"
+       },
+       {
+        "text": "3",
+        "value": "3"
+       },
+       {
+        "text": "4",
+        "value": "4"
+       },
+       {
+        "text": "5",
+        "value": "5"
+       },
+       {
+        "text": "6",
+        "value": "6"
+       },
+       {
+        "text": "7 – a great deal",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "shs4",
+      "type": "radiogroup",
+      "title": "Some people are generally not very happy. Although they are not depressed, they never seem as happy as they might be. To what extent does this characterization describe you?",
+      "choices": [
+       {
+        "text": "1 – not at all",
+        "value": "1"
+       },
+       {
+        "text": "2",
+        "value": "2"
+       },
+       {
+        "text": "3",
+        "value": "3"
+       },
+       {
+        "text": "4",
+        "value": "4"
+       },
+       {
+        "text": "5",
+        "value": "5"
+       },
+       {
+        "text": "6",
+        "value": "6"
+       },
+       {
+        "text": "7 – a great deal",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "loneliness",
+    "elements": [
+     {
+      "name": "ucla3",
+      "rows": [
+       {
+        "text": "How often do you feel that you are \"in tune\" with the people around you?",
+        "value": "u1"
+       },
+       {
+        "text": "How often do you feel that you lack companionship?",
+        "value": "u2"
+       },
+       {
+        "text": "How often do you feel that there is no one you can turn to?",
+        "value": "u3"
+       },
+       {
+        "text": "How often do you feel alone?",
+        "value": "u4"
+       },
+       {
+        "text": "How often do you feel part of a group of friends?",
+        "value": "u5"
+       },
+       {
+        "text": "How often do you feel that you have a lot in common with the people around you?",
+        "value": "u6"
+       },
+       {
+        "text": "How often do you feel that you are no longer close to anyone?",
+        "value": "u7"
+       },
+       {
+        "text": "How often do you feel that your interests and ideas are not shared by those around you?",
+        "value": "u8"
+       },
+       {
+        "text": "How often do you feel outgoing and friendly?",
+        "value": "u9"
+       },
+       {
+        "text": "How often do you feel close to people?",
+        "value": "u10"
+       },
+       {
+        "text": "How often do you feel left out?",
+        "value": "u11"
+       },
+       {
+        "text": "How often do you feel that your relationships with others are not meaningful?",
+        "value": "u12"
+       },
+       {
+        "text": "How often do you feel that no one really knows you well?",
+        "value": "u13"
+       },
+       {
+        "text": "How often do you feel isolated from others?",
+        "value": "u14"
+       },
+       {
+        "text": "How often do you feel you can find companionship when you want it?",
+        "value": "u15"
+       },
+       {
+        "text": "How often do you feel that there are people who really understand you?",
+        "value": "u16"
+       },
+       {
+        "text": "How often do you feel shy?",
+        "value": "u17"
+       },
+       {
+        "text": "How often do you feel that people are around you but not with you?",
+        "value": "u18"
+       },
+       {
+        "text": "How often do you feel that there are people you can talk to?",
+        "value": "u19"
+       },
+       {
+        "text": "How often do you feel that there are people you can turn to?",
+        "value": "u20"
+       }
+      ],
+      "type": "matrix",
+      "title": "UCLA Loneliness Scale (Version 3)",
+      "columns": [
+       {
+        "text": "Never",
+        "value": "1"
+       },
+       {
+        "text": "Rarely",
+        "value": "2"
+       },
+       {
+        "text": "Sometimes",
+        "value": "3"
+       },
+       {
+        "text": "Often",
+        "value": "4"
+       }
+      ],
+      "isRequired": true,
+      "isAllRowRequired": true
+     }
+    ]
+   },
+   {
+    "name": "lifestyle",
+    "elements": [
+     {
+      "name": "smoking",
+      "type": "radiogroup",
+      "title": "How often do you smoke?",
+      "choices": [
+       {
+        "text": "None",
+        "value": "0"
+       },
+       {
+        "text": "Less than once a month",
+        "value": "1"
+       },
+       {
+        "text": "One or two times per month",
+        "value": "2"
+       },
+       {
+        "text": "Two or three times per month",
+        "value": "3"
+       },
+       {
+        "text": "One or two times per week",
+        "value": "4"
+       },
+       {
+        "text": "Three or four times per week",
+        "value": "5"
+       },
+       {
+        "text": "Five or six times per week",
+        "value": "6"
+       },
+       {
+        "text": "Every day",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "alcohol",
+      "type": "radiogroup",
+      "title": "How often do you drink alcohol?",
+      "choices": [
+       {
+        "text": "None",
+        "value": "0"
+       },
+       {
+        "text": "Less than once a month",
+        "value": "1"
+       },
+       {
+        "text": "One or two times per month",
+        "value": "2"
+       },
+       {
+        "text": "Two or three times per month",
+        "value": "3"
+       },
+       {
+        "text": "One or two times per week",
+        "value": "4"
+       },
+       {
+        "text": "Three or four times per week",
+        "value": "5"
+       },
+       {
+        "text": "Five or six times per week",
+        "value": "6"
+       },
+       {
+        "text": "Every day",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 7,
+      "min": 0,
+      "name": "working_days",
+      "type": "text",
+      "title": "How many days per week do you work?",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "pet",
+      "type": "radiogroup",
+      "title": "Is there a pet (dog or cat) in your home?",
+      "choices": [
+       {
+        "text": "Yes",
+        "value": "1"
+       },
+       {
+        "text": "No",
+        "value": "0"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "children",
+      "type": "radiogroup",
+      "title": "How many children live in your home?",
+      "choices": [
+       {
+        "text": "None",
+        "value": "0"
+       },
+       {
+        "text": "One child",
+        "value": "1"
+       },
+       {
+        "text": "Two children",
+        "value": "2"
+       },
+       {
+        "text": "Three children",
+        "value": "3"
+       },
+       {
+        "text": "Four children",
+        "value": "4"
+       },
+       {
+        "text": "Five children",
+        "value": "5"
+       },
+       {
+        "text": "More than five children",
+        "value": "6"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "about_you",
+    "elements": [
+     {
+      "name": "sex",
+      "type": "radiogroup",
+      "title": "Sex",
+      "choices": [
+       {
+        "text": "Female",
+        "value": "female"
+       },
+       {
+        "text": "Male",
+        "value": "male"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "max": 100,
+      "min": 18,
+      "name": "age",
+      "type": "text",
+      "title": "Age (years)",
+      "inputType": "number",
+      "isRequired": true
+     },
+     {
+      "name": "income",
+      "type": "radiogroup",
+      "title": "Annual household income",
+      "choices": [
+       {
+        "text": "Less than ¥3,000,000 (~US$30,000)",
+        "value": "1"
+       },
+       {
+        "text": "¥3,000,000 – 5,000,000 (~US$50,000)",
+        "value": "2"
+       },
+       {
+        "text": "¥5,000,000 – 7,000,000 (~US$70,000)",
+        "value": "3"
+       },
+       {
+        "text": "¥7,000,000 – 10,000,000 (~US$100,000)",
+        "value": "4"
+       },
+       {
+        "text": "¥10,000,000 – 15,000,000 (~US$150,000)",
+        "value": "5"
+       },
+       {
+        "text": "More than ¥15,000,000 (~US$150,000)",
+        "value": "6"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "housing",
+      "type": "radiogroup",
+      "title": "Housing type",
+      "choices": [
+       {
+        "text": "Owned house",
+        "value": "owned_house"
+       },
+       {
+        "text": "Owned flat",
+        "value": "owned_flat"
+       },
+       {
+        "text": "Rented house",
+        "value": "rented_house"
+       },
+       {
+        "text": "Rented flat",
+        "value": "rented_flat"
+       },
+       {
+        "text": "Other",
+        "value": "other"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "income_change",
+      "type": "radiogroup",
+      "title": "How has your income changed due to the COVID-19 crisis?",
+      "choices": [
+       {
+        "text": "Greatly increased (more than double)",
+        "value": "1"
+       },
+       {
+        "text": "Increased somewhat",
+        "value": "2"
+       },
+       {
+        "text": "Slightly increased",
+        "value": "3"
+       },
+       {
+        "text": "Generally unchanged",
+        "value": "4"
+       },
+       {
+        "text": "Slightly decreased",
+        "value": "5"
+       },
+       {
+        "text": "Decreased somewhat",
+        "value": "6"
+       },
+       {
+        "text": "Greatly decreased (less than one-half)",
+        "value": "7"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   }
+  ],
+  "title": "A room with a green view: nearby nature and mental health (Tokyo, COVID-19)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-31f6686ae76b4c10",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>A room with a green view: nearby nature and mental health (Tokyo, COVID-19)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"A room with a green view: nearby nature and mental health (Tokyo, COVID-19)\",\n  \"description\": \"Faithful replication (questionnaire, no images). Rebuilt from Soga, Evans, Tsuchiya & Fukano (2021), 'A room with a green view: the importance of nearby nature for mental health during the COVID-19 pandemic', Ecological Applications 31(2), e02248. In 2020, during Japan's COVID-19 state of emergency, 3,000 adults in Tokyo answered an online survey (~20 min). Verbatim from the paper: the three nature-experience questions of Table 2 (days visiting neighborhood greenspace in the last month, 0–31; average weekly time in greenspace, 'no time' … 'over 12 h'; 'In your house do you have a green view from the room in which you spend most of your time at home?', green views including roadside trees, garden trees, parks, woodlands), and all lifestyle and sociodemographic questions of Table 3 with their answer scales (smoking and alcohol frequency 0–7, working days, pet, children, sex, age, household income in yen, housing type, income change due to COVID-19). Standard public scales copied from their source: Rosenberg Self-Esteem Scale (Rosenberg 1965; 10 items, 4-point agreement), Subjective Happiness Scale (Lyubomirsky & Lepper 1999; 4 items, 7-point), UCLA Loneliness Scale Version 3 (Russell 1996; 20 items, never … often). Life Satisfaction Index A (Liang 1984 version, 11 items, agree / ? / disagree): only the two items printed in the paper ('This is the dreariest time of my life', 'I would not change my past life even if I could do') are included; the other nine could not be checked against the source and are left out — add them from Liang (1984) before use. Not included (licensed): the 12-item General Health Questionnaire (GHQ-12, Goldberg & Williams 1988; GL Assessment) used for depression and anxiety — obtain a licence and add it if needed. Differences from the original study: (1) English instead of Japanese, and 'the last month' is asked generally instead of 'May'. (2) Postcode is not asked, so neighbourhood NDVI (250 m buffer, Sentinel-2) cannot be computed. (3) LSI-A is incomplete and GHQ-12 is left out as described above.\",\n  \"locale\": \"en\",\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\n      \"type\": \"consent\",\n      \"name\": \"consent\",\n      \"title\": \"I agree to take part in this anonymous study and know I can stop at any time. Some questions ask about my mood and feelings.\",\n      \"isRequired\": true,\n      \"labelTrue\": \"I agree\",\n      \"labelFalse\": \"I do not agree\"\n     }\n    ]\n   },\n   {\n    \"name\": \"nature\",\n    \"elements\": [\n     {\n      \"type\": \"number\",\n      \"name\": \"greenspace_days\",\n      \"title\": \"During the last month, how many days in total did you visit neighborhood greenspace (e.g., parks, woodlands, grasslands)?\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 31\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"greenspace_hours\",\n      \"title\": \"During the last month, how much time did you spend in neighborhood greenspace on an average week?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"h0\",\n        \"text\": \"No time\"\n       },\n       {\n        \"value\": \"lt1\",\n        \"text\": \"Less than 1 h\"\n       },\n       {\n        \"value\": \"h1_2\",\n        \"text\": \"1–2 h\"\n       },\n       {\n        \"value\": \"h2_4\",\n        \"text\": \"2–4 h\"\n       },\n       {\n        \"value\": \"h4_6\",\n        \"text\": \"4–6 h\"\n       },\n       {\n        \"value\": \"h6_8\",\n        \"text\": \"6–8 h\"\n       },\n       {\n        \"value\": \"h8_10\",\n        \"text\": \"8–10 h\"\n       },\n       {\n        \"value\": \"h10_12\",\n        \"text\": \"10–12 h\"\n       },\n       {\n        \"value\": \"gt12\",\n        \"text\": \"Over 12 h\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"green_view\",\n      \"title\": \"In your house do you have a green view from the room in which you spend most of your time at home? (Green views include roadside trees, garden trees, parks, woodlands.)\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"green\",\n        \"text\": \"Green view\"\n       },\n       {\n        \"value\": \"no_green\",\n        \"text\": \"No green view\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"self_esteem\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"rses\",\n      \"title\": \"Rosenberg Self-Esteem Scale\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Strongly disagree\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Disagree\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Agree\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Strongly agree\"\n       }\n      ],\n      \"rows\": [\n       {\n        \"value\": \"r1\",\n        \"text\": \"On the whole, I am satisfied with myself.\"\n       },\n       {\n        \"value\": \"r2\",\n        \"text\": \"At times I think I am no good at all.\"\n       },\n       {\n        \"value\": \"r3\",\n        \"text\": \"I feel that I have a number of good qualities.\"\n       },\n       {\n        \"value\": \"r4\",\n        \"text\": \"I am able to do things as well as most other people.\"\n       },\n       {\n        \"value\": \"r5\",\n        \"text\": \"I feel I do not have much to be proud of.\"\n       },\n       {\n        \"value\": \"r6\",\n        \"text\": \"I certainly feel useless at times.\"\n       },\n       {\n        \"value\": \"r7\",\n        \"text\": \"I feel that I'm a person of worth, at least on an equal plane with others.\"\n       },\n       {\n        \"value\": \"r8\",\n        \"text\": \"I wish I could have more respect for myself.\"\n       },\n       {\n        \"value\": \"r9\",\n        \"text\": \"All in all, I am inclined to feel that I am a failure.\"\n       },\n       {\n        \"value\": \"r10\",\n        \"text\": \"I take a positive attitude toward myself.\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"life_happiness\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"lsia_printed\",\n      \"title\": \"Do you agree or disagree?\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"columns\": [\n       {\n        \"value\": \"agree\",\n        \"text\": \"Agree\"\n       },\n       {\n        \"value\": \"unsure\",\n        \"text\": \"?\"\n       },\n       {\n        \"value\": \"disagree\",\n        \"text\": \"Disagree\"\n       }\n      ],\n      \"rows\": [\n       {\n        \"value\": \"dreariest\",\n        \"text\": \"This is the dreariest time of my life.\"\n       },\n       {\n        \"value\": \"not_change\",\n        \"text\": \"I would not change my past life even if I could do.\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"shs1\",\n      \"title\": \"In general, I consider myself:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"1 – not a very happy person\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"4\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"5\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"6\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"7 – a very happy person\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"shs2\",\n      \"title\": \"Compared with most of my peers, I consider myself:\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"1 – less happy\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"4\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"5\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"6\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"7 – more happy\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"shs3\",\n      \"title\": \"Some people are generally very happy. They enjoy life regardless of what is going on, getting the most out of everything. To what extent does this characterization describe you?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"1 – not at all\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"4\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"5\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"6\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"7 – a great deal\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"shs4\",\n      \"title\": \"Some people are generally not very happy. Although they are not depressed, they never seem as happy as they might be. To what extent does this characterization describe you?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"1 – not at all\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"2\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"3\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"4\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"5\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"6\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"7 – a great deal\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"loneliness\",\n    \"elements\": [\n     {\n      \"type\": \"matrix\",\n      \"name\": \"ucla3\",\n      \"title\": \"UCLA Loneliness Scale (Version 3)\",\n      \"isRequired\": true,\n      \"isAllRowRequired\": true,\n      \"columns\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Never\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Rarely\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Sometimes\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Often\"\n       }\n      ],\n      \"rows\": [\n       {\n        \"value\": \"u1\",\n        \"text\": \"How often do you feel that you are \\\"in tune\\\" with the people around you?\"\n       },\n       {\n        \"value\": \"u2\",\n        \"text\": \"How often do you feel that you lack companionship?\"\n       },\n       {\n        \"value\": \"u3\",\n        \"text\": \"How often do you feel that there is no one you can turn to?\"\n       },\n       {\n        \"value\": \"u4\",\n        \"text\": \"How often do you feel alone?\"\n       },\n       {\n        \"value\": \"u5\",\n        \"text\": \"How often do you feel part of a group of friends?\"\n       },\n       {\n        \"value\": \"u6\",\n        \"text\": \"How often do you feel that you have a lot in common with the people around you?\"\n       },\n       {\n        \"value\": \"u7\",\n        \"text\": \"How often do you feel that you are no longer close to anyone?\"\n       },\n       {\n        \"value\": \"u8\",\n        \"text\": \"How often do you feel that your interests and ideas are not shared by those around you?\"\n       },\n       {\n        \"value\": \"u9\",\n        \"text\": \"How often do you feel outgoing and friendly?\"\n       },\n       {\n        \"value\": \"u10\",\n        \"text\": \"How often do you feel close to people?\"\n       },\n       {\n        \"value\": \"u11\",\n        \"text\": \"How often do you feel left out?\"\n       },\n       {\n        \"value\": \"u12\",\n        \"text\": \"How often do you feel that your relationships with others are not meaningful?\"\n       },\n       {\n        \"value\": \"u13\",\n        \"text\": \"How often do you feel that no one really knows you well?\"\n       },\n       {\n        \"value\": \"u14\",\n        \"text\": \"How often do you feel isolated from others?\"\n       },\n       {\n        \"value\": \"u15\",\n        \"text\": \"How often do you feel you can find companionship when you want it?\"\n       },\n       {\n        \"value\": \"u16\",\n        \"text\": \"How often do you feel that there are people who really understand you?\"\n       },\n       {\n        \"value\": \"u17\",\n        \"text\": \"How often do you feel shy?\"\n       },\n       {\n        \"value\": \"u18\",\n        \"text\": \"How often do you feel that people are around you but not with you?\"\n       },\n       {\n        \"value\": \"u19\",\n        \"text\": \"How often do you feel that there are people you can talk to?\"\n       },\n       {\n        \"value\": \"u20\",\n        \"text\": \"How often do you feel that there are people you can turn to?\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"lifestyle\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"smoking\",\n      \"title\": \"How often do you smoke?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Less than once a month\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"One or two times per month\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Two or three times per month\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"One or two times per week\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Three or four times per week\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"Five or six times per week\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"Every day\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"alcohol\",\n      \"title\": \"How often do you drink alcohol?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"Less than once a month\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"One or two times per month\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Two or three times per month\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"One or two times per week\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Three or four times per week\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"Five or six times per week\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"Every day\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"working_days\",\n      \"title\": \"How many days per week do you work?\",\n      \"isRequired\": true,\n      \"min\": 0,\n      \"max\": 7\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"pet\",\n      \"title\": \"Is there a pet (dog or cat) in your home?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Yes\"\n       },\n       {\n        \"value\": \"0\",\n        \"text\": \"No\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"children\",\n      \"title\": \"How many children live in your home?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"0\",\n        \"text\": \"None\"\n       },\n       {\n        \"value\": \"1\",\n        \"text\": \"One child\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Two children\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Three children\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Four children\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Five children\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"More than five children\"\n       }\n      ]\n     }\n    ]\n   },\n   {\n    \"name\": \"about_you\",\n    \"elements\": [\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"sex\",\n      \"title\": \"Sex\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"female\",\n        \"text\": \"Female\"\n       },\n       {\n        \"value\": \"male\",\n        \"text\": \"Male\"\n       }\n      ]\n     },\n     {\n      \"type\": \"number\",\n      \"name\": \"age\",\n      \"title\": \"Age (years)\",\n      \"isRequired\": true,\n      \"min\": 18,\n      \"max\": 100\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"income\",\n      \"title\": \"Annual household income\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Less than ¥3,000,000 (~US$30,000)\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"¥3,000,000 – 5,000,000 (~US$50,000)\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"¥5,000,000 – 7,000,000 (~US$70,000)\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"¥7,000,000 – 10,000,000 (~US$100,000)\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"¥10,000,000 – 15,000,000 (~US$150,000)\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"More than ¥15,000,000 (~US$150,000)\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"housing\",\n      \"title\": \"Housing type\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"owned_house\",\n        \"text\": \"Owned house\"\n       },\n       {\n        \"value\": \"owned_flat\",\n        \"text\": \"Owned flat\"\n       },\n       {\n        \"value\": \"rented_house\",\n        \"text\": \"Rented house\"\n       },\n       {\n        \"value\": \"rented_flat\",\n        \"text\": \"Rented flat\"\n       },\n       {\n        \"value\": \"other\",\n        \"text\": \"Other\"\n       }\n      ]\n     },\n     {\n      \"type\": \"radiogroup\",\n      \"name\": \"income_change\",\n      \"title\": \"How has your income changed due to the COVID-19 crisis?\",\n      \"isRequired\": true,\n      \"choices\": [\n       {\n        \"value\": \"1\",\n        \"text\": \"Greatly increased (more than double)\"\n       },\n       {\n        \"value\": \"2\",\n        \"text\": \"Increased somewhat\"\n       },\n       {\n        \"value\": \"3\",\n        \"text\": \"Slightly increased\"\n       },\n       {\n        \"value\": \"4\",\n        \"text\": \"Generally unchanged\"\n       },\n       {\n        \"value\": \"5\",\n        \"text\": \"Slightly decreased\"\n       },\n       {\n        \"value\": \"6\",\n        \"text\": \"Decreased somewhat\"\n       },\n       {\n        \"value\": \"7\",\n        \"text\": \"Greatly decreased (less than one-half)\"\n       }\n      ]\n     }\n    ]\n   }\n  ]\n }\n}\n</script>\n\n<style>\n:root{--bg:#f3f5f0;--card:#fff;--ink:#1e2a1e;--muted:#5d6b5d;--line:#d6ddd3;--accent:#2f6f8f;--soft:#e4f0f5;--warn:#a5321f}\n*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\nmain{max-width:820px;margin:0 auto;padding:14px 14px 28px}\nh1{font-size:1.25rem;margin:4px 0 8px;line-height:1.3}\np{margin:0 0 12px;color:var(--muted)}\n.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}\n.btn{appearance:none;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}\n.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}\n.btn:disabled{opacity:.45;cursor:not-allowed}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}\n.top{color:var(--muted);font-size:.88rem;margin-bottom:4px}\n.q{margin-top:14px}.q>b{display:block;margin-bottom:6px}.q.miss>b{color:var(--warn)}\nlabel.opt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-top:6px;cursor:pointer}\nlabel.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}\n.mx{margin-top:8px}\n.mr{padding:9px 0;border-top:1px solid var(--line)}.mr.miss .rl{color:var(--warn)}\n.rl{font-weight:600;margin-bottom:5px;font-size:.95rem}\n.pair{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pair i{font-style:normal;color:var(--muted);font-weight:400}\n.ch{display:grid;gap:4px}\n.ch label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:4px;border:1px solid var(--line);border-radius:7px;font-weight:600;font-size:.86rem;cursor:pointer;color:var(--muted)}\n.ch input{position:absolute;opacity:0;pointer-events:none}\n.ch label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}\n.ch label:has(input:focus-visible){outline:2px solid var(--ink)}\n.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:2px}\n.err{color:var(--warn);margin-top:10px;min-height:1.3em;visibility:hidden}\n.note{color:var(--accent);font-size:.85rem;margin-top:6px}\n.credit{max-width:820px;margin:0 auto;padding:0 14px 24px;font-size:.78rem;color:var(--muted)}.credit a{color:inherit}\n.q textarea{width:100%;min-height:80px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}\n.q input[type=number]{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:140px}\nfigure{margin:10px 0}figure img{max-width:100%;border-radius:8px}figcaption{font-size:.8rem;color:var(--muted)}\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Questionnaire rebuilt from: Soga, M., Evans, M. J., Tsuchiya, K., &amp; Fukano, Y. (2021). A room with a green view: the importance of nearby nature for mental health during the COVID-19 pandemic. <i>Ecological Applications, 31</i>(2), e02248. <a href=\"https://doi.org/10.1002/eap.2248\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1002/eap.2248</a>. Scales: Rosenberg, M. (1965), <i>Society and the adolescent self-image</i>; Lyubomirsky, S., &amp; Lepper, H. S. (1999), <i>Social Indicators Research, 46</i>, 137–155; Russell, D. W. (1996), <i>Journal of Personality Assessment, 66</i>(1), 20–40; Liang, J. (1984), <i>Journal of Gerontology, 39</i>(5), 613–622 (two items only).</footer>\n<script>\n(function(){\n  var KEY=\"soga2021greenview:\";var SCREENS=[{\"id\": \"welcome\", \"title\": \"Welcome and consent\"}, {\"id\": \"nature\", \"title\": \"Nature near you\"}, {\"id\": \"self_esteem\", \"title\": \"How you see yourself\"}, {\"id\": \"life_happiness\", \"title\": \"Your life and happiness\"}, {\"id\": \"loneliness\", \"title\": \"You and other people\"}, {\"id\": \"lifestyle\", \"title\": \"Lifestyle\"}, {\"id\": \"about_you\", \"title\": \"About you\"}, {\"id\": \"thanks\", \"title\": \"Thank you\"}];var QS={\"nature\": [\"greenspace_days\", \"greenspace_hours\", \"green_view\"], \"self_esteem\": [\"rses\"], \"life_happiness\": [\"lsia_printed\", \"shs1\", \"shs2\", \"shs3\", \"shs4\"], \"loneliness\": [\"ucla3\"], \"lifestyle\": [\"smoking\", \"alcohol\", \"working_days\", \"pet\", \"children\"], \"about_you\": [\"sex\", \"age\", \"income\", \"housing\", \"income_change\"]};var META={\"greenspace_days\": {\"t\": \"num\", \"req\": true, \"min\": 0, \"max\": 31}, \"greenspace_hours\": {\"t\": \"radio\", \"req\": true}, \"green_view\": {\"t\": \"radio\", \"req\": true}, \"rses\": {\"t\": \"mx\", \"req\": true}, \"lsia_printed\": {\"t\": \"mx\", \"req\": true}, \"shs1\": {\"t\": \"radio\", \"req\": true}, \"shs2\": {\"t\": \"radio\", \"req\": true}, \"shs3\": {\"t\": \"radio\", \"req\": true}, \"shs4\": {\"t\": \"radio\", \"req\": true}, \"ucla3\": {\"t\": \"mx\", \"req\": true}, \"smoking\": {\"t\": \"radio\", \"req\": true}, \"alcohol\": {\"t\": \"radio\", \"req\": true}, \"working_days\": {\"t\": \"num\", \"req\": true, \"min\": 0, \"max\": 7}, \"pet\": {\"t\": \"radio\", \"req\": true}, \"children\": {\"t\": \"radio\", \"req\": true}, \"sex\": {\"t\": \"radio\", \"req\": true}, \"age\": {\"t\": \"num\", \"req\": true, \"min\": 18, \"max\": 100}, \"income\": {\"t\": \"radio\", \"req\": true}, \"housing\": {\"t\": \"radio\", \"req\": true}, \"income_change\": {\"t\": \"radio\", \"req\": true}};var INTRO={\"nature\": \"\", \"self_esteem\": \"<p>How much do you agree with each statement?</p>\", \"life_happiness\": \"\", \"loneliness\": \"<p>Indicate how often each of the statements below is descriptive of you.</p>\", \"lifestyle\": \"\", \"about_you\": \"\"};\n  var FOLDER=\"\";var ORDER=SCREENS.map(function(s){return s.id;});\n  var app=document.getElementById('app'),answers={},st={},busy=false,PREVIEW=false,SCREEN=0;\n  function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}\n  function load(){try{return JSON.parse(localStorage.getItem(KEY+'st'))||{};}catch(e){return {};}}\n  function save(){try{localStorage.setItem(KEY+'st',JSON.stringify(st));}catch(e){}}\n  function ok(r){return !(r&&r.ok===false);}\n  function err(m){var e=app.querySelector('.err');if(e){e.textContent=m||'';e.style.visibility=m?'visible':'hidden';}}\n  function fillImgs(){if(!FOLDER)return;var F=[].slice().sort(function(a,b){return String(a.name)<String(b.name)?-1:1;});app.querySelectorAll('img[data-m]').forEach(function(im){var i=+im.getAttribute('data-m');if(F.length){im.src=F[i%F.length].url;}else{var fg=im.closest('figure');if(fg)fg.style.display='none';}});}\n  function Q(n){return SPSite.getQuestion(n)||{choices:[],rows:[],columns:[],title:n};}\n  function opt(n){return META[n].req?'':' <span style=\"font-weight:400;color:var(--muted)\">(optional)</span>';}\n  function radio(n){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+opt(n)+'</b>'+(q.choices||[]).map(function(c){return '<label class=\"opt\"><input type=\"radio\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(String(v)===String(c.value)?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';}\n  function checks(n){var q=Q(n),v=answers[n]||[];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+opt(n)+'</b><div style=\"font-size:.85rem;color:var(--muted)\">Choose all that apply.</div>'+(q.choices||[]).map(function(c){return '<label class=\"opt\"><input type=\"checkbox\" name=\"'+n+'\" value=\"'+esc(c.value)+'\"'+(v.indexOf(c.value)>=0?' checked':'')+'><span>'+esc(c.text)+'</span></label>';}).join('')+'</div>';}\n  function num(n){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+opt(n)+'</b><input type=\"number\" id=\"n_'+n+'\" min=\"'+META[n].min+'\" max=\"'+META[n].max+'\" inputmode=\"numeric\" value=\"'+(v!=null?esc(v):'')+'\"></div>';}\n  function text(n){var q=Q(n),v=answers[n];return '<div class=\"q\" data-q=\"'+n+'\"><b>'+esc(q.title)+opt(n)+'</b><textarea id=\"t_'+n+'\">'+(v!=null?esc(v):'')+'</textarea></div>';}\n  function matrix(n){var q=Q(n),v=answers[n]||{},cols=q.columns||[];\n    var h='<div class=\"q mx\" data-q=\"'+n+'\"><b>'+esc(q.title)+'</b>';\n    (q.rows||[]).forEach(function(r){var nm=n+'__'+r.value;\n      h+='<div class=\"mr\" data-row=\"'+esc(r.value)+'\"><div class=\"rl\">'+esc(r.text)+'</div><div class=\"ch\" role=\"radiogroup\" style=\"grid-template-columns:repeat('+cols.length+',1fr)\">';\n      cols.forEach(function(c){h+='<label><input type=\"radio\" name=\"'+esc(nm)+'\" value=\"'+esc(c.value)+'\"'+(v[r.value]===c.value?' checked':'')+'>'+esc(c.text)+'</label>';});\n      h+='</div></div>';});\n    return h+'</div>';}\n  function readMatrix(n){var q=Q(n),out={},miss=0;(q.rows||[]).forEach(function(r){var x=app.querySelector('input[name=\"'+(n+'__'+r.value).replace(/\"/g,'\\\\\"')+'\"]:checked');\n      var el=app.querySelector('[data-q=\"'+n+'\"] .mr[data-row=\"'+r.value+'\"]');if(el)el.classList.toggle('miss',!x);if(x)out[r.value]=x.value;else miss++;});return {v:out,miss:miss};}\n  function formScreen(id){\n    var me=SCREEN,idx=ORDER.indexOf(id);\n    var h='<div class=\"top\">Part '+(idx)+' of '+(ORDER.length-2)+'</div><h1>'+esc(SCREENS[idx].title)+'</h1><div class=\"card\">'+(INTRO[id]||'');\n    QS[id].forEach(function(n){var t=META[n].t;h+=t==='mx'?matrix(n):t==='num'?num(n):t==='check'?checks(n):t==='text'?text(n):radio(n);});\n    h+='<div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div><div class=\"note\" id=\"pv\"></div></div>';\n    app.innerHTML=h;fillImgs();\n    app.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(x){x.addEventListener('change',function(){var m=x.closest('.mr');if(m)m.classList.remove('miss');var q=x.closest('.q');if(q&&!m)q.classList.remove('miss');err('');});});\n    document.getElementById('go').onclick=function(){\n      if(busy)return;var b=this,calls=[],miss=0;\n      QS[id].forEach(function(n){var t=META[n].t,box=app.querySelector('[data-q=\"'+n+'\"]');\n        if(t==='mx'){var r=readMatrix(n);miss+=r.miss;if(!r.miss||PREVIEW){if(Object.keys(r.v).length){answers[n]=r.v;calls.push(SPSite.answer(n,r.v));}}return;}\n        var val=null,good=true;\n        if(t==='num'){var s=document.getElementById('n_'+n).value.trim(),x=Number(s);if(s===''){good=false;}else if(!(x>=META[n].min&&x<=META[n].max)){good=false;}else val=x;if(s!==''&&!good){box.classList.add('miss');miss++;return;}}\n        else if(t==='text'){var s2=document.getElementById('t_'+n).value.trim();if(s2)val=s2;else good=false;}\n        else if(t==='check'){var cs=[].slice.call(app.querySelectorAll('input[name=\"'+n+'\"]:checked')).map(function(c){return c.value;});if(cs.length)val=cs;else good=false;}\n        else{var c=app.querySelector('input[name=\"'+n+'\"]:checked');if(c)val=c.value;else good=false;}\n        if(!good){if(META[n].req){box.classList.add('miss');miss++;}return;}\n        box.classList.remove('miss');answers[n]=val;calls.push(SPSite.answer(n,val));});\n      if(miss&&!PREVIEW){err('Please answer every question marked in red ('+miss+' left).');var f=app.querySelector('.miss');if(f)f.scrollIntoView({block:'center'});return;}\n      busy=true;b.disabled=true;\n      Promise.all(calls).then(function(rs){busy=false;var e=rs.filter(function(r){return !ok(r);})[0];if(e){b.disabled=false;return err(e.error);}\n        if(miss)document.getElementById('pv').textContent='Preview: not checked.';\n        setTimeout(function(){if(me!==SCREEN)return;st.done=st.done||{};st.done[id]=true;save();next();},miss?400:0);});\n    };\n  }\n  function welcome(){\n    app.innerHTML=\"<h1>Nearby nature and how you feel</h1><div class=\\\"card\\\"><p>This survey asks how often you have visited green spaces in the past month, whether you can see greenery from the room where you spend most of your time at home, and how you feel about yourself, your life and your relationships with other people. There are no right or wrong answers.</p><p>It takes about 12 minutes. Participation is voluntary and anonymous.</p>\"+'<p style=\"color:var(--ink)\">'+esc(Q('consent').title)+'</p><div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';fillImgs();\n    document.getElementById('yes').onclick=function(){if(busy)return;busy=true;var b=this;b.disabled=true;SPSite.answer('consent',true).then(function(r){busy=false;if(!ok(r)){b.disabled=false;return err(r.error);}answers.consent=true;st.done=st.done||{};st.done.welcome=true;save();next();});};\n    document.getElementById('no').onclick=function(){if(busy)return;busy=true;this.disabled=true;SPSite.answer('consent',false).then(function(){SPSite.showing('declined');app.innerHTML='<h1>Thank you</h1><div class=\"card\"><p>You chose not to take part, so no answers were recorded.</p></div>';SPSite.complete({screenedOut:true});});};\n  }\n  function thanks(){app.innerHTML='<h1>Thank you!</h1><div class=\"card\">'+\"<p>In the original study of 3,000 Tokyo residents during the first COVID-19 state of emergency (2020), people who visited green spaces more often and who had a green view from the window of the room where they spent most time had higher self-esteem, life satisfaction and happiness and lower depression, anxiety and loneliness.</p><p>If you are feeling low or lonely, please talk to someone you trust or contact a local support line.</p>\"+'<p style=\"color:var(--ink)\">Submitting your answers…</p><div class=\"err\"></div></div>';}\n  function show(id){SCREEN++;SPSite.showing(id);window.scrollTo(0,0);\n    if(id==='welcome')return welcome();if(id==='thanks')return thanks();formScreen(id);}\n  function done(n){var a=answers[n];return a!=null||!META[n].req;}\n  function firstOpen(){for(var i=0;i<ORDER.length-1;i++)if(!(st.done&&st.done[ORDER[i]]))return ORDER[i];return 'thanks';}\n  function next(){var id=firstOpen();show(id);\n    if(id==='thanks')SPSite.complete().then(function(r){if(ok(r))return;err(r.error||'Some answers are missing.');var m=r.missing||[];\n      Object.keys(QS).forEach(function(s){if(QS[s].some(function(x){return m.indexOf(x)>=0;}))st.done[s]=false;});if(m.indexOf('consent')>=0)st.done.welcome=false;save();setTimeout(next,1800);});}\n  SPSite.onReady(function(ctx){\n    PREVIEW=!!(SPSite.isPreview&&SPSite.isPreview());\n    answers=JSON.parse(JSON.stringify((ctx&&ctx.answers)||SPSite.getAnswers()||{}));\n    st=load();st.done=st.done||{};if(answers.consent===true)st.done.welcome=true;\n    Object.keys(QS).forEach(function(s){if(QS[s].some(function(n){return META[n].req;})&&QS[s].every(function(n){return answers[n]!=null||!META[n].req;}))st.done[s]=true;});\n    SPSite.screens(SCREENS,show);\n    next();\n  });\n})();\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "importedAt": "2026-12-21T12:58:33.044Z"
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-21T12:58:33.044Z"
+  },
+  "description": "Faithful replication (questionnaire, no images). Rebuilt from Soga, Evans, Tsuchiya & Fukano (2021), 'A room with a green view: the importance of nearby nature for mental health during the COVID-19 pandemic', Ecological Applications 31(2), e02248. In 2020, during Japan's COVID-19 state of emergency, 3,000 adults in Tokyo answered an online survey (~20 min). Verbatim from the paper: the three nature-experience questions of Table 2 (days visiting neighborhood greenspace in the last month, 0–31; average weekly time in greenspace, 'no time' … 'over 12 h'; 'In your house do you have a green view from the room in which you spend most of your time at home?', green views including roadside trees, garden trees, parks, woodlands), and all lifestyle and sociodemographic questions of Table 3 with their answer scales (smoking and alcohol frequency 0–7, working days, pet, children, sex, age, household income in yen, housing type, income change due to COVID-19). Standard public scales copied from their source: Rosenberg Self-Esteem Scale (Rosenberg 1965; 10 items, 4-point agreement), Subjective Happiness Scale (Lyubomirsky & Lepper 1999; 4 items, 7-point), UCLA Loneliness Scale Version 3 (Russell 1996; 20 items, never … often). Life Satisfaction Index A (Liang 1984 version, 11 items, agree / ? / disagree): only the two items printed in the paper ('This is the dreariest time of my life', 'I would not change my past life even if I could do') are included; the other nine could not be checked against the source and are left out — add them from Liang (1984) before use. Not included (licensed): the 12-item General Health Questionnaire (GHQ-12, Goldberg & Williams 1988; GL Assessment) used for depression and anxiety — obtain a licence and add it if needed. Differences from the original study: (1) English instead of Japanese, and 'the last month' is asked generally instead of 'May'. (2) Postcode is not asked, so neighbourhood NDVI (250 m buffer, Sentinel-2) cannot be computed. (3) LSI-A is incomplete and GHQ-12 is left out as described above.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [],
+ "paper": {
+  "title": "A room with a green view: the importance of nearby nature for mental health during the COVID-19 pandemic",
+  "authors": [
+   "Soga M.",
+   "Evans M.J.",
+   "Tsuchiya K.",
+   "Fukano Y."
+  ],
+  "year": 2021,
+  "venue": "Ecological Applications",
+  "doi": "10.1002/eap.2248",
+  "url": "https://doi.org/10.1002/eap.2248"
+ }
+}
