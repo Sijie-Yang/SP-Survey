@@ -1,0 +1,776 @@
+{
+ "id": "2026-pan-visual",
+ "name": "Visual thermal perception at the base of tall buildings: street-view panorama ratings (Guangzhou)",
+ "description": "Method replication: images are not the paper's stimuli. After Pan, Cao, Wang & Chen (2026), \"Assessing visual thermal perception in public spaces at the base of tall buildings using street-view imagery and explainable machine learning: A case study of Tianhe District, Guangzhou, China\", Buildings 16(24): 5103 (https://doi.org/10.3390/buildings16245103).\n\nParticipants give gender and age group, are told to judge only from what they see (not today's weather or their memory of the place), then see 18 Baidu street-view panoramas of public spaces at the foot of tall buildings (upper 70% of each panorama, as in the paper), one at a time in random order. For each they rate visual thermal sensation on the paper's 7-point scale (−3 cold, −2 cool, −1 slightly cool, 0 neutral, +1 slightly warm, +2 warm, +3 hot) and five 1–7 scales with the paper's anchors (Table S1): perceived obstruction, perceived ventilation, perceived sun exposure, visual thermal comfort and willingness to stay. The original study collected 9,710 ratings from 547 respondents (Wenjuanxing, WeChat groups) for 261 panoramas from 65 tall-building projects; darker (shaded) image areas were the strongest cue for looking cooler, green-buffer setbacks were rated most comfortable and open hard-paved plazas least.\n\nDifferences from the original study: (1) the 45 panoramas are new Baidu street views (2017–2022) of Tianhe District streets next to tall buildings, chosen by hand from a grid scan, not the paper's 261 images sampled at 50 m along roads within buffers of the 65 buildings of 100 m or more; (2) images are not classified into the paper's five spatial typologies; (3) each participant gets 18 panoramas drawn balanced from the whole set instead of one of 15 fixed batches; (4) the page is in English (the paper's Chinese labels are in Table S1), and the paper's quality screening of submissions is not built in; (5) a short \"About this study\" screen ends the survey.",
+ "author": "Pan et al.",
+ "year": "2026",
+ "category": "Academic Research",
+ "tags": [
+  "official",
+  "paper",
+  "method-replication",
+  "thermal perception",
+  "tall buildings",
+  "public space",
+  "street view",
+  "panorama",
+  "Guangzhou",
+  "source:paper",
+  "concept:thermal_affordance",
+  "concept:microclimate",
+  "concept:preference",
+  "scene:public_space",
+  "scene:building",
+  "modality:street_view",
+  "task:rating",
+  "setting:online",
+  "participants:public",
+  "sample:500to1000",
+  "country:China"
+ ],
+ "isPinned": false,
+ "isApproved": true,
+ "showOnLanding": true,
+ "thumbnailUrl": null,
+ "website": "https://doi.org/10.3390/buildings16245103",
+ "huggingfaceDataset": null,
+ "createdAt": "2026-12-28T02:52:02.925+00:00",
+ "updatedAt": "2026-12-28T02:52:30.584+00:00",
+ "config": {
+  "logo": "",
+  "pages": [
+   {
+    "name": "welcome",
+    "elements": [
+     {
+      "name": "consent",
+      "type": "boolean",
+      "title": "I agree to take part in this study and know I can stop at any time.",
+      "labelTrue": "I agree",
+      "isRequired": true,
+      "labelFalse": "I do not agree"
+     },
+     {
+      "name": "gender",
+      "type": "radiogroup",
+      "title": "Gender",
+      "choices": [
+       {
+        "text": "Male",
+        "value": "male"
+       },
+       {
+        "text": "Female",
+        "value": "female"
+       }
+      ],
+      "isRequired": true
+     },
+     {
+      "name": "age_group",
+      "type": "radiogroup",
+      "title": "Age",
+      "choices": [
+       {
+        "text": "Under 18",
+        "value": "under18"
+       },
+       {
+        "text": "18-24",
+        "value": "18-24"
+       },
+       {
+        "text": "25-34",
+        "value": "25-34"
+       },
+       {
+        "text": "35-44",
+        "value": "35-44"
+       },
+       {
+        "text": "45-60",
+        "value": "45-60"
+       },
+       {
+        "text": "61 or older",
+        "value": "61plus"
+       }
+      ],
+      "isRequired": true
+     }
+    ]
+   },
+   {
+    "name": "panoramas",
+    "elements": [
+     {
+      "name": "vtsv",
+      "type": "rating",
+      "title": "Visual thermal sensation",
+      "rateMax": 3,
+      "rateMin": -3,
+      "isRequired": true,
+      "rateLabels": [
+       "Cold",
+       "Cool",
+       "Slightly cool",
+       "Neutral",
+       "Slightly warm",
+       "Warm",
+       "Hot"
+      ],
+      "description": "Based only on visual perception. One record per panorama (key = file name), 18 panoramas.",
+      "maxRateDescription": "Hot",
+      "minRateDescription": "Cold"
+     },
+     {
+      "name": "obstruction",
+      "type": "rating",
+      "title": "Perceived obstruction",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "One record per panorama (key = file name).",
+      "maxRateDescription": "Extremely severe obstruction",
+      "minRateDescription": "No obstruction"
+     },
+     {
+      "name": "ventilation",
+      "type": "rating",
+      "title": "Perceived ventilation",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "One record per panorama (key = file name).",
+      "maxRateDescription": "Very well ventilated",
+      "minRateDescription": "No ventilation"
+     },
+     {
+      "name": "sun_exposure",
+      "type": "rating",
+      "title": "Perceived sun exposure",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "One record per panorama (key = file name).",
+      "maxRateDescription": "Extremely intense sun exposure",
+      "minRateDescription": "No direct sun exposure"
+     },
+     {
+      "name": "thermal_comfort",
+      "type": "rating",
+      "title": "Visual thermal comfort",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "One record per panorama (key = file name).",
+      "maxRateDescription": "Very comfortable",
+      "minRateDescription": "Very uncomfortable"
+     },
+     {
+      "name": "willing_stay",
+      "type": "rating",
+      "title": "Willingness to stay",
+      "rateMax": 7,
+      "rateMin": 1,
+      "isRequired": true,
+      "description": "One record per panorama (key = file name).",
+      "maxRateDescription": "Very willing to stay",
+      "minRateDescription": "Not at all willing to stay"
+     }
+    ]
+   }
+  ],
+  "title": "Visual thermal perception at the base of tall buildings (Guangzhou)",
+  "locale": "en",
+  "spSite": {
+   "id": "site-447ea075585cf82b",
+   "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Visual thermal perception at the base of tall buildings (Guangzhou)</title>\n<script type=\"application/json\" id=\"sp-scheme\">\n{\n \"format\": \"sp-scheme-package\",\n \"spScheme\": \"2.0\",\n \"survey\": {\n  \"title\": \"Visual thermal perception at the base of tall buildings (Guangzhou)\",\n  \"description\": \"After Pan, Cao, Wang & Chen (2026), Buildings 16(24): 5103. Participants give gender and age group, then see 18 Baidu street-view panoramas (upper 70% of the panorama) of public spaces at the base of tall buildings in Tianhe District, Guangzhou, drawn from folder towers, one at a time in random order. Judging only from what they see, they rate visual thermal sensation (-3 cold ... +3 hot) and five 1-7 scales: perceived obstruction, perceived ventilation, perceived sun exposure, visual thermal comfort and willingness to stay.\",\n  \"locale\": \"en\",\n  \"mediaFolders\": [\"towers\"],\n  \"imageNote\": \"Each participant gets 18 panoramas drawn from folder towers (balanced across participants), shown one at a time in random order, never the same one twice. Upload at least 18 street-view panoramas of spaces at the base of tall buildings (the original study used 261, split into 15 batches).\",\n  \"exampleFiles\": [\"tianhe_01.jpg\", \"tianhe_02.jpg\", \"tianhe_03.jpg\", \"tianhe_04.jpg\"],\n  \"pages\": [\n   {\n    \"name\": \"welcome\",\n    \"elements\": [\n     {\"type\": \"consent\", \"name\": \"consent\", \"title\": \"I agree to take part in this study and know I can stop at any time.\", \"isRequired\": true, \"labelTrue\": \"I agree\", \"labelFalse\": \"I do not agree\"},\n     {\"type\": \"radiogroup\", \"name\": \"gender\", \"title\": \"Gender\", \"isRequired\": true, \"choices\": [{\"value\": \"male\", \"text\": \"Male\"}, {\"value\": \"female\", \"text\": \"Female\"}]},\n     {\"type\": \"radiogroup\", \"name\": \"age_group\", \"title\": \"Age\", \"isRequired\": true, \"choices\": [{\"value\": \"under18\", \"text\": \"Under 18\"}, {\"value\": \"18-24\", \"text\": \"18-24\"}, {\"value\": \"25-34\", \"text\": \"25-34\"}, {\"value\": \"35-44\", \"text\": \"35-44\"}, {\"value\": \"45-60\", \"text\": \"45-60\"}, {\"value\": \"61plus\", \"text\": \"61 or older\"}]}\n    ]\n   },\n   {\n    \"name\": \"panoramas\",\n    \"elements\": [\n     {\"type\": \"rating\", \"name\": \"vtsv\", \"title\": \"Visual thermal sensation\", \"isRequired\": true, \"description\": \"Based only on visual perception. One record per panorama (key = file name), 18 panoramas.\", \"rateMin\": -3, \"rateMax\": 3, \"rateLabels\": [\"Cold\", \"Cool\", \"Slightly cool\", \"Neutral\", \"Slightly warm\", \"Warm\", \"Hot\"], \"minRateDescription\": \"Cold\", \"maxRateDescription\": \"Hot\"},\n     {\"type\": \"rating\", \"name\": \"obstruction\", \"title\": \"Perceived obstruction\", \"isRequired\": true, \"description\": \"One record per panorama (key = file name).\", \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"No obstruction\", \"maxRateDescription\": \"Extremely severe obstruction\"},\n     {\"type\": \"rating\", \"name\": \"ventilation\", \"title\": \"Perceived ventilation\", \"isRequired\": true, \"description\": \"One record per panorama (key = file name).\", \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"No ventilation\", \"maxRateDescription\": \"Very well ventilated\"},\n     {\"type\": \"rating\", \"name\": \"sun_exposure\", \"title\": \"Perceived sun exposure\", \"isRequired\": true, \"description\": \"One record per panorama (key = file name).\", \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"No direct sun exposure\", \"maxRateDescription\": \"Extremely intense sun exposure\"},\n     {\"type\": \"rating\", \"name\": \"thermal_comfort\", \"title\": \"Visual thermal comfort\", \"isRequired\": true, \"description\": \"One record per panorama (key = file name).\", \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Very uncomfortable\", \"maxRateDescription\": \"Very comfortable\"},\n     {\"type\": \"rating\", \"name\": \"willing_stay\", \"title\": \"Willingness to stay\", \"isRequired\": true, \"description\": \"One record per panorama (key = file name).\", \"rateMin\": 1, \"rateMax\": 7, \"minRateDescription\": \"Not at all willing to stay\", \"maxRateDescription\": \"Very willing to stay\"}\n    ]\n   }\n  ]\n }\n}\n</script>\n<style>\n  :root { --bg:#f3f4f6; --card:#fff; --ink:#1c2128; --muted:#5b6470; --line:#d8dce2; --acc:#1f4e79; --warm:#d9622b; --bad:#b3261e; }\n  * { box-sizing: border-box; }\n  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }\n  main { max-width: 980px; margin: 0 auto; padding: 16px 14px 36px; }\n  h1 { font-size: 1.3rem; line-height: 1.3; margin: 4px 0 10px; }\n  p { margin: 0 0 10px; color: var(--muted); }\n  .kicker { font-size: .8rem; font-weight: 700; color: var(--warm); letter-spacing: .05em; text-transform: uppercase; }\n  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 12px; }\n  .note { border-left: 5px solid var(--warm); background: #fff5ee; padding: 12px 14px; border-radius: 10px; color: var(--ink); }\n  .btn { appearance: none; border: 0; border-radius: 10px; padding: 12px 22px; font: inherit; font-weight: 600; cursor: pointer; background: var(--acc); color: #fff; }\n  .btn.ghost { background: transparent; color: var(--acc); border: 1px solid var(--line); }\n  .btn:disabled { opacity: .45; cursor: not-allowed; }\n  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }\n  .prog { display: flex; gap: 3px; margin-bottom: 10px; }\n  .prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }\n  .prog i.done { background: var(--acc); } .prog i.now { background: var(--warm); }\n  .pano { display: block; width: 100%; height: auto; border-radius: 10px; background: #dde1e6; aspect-ratio: 1600 / 560; object-fit: cover; }\n  .q { margin-top: 14px; } .q > b { display: block; margin-bottom: 6px; }\n  .q.miss > b, tr.miss td:first-child { color: var(--bad); }\n  .opts { display: flex; flex-wrap: wrap; gap: 6px; }\n  .opt { display: flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; background: #f7f8fa; }\n  .vt { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }\n  .vt label { cursor: pointer; position: relative; }\n  .vt input { position: absolute; opacity: 0; pointer-events: none; }\n  .vt span { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 62px; padding: 4px 3px 10px; border: 1px solid var(--line); border-radius: 9px; font-size: .84rem; font-weight: 600; line-height: 1.15; background: linear-gradient(180deg, #fff 84%, var(--c) 84%); }\n  .vt span small { font-weight: 700; font-size: .8rem; color: var(--muted); }\n  .vt input:checked + span { background: var(--c); color: #fff; border-color: var(--c); }\n  .vt input:checked + span small { color: #fff; }\n  .vt input:focus-visible + span { outline: 2px solid var(--acc); }\n  table.mx { width: 100%; border-collapse: collapse; }\n  .mx th, .mx td { padding: 7px 3px; border-bottom: 1px solid var(--line); text-align: center; }\n  .mx td:first-child { text-align: left; }\n  .mx td:first-child b { display: block; font-size: .95rem; }\n  .mx td:first-child small { color: var(--muted); font-size: .76rem; }\n  .mx thead th { font-size: .78rem; color: var(--muted); font-weight: 600; }\n  .mx input { width: 20px; height: 20px; cursor: pointer; }\n  .err { color: var(--bad); min-height: 1.3em; margin-top: 8px; visibility: hidden; }\n  .credit { max-width: 980px; margin: 0 auto; padding: 0 14px 24px; font-size: .78rem; color: var(--muted); }\n  @media (max-width: 600px) {\n    .vt { grid-template-columns: repeat(4, 1fr); }\n    .mx thead { display: none; }\n    .mx tr { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 1px solid var(--line); padding: 6px 0; }\n    .mx td { border: 0; padding: 2px 0; }\n    .mx td:first-child { grid-column: 1 / -1; }\n    .mx td[data-n]::after { content: attr(data-n); display: block; font-size: .72rem; color: var(--muted); }\n  }\n</style>\n</head>\n<body>\n<main id=\"app\" aria-live=\"polite\"><p>Loading…</p></main>\n<footer class=\"credit\">Pan, Y., Cao, J., Wang, X., &amp; Chen, Y. (2026). Assessing visual thermal perception in public spaces at the base of tall buildings using street-view imagery and explainable machine learning: A case study of Tianhe District, Guangzhou, China. <i>Buildings, 16</i>(24), 5103. https://doi.org/10.3390/buildings16245103 · Street images: Baidu Maps street view, Tianhe District, Guangzhou (2017–2022), © Baidu; not the paper's 261 images.</footer>\n<script>\nSPSite.onReady(function (ctx) {\n  var app = document.getElementById('app');\n  var PREVIEW = !!(ctx.preview || (SPSite.isPreview && SPSite.isPreview()));\n  var A = ctx.answers || {};\n  var busy = false, N = 18;\n  var VT = [[-3, 'Cold', '#2f6fb3'], [-2, 'Cool', '#4a8fc8'], [-1, 'Slightly cool', '#7fb2d6'], [0, 'Neutral', '#7d9f74'], [1, 'Slightly warm', '#e2ad3b'], [2, 'Warm', '#e07a2c'], [3, 'Hot', '#c9372a']];\n  var SC = [\n    ['obstruction', 'Perceived obstruction', 'No obstruction', 'Extremely severe obstruction'],\n    ['ventilation', 'Perceived ventilation', 'No ventilation', 'Very well ventilated'],\n    ['sun_exposure', 'Perceived sun exposure', 'No direct sun exposure', 'Extremely intense sun exposure'],\n    ['thermal_comfort', 'Visual thermal comfort', 'Very uncomfortable', 'Very comfortable'],\n    ['willing_stay', 'Willingness to stay', 'Not at all willing to stay', 'Very willing to stay']\n  ];\n  var ALL = ['vtsv'].concat(SC.map(function (s) { return s[0]; }));\n  var GENDER = [['male', 'Male'], ['female', 'Female']];\n  var AGE = [['under18', 'Under 18'], ['18-24', '18–24'], ['25-34', '25–34'], ['35-44', '35–44'], ['45-60', '45–60'], ['61plus', '61 or older']];\n  var flow = null;\n  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }\n  function err(m) { var e = app.querySelector('.err'); if (e) { e.textContent = m || ''; e.style.visibility = m ? 'visible' : 'hidden'; } }\n  function rec(name, key) { var a = A[name]; if (!a || !a.trials) return null; for (var i = 0; i < a.trials.length; i++) if (a.trials[i] && a.trials[i].key === key && a.trials[i].value != null) return a.trials[i].value; return null; }\n  function remember(name, key, value) { var a = A[name] && A[name].trials ? A[name] : (A[name] = { trials: [] }); a.trials = a.trials.filter(function (t) { return t.key !== key; }); a.trials.push({ key: key, value: value }); }\n  function radios(name, opts, cur) { return '<div class=\"opts\">' + opts.map(function (o) { return '<label class=\"opt\"><input type=\"radio\" name=\"' + name + '\" value=\"' + o[0] + '\"' + (String(cur) === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div>'; }\n\n  // 18 panoramas from the folder, balanced across participants (the same again after a refresh)\n  var lib = SPSite.getMedia('towers') || [];\n  var pics = SPSite.draw('towers', Math.min(N, lib.length)) || [];\n\n  function welcome() {\n    app.innerHTML = '<div class=\"kicker\">Visual thermal perception</div><h1>How warm do these places look?</h1>'\n      + '<div class=\"card\"><p>You will see ' + (pics.length || N) + ' street-view panoramas of public spaces at the foot of tall buildings in a large city. For each one you answer six short ratings. It takes about 10 minutes. Your answers are anonymous and used for research only.</p>'\n      + '<div class=\"note\"><b>Please judge only from what you see in each image.</b> Ignore today\\u2019s air temperature and humidity, and any memory you have of the places shown.</div>'\n      + '<div class=\"q\" data-q=\"gender\"><b>Gender</b>' + radios('gender', GENDER, A.gender) + '</div>'\n      + '<div class=\"q\" data-q=\"age_group\"><b>Age</b>' + radios('age_group', AGE, A.age_group) + '</div>'\n      + '<p style=\"color:var(--ink);margin-top:14px\">I agree to take part in this study and know I can stop at any time.</p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"yes\" data-next>I agree, start</button><button class=\"btn ghost\" id=\"no\">I do not agree</button></div><div class=\"err\"></div></div>';\n    document.getElementById('yes').onclick = function () {\n      if (busy) return;\n      var g = app.querySelector('input[name=gender]:checked'), a = app.querySelector('input[name=age_group]:checked');\n      app.querySelector('[data-q=gender]').classList.toggle('miss', !g);\n      app.querySelector('[data-q=age_group]').classList.toggle('miss', !a);\n      if ((!g || !a) && !PREVIEW) return err('Please answer both questions.');\n      busy = true; var b = this; b.disabled = true;\n      var calls = [SPSite.answer('consent', true)];\n      if (g) calls.push(SPSite.answer('gender', g.value));\n      if (a) calls.push(SPSite.answer('age_group', a.value));\n      Promise.all(calls).then(function (rs) {\n        busy = false; var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n        if (bad) { b.disabled = false; return err(bad.error); }\n        A.consent = true; if (g) A.gender = g.value; if (a) A.age_group = a.value; next();\n      });\n    };\n    document.getElementById('no').onclick = function () {\n      if (busy) return; busy = true; this.disabled = true;\n      SPSite.answer('consent', false).then(function () { flow.finish({ screenedOut: true }); });\n    };\n  }\n\n  function panorama(i) {\n    if (!pics.length) {\n      app.innerHTML = '<div class=\"card\"><p>' + (PREVIEW ? 'Preview: the panoramas come from the media library (folder towers).' : 'The images could not be loaded.') + '</p><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>Continue</button></div><div class=\"err\"></div></div>';\n      document.getElementById('go').onclick = function () { if (PREVIEW) next(); };\n      return;\n    }\n    var f = pics[i], k = f.name, prog = '<div class=\"prog\">';\n    for (var j = 0; j < pics.length; j++) prog += '<i class=\"' + (j < i ? 'done' : j === i ? 'now' : '') + '\"></i>';\n    prog += '</div>';\n    var v = rec('vtsv', k);\n    var h = prog + '<div class=\"kicker\">Image ' + (i + 1) + ' of ' + pics.length + '</div><h1>Based only on visual perception, please evaluate this street-view image.</h1>'\n      + '<img class=\"pano\" src=\"' + esc(f.url) + '\" alt=\"Street-view panorama ' + (i + 1) + '\">'\n      + '<div class=\"card\"><div class=\"q\" data-q=\"vtsv\" style=\"margin-top:0\"><b>Visual thermal sensation: how warm or cool does this place look?</b><div class=\"vt\" role=\"radiogroup\">'\n      + VT.map(function (o) { return '<label style=\"--c:' + o[2] + '\"><input type=\"radio\" name=\"vtsv\" value=\"' + o[0] + '\"' + (v != null && Number(v) === o[0] ? ' checked' : '') + '><span><small>' + (o[0] > 0 ? '+' : '') + o[0] + '</small>' + o[1] + '</span></label>'; }).join('') + '</div></div>'\n      + '<div class=\"q\"><b>Other perception ratings (1 = very low, 4 = moderate, 7 = very high)</b><table class=\"mx\"><thead><tr><th></th>' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<th>' + n + '</th>'; }).join('') + '</tr></thead><tbody>'\n      + SC.map(function (s) { var c = rec(s[0], k); return '<tr data-r=\"' + s[0] + '\"><td><b>' + s[1] + '</b><small>1 = ' + s[2] + ' · 7 = ' + s[3] + '</small></td>' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<td data-n=\"' + n + '\"><input type=\"radio\" name=\"' + s[0] + '\" value=\"' + n + '\" aria-label=\"' + s[1] + ' ' + n + '\"' + (c != null && Number(c) === n ? ' checked' : '') + '></td>'; }).join('') + '</tr>'; }).join('')\n      + '</tbody></table></div><div class=\"row\"><button class=\"btn\" id=\"go\" data-next>' + (i < pics.length - 1 ? 'Next image' : 'Continue') + '</button></div><div class=\"err\"></div></div>';\n    app.innerHTML = h;\n    document.getElementById('go').onclick = function () {\n      if (busy) return;\n      var vals = {}, miss = false;\n      ALL.forEach(function (n) { var x = app.querySelector('input[name=\"' + n + '\"]:checked'); vals[n] = x ? Number(x.value) : null; if (vals[n] == null) miss = true; });\n      app.querySelector('[data-q=vtsv]').classList.toggle('miss', vals.vtsv == null);\n      SC.forEach(function (s) { app.querySelector('tr[data-r=' + s[0] + ']').classList.toggle('miss', vals[s[0]] == null); });\n      if (miss && !PREVIEW) return err('Please answer all six ratings.');\n      busy = true; var b = this; b.disabled = true;\n      var calls = [];\n      ALL.forEach(function (n) { if (vals[n] != null) { calls.push(SPSite.answer(n, vals[n], { key: k, shown: [f.name] })); remember(n, k, vals[n]); } });\n      Promise.all(calls).then(function (rs) {\n        busy = false; var bad = rs.filter(function (r) { return r && r.ok === false; })[0];\n        if (bad) { b.disabled = false; return err(bad.error); }\n        next();\n      });\n    };\n  }\n\n  function declined() {\n    app.innerHTML = '<div class=\"card\"><h1>Thank you</h1><p>You chose not to take part, so no answers were recorded.</p></div>';\n  }\n  function debrief() {\n    app.innerHTML = '<div class=\"card\"><h1>About this study</h1>'\n      + '<p>The original study collected 9,710 ratings from 547 people for 261 panoramas of public spaces at the base of tall buildings in Guangzhou. The share of dark (shaded) areas in an image was the strongest single cue: darker scenes looked cooler and less sun-exposed. Setbacks with a green buffer were rated the most comfortable and the most inviting to stay in, open hard-paved plazas the least. People aged 45 and over saw the places as slightly cooler and more comfortable than younger people did.</p>'\n      + '<div class=\"row\"><button class=\"btn\" id=\"go\">Finish and send my answers</button></div><div class=\"err\"></div></div>';\n    document.getElementById('go').onclick = function () { var b = this; b.disabled = true; next().then(function (r) { if (r && r.ok === false) { b.disabled = false; err(r.error || 'Some answers are missing.'); } }); };\n  }\n  function next() { window.scrollTo(0, 0); return flow.next(); }\n  function at(fn) { return function (r) { busy = false; window.scrollTo(0, 0); fn(r); }; }\n  flow = SPSite.flow([\n    { id: 'welcome', title: 'Instructions, gender, age, consent', draw: at(welcome) },\n    { id: 'panoramas', title: '18 panoramas: visual thermal sensation + five 1–7 ratings', rounds: Math.max(1, pics.length), draw: at(panorama) },\n    { id: 'debrief', title: 'About this study', draw: at(debrief) },\n    { id: 'declined', title: 'End for participants who do not agree', end: true, screenedOut: true, draw: at(declined) }\n  ]);\n  flow.start();\n});\n</script>\n</body>\n</html>\n",
+   "version": "1.0",
+   "imageNote": "Each participant gets 18 panoramas drawn from folder towers (balanced across participants), shown one at a time in random order, never the same one twice. Upload at least 18 street-view panoramas of spaces at the base of tall buildings (the original study used 261, split into 15 batches).",
+   "importedAt": "2026-12-28T02:51:28.828Z",
+   "exampleFiles": [
+    "tianhe_01.jpg",
+    "tianhe_02.jpg",
+    "tianhe_03.jpg",
+    "tianhe_04.jpg"
+   ],
+   "mediaFolders": [
+    "towers"
+   ]
+  },
+  "spScheme": {
+   "version": "2.0",
+   "importedAt": "2026-12-28T02:51:28.828Z"
+  },
+  "description": "After Pan, Cao, Wang & Chen (2026), Buildings 16(24): 5103. Participants give gender and age group, then see 18 Baidu street-view panoramas (upper 70% of the panorama) of public spaces at the base of tall buildings in Tianhe District, Guangzhou, drawn from folder towers, one at a time in random order. Judging only from what they see, they rate visual thermal sensation (-3 cold ... +3 hot) and five 1-7 scales: perceived obstruction, perceived ventilation, perceived sun exposure, visual thermal comfort and willingness to stay.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Thank you for completing the survey.</h3>",
+  "autoGrowComment": true,
+  "progressBarType": "questions",
+  "showProgressBar": "top",
+  "showQuestionNumbers": "off",
+  "includeResearcherPractice": true,
+  "showPreviewBeforeComplete": "showAllQuestions",
+  "excludeFlaggedFromAnalysis": false
+ },
+ "imageDatasetConfig": {
+  "mediaFolders": [],
+  "mediaFolderTags": {}
+ },
+ "preloadedImages": [
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_01__43262f5e-36b8-4b94-96c1-89de01a67b61.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_01__43262f5e-36b8-4b94-96c1-89de01a67b61.jpg",
+   "name": "tianhe_01.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_01__43262f5e-36b8-4b94-96c1-89de01a67b61.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 146790,
+   "uploaded_bytes": 146790,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_02__35d2f94e-414a-4a84-9c4d-daac4329e83a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_02__35d2f94e-414a-4a84-9c4d-daac4329e83a.jpg",
+   "name": "tianhe_02.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_02__35d2f94e-414a-4a84-9c4d-daac4329e83a.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 187439,
+   "uploaded_bytes": 187439,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_03__036bf4a6-74fd-48bf-aaa3-889c64c405ee.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_03__036bf4a6-74fd-48bf-aaa3-889c64c405ee.jpg",
+   "name": "tianhe_03.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_03__036bf4a6-74fd-48bf-aaa3-889c64c405ee.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 218809,
+   "uploaded_bytes": 218809,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_04__9c6a0b78-f7ed-4f63-87a8-fada03bc77d9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_04__9c6a0b78-f7ed-4f63-87a8-fada03bc77d9.jpg",
+   "name": "tianhe_04.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_04__9c6a0b78-f7ed-4f63-87a8-fada03bc77d9.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 225370,
+   "uploaded_bytes": 225370,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_05__a9407f49-d902-45cd-b45b-55f171b1b68c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_05__a9407f49-d902-45cd-b45b-55f171b1b68c.jpg",
+   "name": "tianhe_05.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_05__a9407f49-d902-45cd-b45b-55f171b1b68c.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 146081,
+   "uploaded_bytes": 146081,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_06__97fda24a-1de7-4ea7-bef5-9c823c36f30c.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_06__97fda24a-1de7-4ea7-bef5-9c823c36f30c.jpg",
+   "name": "tianhe_06.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_06__97fda24a-1de7-4ea7-bef5-9c823c36f30c.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 195577,
+   "uploaded_bytes": 195577,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_07__8a89d029-849f-465d-a37a-546c399744a7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_07__8a89d029-849f-465d-a37a-546c399744a7.jpg",
+   "name": "tianhe_07.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_07__8a89d029-849f-465d-a37a-546c399744a7.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 170829,
+   "uploaded_bytes": 170829,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_08__08115e31-5126-4bbc-bf0d-bcdcfb6d1ea7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_08__08115e31-5126-4bbc-bf0d-bcdcfb6d1ea7.jpg",
+   "name": "tianhe_08.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_08__08115e31-5126-4bbc-bf0d-bcdcfb6d1ea7.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 204178,
+   "uploaded_bytes": 204178,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_09__65b01185-bbf6-4188-9a08-ae2db8f13377.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_09__65b01185-bbf6-4188-9a08-ae2db8f13377.jpg",
+   "name": "tianhe_09.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_09__65b01185-bbf6-4188-9a08-ae2db8f13377.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 180425,
+   "uploaded_bytes": 180425,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_10__4c138fdd-956f-4aea-b88a-78876cc601d7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_10__4c138fdd-956f-4aea-b88a-78876cc601d7.jpg",
+   "name": "tianhe_10.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_10__4c138fdd-956f-4aea-b88a-78876cc601d7.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 148177,
+   "uploaded_bytes": 148177,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_11__ac8356c6-13e4-4a96-99b3-d27c6c484c71.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_11__ac8356c6-13e4-4a96-99b3-d27c6c484c71.jpg",
+   "name": "tianhe_11.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_11__ac8356c6-13e4-4a96-99b3-d27c6c484c71.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 129373,
+   "uploaded_bytes": 129373,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_12__4befe7ce-eda1-4474-8e45-1f3cff2fd452.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_12__4befe7ce-eda1-4474-8e45-1f3cff2fd452.jpg",
+   "name": "tianhe_12.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_12__4befe7ce-eda1-4474-8e45-1f3cff2fd452.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 239406,
+   "uploaded_bytes": 239406,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_13__5a9815d5-b589-4f39-91a5-d59734e31e4a.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_13__5a9815d5-b589-4f39-91a5-d59734e31e4a.jpg",
+   "name": "tianhe_13.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_13__5a9815d5-b589-4f39-91a5-d59734e31e4a.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 193168,
+   "uploaded_bytes": 193168,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_14__f69b58af-9b44-4032-b694-cc5f756ad510.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_14__f69b58af-9b44-4032-b694-cc5f756ad510.jpg",
+   "name": "tianhe_14.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_14__f69b58af-9b44-4032-b694-cc5f756ad510.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 183148,
+   "uploaded_bytes": 183148,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_15__53d61e1b-7711-415e-83b3-8efdb53701ae.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_15__53d61e1b-7711-415e-83b3-8efdb53701ae.jpg",
+   "name": "tianhe_15.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_15__53d61e1b-7711-415e-83b3-8efdb53701ae.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 191176,
+   "uploaded_bytes": 191176,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_16__a3ae7226-1d4c-4b3a-8700-5759a8746140.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_16__a3ae7226-1d4c-4b3a-8700-5759a8746140.jpg",
+   "name": "tianhe_16.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_16__a3ae7226-1d4c-4b3a-8700-5759a8746140.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 210006,
+   "uploaded_bytes": 210006,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_17__b1489532-fe0a-493e-bf70-961f8a37d042.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_17__b1489532-fe0a-493e-bf70-961f8a37d042.jpg",
+   "name": "tianhe_17.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_17__b1489532-fe0a-493e-bf70-961f8a37d042.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 149689,
+   "uploaded_bytes": 149689,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_18__e7c23cb6-388d-4f55-8371-207526831ab9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_18__e7c23cb6-388d-4f55-8371-207526831ab9.jpg",
+   "name": "tianhe_18.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_18__e7c23cb6-388d-4f55-8371-207526831ab9.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 211201,
+   "uploaded_bytes": 211201,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_19__3df919f3-7f35-4f0f-95ab-3d14f8dd4379.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_19__3df919f3-7f35-4f0f-95ab-3d14f8dd4379.jpg",
+   "name": "tianhe_19.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_19__3df919f3-7f35-4f0f-95ab-3d14f8dd4379.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 212569,
+   "uploaded_bytes": 212569,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_20__3cff239e-fb16-4c06-a5ca-b53552b551f9.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_20__3cff239e-fb16-4c06-a5ca-b53552b551f9.jpg",
+   "name": "tianhe_20.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_20__3cff239e-fb16-4c06-a5ca-b53552b551f9.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 190453,
+   "uploaded_bytes": 190453,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_21__8952050d-d9c7-4450-88a0-e596571a3075.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_21__8952050d-d9c7-4450-88a0-e596571a3075.jpg",
+   "name": "tianhe_21.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_21__8952050d-d9c7-4450-88a0-e596571a3075.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 153038,
+   "uploaded_bytes": 153038,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_22__bc801fb4-a635-4069-9c33-c0ce3966ff07.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_22__bc801fb4-a635-4069-9c33-c0ce3966ff07.jpg",
+   "name": "tianhe_22.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_22__bc801fb4-a635-4069-9c33-c0ce3966ff07.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 193108,
+   "uploaded_bytes": 193108,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_23__e0d92c15-4595-4a34-88b7-799c605067fd.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_23__e0d92c15-4595-4a34-88b7-799c605067fd.jpg",
+   "name": "tianhe_23.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_23__e0d92c15-4595-4a34-88b7-799c605067fd.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 195738,
+   "uploaded_bytes": 195738,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_24__b33d5281-11c2-4bd8-a075-dcffa0119269.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_24__b33d5281-11c2-4bd8-a075-dcffa0119269.jpg",
+   "name": "tianhe_24.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_24__b33d5281-11c2-4bd8-a075-dcffa0119269.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 202691,
+   "uploaded_bytes": 202691,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_25__790a3c97-5887-47eb-b389-3c4626c4c793.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_25__790a3c97-5887-47eb-b389-3c4626c4c793.jpg",
+   "name": "tianhe_25.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_25__790a3c97-5887-47eb-b389-3c4626c4c793.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 178669,
+   "uploaded_bytes": 178669,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_26__c6054176-f6f3-42f1-9b21-deb49dba68f4.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_26__c6054176-f6f3-42f1-9b21-deb49dba68f4.jpg",
+   "name": "tianhe_26.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_26__c6054176-f6f3-42f1-9b21-deb49dba68f4.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 244874,
+   "uploaded_bytes": 244874,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_27__d9d81ab3-8d93-4623-986d-6ed83f4cc61e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_27__d9d81ab3-8d93-4623-986d-6ed83f4cc61e.jpg",
+   "name": "tianhe_27.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_27__d9d81ab3-8d93-4623-986d-6ed83f4cc61e.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 186098,
+   "uploaded_bytes": 186098,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_28__a41d3834-79f8-4113-b8ea-6a6747052630.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_28__a41d3834-79f8-4113-b8ea-6a6747052630.jpg",
+   "name": "tianhe_28.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_28__a41d3834-79f8-4113-b8ea-6a6747052630.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 162958,
+   "uploaded_bytes": 162958,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_29__75c2d45d-8935-4309-b885-6e07ed5bb34f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_29__75c2d45d-8935-4309-b885-6e07ed5bb34f.jpg",
+   "name": "tianhe_29.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_29__75c2d45d-8935-4309-b885-6e07ed5bb34f.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 161683,
+   "uploaded_bytes": 161683,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_30__70b6af35-67dd-4eb5-908b-b170ac41db0d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_30__70b6af35-67dd-4eb5-908b-b170ac41db0d.jpg",
+   "name": "tianhe_30.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_30__70b6af35-67dd-4eb5-908b-b170ac41db0d.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 177997,
+   "uploaded_bytes": 177997,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_31__94ead777-954b-4da1-b642-794186de0bf7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_31__94ead777-954b-4da1-b642-794186de0bf7.jpg",
+   "name": "tianhe_31.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_31__94ead777-954b-4da1-b642-794186de0bf7.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 189476,
+   "uploaded_bytes": 189476,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_32__8ebec965-adbb-43f6-829b-9186beb05743.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_32__8ebec965-adbb-43f6-829b-9186beb05743.jpg",
+   "name": "tianhe_32.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_32__8ebec965-adbb-43f6-829b-9186beb05743.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 152953,
+   "uploaded_bytes": 152953,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_33__48902908-3e10-4140-9010-fce0d4aa1c45.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_33__48902908-3e10-4140-9010-fce0d4aa1c45.jpg",
+   "name": "tianhe_33.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_33__48902908-3e10-4140-9010-fce0d4aa1c45.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 200685,
+   "uploaded_bytes": 200685,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_34__13ee5538-6dd2-4fa9-8f50-7b94eeb268de.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_34__13ee5538-6dd2-4fa9-8f50-7b94eeb268de.jpg",
+   "name": "tianhe_34.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_34__13ee5538-6dd2-4fa9-8f50-7b94eeb268de.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 160264,
+   "uploaded_bytes": 160264,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_35__3f70a51d-359d-43ff-a088-8b46b8d2af09.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_35__3f70a51d-359d-43ff-a088-8b46b8d2af09.jpg",
+   "name": "tianhe_35.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_35__3f70a51d-359d-43ff-a088-8b46b8d2af09.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 196373,
+   "uploaded_bytes": 196373,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_36__aaf0802f-9c31-4bbd-a2d2-df24bf73605f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_36__aaf0802f-9c31-4bbd-a2d2-df24bf73605f.jpg",
+   "name": "tianhe_36.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_36__aaf0802f-9c31-4bbd-a2d2-df24bf73605f.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 220065,
+   "uploaded_bytes": 220065,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_37__e040d38d-347c-4c8d-b041-4ccecf82e827.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_37__e040d38d-347c-4c8d-b041-4ccecf82e827.jpg",
+   "name": "tianhe_37.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_37__e040d38d-347c-4c8d-b041-4ccecf82e827.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 245147,
+   "uploaded_bytes": 245147,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_38__b12bc89d-4786-4b31-b3a7-8c3a3c5836d6.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_38__b12bc89d-4786-4b31-b3a7-8c3a3c5836d6.jpg",
+   "name": "tianhe_38.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_38__b12bc89d-4786-4b31-b3a7-8c3a3c5836d6.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 195600,
+   "uploaded_bytes": 195600,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_39__64111d4a-c070-4733-aca1-45940b23a55e.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_39__64111d4a-c070-4733-aca1-45940b23a55e.jpg",
+   "name": "tianhe_39.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_39__64111d4a-c070-4733-aca1-45940b23a55e.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 191344,
+   "uploaded_bytes": 191344,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_40__89b54297-37c6-473c-9ce9-17a942f58222.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_40__89b54297-37c6-473c-9ce9-17a942f58222.jpg",
+   "name": "tianhe_40.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_40__89b54297-37c6-473c-9ce9-17a942f58222.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 243162,
+   "uploaded_bytes": 243162,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_41__3873174c-9288-43a9-92be-307dedd5ed4f.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_41__3873174c-9288-43a9-92be-307dedd5ed4f.jpg",
+   "name": "tianhe_41.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_41__3873174c-9288-43a9-92be-307dedd5ed4f.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 203346,
+   "uploaded_bytes": 203346,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_42__cfbc1cb5-243b-4106-a67a-d4176e4eae4d.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_42__cfbc1cb5-243b-4106-a67a-d4176e4eae4d.jpg",
+   "name": "tianhe_42.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_42__cfbc1cb5-243b-4106-a67a-d4176e4eae4d.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 209272,
+   "uploaded_bytes": 209272,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_43__2aaa1623-88c9-45ed-8bf0-9edded108abe.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_43__2aaa1623-88c9-45ed-8bf0-9edded108abe.jpg",
+   "name": "tianhe_43.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_43__2aaa1623-88c9-45ed-8bf0-9edded108abe.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 193022,
+   "uploaded_bytes": 193022,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_44__d16dbaf4-a1b3-4cb8-a04a-80db1a994941.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_44__d16dbaf4-a1b3-4cb8-a04a-80db1a994941.jpg",
+   "name": "tianhe_44.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_44__d16dbaf4-a1b3-4cb8-a04a-80db1a994941.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 151799,
+   "uploaded_bytes": 151799,
+   "image_compressed": false
+  },
+  {
+   "key": "templates/2026-pan-visual/towers/tianhe_45__416c2d39-0e0f-4929-9828-f44b0ccbfcd7.jpg",
+   "url": "https://media.sp-survey.org/templates/2026-pan-visual/towers/tianhe_45__416c2d39-0e0f-4929-9828-f44b0ccbfcd7.jpg",
+   "name": "tianhe_45.jpg",
+   "type": "image",
+   "folder": "towers",
+   "media_id": "templates/2026-pan-visual/towers/tianhe_45__416c2d39-0e0f-4929-9828-f44b0ccbfcd7.jpg",
+   "logicalFolder": "towers",
+   "original_bytes": 167524,
+   "uploaded_bytes": 167524,
+   "image_compressed": false
+  }
+ ],
+ "paper": {
+  "title": "Assessing Visual Thermal Perception in Public Spaces at the Base of Tall Buildings Using Street-View Imagery and Explainable Machine Learning: A Case Study of Tianhe District, Guangzhou, China",
+  "authors": [
+   "Yudan Pan",
+   "Jin Cao",
+   "Xinyi Wang",
+   "Yong Chen"
+  ],
+  "year": 2026,
+  "venue": "Buildings",
+  "doi": "10.3390/buildings16245103",
+  "url": "https://doi.org/10.3390/buildings16245103"
+ }
+}
